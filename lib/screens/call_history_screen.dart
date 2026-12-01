@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:call_log/call_log.dart';
 import 'package:intl/intl.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -7,40 +8,27 @@ import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../services/l10n_format.dart';
 import '../widgets/dialer_font_scope.dart';
+import '../widgets/inline_call_player.dart';
 
-/// Grouped call entry — consecutive same-type calls merged with count.
-class _HistoryGroup {
-  final CallType? callType;
-  final int count;
-  final int? timestamp; // most recent
-  final int? duration; // most recent
-
-  _HistoryGroup({
-    required this.callType,
-    required this.count,
-    required this.timestamp,
-    required this.duration,
-  });
-}
-
-/// Shows all call history for a single phone number,
-/// grouped by date and merging consecutive same-type entries.
+/// Shows all call history for a single phone number, grouped by date.
+/// Calls with a matching recording show a mic indicator and expand on tap
+/// to play/share/delete the recording; tapping again collapses it.
 class CallHistoryScreen extends StatefulWidget {
   final String number;
   final String? contactName;
 
-  const CallHistoryScreen({
-    super.key,
-    required this.number,
-    this.contactName,
-  });
+  const CallHistoryScreen({super.key, required this.number, this.contactName});
 
   @override
   State<CallHistoryScreen> createState() => _CallHistoryScreenState();
 }
 
 class _CallHistoryScreenState extends State<CallHistoryScreen> {
+  static const _recChannel = MethodChannel('nothing_dialer/recording');
+
   List<CallLogEntry> _entries = [];
+  Map<String, Map<String, dynamic>> _matchedRecordings = {};
+  String? _expandedEntryKey;
   bool _loading = true;
 
   @override
@@ -52,6 +40,55 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
   String _normalise(String? number) =>
       (number ?? '').replaceAll(RegExp(r'[^\d+]'), '');
 
+  String _entryKey(CallLogEntry e) =>
+      '${e.timestamp ?? 0}_${e.callType?.name ?? ""}';
+
+  int _recordingTimestampMs(Map<String, dynamic> rec) {
+    final name = rec['fileName'] as String? ?? '';
+    final m = RegExp(r'_(\d{8})_(\d{6})\.').firstMatch(name);
+    if (m != null) {
+      final d = m.group(1)!;
+      final t = m.group(2)!;
+      final dt = DateTime.tryParse(
+        '${d.substring(0, 4)}-${d.substring(4, 6)}-${d.substring(6, 8)} '
+        '${t.substring(0, 2)}:${t.substring(2, 4)}:${t.substring(4, 6)}',
+      );
+      if (dt != null) return dt.millisecondsSinceEpoch;
+    }
+    return (rec['timestamp'] as num?)?.toInt() ?? 0;
+  }
+
+  Map<String, Map<String, dynamic>> _matchRecordingsToEntries(
+    List<CallLogEntry> entries,
+    List<Map<String, dynamic>> recs,
+  ) {
+    final matched = <String, Map<String, dynamic>>{};
+    for (final rec in recs) {
+      final recTs = _recordingTimestampMs(rec);
+      if (recTs <= 0) continue;
+
+      CallLogEntry? bestEntry;
+      int bestDiff = 1 << 60;
+      for (final e in entries) {
+        final key = _entryKey(e);
+        if (matched.containsKey(key)) continue;
+        final start = e.timestamp ?? 0;
+        final end = start + ((e.duration ?? 0) * 1000);
+        if (recTs >= start - 5000 && recTs <= end + 180000) {
+          final diff = (recTs - start).abs();
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestEntry = e;
+          }
+        }
+      }
+      if (bestEntry != null) {
+        matched[_entryKey(bestEntry)] = rec;
+      }
+    }
+    return matched;
+  }
+
   Future<void> _loadHistory() async {
     final all = await CallLog.get();
     final normalised = _normalise(widget.number);
@@ -59,63 +96,45 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
         .where((e) => _normalise(e.number) == normalised)
         .toList();
 
+    List<Map<String, dynamic>> recs = [];
+    try {
+      final res = await _recChannel.invokeMethod<List<dynamic>>(
+        'getRecordings',
+        {'number': widget.number},
+      );
+      if (res != null) {
+        recs = res.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      }
+    } catch (_) {}
+
+    final matched = _matchRecordingsToEntries(filtered, recs);
+
     if (mounted) {
       setState(() {
         _entries = filtered;
+        _matchedRecordings = matched;
+        if (_expandedEntryKey != null &&
+            !_matchedRecordings.containsKey(_expandedEntryKey)) {
+          _expandedEntryKey = null;
+        }
         _loading = false;
       });
     }
   }
 
-  // ── Grouping logic ──────────────────────────────────────────────────────
-
-  /// Group consecutive same-type entries.
-  List<_HistoryGroup> _groupEntries(List<CallLogEntry> entries) {
-    if (entries.isEmpty) return [];
-    final groups = <_HistoryGroup>[];
-    CallType? prevType = entries.first.callType;
-    int count = 1;
-    CallLogEntry anchor = entries.first;
-
-    for (int i = 1; i < entries.length; i++) {
-      final e = entries[i];
-      if (e.callType == prevType) {
-        count++;
-      } else {
-        groups.add(_HistoryGroup(
-          callType: prevType,
-          count: count,
-          timestamp: anchor.timestamp,
-          duration: anchor.duration,
-        ));
-        anchor = e;
-        prevType = e.callType;
-        count = 1;
-      }
-    }
-    groups.add(_HistoryGroup(
-      callType: prevType,
-      count: count,
-      timestamp: anchor.timestamp,
-      duration: anchor.duration,
-    ));
-    return groups;
-  }
-
-  /// Group by date sections.
-  Map<String, List<_HistoryGroup>> _groupByDate(AppLocalizations l10n) {
-    final groups = _groupEntries(_entries);
-    final map = <String, List<_HistoryGroup>>{};
+  Map<String, List<CallLogEntry>> _groupByDate(AppLocalizations l10n) {
+    final map = <String, List<CallLogEntry>>{};
     final now = DateTime.now();
     final locale = Localizations.localeOf(context).toString();
     final today = DateFormat('yyyy-MM-dd').format(now);
-    final yesterday = DateFormat('yyyy-MM-dd')
-        .format(now.subtract(const Duration(days: 1)));
+    final yesterday = DateFormat(
+      'yyyy-MM-dd',
+    ).format(now.subtract(const Duration(days: 1)));
 
-    for (final g in groups) {
-      final dt = DateTime.fromMillisecondsSinceEpoch(g.timestamp ?? 0);
+    for (final e in _entries) {
+      final dt = DateTime.fromMillisecondsSinceEpoch(e.timestamp ?? 0);
       final date = DateFormat('yyyy-MM-dd').format(dt);
-      String label;
+      final String label;
       if (date == today) {
         label = l10n.today;
       } else if (date == yesterday) {
@@ -123,12 +142,10 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
       } else {
         label = DateFormat.yMMMMd(locale).format(dt);
       }
-      map.putIfAbsent(label, () => []).add(g);
+      map.putIfAbsent(label, () => []).add(e);
     }
     return map;
   }
-
-  // ── Helpers ──────────────────────────────────────────────────────────────
 
   Color _callTypeColor(CallType? type) {
     switch (type) {
@@ -136,7 +153,9 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
       case CallType.rejected:
         return const Color(0xFFFF453A);
       case CallType.incoming:
-        return Color(0xFF30D158);
+        return const Color(0xFF30D158);
+      case CallType.outgoing:
+        return const Color(0xFF0A84FF);
       default:
         return Theme.of(context).colorScheme.onSurfaceVariant;
     }
@@ -156,14 +175,12 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
   }
 
   String _formatDuration(AppLocalizations l10n, int? seconds) {
-    if (seconds == null || seconds == 0) return '';
+    if (seconds == null || seconds <= 0) return '0s';
     final m = seconds ~/ 60;
     final s = seconds % 60;
     if (m > 0) return l10n.durationMinutesSeconds(m, s);
     return l10n.durationSeconds(s);
   }
-
-  // ── Build ───────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -173,153 +190,204 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
     return DialerFontScope(
       surface: DialerFontSurface.callHistory,
       child: Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Theme.of(context).colorScheme.onSurface,
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(
+              Icons.arrow_back,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+            onPressed: () => Navigator.pop(context),
           ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
                 style: context.dialerTextStyle(
-                    DialerFontRole.pageTitle,
-                    TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500))),
-            if (widget.contactName != null)
-              Text(widget.number,
+                  DialerFontRole.pageTitle,
+                  TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              if (widget.contactName != null)
+                Text(
+                  widget.number,
                   style: context.dialerTextStyle(
-                      DialerFontRole.secondary,
-                      TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 13))),
-          ],
+                    DialerFontRole.secondary,
+                    TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
-      ),
-      body: _loading
-          ? Center(
-              child: CircularProgressIndicator(
+        body: _loading
+            ? Center(
+                child: CircularProgressIndicator(
                   color: Theme.of(context).colorScheme.onSurface,
-                  strokeWidth: 1.5))
-          : _entries.isEmpty
-              ? Center(
-                  child: Text(l10n.noCallHistoryFound,
-                      style: context.dialerTextStyle(
-                          DialerFontRole.secondary,
-                          TextStyle(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant))))
-              : _buildGroupedList(l10n),
+                  strokeWidth: 1.5,
+                ),
+              )
+            : _entries.isEmpty
+            ? Center(
+                child: Text(
+                  l10n.noCallHistoryFound,
+                  style: context.dialerTextStyle(
+                    DialerFontRole.secondary,
+                    TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              )
+            : _buildHistoryBody(l10n),
       ),
     );
   }
 
-  Widget _buildGroupedList(AppLocalizations l10n) {
+  Widget _buildHistoryBody(AppLocalizations l10n) {
     final dateMap = _groupByDate(l10n);
     final sections = dateMap.keys.toList();
     final locale = Localizations.localeOf(context).toString();
 
-    return ListView.builder(
+    return ListView(
       padding: const EdgeInsets.only(top: 8, bottom: 24),
-      itemCount:
-          sections.fold<int>(0, (sum, s) => sum + 1 + dateMap[s]!.length),
-      itemBuilder: (context, idx) {
-        int running = 0;
-        for (final section in sections) {
-          // Section header
-          if (idx == running) {
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-              child: Text(
-                section,
-                style: context.dialerTextStyle(
-                  DialerFontRole.sectionHeader,
-                  TextStyle(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.6,
-                  ),
+      children: [
+        for (final section in sections) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+            child: Text(
+              section,
+              style: context.dialerTextStyle(
+                DialerFontRole.sectionHeader,
+                TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.6,
                 ),
               ),
-            );
-          }
-          running++;
-          final items = dateMap[section]!;
-          if (idx < running + items.length) {
-            final group = items[idx - running];
-            final dt =
-                DateTime.fromMillisecondsSinceEpoch(group.timestamp ?? 0);
-            final timeStr = DateFormat.jm(locale).format(dt);
-            final color = _callTypeColor(group.callType);
-            final icon = _callTypeIcon(group.callType);
-            final typeName = callTypeLabel(l10n, group.callType);
-            final dur = _formatDuration(l10n, group.duration);
+            ),
+          ),
+          for (final entry in dateMap[section]!)
+            _buildCallRow(l10n, entry, locale),
+        ],
+      ],
+    );
+  }
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(
-                children: [
-                  // Type icon
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(icon, color: color, size: 20),
+  Widget _buildCallRow(
+    AppLocalizations l10n,
+    CallLogEntry entry,
+    String locale,
+  ) {
+    final dt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+    final timeStr = DateFormat.jm(locale).format(dt);
+    final color = _callTypeColor(entry.callType);
+    final icon = _callTypeIcon(entry.callType);
+    final typeName = callTypeLabel(l10n, entry.callType);
+    final dur = _formatDuration(l10n, entry.duration);
+    final key = _entryKey(entry);
+    final rec = _matchedRecordings[key];
+    final isExpanded = rec != null && _expandedEntryKey == key;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        InkWell(
+          onTap: rec == null
+              ? null
+              : () {
+                  setState(() {
+                    _expandedEntryKey = isExpanded ? null : key;
+                  });
+                },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          group.count > 1
-                              ? '$typeName (${group.count})'
-                              : typeName,
-                          style: context.dialerTextStyle(
-                            DialerFontRole.primary,
-                            TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-                              fontSize: 15,
-                            ),
+                  child: Icon(icon, color: color, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        typeName,
+                        style: context.dialerTextStyle(
+                          DialerFontRole.primary,
+                          TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          dur.isNotEmpty ? '$timeStr · $dur' : timeStr,
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant,
-                              fontSize: 13,
-                            ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '$timeStr · $dur',
+                        style: context.dialerTextStyle(
+                          DialerFontRole.secondary,
+                          TextStyle(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
+                            fontSize: 13,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (rec != null) ...[
+                  Icon(
+                    Icons.mic_none_rounded,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    isExpanded
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                    size: 20,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ],
-              ),
-            );
-          }
-          running += items.length;
-        }
-        return const SizedBox.shrink();
-      },
+              ],
+            ),
+          ),
+        ),
+        if (isExpanded)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: InlineCallPlayer(
+              recordingPath: rec['filePath'] as String,
+              onDelete: () async {
+                await _recChannel.invokeMethod('deleteRecording', {
+                  'path': rec['filePath'],
+                });
+                _loadHistory();
+              },
+            ),
+          ),
+      ],
     );
   }
 }

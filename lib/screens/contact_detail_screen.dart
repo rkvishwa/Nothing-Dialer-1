@@ -51,6 +51,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
   /// `default` | `silent` | `ringtone`
   String _ringtoneSelection = 'default';
   String? _ringtoneUri;
+  bool _sendToVoicemail = false;
 
   @override
   void initState() {
@@ -102,10 +103,20 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
 
     await _loadRingtoneState(prefs);
 
+    bool sendToVm = false;
+    try {
+      sendToVm =
+          await _channel.invokeMethod<bool>('getContactSendToVoicemail', {
+            'contactId': _contact.id,
+          }) ??
+          false;
+    } catch (_) {}
+
     if (mounted) {
       setState(() {
         _callingSimMode = mode ?? 'system';
         _preferredSim = _callingSimMode == 'fixed' ? simIdx : null;
+        _sendToVoicemail = sendToVm;
       });
     }
   }
@@ -1247,6 +1258,54 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
           l10n.shareContact,
           Icons.share_outlined,
           onTap: _shareContact,
+        ),
+        SwitchListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+          secondary: Icon(
+            Icons.voicemail_outlined,
+            color: _sendToVoicemail
+                ? Theme.of(context).colorScheme.error
+                : Theme.of(context).colorScheme.onSurfaceVariant,
+            size: 22,
+          ),
+          title: Text(
+            'Route to voicemail',
+            style: context.dialerTextStyle(
+              DialerFontRole.primary,
+              TextStyle(
+                color: Theme.of(context).colorScheme.onSurface,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          subtitle: Text(
+            _sendToVoicemail
+                ? 'On — calls from this contact go straight to voicemail/busy'
+                : 'Off',
+            style: context.dialerTextStyle(
+              DialerFontRole.secondary,
+              TextStyle(
+                color: _sendToVoicemail
+                    ? Theme.of(context).colorScheme.error
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          value: _sendToVoicemail,
+          onChanged: (val) async {
+            try {
+              final updated =
+                  await _channel.invokeMethod<bool>(
+                    'setContactSendToVoicemail',
+                    {'contactId': _contact.id, 'enabled': val},
+                  ) ??
+                  val;
+              if (mounted) {
+                setState(() => _sendToVoicemail = updated);
+              }
+            } catch (_) {}
+          },
         ),
         ValueListenableBuilder<List<String>>(
           valueListenable: BlockingManager.blockedNumbersNotifier,

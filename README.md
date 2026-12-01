@@ -12,7 +12,7 @@ A full replacement dialer built for **Nothing Phone (1)**. It combines a clean, 
 
 **Device support today:** Nothing Phone (1) is the only model we actively develop and test against. If you use another Nothing phone (Phone (2), Phone (2a), Phone (3), or later), the app may install and partially work, but Glyph layout, hardware detection, and call behavior are not guaranteed. **We welcome contributions** from owners of other Nothing devices to add and maintain support for those models. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Current version:** 1.5.0+11 (see `pubspec.yaml`). **Release notes / changelog:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
+**Current version:** 1.5.6+13 (see `pubspec.yaml`). **Release notes / changelog:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
 **Source:** [github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)
 
@@ -48,7 +48,7 @@ A full replacement dialer built for **Nothing Phone (1)**. It combines a clean, 
 - **Per-entry actions:** Long-press menu for copy number, edit before call, add/remove favourites, block/unblock, and delete from call log.
 - **Refresh after calls:** Recents updates when a call ends and when returning to the app.
 - **Missed-call handling:** Native layer can surface missed-call notifications; opening Recents can clear missed-call notification state.
-- **Call history detail:** Drill into a number’s full history from grouped entries.
+- **Call history detail & inline recording playback:** Drill into a number’s full history from grouped entries. Calls with matching recordings show call duration, direction, and a tap-to-expand inline audio player (scrubbable timeline, speaker/earpiece routing, share, and delete) directly inside the history row.
 
 ### Contacts
 
@@ -97,30 +97,28 @@ Three styles are available under **Settings → Answer method** on the native in
 
 #### During an active call
 
-- **Controls row:** Mute, in-call DTMF keypad (sub-labels on keys), speaker/audio route, and **More** (add call, change SIM).
+- **Controls grid:** Mute, in-call DTMF keypad (sub-labels on keys), speaker/audio route, **Hold / Unhold**, **Add call / Swap / Merge** (contextual action), and **More** (record call, manage conference, change SIM).
 - **Audio routes:** Earpiece, speaker, and Bluetooth when available (picker or cycle from the notification).
+- **Conference & multi-call management:** Handle call waiting (End & answer, Hold & answer), swap between active/held calls, merge into a conference, view conference participants, and **Split** individual participants.
 - **Change SIM:** Native bottom sheet matches the Flutter SIM picker styling; can redial on the selected SIM mid-flow.
-- **Add call:** Available from the More menu when the call state allows it.
 - **Theme on native UI:** Background, accent, and optional **call background** colors follow your light/dark theme settings (`ThemeColors` from shared preferences).
 - **Fonts on native UI:** System, **Ndot**, **Roboto Serif**, or **Noto** choices from **Font** settings apply to in-call labels via `DialerTypefaces` (bundled Ndot/Serif assets; Noto uses system fallback on native).
 - **SIM badges on in-call UI:** Per-SIM outline/fill style and colors from **SIM icon colors** match Recents badges (`SimIconColors`).
 
-#### Calls and the Flutter shell
+### Call recording
 
-- **Ongoing call awareness:** Call state syncs from native code into the shell banner and refreshes Recents when a call ends.
-- **Return to call:** Tap the green banner or use the ongoing-call notification to reopen `InCallActivity`.
-- **Foreground service:** `GlyphInCallService` runs as an `InCallService` with a phone-call foreground service type when you are the default dialer.
+- **Modes (Settings → Call recording):**
+  - **Off:** Manual recording from the in-call **More** menu (can also be armed while ringing/dialing to start automatically on answer).
+  - **Record All Calls:** Automatically records every connected call.
+  - **Record Unsaved Numbers:** Automatically records calls from numbers not saved in contacts.
+  - **Record Selected Numbers:** Automatically records calls for picked contacts or manually entered phone numbers.
+- **Capture engine:** Supports privileged `Shizuku` (`uid=2000`) `VOICE_CALL` audio streaming via a bound user service (`ICallAudioCaptureService` / `ShizukuCallRecorderService`) when active, with standard microphone `AudioRecord` fallback. Audio is encoded as `.m4a` via `MediaCodec` + `MediaMuxer` and saved to `Recordings / Music → Nothing Dialer`.
+- **Shizuku setup card:** Shows live status in Call Recording settings with direct actions (`Allow`, `Open`, `Get`) and status refresh.
 
-### Notifications and missed calls
-
-- **Ongoing call notification:** Low-importance channel with hang up, mute, and audio-route actions while connected.
-- **Missed calls:** Posted by Telecom integration and in-service fallbacks, with deduplication to avoid double notifications.
-- **Missed-call actions:** Call back or open SMS to the number from the notification; tapping the notification opens the app on the **Recents** tab.
-- **Clear missed state:** Opening Recents can clear missed-call notifications via the native control channel.
-
-### Calling, SIM, and blocking
+### Dialing, USSD, SIM, and blocking
 
 - **Outbound calls:** Placed through native Kotlin + Android Telecom APIs via MethodChannel.
+- **Native USSD & MMI handling:** Carrier USSD (`*121#`, `*123#`, etc.) and supplementary MMI codes route directly through Android's system `TelecomManager` handler for full interactive carrier menus and SIM selection, while suppressing transient call-screen UI. Secret codes (`*#*#...#*#*`) and `*#06#` IMEI info follow standard Android Telecom/Settings fallbacks.
 - **Dual SIM:** SIM picker bottom sheet; default SIM mode (ask every time, fixed SIM, or follow system) in Settings.
 - **Per-contact SIM:** Override global default for individual contacts.
 - **Blocked numbers:** In-app list; block/unblock from Recents, contacts, or the dedicated screen. Blocking is coordinated in Dart and native code.
@@ -152,8 +150,9 @@ Three styles are available under **Settings → Answer method** on the native in
 
 ### Platform and reliability
 
-- Runtime permissions for calls, call log, contacts, notifications, Bluetooth connect, and related dialer capabilities.
-- **ProGuard** rules and release signing hooks in Gradle (local `key.properties` for release builds).
+- **Runtime permissions** for calls, call log, contacts, microphone recording, notifications, Bluetooth connect, and related dialer capabilities.
+- **Performance & responsiveness:** Off-UI-thread Kotlin `ioExecutor` for `MediaStore` recording scans and contact photos, single-pass recorded-number indexing (`getRecordedNumbers`), isolate-safe `intl` initialization and cached `DateFormat` instances in Recents grouping, lazy expanded call-tile drawers, cached contact search indexing, and debounced search.
+- **ProGuard** rules (including Shizuku AIDL / `UserService` keep rules) and release signing hooks in Gradle (local `key.properties` for release builds).
 - Adaptive launcher icons and variant-specific icon regeneration script.
 
 ---
@@ -178,8 +177,9 @@ Three styles are available under **Settings → Answer method** on the native in
 ### Stack
 
 - **Flutter** (Dart SDK **^3.11.0**), Material 3 UI.
-- **Android:** Kotlin 17, Gradle Kotlin DSL, core library desugaring for call log APIs.
-- **Native bridge:** `MethodChannel` endpoints including `nothing_dialer/control`, `nothing_dialer/glyph`, and `nothing_dialer/torch`.
+- **Android:** Kotlin, Android Gradle Plugin 9.1.1 / Gradle 9.3.1, `compileSdk = 36`, core library desugaring, AIDL enabled.
+- **Native bridges:** `MethodChannel` endpoints `nothing_dialer/control`, `nothing_dialer/recording`, `nothing_dialer/player`, `nothing_dialer/glyph`, `nothing_dialer/torch`, and `EventChannel` `nothing_dialer/contacts`.
+- **Call audio capture:** `dev.rikka.shizuku:api` & `provider` (`13.1.5`) for optional `uid=2000` `VOICE_CALL` streaming; `MediaCodec` + `MediaMuxer` AAC `.m4a` encoding and `MediaPlayer` in-history playback (`NativeAudioPlayer.kt`).
 - **Nothing Ketchum SDK:** `compileOnly` JAR under `android/app/libs/` for Glyph control on supported hardware.
 
 ### Main dependencies
@@ -201,10 +201,11 @@ Three styles are available under **Settings → Answer method** on the native in
 
 ### Project layout (high level)
 
-- `lib/screens/`: UI (Recents, Contacts, Settings, dialpad, in-app flows).
-- `lib/services/`: Theming, blocking, favourites, recents compute, locale, fonts, voice search.
+- `lib/screens/`: UI (Recents, Call History, Contacts, Settings, Call Recording settings, dialpad, in-app flows).
+- `lib/services/`: Theming, blocking, favourites, recents/contacts compute isolates, contact photo caching, USSD detection, locale, fonts, voice search.
+- `lib/widgets/`: Shared avatars, inline call recording player (`InlineCallPlayer`), ongoing call banner, SIM badges, font scopes.
 - `lib/l10n/`: ARB templates and generated `app_localizations.dart`.
-- `android/app/src/main/kotlin/...`: Telecom, in-call activity, torch, launcher icons, voice search.
+- `android/app/src/main/kotlin/...`: Telecom, in-call & conference UI (`InCallActivity.kt`), call recording (`CallRecorder.kt`, `ShizukuCallRecorderService.kt`, `AutoRecordRuleEvaluator.kt`), native audio playback (`NativeAudioPlayer.kt`), USSD/MMI (`UssdHelper.kt`), torch, launcher icons, voice search.
 - `tool/`: Locale ARB generation, Android in-call strings, and l10n check scripts.
 - `scripts/regenerate_l10n.sh`: One-shot l10n + Android string regeneration.
 - `scripts/regenerate_icons.sh`: Regenerate launcher icon variants.
@@ -339,7 +340,10 @@ Manual QA checklist (physical device recommended):
 - Set and unset default dialer role.
 - Place and receive a call; try all three **answer methods** (slide, button, Huawei style) from Settings.
 - Incoming **Message** quick responses; answer/decline from notification and full-screen UI.
-- Exercise mute, speaker/Bluetooth route, in-call keypad, add call, and change SIM from More.
+- Exercise mute, speaker/Bluetooth route, hold/unhold, swap, merge/manage conference, in-call keypad, add call, and change SIM.
+- Test **Call Recording** modes (manual, record all, unsaved, selected contacts), Shizuku status actions, and inline playback / share / delete in **Call History**.
+- Test USSD/MMI codes (e.g. `*121#`, `*#21#`, `*#06#`) and confirm native system handling.
+- Verify smooth Recents / Contacts cold open and scrolling performance.
 - Ongoing call **green banner** and return-to-call from notification.
 - Recents filters (including missed/rejected), delete entry, block/unblock.
 - Contacts search and voice search (device must support speech recognition).
