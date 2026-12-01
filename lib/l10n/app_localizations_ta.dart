@@ -1634,6 +1634,82 @@ class AppLocalizationsTa extends AppLocalizations {
   String get inCallUnknown => 'தெரியாதது';
 
   @override
+  String get inCallRecord => 'Record call';
+
+  @override
+  String get inCallStopRecording => 'Stop recording';
+
+  @override
+  String get inCallRecordWhenAnswered => 'Record when answered';
+
+  @override
+  String get inCallCancelRecordOnAnswer => 'Cancel record on answer';
+
+  @override
+  String get inCallRecordingScheduled =>
+      'Recording will start after call is picked up';
+
+  @override
+  String get inCallRecordingCancelled => 'Scheduled recording cancelled';
+
+  @override
+  String get inCallRecordingFailed => 'Unable to start call recording';
+
+  @override
+  String get inCallRecordingMicRequired =>
+      'Microphone permission is required to record calls';
+
+  @override
+  String get inCallHold => 'Hold';
+
+  @override
+  String get inCallUnhold => 'Unhold';
+
+  @override
+  String get inCallOnHold => 'On hold';
+
+  @override
+  String get inCallSwap => 'Swap';
+
+  @override
+  String get inCallSwapCalls => 'Swap calls';
+
+  @override
+  String get inCallMerge => 'Merge';
+
+  @override
+  String get inCallMergeCalls => 'Merge calls';
+
+  @override
+  String get inCallConference => 'Conference call';
+
+  @override
+  String inCallConferenceParticipants(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get inCallManageConference => 'Manage conference';
+
+  @override
+  String get inCallSplit => 'Split';
+
+  @override
+  String get inCallEndCall => 'End';
+
+  @override
+  String get inCallEndAndAnswer => 'End & answer';
+
+  @override
+  String get inCallHoldAndAnswer => 'Hold & answer';
+
+  @override
+  String get inCallActive => 'Active';
+
+  @override
+  String get inCallCurrentCallWillHold => 'Answering puts current call on hold';
+
+  @override
   String get selectContactRingtone => 'தொடர்பு ரிங்டோனைத் தேர்ந்தெடு';
 
   @override
@@ -1676,4 +1752,113 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get callRecording => 'Call recording';
+
+  @override
+  String get callRecordingSubtitle => 'Auto-record rules, Shizuku audio setup';
+
+  @override
+  String get callRecordingTitle => 'Call Recording';
+
+  @override
+  String get callRecordingSaveInfo =>
+      'Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).';
+
+  @override
+  String get callRecordingPermissionHint =>
+      'Enable Shizuku or Microphone permission for call recording.';
+
+  @override
+  String get callRecordingRefreshTooltip => 'Refresh';
+
+  @override
+  String get shizukuStatusActive => 'Shizuku active (two-way audio ready)';
+
+  @override
+  String get shizukuStatusPermissionNeeded => 'Shizuku permission needed';
+
+  @override
+  String get shizukuActionAllow => 'Allow';
+
+  @override
+  String get shizukuStatusStopped => 'Shizuku stopped — tap Start in Shizuku';
+
+  @override
+  String get shizukuActionOpen => 'Open';
+
+  @override
+  String get shizukuStatusRequired => 'Shizuku required for call audio';
+
+  @override
+  String get shizukuActionGet => 'Get';
+
+  @override
+  String get callRecordingModeOff => 'Off';
+
+  @override
+  String get callRecordingModeOffSubtitle =>
+      'Manual recording only via the More menu during calls';
+
+  @override
+  String get callRecordingModeAll => 'Record All Calls';
+
+  @override
+  String get callRecordingModeAllSubtitle =>
+      'Automatically records every connected call silently';
+
+  @override
+  String get callRecordingModeUnsaved => 'Record Unsaved Numbers';
+
+  @override
+  String get callRecordingModeUnsavedSubtitle =>
+      'Automatically records calls from numbers not in your contacts';
+
+  @override
+  String get callRecordingModeSelected => 'Record Selected Numbers';
+
+  @override
+  String get callRecordingModeSelectedSubtitle =>
+      'Automatically records calls from saved contacts or numbers you select';
+
+  @override
+  String callRecordingSelectedNumbersCount(int count) {
+    return 'Selected Numbers ($count)';
+  }
+
+  @override
+  String get callRecordingSelectContacts => 'Select contacts';
+
+  @override
+  String get callRecordingNoNumbersSelected =>
+      'No numbers selected yet. Tap \"Select contacts\" above.';
+
+  @override
+  String get callRecordingSelectContactsTitle => 'Select Contacts';
+
+  @override
+  String callRecordingSaveCount(int count) {
+    return 'Save ($count)';
+  }
+
+  @override
+  String get callRecordingSearchHint => 'Search saved contacts or enter number';
+
+  @override
+  String callRecordingAddNumber(String number) {
+    return 'Add \"$number\"';
+  }
+
+  @override
+  String get callRecordingAddCustomSubtitle => 'Add custom phone number';
+
+  @override
+  String get callRecordingNoMatchingContacts => 'No matching contacts found';
+
+  @override
+  String get unableToPlayRecording => 'Unable to play recording';
+
+  @override
+  String get earpiece => 'Earpiece';
 }

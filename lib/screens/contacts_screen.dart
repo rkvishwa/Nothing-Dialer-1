@@ -31,12 +31,18 @@ class _ContactsScreenState extends State<ContactsScreen> {
       DialerFontScope(surface: DialerFontSurface.contacts, child: child);
 
   List<Object> _flatItems = []; // 'create_new', section String, or Contact
+  int _visibleContactCount = 0;
   int _totalContactsOnDevice = 0;
   bool _loading = true;
   bool _permissionDenied = false;
   final _searchController = TextEditingController();
   final ScrollController _listScrollController = ScrollController();
   bool _searching = false;
+  Timer? _searchDebounce;
+  int _rebuildGeneration = 0;
+  List<Contact>? _cachedContactsForIndex;
+  List<Map<String, dynamic>> _cachedRows = const [];
+  Map<String, Contact> _cachedContactsById = const {};
 
   static const _channel = MethodChannel('nothing_dialer/control');
 
@@ -48,11 +54,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
     main_app.clearContactsSearchTickNotifier.addListener(
       _handleExternalClearSearch,
     );
-    main_app.contactsRefreshTickNotifier.addListener(_handleContactsRefreshTick);
+    main_app.contactsRefreshTickNotifier.addListener(
+      _handleContactsRefreshTick,
+    );
   }
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
+    _searchController.removeListener(_onSearch);
     main_app.contactsRefreshTickNotifier.removeListener(
       _handleContactsRefreshTick,
     );
@@ -124,13 +134,11 @@ class _ContactsScreenState extends State<ContactsScreen> {
     }
   }
 
-  Future<void> _rebuildFlatList(List<Contact> contacts, String query) async {
-    final sorted = [...contacts]
-      ..sort(
-        (a, b) =>
-            a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()),
-      );
-    final rows = sorted
+  void _ensureCachedIndex(List<Contact> contacts) {
+    if (identical(_cachedContactsForIndex, contacts)) return;
+    _cachedContactsForIndex = contacts;
+    _cachedContactsById = {for (final c in contacts) c.id: c};
+    _cachedRows = contacts
         .map(
           (c) => <String, dynamic>{
             'id': c.id,
@@ -139,13 +147,18 @@ class _ContactsScreenState extends State<ContactsScreen> {
           },
         )
         .toList();
+  }
+
+  Future<void> _rebuildFlatList(List<Contact> contacts, String query) async {
+    final generation = ++_rebuildGeneration;
+    _ensureCachedIndex(contacts);
     final flatMaps = await compute(
       contactsComputeMain,
-      ContactsComputeArgs(rows: rows, query: query),
+      ContactsComputeArgs(rows: _cachedRows, query: query),
     );
-    if (!mounted) return;
-    final byId = {for (final c in sorted) c.id: c};
+    if (!mounted || generation != _rebuildGeneration) return;
     final next = <Object>[];
+    var visibleCount = 0;
     for (final m in flatMaps) {
       final kind = m['kind'] as String;
       if (kind == 'create_new') {
@@ -154,19 +167,37 @@ class _ContactsScreenState extends State<ContactsScreen> {
         next.add(m['label'] as String);
       } else if (kind == 'contact_id') {
         final id = m['id'] as String;
-        final c = byId[id];
-        if (c != null) next.add(c);
+        final c = _cachedContactsById[id];
+        if (c != null) {
+          next.add(c);
+          visibleCount++;
+        }
       }
     }
-    setState(() => _flatItems = next);
+    setState(() {
+      _flatItems = next;
+      _visibleContactCount = visibleCount;
+    });
   }
 
   void _onSearch() {
-    main_app.contactsSearchActiveNotifier.value =
-        _searchController.text.isNotEmpty;
+    final query = _searchController.text;
+    final active = query.isNotEmpty;
+    main_app.contactsSearchActiveNotifier.value = active;
     final snap = ContactsCache.snapshot;
     if (snap == null) return;
-    unawaited(_rebuildFlatList(snap, _searchController.text));
+    _searchDebounce?.cancel();
+    if (!active) {
+      unawaited(_rebuildFlatList(snap, ''));
+      return;
+    }
+    _searchDebounce = Timer(const Duration(milliseconds: 120), () {
+      if (!mounted) return;
+      final latestSnap = ContactsCache.snapshot;
+      if (latestSnap != null) {
+        unawaited(_rebuildFlatList(latestSnap, _searchController.text));
+      }
+    });
   }
 
   Future<void> _call(String number) async {
@@ -210,8 +241,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
       await _loadContacts(forceRefresh: true);
     }
   }
-
-  int get _visibleContactCount => _flatItems.whereType<Contact>().length;
 
   // ── Alphabet sectioned list ─────────────────────────────────────────────
 
@@ -324,7 +353,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
               onChanged: (_) {
                 final active = _searchController.text.isNotEmpty;
                 main_app.contactsSearchActiveNotifier.value = active;
-                setState(() => _searching = active);
+                if (_searching != active) {
+                  setState(() => _searching = active);
+                }
               },
             ),
           ),
@@ -355,6 +386,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
               onRefresh: () => _loadContacts(forceRefresh: true),
               child: ListView.builder(
                 controller: _listScrollController,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(250),
                 padding: const EdgeInsets.only(top: 8, bottom: 120),
                 itemCount: _flatItems.length,
                 itemBuilder: (context, idx) {
@@ -424,60 +456,64 @@ class _ContactTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Row(
-          children: [
-            ContactAvatar(
-              contactId: contact.id,
-              displayName: contact.displayName,
-              size: 44,
-              thumbnail: contact.thumbnail,
-              photo: contact.photo,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    contact.displayName,
-                    style: context.dialerTextStyle(
-                      DialerFontRole.primary,
-                      TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
-                  if (contact.phones.isNotEmpty)
+    return RepaintBoundary(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              ContactAvatar(
+                contactId: contact.id,
+                displayName: contact.displayName,
+                size: 44,
+                thumbnail: contact.thumbnail,
+                photo: contact.photo,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      contact.phones.first.number,
+                      contact.displayName,
                       style: context.dialerTextStyle(
-                        DialerFontRole.secondary,
+                        DialerFontRole.primary,
                         TextStyle(
-                          color: Theme.of(context).colorScheme.outline,
-                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.onSurface,
+                          fontSize: 15,
                         ),
                       ),
                     ),
-                ],
-              ),
-            ),
-            if (onCall != null)
-              IconButton(
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                onPressed: onCall,
-                icon: Icon(
-                  contact.phones.length > 1 ? Icons.call : Icons.call_outlined,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  size: 20,
+                    if (contact.phones.isNotEmpty)
+                      Text(
+                        contact.phones.first.number,
+                        style: context.dialerTextStyle(
+                          DialerFontRole.secondary,
+                          TextStyle(
+                            color: Theme.of(context).colorScheme.outline,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-          ],
+              if (onCall != null)
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  onPressed: onCall,
+                  icon: Icon(
+                    contact.phones.length > 1
+                        ? Icons.call
+                        : Icons.call_outlined,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    size: 20,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

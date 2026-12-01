@@ -98,6 +98,7 @@ class _RecentsScreenState extends State<RecentsScreen>
       DialerFontScope(surface: DialerFontSurface.recents, child: child);
 
   List<CallLogEntry> _entries = [];
+  List<Map<String, dynamic>> _serializedEntries = const [];
   List<Object> _flatItems = [];
   bool _loading = true;
   bool _permissionDenied = false;
@@ -111,7 +112,16 @@ class _RecentsScreenState extends State<RecentsScreen>
   int _callLogLoadSerial = 0;
   List<Contact> _contactSearchHits = [];
   int _contactSearchGeneration = 0;
+  Timer? _searchDebounce;
+  Set<String> _recordedNumbersExact = const {};
+  Set<String> _recordedNumbersLast10 = const {};
+  List<String> _recordedNumbersAll = const [];
+  List<Contact>? _cachedContactsForSearch;
+  List<Map<String, dynamic>> _cachedContactSearchRows = const [];
+  Map<String, Contact> _cachedContactSearchById = const {};
 
+  static final RegExp _nonDigitRegex = RegExp(r'\D');
+  static final RegExp _normaliseRegex = RegExp(r'[^\d+]');
   static const _channel = MethodChannel('nothing_dialer/control');
 
   @override
@@ -208,6 +218,7 @@ class _RecentsScreenState extends State<RecentsScreen>
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     BlockingManager.blockedNumbersNotifier.removeListener(
       _onBlockedNumbersChanged,
@@ -252,6 +263,7 @@ class _RecentsScreenState extends State<RecentsScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(_maybeReloadCallLogIfNewer());
+      unawaited(_refreshRecordedNumbers());
     }
   }
 
@@ -263,12 +275,15 @@ class _RecentsScreenState extends State<RecentsScreen>
       final list = fresh.toList()
         ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
       if (list.isEmpty) {
-        if (_entries.isNotEmpty) await _loadCallLog();
+        if (_entries.isNotEmpty) {
+          await _loadCallLog(preloadedSorted: list, silent: true);
+        }
         return;
       }
       final maxTs = list.first.timestamp;
-      if (maxTs != null && maxTs != _lastMaxTimestampMs) {
-        await _loadCallLog();
+      if (list.length != _entries.length ||
+          (maxTs != null && maxTs != _lastMaxTimestampMs)) {
+        await _loadCallLog(preloadedSorted: list, silent: true);
       }
     } catch (_) {}
   }
@@ -297,36 +312,105 @@ class _RecentsScreenState extends State<RecentsScreen>
     });
   }
 
-  Future<void> _loadCallLog() async {
-    final loadSerial = ++_callLogLoadSerial;
-    setState(() => _loading = true);
-
-    final status = await Permission.phone.request();
-    if (!mounted || loadSerial != _callLogLoadSerial) return;
-    if (!status.isGranted) {
+  Future<void> _refreshRecordedNumbers() async {
+    try {
+      final res = await const MethodChannel(
+        'nothing_dialer/recording',
+      ).invokeMethod<List<dynamic>>('getRecordedNumbers');
+      if (res == null || !mounted) return;
+      final exact = <String>{};
+      final last10 = <String>{};
+      final all = <String>[];
+      for (final raw in res) {
+        final clean = raw.toString().replaceAll(_nonDigitRegex, '');
+        if (clean.isEmpty) continue;
+        if (exact.add(clean)) {
+          all.add(clean);
+          if (clean.length >= 10) {
+            last10.add(clean.substring(clean.length - 10));
+          } else if (clean.length >= 7) {
+            last10.add(clean);
+          }
+        }
+      }
+      if (!mounted) return;
       setState(() {
-        _loading = false;
-        _permissionDenied = true;
+        _recordedNumbersExact = exact;
+        _recordedNumbersLast10 = last10;
+        _recordedNumbersAll = all;
       });
-      return;
+    } catch (_) {}
+  }
+
+  bool _hasRecordingFor(String number) {
+    if (_recordedNumbersExact.isEmpty) return false;
+    final clean = number.replaceAll(_nonDigitRegex, '');
+    if (clean.isEmpty) return false;
+    if (_recordedNumbersExact.contains(clean)) return true;
+    if (clean.length >= 7) {
+      final tail = clean.length >= 10
+          ? clean.substring(clean.length - 10)
+          : clean;
+      if (_recordedNumbersLast10.contains(tail)) return true;
+      for (final rec in _recordedNumbersAll) {
+        if (rec.length >= 7 && (rec.endsWith(clean) || clean.endsWith(rec))) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  Future<void> _loadCallLog({
+    List<CallLogEntry>? preloadedSorted,
+    bool silent = false,
+  }) async {
+    final loadSerial = ++_callLogLoadSerial;
+    if (!silent) {
+      setState(() => _loading = true);
+    }
+
+    if (preloadedSorted == null) {
+      final status = await Permission.phone.request();
+      if (!mounted || loadSerial != _callLogLoadSerial) return;
+      if (!status.isGranted) {
+        setState(() {
+          _loading = false;
+          _permissionDenied = true;
+        });
+        return;
+      }
     }
 
     try {
-      final entries = await CallLog.get();
-      await BlockingManager.refreshBlockedNumbers();
+      final List<CallLogEntry> list;
+      if (preloadedSorted != null) {
+        list = preloadedSorted;
+        await BlockingManager.refreshBlockedNumbers();
+      } else {
+        final entriesFuture = CallLog.get();
+        final blockedFuture = BlockingManager.refreshBlockedNumbers();
+        final entries = await entriesFuture;
+        await blockedFuture;
+        if (!mounted || loadSerial != _callLogLoadSerial) return;
+        list = entries.toList()
+          ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
+      }
 
       if (!mounted || loadSerial != _callLogLoadSerial) return;
-      final list = entries.toList()
-        ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
       _entries = list;
+      _serializedEntries = list.map(serializeCallLogEntry).toList();
       _lastMaxTimestampMs = list.isEmpty ? null : list.first.timestamp;
       await _scheduleRebuild();
       unawaited(_warmContactCacheForPhotos());
+      unawaited(_refreshRecordedNumbers());
       if (!mounted || loadSerial != _callLogLoadSerial) return;
-      setState(() => _loading = false);
+      if (_loading) {
+        setState(() => _loading = false);
+      }
     } catch (e, st) {
       debugPrint('RecentsScreen: _loadCallLog failed: $e\n$st');
-      if (mounted && loadSerial == _callLogLoadSerial) {
+      if (mounted && loadSerial == _callLogLoadSerial && _loading) {
         setState(() => _loading = false);
       }
     }
@@ -371,8 +455,10 @@ class _RecentsScreenState extends State<RecentsScreen>
       return;
     }
 
-    final serialized = _entries.map(serializeCallLogEntry).toList();
-    final args = _recentsComputeArgs(serialized);
+    if (_serializedEntries.length != _entries.length) {
+      _serializedEntries = _entries.map(serializeCallLogEntry).toList();
+    }
+    final args = _recentsComputeArgs(_serializedEntries);
     RecentsProcessOutput output;
     try {
       output = await compute(recentsComputeMain, args);
@@ -380,7 +466,7 @@ class _RecentsScreenState extends State<RecentsScreen>
       debugPrint(
         'RecentsScreen: compute failed, rebuilding on UI isolate: $e\n$st',
       );
-      output = recentsComputeMain(args);
+      output = await recentsComputeMain(args);
     }
     if (!mounted) return;
     setState(() {
@@ -437,33 +523,30 @@ class _RecentsScreenState extends State<RecentsScreen>
       );
       if (!mounted || generation != _contactSearchGeneration) return;
 
-      final contacts = allContacts.where((c) => c.phones.isNotEmpty).toList();
-      final sorted = [...contacts]
-        ..sort(
-          (a, b) => a.displayName.toLowerCase().compareTo(
-            b.displayName.toLowerCase(),
-          ),
-        );
-      final rows = sorted
-          .map(
-            (c) => <String, dynamic>{
-              'id': c.id,
-              'displayName': c.displayName,
-              'phones': c.phones.map((p) => p.number).join(' '),
-            },
-          )
-          .toList();
+      if (!identical(_cachedContactsForSearch, allContacts)) {
+        _cachedContactsForSearch = allContacts;
+        final withPhones = allContacts.where((c) => c.phones.isNotEmpty);
+        _cachedContactSearchById = {for (final c in withPhones) c.id: c};
+        _cachedContactSearchRows = withPhones
+            .map(
+              (c) => <String, dynamic>{
+                'id': c.id,
+                'displayName': c.displayName,
+                'phones': c.phones.map((p) => p.number).join(' '),
+              },
+            )
+            .toList();
+      }
       final flatMaps = await compute(
         contactsComputeMain,
-        ContactsComputeArgs(rows: rows, query: query),
+        ContactsComputeArgs(rows: _cachedContactSearchRows, query: query),
       );
       if (!mounted || generation != _contactSearchGeneration) return;
 
-      final byId = {for (final c in sorted) c.id: c};
       final hits = <Contact>[];
       for (final m in flatMaps) {
         if (m['kind'] == 'contact_id') {
-          final c = byId[m['id'] as String];
+          final c = _cachedContactSearchById[m['id'] as String];
           if (c != null) hits.add(c);
         }
       }
@@ -604,29 +687,38 @@ class _RecentsScreenState extends State<RecentsScreen>
     final showContacts =
         main_app.recentsSearchShowContactsNotifier.value &&
         _contactSearchHits.isNotEmpty;
+    final recentsCount = _recentsSearchHasMatches ? _flatItems.length : 1;
+    final contactsExtra = showContacts ? 1 + _contactSearchHits.length : 0;
 
-    return ListView(
+    return ListView.builder(
       controller: _listScrollController,
+      scrollCacheExtent: const ScrollCacheExtent.pixels(250),
       padding: const EdgeInsets.only(top: 8, bottom: 120),
-      children: [
-        if (!_recentsSearchHasMatches)
-          showContacts
-              ? _buildCompactRecentsSearchEmpty(l10n)
-              : SizedBox(
-                  height: MediaQuery.sizeOf(context).height * 0.35,
-                  child: _EmptyState(
-                    icon: Icons.history,
-                    title: l10n.noRecentCalls,
-                    subtitle: l10n.callHistoryEmpty,
-                  ),
-                )
-        else
-          ..._flatItems.map((item) => _buildFlatItem(context, l10n, item)),
-        if (showContacts) ...[
-          _buildFromContactsSectionHeader(l10n),
-          ..._contactSearchHits.map(_buildContactSearchRow),
-        ],
-      ],
+      itemCount: recentsCount + contactsExtra,
+      itemBuilder: (context, index) {
+        if (index < recentsCount) {
+          if (!_recentsSearchHasMatches) {
+            return showContacts
+                ? _buildCompactRecentsSearchEmpty(l10n)
+                : SizedBox(
+                    height: MediaQuery.sizeOf(context).height * 0.35,
+                    child: _EmptyState(
+                      icon: Icons.history,
+                      title: l10n.noRecentCalls,
+                      subtitle: l10n.callHistoryEmpty,
+                    ),
+                  );
+          }
+          return _buildFlatItem(context, l10n, _flatItems[index]);
+        }
+        final contactOffset = index - recentsCount;
+        if (contactOffset == 0) {
+          return _buildFromContactsSectionHeader(l10n);
+        }
+        return RepaintBoundary(
+          child: _buildContactSearchRow(_contactSearchHits[contactOffset - 1]),
+        );
+      },
     );
   }
 
@@ -711,6 +803,7 @@ class _RecentsScreenState extends State<RecentsScreen>
       return _CallTile(
         group: item,
         isBlocked: BlockingManager.isBlocked(item.number),
+        hasRecording: _hasRecordingFor(item.number),
         typeColor: _callTypeColor(item.callType),
         typeIcon: _callTypeIcon(item.callType),
         onCallTap: () => _call(item.number),
@@ -1182,8 +1275,11 @@ class _RecentsScreenState extends State<RecentsScreen>
                   Navigator.pop(context);
                   try {
                     // Look for contact and block all numbers
-                    final contacts = await FlutterContacts.getContacts(
-                      withProperties: true,
+                    final contacts = await ContactsCache.load(
+                      fetch: () => FlutterContacts.getContacts(
+                        withProperties: true,
+                        withThumbnail: false,
+                      ),
                     );
                     final target = _normalise(group.number);
                     Contact? matchedContact;
@@ -1253,9 +1349,11 @@ class _RecentsScreenState extends State<RecentsScreen>
         : normalizedTarget;
 
     if (group.name.isNotEmpty) {
-      final contacts = await FlutterContacts.getContacts(
-        withProperties: true,
-        withPhoto: true,
+      final contacts = await ContactsCache.load(
+        fetch: () => FlutterContacts.getContacts(
+          withProperties: true,
+          withThumbnail: false,
+        ),
       );
 
       Contact? found;
@@ -1326,7 +1424,12 @@ class _RecentsScreenState extends State<RecentsScreen>
     final l10n = AppLocalizations.of(context);
     try {
       // 1. Find if this number belongs to a contact
-      final contacts = await FlutterContacts.getContacts(withProperties: true);
+      final contacts = await ContactsCache.load(
+        fetch: () => FlutterContacts.getContacts(
+          withProperties: true,
+          withThumbnail: false,
+        ),
+      );
       final target = _normalise(number);
       Contact? matchedContact;
 
@@ -1387,7 +1490,7 @@ class _RecentsScreenState extends State<RecentsScreen>
 
   /// Normalise a number string to just digits for comparison.
   String _normalise(String? number) =>
-      (number ?? '').replaceAll(RegExp(r'[^\d+]'), '');
+      (number ?? '').replaceAll(_normaliseRegex, '');
 
   Color _callTypeColor(CallType? type) {
     switch (type) {
@@ -1457,9 +1560,18 @@ class _RecentsScreenState extends State<RecentsScreen>
                   main_app.recentsSearchActiveNotifier.value = v.isNotEmpty;
                   if (v.isEmpty) _contactSearchHits = [];
                 });
-                unawaited(_scheduleRebuild());
-                unawaited(_scheduleContactSearch());
-                if (v.isEmpty) _scheduleResetScrollToTop();
+                _searchDebounce?.cancel();
+                if (v.isEmpty) {
+                  _contactSearchGeneration++;
+                  unawaited(_scheduleRebuild());
+                  _scheduleResetScrollToTop();
+                  return;
+                }
+                _searchDebounce = Timer(const Duration(milliseconds: 120), () {
+                  if (!mounted) return;
+                  unawaited(_scheduleRebuild());
+                  unawaited(_scheduleContactSearch());
+                });
               },
               style: context.dialerTextStyle(
                 DialerFontRole.primary,
@@ -1489,6 +1601,7 @@ class _RecentsScreenState extends State<RecentsScreen>
                           size: 20,
                         ),
                         onPressed: () {
+                          _searchDebounce?.cancel();
                           setState(() {
                             _searchController.clear();
                             _searchQuery = '';
@@ -1565,6 +1678,7 @@ class _RecentsScreenState extends State<RecentsScreen>
                       }
                       return ListView.builder(
                         controller: _listScrollController,
+                        scrollCacheExtent: const ScrollCacheExtent.pixels(250),
                         padding: const EdgeInsets.only(top: 8, bottom: 120),
                         itemCount: _flatItems.length,
                         itemBuilder: (context, idx) =>
@@ -1615,6 +1729,7 @@ class _RecentsScreenState extends State<RecentsScreen>
 class _CallTile extends StatefulWidget {
   final _GroupedCall group;
   final bool isBlocked;
+  final bool hasRecording;
   final Color typeColor;
   final IconData typeIcon;
   final VoidCallback onCallTap;
@@ -1624,6 +1739,7 @@ class _CallTile extends StatefulWidget {
   const _CallTile({
     required this.group,
     this.isBlocked = false,
+    this.hasRecording = false,
     required this.typeColor,
     required this.typeIcon,
     required this.onCallTap,
@@ -1641,7 +1757,6 @@ class _CallTileState extends State<_CallTile>
 
   /// Frequent-contact tiles only: full call-time list hidden until expanded.
   bool _frequentTimesExpanded = false;
-  bool _isPressed = false;
   late AnimationController _animController;
   late Animation<double> _expandAnimation;
 
@@ -1652,14 +1767,22 @@ class _CallTileState extends State<_CallTile>
       vsync: this,
       duration: const Duration(milliseconds: 250),
     );
+    _animController.addStatusListener(_onAnimStatusChanged);
     _expandAnimation = CurvedAnimation(
       parent: _animController,
       curve: Curves.easeInOut,
     );
   }
 
+  void _onAnimStatusChanged(AnimationStatus status) {
+    if (status == AnimationStatus.dismissed && !_expanded && mounted) {
+      setState(() {});
+    }
+  }
+
   @override
   void dispose() {
+    _animController.removeStatusListener(_onAnimStatusChanged);
     _animController.dispose();
     super.dispose();
   }
@@ -1687,220 +1810,287 @@ class _CallTileState extends State<_CallTile>
         group.callType == CallType.missed ||
         group.callType == CallType.rejected;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        GestureDetector(
-          onTapDown: (_) => setState(() => _isPressed = true),
-          onTapUp: (_) => setState(() => _isPressed = false),
-          onTapCancel: () => setState(() => _isPressed = false),
-          onTap: _toggleExpand,
-          onLongPressStart: (details) {
-            widget.onLongPress(details.globalPosition);
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            color: _isPressed
-                ? Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.08)
-                : Colors.transparent,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  // Avatar
-                  SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: widget.isBlocked
-                        ? Center(
-                            child: Icon(
-                              Icons.block,
-                              color: Color(0xFFFF453A),
-                              size: 24,
-                            ),
-                          )
-                        : ContactAvatar(
-                            contactId: matchedContact?.id ?? '',
-                            displayName: displayName,
-                            size: 48,
-                            thumbnail: matchedContact?.thumbnail,
-                            photo: matchedContact?.photo,
-                            fontSizeFactor: 0.4,
-                            surface: ContactAvatarSurface.recents,
-                          ),
+    return RepaintBoundary(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onLongPressStart: (details) {
+              widget.onLongPress(details.globalPosition);
+            },
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: _toggleExpand,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
                   ),
-                  const SizedBox(width: 16),
+                  child: Row(
+                    children: [
+                      // Avatar
+                      SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: widget.isBlocked
+                            ? Center(
+                                child: Icon(
+                                  Icons.block,
+                                  color: Color(0xFFFF453A),
+                                  size: 24,
+                                ),
+                              )
+                            : ContactAvatar(
+                                contactId: matchedContact?.id ?? '',
+                                displayName: displayName,
+                                size: 48,
+                                thumbnail: matchedContact?.thumbnail,
+                                photo: matchedContact?.photo,
+                                fontSizeFactor: 0.4,
+                                surface: ContactAvatarSurface.recents,
+                              ),
+                      ),
+                      const SizedBox(width: 16),
 
-                  // Name + subtitle + SIM label
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                      // Name + subtitle + SIM label
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Flexible(
-                              child: Text(
-                                displayName,
-                                style: context.dialerTextStyle(
-                                  DialerFontRole.primary,
-                                  TextStyle(
-                                    color: isMissed
-                                        ? Color(0xFFFF453A)
-                                        : Theme.of(
-                                            context,
-                                          ).colorScheme.onSurface,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400,
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    displayName,
+                                    style: context.dialerTextStyle(
+                                      DialerFontRole.primary,
+                                      TextStyle(
+                                        color: isMissed
+                                            ? Color(0xFFFF453A)
+                                            : Theme.of(
+                                                context,
+                                              ).colorScheme.onSurface,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                                if (group.count > 1) ...[
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    '(${group.count})',
+                                    style: context.dialerTextStyle(
+                                      DialerFontRole.secondary,
+                                      TextStyle(
+                                        color: isMissed
+                                            ? const Color(0xFFFF453A)
+                                            : Theme.of(
+                                                context,
+                                              ).colorScheme.onSurfaceVariant,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
-                            if (group.count > 1) ...[
-                              const SizedBox(width: 6),
-                              Text(
-                                '(${group.count})',
-                                style: context.dialerTextStyle(
-                                  DialerFontRole.secondary,
-                                  TextStyle(
-                                    color: isMissed
-                                        ? const Color(0xFFFF453A)
-                                        : Theme.of(
-                                            context,
-                                          ).colorScheme.onSurfaceVariant,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
+                            const SizedBox(height: 3),
+                            Row(
+                              children: [
+                                Icon(
+                                  widget.typeIcon,
+                                  size: 14,
+                                  color: widget.typeColor,
+                                ),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    group.name.isNotEmpty
+                                        ? group.number
+                                        : callTypeLabel(l10n, group.callType),
+                                    style: context.dialerTextStyle(
+                                      DialerFontRole.secondary,
+                                      TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 3),
-                        Row(
-                          children: [
-                            Icon(
-                              widget.typeIcon,
-                              size: 14,
-                              color: widget.typeColor,
-                            ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: Text(
-                                group.name.isNotEmpty
-                                    ? group.number
-                                    : callTypeLabel(l10n, group.callType),
-                                style: context.dialerTextStyle(
-                                  DialerFontRole.secondary,
-                                  TextStyle(
+                                const SizedBox(width: 6),
+                                Text(
+                                  '• ${group.relativeTime}',
+                                  style: context.dialerTextStyle(
+                                    DialerFontRole.secondary,
+                                    TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                                if (widget.hasRecording) ...[
+                                  const SizedBox(width: 4),
+                                  Icon(
+                                    Icons.mic_none_outlined,
+                                    size: 14,
                                     color: Theme.of(
                                       context,
-                                    ).colorScheme.onSurfaceVariant,
-                                    fontSize: 13,
+                                    ).colorScheme.primary,
                                   ),
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                                ],
+                              ],
                             ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '• ${group.relativeTime}',
+                          ],
+                        ),
+                      ),
+
+                      // SIM icon
+                      if (group.simDisplayName != null &&
+                          group.simDisplayName!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 2),
+                          child: ValueListenableBuilder<SimIconColorsState>(
+                            valueListenable: main_app.simIconColorsNotifier,
+                            builder: (context, simColors, _) {
+                              final scheme = Theme.of(context).colorScheme;
+                              final outline = scheme.onSurfaceVariant;
+                              final badge = simColors.resolve(
+                                displayName: group.simDisplayName,
+                                brightness: Theme.of(context).brightness,
+                                themeOutline: outline,
+                              );
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SimBadge(
+                                    letter: group.simDisplayName![0],
+                                    style: badge,
+                                  ),
+                                  if (_expanded) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      group.simDisplayName!,
+                                      style: context.dialerTextStyle(
+                                        DialerFontRole.secondary,
+                                        TextStyle(color: outline, fontSize: 10),
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                      IconButton(
+                        onPressed: widget.onCallTap,
+                        icon: Icon(
+                          Icons.call_outlined,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        iconSize: 22,
+                        padding: const EdgeInsets.all(12),
+                        constraints: const BoxConstraints(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Expanded content
+          if (_expanded || !_animController.isDismissed)
+            SizeTransition(
+              sizeFactor: _expandAnimation,
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (group.isFrequentContact &&
+                        group.entries.length > 1) ...[
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${group.count} calls in selected period',
                               style: context.dialerTextStyle(
                                 DialerFontRole.secondary,
                                 TextStyle(
                                   color: Theme.of(
                                     context,
                                   ).colorScheme.onSurfaceVariant,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // SIM icon
-                  if (group.simDisplayName != null &&
-                      group.simDisplayName!.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 2),
-                      child: ValueListenableBuilder<SimIconColorsState>(
-                        valueListenable: main_app.simIconColorsNotifier,
-                        builder: (context, simColors, _) {
-                          final scheme = Theme.of(context).colorScheme;
-                          final outline = scheme.onSurfaceVariant;
-                          final badge = simColors.resolve(
-                            displayName: group.simDisplayName,
-                            brightness: Theme.of(context).brightness,
-                            themeOutline: outline,
-                          );
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SimBadge(
-                                letter: group.simDisplayName![0],
-                                style: badge,
-                              ),
-                              if (_expanded) ...[
-                                const SizedBox(height: 2),
+                          ),
+                          TextButton(
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.only(left: 8),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () => setState(
+                              () => _frequentTimesExpanded =
+                                  !_frequentTimesExpanded,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
                                 Text(
-                                  group.simDisplayName!,
+                                  _frequentTimesExpanded
+                                      ? l10n.showLess
+                                      : l10n.showAllTimes,
                                   style: context.dialerTextStyle(
-                                    DialerFontRole.secondary,
-                                    TextStyle(color: outline, fontSize: 10),
+                                    DialerFontRole.button,
+                                    TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primary,
+                                      fontSize: 14,
+                                    ),
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(width: 4),
+                                Icon(
+                                  _frequentTimesExpanded
+                                      ? Icons.expand_less
+                                      : Icons.expand_more,
+                                  size: 20,
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                               ],
-                            ],
-                          );
-                        },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  IconButton(
-                    onPressed: widget.onCallTap,
-                    icon: Icon(
-                      Icons.call_outlined,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                    iconSize: 22,
-                    padding: const EdgeInsets.all(12),
-                    constraints: const BoxConstraints(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-
-        // Expanded content
-        SizeTransition(
-          sizeFactor: _expandAnimation,
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (group.isFrequentContact && group.entries.length > 1) ...[
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '${group.count} calls in selected period',
+                      if (!_frequentTimesExpanded) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.mostRecent(group.entryRelativeTimes.first),
                           style: context.dialerTextStyle(
                             DialerFontRole.secondary,
                             TextStyle(
@@ -1911,229 +2101,180 @@ class _CallTileState extends State<_CallTile>
                             ),
                           ),
                         ),
-                      ),
-                      TextButton(
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.only(left: 8),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          visualDensity: VisualDensity.compact,
-                        ),
-                        onPressed: () => setState(
-                          () =>
-                              _frequentTimesExpanded = !_frequentTimesExpanded,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _frequentTimesExpanded
-                                  ? l10n.showLess
-                                  : l10n.showAllTimes,
+                      ] else ...[
+                        const SizedBox(height: 8),
+                        for (int i = 0; i < group.entries.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: Text(
+                              group.entryRelativeTimes[i],
                               style: context.dialerTextStyle(
-                                DialerFontRole.button,
+                                DialerFontRole.secondary,
                                 TextStyle(
-                                  color: Theme.of(context).colorScheme.primary,
-                                  fontSize: 14,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                  fontSize: 13,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            Icon(
-                              _frequentTimesExpanded
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
-                              size: 20,
-                              color: Theme.of(context).colorScheme.primary,
+                          ),
+                      ],
+                    ] else ...[
+                      if (group.entries.length > 1)
+                        for (int i = 0; i < group.entries.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: Text(
+                              group.entryRelativeTimes[i],
+                              style: context.dialerTextStyle(
+                                DialerFontRole.secondary,
+                                TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                  fontSize: 13,
+                                ),
+                              ),
                             ),
-                          ],
+                          ),
+                      if (group.entries.length <= 1)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: Text(
+                            group.entryRelativeTimes[0],
+                            style: context.dialerTextStyle(
+                              DialerFontRole.secondary,
+                              TextStyle(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
                     ],
-                  ),
-                  if (!_frequentTimesExpanded) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.mostRecent(group.entryRelativeTimes.first),
-                      style: context.dialerTextStyle(
-                        DialerFontRole.secondary,
-                        TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 13,
-                        ),
+                    const SizedBox(height: 12),
+
+                    // Action Buttons (Video call, Message, History)
+                    Material(
+                      color: Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide.none,
                       ),
-                    ),
-                  ] else ...[
-                    const SizedBox(height: 8),
-                    for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        children: [
+                          _ActionItem(
+                            icon: Icons.videocam_outlined,
+                            label: l10n.videoCall,
+                            onTap: () async {
+                              const channel = MethodChannel(
+                                'nothing_dialer/control',
+                              );
+                              try {
+                                await channel.invokeMethod('placeVideoCall', {
+                                  'number': group.number,
+                                });
+                              } catch (e) {
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        l10n.couldNotPlaceVideoCall,
+                                      ),
+                                      backgroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.surfaceContainerHighest,
+                                    ),
+                                  );
+                                }
+                              }
+                            },
                           ),
-                        ),
-                      ),
-                  ],
-                ] else ...[
-                  if (group.entries.length > 1)
-                    for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      ),
-                  if (group.entries.length <= 1)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Text(
-                        group.entryRelativeTimes[0],
-                        style: context.dialerTextStyle(
-                          DialerFontRole.secondary,
-                          TextStyle(
+                          Divider(
+                            height: 1,
                             color: Theme.of(
                               context,
-                            ).colorScheme.onSurfaceVariant,
-                            fontSize: 13,
+                            ).colorScheme.onSurface.withValues(alpha: 0.08),
                           ),
-                        ),
+                          _ActionItem(
+                            icon: Icons.chat_bubble_outline,
+                            label: l10n.message,
+                            onTap: () async {
+                              const channel = MethodChannel(
+                                'nothing_dialer/control',
+                              );
+                              try {
+                                await channel.invokeMethod('openSmsApp', {
+                                  'number': group.number,
+                                });
+                              } catch (e) {
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(l10n.couldNotOpenMessaging),
+                                      backgroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.surfaceContainerHighest,
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                          ),
+                          Divider(
+                            height: 1,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.08),
+                          ),
+                          _ActionItem(
+                            icon: Icons.history,
+                            label: l10n.history,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => CallHistoryScreen(
+                                    number: group.number,
+                                    contactName: group.name.isNotEmpty
+                                        ? group.name
+                                        : null,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          Divider(
+                            height: 1,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.08),
+                          ),
+                          _ActionItem(
+                            icon: group.name.isNotEmpty
+                                ? Icons.person_outline
+                                : Icons.person_add_outlined,
+                            label: group.name.isNotEmpty
+                                ? l10n.viewContact
+                                : l10n.addToContact,
+                            onTap: () {
+                              if (_expanded) _toggleExpand();
+                              widget.onContactActionTap();
+                            },
+                          ),
+                        ],
                       ),
                     ),
-                ],
-                const SizedBox(height: 12),
-
-                // Action Buttons (Video call, Message, History)
-                Material(
-                  color: Colors.transparent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide.none,
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: [
-                      _ActionItem(
-                        icon: Icons.videocam_outlined,
-                        label: l10n.videoCall,
-                        onTap: () async {
-                          const channel = MethodChannel(
-                            'nothing_dialer/control',
-                          );
-                          try {
-                            await channel.invokeMethod('placeVideoCall', {
-                              'number': group.number,
-                            });
-                          } catch (e) {
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(l10n.couldNotPlaceVideoCall),
-                                  backgroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.surfaceContainerHighest,
-                                ),
-                              );
-                            }
-                          }
-                        },
-                      ),
-                      Divider(
-                        height: 1,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.08),
-                      ),
-                      _ActionItem(
-                        icon: Icons.chat_bubble_outline,
-                        label: l10n.message,
-                        onTap: () async {
-                          const channel = MethodChannel(
-                            'nothing_dialer/control',
-                          );
-                          try {
-                            await channel.invokeMethod('openSmsApp', {
-                              'number': group.number,
-                            });
-                          } catch (e) {
-                            if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(l10n.couldNotOpenMessaging),
-                                  backgroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.surfaceContainerHighest,
-                                ),
-                              );
-                            }
-                          }
-                        },
-                      ),
-                      Divider(
-                        height: 1,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.08),
-                      ),
-                      _ActionItem(
-                        icon: Icons.history,
-                        label: l10n.history,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => CallHistoryScreen(
-                                number: group.number,
-                                contactName: group.name.isNotEmpty
-                                    ? group.name
-                                    : null,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                      Divider(
-                        height: 1,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.08),
-                      ),
-                      _ActionItem(
-                        icon: group.name.isNotEmpty
-                            ? Icons.person_outline
-                            : Icons.person_add_outlined,
-                        label: group.name.isNotEmpty
-                            ? l10n.viewContact
-                            : l10n.addToContact,
-                        onTap: () {
-                          if (_expanded) _toggleExpand();
-                          widget.onContactActionTap();
-                        },
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

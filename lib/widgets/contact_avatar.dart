@@ -39,13 +39,37 @@ class ContactAvatar extends StatefulWidget {
 }
 
 class _ContactAvatarState extends State<ContactAvatar> {
+  static final Listenable _recentsStyleListenable = Listenable.merge([
+    main_app.contactPhotoModeNotifier,
+    main_app.recentsShowContactPhotosNotifier,
+    main_app.recentsContactAvatarShapeNotifier,
+    main_app.recentsContactAvatarStyleNotifier,
+  ]);
+
+  static final Listenable _generalStyleListenable = Listenable.merge([
+    main_app.contactPhotoModeNotifier,
+    main_app.contactAvatarShapeNotifier,
+    main_app.contactAvatarStyleNotifier,
+  ]);
+
   Uint8List? _loadedBytes;
+  late String _cachedInitials;
+
+  Listenable get _styleListenable =>
+      widget.surface == ContactAvatarSurface.recents
+      ? _recentsStyleListenable
+      : _generalStyleListenable;
 
   @override
   void initState() {
     super.initState();
+    _cachedInitials = _computeInitials(widget.displayName);
     main_app.contactPhotoModeNotifier.addListener(_onPhotoModeChanged);
-    main_app.recentsShowContactPhotosNotifier.addListener(_onPhotoModeChanged);
+    if (widget.surface == ContactAvatarSurface.recents) {
+      main_app.recentsShowContactPhotosNotifier.addListener(
+        _onPhotoModeChanged,
+      );
+    }
     ContactPhotoCache.invalidationNotifier.addListener(
       _onPhotoCacheInvalidated,
     );
@@ -55,9 +79,11 @@ class _ContactAvatarState extends State<ContactAvatar> {
   @override
   void dispose() {
     main_app.contactPhotoModeNotifier.removeListener(_onPhotoModeChanged);
-    main_app.recentsShowContactPhotosNotifier.removeListener(
-      _onPhotoModeChanged,
-    );
+    if (widget.surface == ContactAvatarSurface.recents) {
+      main_app.recentsShowContactPhotosNotifier.removeListener(
+        _onPhotoModeChanged,
+      );
+    }
     ContactPhotoCache.invalidationNotifier.removeListener(
       _onPhotoCacheInvalidated,
     );
@@ -124,6 +150,21 @@ class _ContactAvatarState extends State<ContactAvatar> {
   @override
   void didUpdateWidget(covariant ContactAvatar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.surface != widget.surface) {
+      if (oldWidget.surface == ContactAvatarSurface.recents) {
+        main_app.recentsShowContactPhotosNotifier.removeListener(
+          _onPhotoModeChanged,
+        );
+      } else if (widget.surface == ContactAvatarSurface.recents) {
+        main_app.recentsShowContactPhotosNotifier.addListener(
+          _onPhotoModeChanged,
+        );
+      }
+      _onPhotoModeChanged();
+    }
+    if (oldWidget.displayName != widget.displayName) {
+      _cachedInitials = _computeInitials(widget.displayName);
+    }
     if (oldWidget.contactId != widget.contactId ||
         oldWidget.thumbnail != widget.thumbnail ||
         oldWidget.photo != widget.photo) {
@@ -166,7 +207,7 @@ class _ContactAvatarState extends State<ContactAvatar> {
     } catch (_) {}
   }
 
-  String _initials(String name) {
+  static String _computeInitials(String name) {
     final parts = name.trim().split(' ');
     if (parts.isEmpty || parts.first.isEmpty) return '?';
     if (parts.length == 1) return parts[0][0].toUpperCase();
@@ -176,19 +217,16 @@ class _ContactAvatarState extends State<ContactAvatar> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([
-        main_app.contactPhotoModeNotifier,
-        main_app.contactAvatarShapeNotifier,
-        main_app.contactAvatarStyleNotifier,
-        main_app.recentsShowContactPhotosNotifier,
-        main_app.recentsContactAvatarShapeNotifier,
-        main_app.recentsContactAvatarStyleNotifier,
-      ]),
+      listenable: _styleListenable,
       builder: (context, _) {
         final shape = _shape;
         final style = _style;
         final outlineColor = Theme.of(context).colorScheme.outlineVariant;
-        final border = avatarShapeBorder(shape, style: style, outlineColor: outlineColor);
+        final border = avatarShapeBorder(
+          shape,
+          style: style,
+          outlineColor: outlineColor,
+        );
 
         final bytes = _showsPhotos ? _loadedBytes : null;
 
@@ -208,10 +246,20 @@ class _ContactAvatarState extends State<ContactAvatar> {
             cacheWidth: pixelSize,
             cacheHeight: pixelSize,
           );
+          child = Material(
+            color: Colors.transparent,
+            shape: border,
+            clipBehavior: Clip.antiAlias,
+            child: SizedBox(
+              width: widget.size,
+              height: widget.size,
+              child: child,
+            ),
+          );
         } else {
           child = Center(
             child: Text(
-              _initials(widget.displayName),
+              _cachedInitials,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurface,
                 fontSize: widget.size * widget.fontSizeFactor,
@@ -219,18 +267,28 @@ class _ContactAvatarState extends State<ContactAvatar> {
               ),
             ),
           );
+          if (widget.onTap != null) {
+            child = Material(
+              color: Colors.transparent,
+              shape: border,
+              clipBehavior: Clip.none,
+              child: SizedBox(
+                width: widget.size,
+                height: widget.size,
+                child: child,
+              ),
+            );
+          } else {
+            child = DecoratedBox(
+              decoration: ShapeDecoration(shape: border),
+              child: SizedBox(
+                width: widget.size,
+                height: widget.size,
+                child: child,
+              ),
+            );
+          }
         }
-
-        child = Material(
-          color: Colors.transparent,
-          shape: border,
-          clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: child,
-          ),
-        );
 
         if (widget.onTap != null) {
           child = InkWell(
@@ -297,7 +355,9 @@ class AvatarShapePreview extends StatelessWidget {
                     painter: _ShapePreviewPainter(
                       shape: shape,
                       style: style,
-                      color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                      color: selected
+                          ? scheme.primary
+                          : scheme.onSurfaceVariant,
                     ),
                   ),
                 ),

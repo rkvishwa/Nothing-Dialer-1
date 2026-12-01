@@ -101,6 +101,7 @@ final ValueNotifier<Map<dynamic, dynamic>?> dialerCallStateNotifier =
     ValueNotifier<Map<dynamic, dynamic>?>(null);
 
 final ValueNotifier<String?> openDialpadRequestNotifier = ValueNotifier(null);
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 final ValueNotifier<int> recentsRefreshTickNotifier = ValueNotifier(0);
 final ValueNotifier<int> contactsRefreshTickNotifier = ValueNotifier(0);
 final ValueNotifier<int> clearRecentsSearchTickNotifier = ValueNotifier(0);
@@ -516,6 +517,7 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
         final appTitle = lookupAppLocalizations(resolvedLocale).appTitle;
 
         return MaterialApp(
+          navigatorKey: rootNavigatorKey,
           title: appTitle,
           debugShowCheckedModeBanner: false,
           locale: explicitLocale != null
@@ -591,7 +593,10 @@ Future<void> _triggerTorch(String kind) async {
     } else {
       return;
     }
-    if (mode != 'interval') return;
+    if (mode != 'interval') {
+      await _stopTorch();
+      return;
+    }
     await _torchMethodChannel.invokeMethod<void>('torchStartInterval', {
       'intervalMs': intervalMs,
     });

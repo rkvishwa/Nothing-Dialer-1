@@ -11,10 +11,10 @@ extension DialerTextStyleContext on BuildContext {
     TextStyle base, {
     DialerFontSurface? surface,
   }) {
+    final resolved = DialerFontScope.resolveOf(this);
     final resolvedSurface =
-        surface ?? DialerFontScope.maybeOf(this) ?? DialerFontSurface.shell;
-    final config =
-        DialerFontScope.configOf(this) ?? main_app.fontConfigNotifier.value;
+        surface ?? resolved?.surface ?? DialerFontSurface.shell;
+    final config = resolved?.config ?? main_app.fontConfigNotifier.value;
     final choice = config.choiceFor(resolvedSurface, role);
     return applyDialerFontChoice(choice, base, role: role);
   }
