@@ -1,65 +1,148 @@
 package com.rkkvishva.nothing_dialer
 
+import android.Manifest
+import android.animation.ValueAnimator
 import android.app.Activity
+import android.app.Dialog
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Typeface
+import android.graphics.Paint
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.Build
+import android.os.PowerManager
 import android.telecom.Call
-
 import android.telecom.CallAudioState
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import android.telecom.VideoProfile
+import android.text.TextUtils
 import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.view.WindowManager
-import android.os.PowerManager
-import android.content.Context
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
+import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
-import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
-import android.view.MotionEvent
-import android.content.SharedPreferences
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 /**
  * Google Phone-style In-Call UI.
- * 4 controls in a single row: Mute · Keypad · Speaker · More
- * "Add call" and "Change SIM" live in the More menu.
+ * 2x3 control grid: Mute · Keypad · Speaker / Hold · Add/Swap/Merge · More,
+ * plus secondary-call banner, call-waiting controls, and conference management.
  */
 class InCallActivity : Activity() {
 
+    private var simSheetCancelsCallOnDismiss = false
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(DialerLocale.wrap(newBase))
+    }
+
     companion object {
         const val TAG = "InCallActivity"
-        // Static handler that survives activity destroy — used for SIM switch redial
+        private const val REQUEST_RECORD_AUDIO = 2001
         private val simSwitchHandler = Handler(Looper.getMainLooper())
+
+        @Volatile
+        var activeInstance: InCallActivity? = null
+
+        @Volatile
+        var isUiResumed: Boolean = false
+
+        /**
+         * Set when we are about to / just launched the call UI so the incoming
+         * CallStyle heads-up is suppressed during the brief gap before [onResume].
+         */
+        @Volatile
+        var expectingUi: Boolean = false
+
+        /**
+         * True after the user navigates away (Home / Recents / another app).
+         * Not set on proximity screen-off, which also triggers [onPause].
+         */
+        @Volatile
+        var userLeftCallUi: Boolean = false
+
+        fun isCurrentlyResumed(): Boolean {
+            val instance = activeInstance ?: return false
+            return isUiResumed && !instance.isFinishing && !instance.isDestroyed
+        }
+
+        /**
+         * Full-screen call UI is showing (or launching), so the incoming
+         * CallStyle popup card should be suppressed.
+         */
+        fun isCallScreenShowing(): Boolean {
+            if (expectingUi) return true
+            val instance = activeInstance ?: return false
+            if (instance.isFinishing) return false
+            return !userLeftCallUi
+        }
+
+        fun notifyFontConfigChanged() {
+            DialerTypefaces.invalidateCache()
+            activeInstance?.refreshFontTypefaces()
+        }
+
+        fun notifyAnswerMethodChanged() {
+            activeInstance?.rebuildIncomingAnswerControls()
+        }
     }
 
     // ── Views ────────────────────────────────────────────────────────────────
     private lateinit var rootLayout: FrameLayout
     private lateinit var mainContent: LinearLayout
+    private lateinit var topScrollView: ScrollView
     private lateinit var topSection: LinearLayout
+    private lateinit var bottomControlsContainer: LinearLayout
     private lateinit var keypadContainer: LinearLayout
 
+    // Secondary call banner (top of mainContent)
+    private lateinit var secondaryCallBanner: LinearLayout
+    private lateinit var secondaryStatusDot: View
+    private lateinit var secondaryTextCol: LinearLayout
+    private lateinit var secondaryCallNameText: TextView
+    private lateinit var secondaryCallStatusText: TextView
+    private lateinit var secondarySwapBtn: LinearLayout
+    private lateinit var secondarySwapLabel: TextView
+    private lateinit var secondaryEndBtn: LinearLayout
+
     private lateinit var avatarText: TextView
+    private lateinit var avatarContainer: FrameLayout
+    private lateinit var avatarImageView: ImageView
+    private lateinit var avatarGroupIcon: ImageView
+    private lateinit var callPhotoBackgroundView: ImageView
+    private lateinit var callPhotoScrimView: View
     private lateinit var nameText: TextView
     private lateinit var numberText: TextView
     private lateinit var simLabel: TextView
     private lateinit var statusText: TextView
     private lateinit var durationText: TextView
+    private lateinit var manageConferenceBtn: LinearLayout
+    private lateinit var manageConferenceLabel: TextView
 
-    // 4 control buttons in one row
+    // 6 control buttons in 3x2 grid
     private lateinit var muteBtn: LinearLayout
     private lateinit var muteIcon: ImageView
     private lateinit var muteLabel: TextView
@@ -72,6 +155,14 @@ class InCallActivity : Activity() {
     private lateinit var speakerIcon: ImageView
     private lateinit var speakerLabel: TextView
 
+    private lateinit var holdBtn: LinearLayout
+    private lateinit var holdIcon: ImageView
+    private lateinit var holdLabel: TextView
+
+    private lateinit var contextActionBtn: LinearLayout
+    private lateinit var contextActionIcon: ImageView
+    private lateinit var contextActionLabel: TextView
+
     private lateinit var moreBtn: LinearLayout
     private lateinit var moreIcon: ImageView
     private lateinit var moreLabel: TextView
@@ -79,55 +170,132 @@ class InCallActivity : Activity() {
     // Keypad
     private var isKeypadVisible = false
     private var dtmfDisplay: TextView? = null
+    private val dtmfBuffer = StringBuilder()
 
     // Incoming call overlay
     private lateinit var incomingOverlay: FrameLayout
+    private lateinit var incomingContent: LinearLayout
+    private lateinit var incomingOngoingBanner: LinearLayout
+    private lateinit var incomingOngoingDot: View
+    private lateinit var incomingOngoingTitleText: TextView
+    private lateinit var incomingOngoingSubtitleText: TextView
+    private var incomingHeaderText: TextView? = null
+    private var incomingNameText: TextView? = null
+    private var incomingNumberText: TextView? = null
+    private var incomingAvatarContainer: FrameLayout? = null
+    private var incomingAvatarImageView: ImageView? = null
+    private var incomingAvatarText: TextView? = null
+    private var incomingPhotoBackgroundView: ImageView? = null
+    private var incomingPhotoScrimView: View? = null
     private var isIncoming = false
     private var btnDeclineLayout: LinearLayout? = null
     private var btnAnswerLayout: LinearLayout? = null
+    private var btnAnswerLabel: TextView? = null
+    private var incomingAnswerControls: View? = null
+    private lateinit var endAndAnswerBtn: LinearLayout
+    private lateinit var endAndAnswerLabel: TextView
 
     // State
     private lateinit var themeColors: ThemeColors
     private val handler = Handler(Looper.getMainLooper())
-    private var callStartTime: Long = 0
+    private var callStartTime: Long = 0L
     private var timerRunning = false
     private var isMuted = false
     private var currentRoute = CallAudioState.ROUTE_EARPIECE
     private var isCallActive = false
     private var selectedSimLabel: String? = null
     private var isChangingSim = false
+    private var boundCall: Call? = null
+    private var pendingRecordAfterPermission = false
+    private var activeDialog: Dialog? = null
+    private var lastBottomInset = 0
+    private val contactNameCache = mutableMapOf<String, String?>()
 
-    // Proximity sensor
-    private var proximityWakeLock: PowerManager.WakeLock? = null
-    private var sensorManager: SensorManager? = null
-    private var proximitySensor: Sensor? = null
-
-    private val proximityListener = object : SensorEventListener {
-        override fun onSensorChanged(event: SensorEvent) {
-            if (event.sensor.type == Sensor.TYPE_PROXIMITY) {
-                val distance = event.values[0]
-                val isNear = distance < (proximitySensor?.maximumRange ?: 0f) && distance < 5f
-                Log.d(TAG, "Proximity onSensorChanged: distance=$distance, isNear=$isNear")
-                // PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK handles screen off/on automatically
-                // we just need to acquire/release it correctly.
-            }
+    private val finishRunnable = Runnable {
+        if (!isChangingSim && GlyphInCallService.currentCall == null) {
+            finish()
         }
-        override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
     }
+    @Volatile private var contactPhotoLoadGeneration = 0
+    private var loadingContactPhotoKey: String? = null
+    private var loadedContactPhotoKey: String? = null
+    private var loadedContactPhoto: Bitmap? = null
+    private var loadedContactPhotoSyncGeneration: Long = -1L
+
+    private val audioStateListener: (CallAudioState) -> Unit = { audioState ->
+        runOnUiThread {
+            isMuted = audioState.isMuted
+            currentRoute = audioState.route
+            updateControlStates()
+        }
+    }
+
+    // Proximity sensor — PROXIMITY_SCREEN_OFF_WAKE_LOCK turns screen off on "near"
+    // and back on on "far". Never release in onPause (screen-off triggers onPause).
+    private var proximityWakeLock: PowerManager.WakeLock? = null
 
     private val callCallback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
             Log.d(TAG, "onStateChanged: $state")
-            runOnUiThread { updateUI(state) }
+            runOnUiThread {
+                if (boundCall === call) {
+                    updateUI(state)
+                }
+            }
         }
+
+        override fun onDetailsChanged(call: Call, details: Call.Details) {
+            runOnUiThread {
+                if (boundCall === call) {
+                    applyCallDisplayPrivacy(call.state)
+                    updateControlStates()
+                    updateSecondaryCallBanner()
+                    updateConferenceUi()
+                }
+            }
+        }
+
+        override fun onChildrenChanged(call: Call, children: MutableList<Call>) {
+            runOnUiThread {
+                if (boundCall === call) {
+                    applyCallDisplayPrivacy(call.state)
+                    updateControlStates()
+                    updateConferenceUi()
+                }
+            }
+        }
+
+        override fun onConferenceableCallsChanged(call: Call, conferenceableCalls: MutableList<Call>) {
+            runOnUiThread {
+                if (boundCall === call) {
+                    updateControlStates()
+                }
+            }
+        }
+    }
+
+    private val currentCallListener: (Call?) -> Unit = { call ->
+        runOnUiThread { bindToCurrentCall(call) }
+    }
+
+    private val callsChangedListener: () -> Unit = {
+        runOnUiThread { refreshMultiCallUi() }
     }
 
     private val timerRunnable = object : Runnable {
         override fun run() {
             if (timerRunning) {
-                val elapsed = (System.currentTimeMillis() - callStartTime) / 1000
-                durationText.text = String.format("%02d:%02d", elapsed / 60, elapsed % 60)
-                handler.postDelayed(this, 1000)
+                val call = boundCall
+                if (call != null && (call.state == Call.STATE_ACTIVE || call.state == Call.STATE_HOLDING)) {
+                    val elapsed = ((System.currentTimeMillis() - callStartTime) / 1000L).coerceAtLeast(0L)
+                    durationText.text = formatDuration(elapsed)
+                    durationText.visibility = View.VISIBLE
+                }
+                updateSecondaryCallBanner()
+                if (isIncoming) {
+                    updateIncomingMultiCallUi()
+                }
+                handler.postDelayed(this, 1000L)
             }
         }
     }
@@ -144,61 +312,89 @@ class InCallActivity : Activity() {
             @Suppress("DEPRECATION")
             window.addFlags(
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
             )
         }
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        
         themeColors = ThemeColors.get(this)
-        window.statusBarColor = Color.TRANSPARENT
-        window.navigationBarColor = themeColors.background
+        applyEdgeToEdge(themeColors)
 
         buildUI(themeColors)
         buildIncomingOverlay(themeColors)
+        applyCallScreenInsets()
+        applyEdgeToEdge(themeColors)
+        ViewCompat.requestApplyInsets(rootLayout)
         initProximitySensor()
 
-        val call = GlyphInCallService.currentCall
-        if (call != null) {
-            call.registerCallback(callCallback)
-
-            val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: "Unknown"
-            val contactName = getContactName(number)
-
-            if (contactName != null) {
-                nameText.text = contactName
-                numberText.text = number
-                numberText.visibility = View.VISIBLE
-                avatarText.text = contactName.first().uppercase()
-            } else {
-                nameText.text = number
-                numberText.visibility = View.GONE
-                avatarText.text = if (number.isNotEmpty()) number.first().toString() else "?"
-            }
-
-            selectedSimLabel = getSimLabelForCall(call)
-            if (selectedSimLabel != null) {
-                simLabel.text = android.text.Html.fromHtml("Calling via <font color='#00E676'>$selectedSimLabel</font>", android.text.Html.FROM_HTML_MODE_LEGACY)
-            } else {
-                simLabel.text = ""
-            }
-            simLabel.visibility = if (selectedSimLabel != null) View.VISIBLE else View.GONE
-
-            val audioState = GlyphInCallService.instance?.callAudioState
-            isMuted = audioState?.isMuted ?: false
-            currentRoute = audioState?.route ?: CallAudioState.ROUTE_EARPIECE
-
-            updateControlStates()
-            updateUI(call.state)
-        } else {
+        if (GlyphInCallService.currentCall == null) {
+            expectingUi = false
             finish()
+            return
+        }
+
+        if (!GlyphInCallService.currentCallListeners.contains(currentCallListener)) {
+            GlyphInCallService.currentCallListeners.add(currentCallListener)
+        }
+        if (!GlyphInCallService.callsChangedListeners.contains(callsChangedListener)) {
+            GlyphInCallService.callsChangedListeners.add(callsChangedListener)
+        }
+        if (!GlyphInCallService.audioStateListeners.contains(audioStateListener)) {
+            GlyphInCallService.audioStateListeners.add(audioStateListener)
+        }
+
+        bindToCurrentCall(GlyphInCallService.currentCall)
+        activeInstance = this
+        refreshFontTypefaces()
+    }
+
+    fun refreshFontTypefaces() {
+        if (!::nameText.isInitialized) return
+        DialerTypefaces.apply(avatarText, DialerTypefaces.Role.primary)
+        DialerTypefaces.apply(nameText, DialerTypefaces.Role.pageTitle)
+        DialerTypefaces.apply(numberText, DialerTypefaces.Role.secondary)
+        DialerTypefaces.apply(simLabel, DialerTypefaces.Role.secondary)
+        DialerTypefaces.apply(statusText, DialerTypefaces.Role.secondary)
+        DialerTypefaces.apply(durationText, DialerTypefaces.Role.secondary)
+        DialerTypefaces.apply(manageConferenceLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(secondaryCallNameText, DialerTypefaces.Role.primary)
+        DialerTypefaces.apply(secondaryCallStatusText, DialerTypefaces.Role.secondary)
+        DialerTypefaces.apply(secondarySwapLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(muteLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(keypadLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(speakerLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(holdLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(contextActionLabel, DialerTypefaces.Role.button)
+        DialerTypefaces.apply(moreLabel, DialerTypefaces.Role.button)
+        if (::incomingOngoingTitleText.isInitialized) {
+            DialerTypefaces.apply(incomingOngoingTitleText, DialerTypefaces.Role.primary)
+            DialerTypefaces.apply(incomingOngoingSubtitleText, DialerTypefaces.Role.secondary)
+            DialerTypefaces.apply(endAndAnswerLabel, DialerTypefaces.Role.button)
+        }
+        incomingNameText?.let { DialerTypefaces.apply(it, DialerTypefaces.Role.pageTitle) }
+        incomingAvatarText?.let { DialerTypefaces.apply(it, DialerTypefaces.Role.primary) }
+        dtmfDisplay?.let {
+            DialerTypefaces.apply(it, DialerTypefaces.Role.dialKey)
         }
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
+    private fun formatDuration(elapsedSec: Long): String {
+        val h = elapsedSec / 3600L
+        val m = (elapsedSec % 3600L) / 60L
+        val s = elapsedSec % 60L
+        return if (h > 0L) {
+            String.format("%d:%02d:%02d", h, m, s)
+        } else {
+            String.format("%02d:%02d", m, s)
+        }
+    }
+
     private fun getContactName(phoneNumber: String): String? {
+        if (phoneNumber.isBlank()) return null
+        if (contactNameCache.containsKey(phoneNumber)) {
+            return contactNameCache[phoneNumber]
+        }
         val uri = android.net.Uri.withAppendedPath(
             android.provider.ContactsContract.PhoneLookup.CONTENT_FILTER_URI,
             android.net.Uri.encode(phoneNumber)
@@ -213,6 +409,8 @@ class InCallActivity : Activity() {
                 }
             }
         } catch (_: Exception) {}
+        if (contactNameCache.size > 64) contactNameCache.clear()
+        contactNameCache[phoneNumber] = name
         return name
     }
 
@@ -220,6 +418,475 @@ class InCallActivity : Activity() {
         val accountHandle = call.details?.accountHandle ?: return null
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
         return try { tm.getPhoneAccount(accountHandle)?.label?.toString() } catch (_: Exception) { null }
+    }
+
+    private data class CallDisplayInfo(
+        val name: String,
+        val number: String,
+        val contactName: String?,
+        val isConference: Boolean,
+        val participantSummary: String?,
+    )
+
+    private fun resolveCallDisplayInfo(call: Call?): CallDisplayInfo {
+        if (call == null) {
+            val unknown = getString(R.string.in_call_unknown)
+            return CallDisplayInfo(unknown, unknown, null, false, null)
+        }
+        if (GlyphInCallService.isConferenceCall(call)) {
+            val confTitle = getString(R.string.in_call_conference)
+            val children = call.children
+            val participantNames = children.mapNotNull { child ->
+                val raw = child.details?.handle?.schemeSpecificPart?.trim().orEmpty()
+                if (raw.isEmpty()) null else (getContactName(raw)?.takeIf { it.isNotBlank() } ?: raw)
+            }
+            val summary = when {
+                participantNames.isNotEmpty() -> participantNames.joinToString(", ")
+                children.isNotEmpty() -> getString(R.string.in_call_conference_participants, children.size)
+                else -> null
+            }
+            return CallDisplayInfo(
+                name = confTitle,
+                number = confTitle,
+                contactName = confTitle,
+                isConference = true,
+                participantSummary = summary,
+            )
+        }
+        val rawNumber = call.details?.handle?.schemeSpecificPart?.trim().orEmpty()
+            .ifEmpty { getString(R.string.in_call_unknown) }
+        val contactName = getContactName(rawNumber)?.takeIf { it.isNotBlank() }
+            ?: call.details?.callerDisplayName?.takeIf { it.isNotBlank() }
+        return CallDisplayInfo(
+            name = contactName ?: rawNumber,
+            number = rawNumber,
+            contactName = contactName,
+            isConference = false,
+            participantSummary = null,
+        )
+    }
+
+    private fun getSecondaryCall(): Call? {
+        val primary = boundCall ?: GlyphInCallService.currentCall
+        return GlyphInCallService.getSecondaryCall(primary)
+    }
+
+    private enum class CallDisplayPhase { INCOMING, OUTGOING, INCALL }
+
+    private fun callDisplayPhase(state: Int): CallDisplayPhase = when (state) {
+        Call.STATE_RINGING -> CallDisplayPhase.INCOMING
+        Call.STATE_CONNECTING, Call.STATE_DIALING, Call.STATE_SELECT_PHONE_ACCOUNT -> CallDisplayPhase.OUTGOING
+        else -> CallDisplayPhase.INCALL
+    }
+
+    private fun shouldHideContactNumber(phase: CallDisplayPhase): Boolean = when (phase) {
+        CallDisplayPhase.INCOMING -> FlutterPrefs.getBool(this, "hide_contact_number_incoming") == true
+        CallDisplayPhase.OUTGOING -> FlutterPrefs.getBool(this, "hide_contact_number_outgoing") == true
+        CallDisplayPhase.INCALL -> FlutterPrefs.getBool(this, "hide_contact_number_incall") == true
+    }
+
+    private fun shouldHideCallingSim(phase: CallDisplayPhase): Boolean = when (phase) {
+        CallDisplayPhase.INCOMING -> FlutterPrefs.getBool(this, "hide_calling_sim_incoming") == true
+        CallDisplayPhase.OUTGOING -> FlutterPrefs.getBool(this, "hide_calling_sim_outgoing") == true
+        CallDisplayPhase.INCALL -> FlutterPrefs.getBool(this, "hide_calling_sim_incall") == true
+    }
+
+    private fun applyCallDisplayPrivacy(state: Int) {
+        val phase = callDisplayPhase(state)
+        val call = boundCall ?: GlyphInCallService.currentCall
+        val info = resolveCallDisplayInfo(call)
+
+        if (info.isConference) {
+            nameText.text = info.name
+            if (!info.participantSummary.isNullOrBlank()) {
+                numberText.text = info.participantSummary
+                numberText.visibility = View.VISIBLE
+            } else {
+                numberText.visibility = View.GONE
+            }
+            avatarText.text = ""
+        } else if (info.contactName != null) {
+            nameText.text = info.contactName
+            numberText.text = info.number
+            numberText.visibility =
+                if (shouldHideContactNumber(phase)) View.GONE else View.VISIBLE
+            avatarText.text = info.contactName.first().uppercase()
+        } else {
+            nameText.text = info.number
+            numberText.visibility = View.GONE
+            avatarText.text = if (info.number.isNotEmpty()) info.number.first().toString() else "?"
+        }
+
+        if (!info.isConference && selectedSimLabel != null && !shouldHideCallingSim(phase)) {
+            simLabel.text = formatSimLabel(selectedSimLabel!!)
+            simLabel.visibility = View.VISIBLE
+        } else {
+            simLabel.visibility = View.GONE
+        }
+
+        applyIncomingOverlayPrivacy(state, info.number, info.contactName, info.isConference)
+        applyContactPhotoUi(info.number, info.contactName, info.isConference)
+    }
+
+    private fun applyContactPhotoUi(
+        number: String,
+        contactName: String?,
+        isConference: Boolean = false,
+    ) {
+        val shape = ContactPhotoHelper.getAvatarShape(this)
+        val style = ContactPhotoHelper.getAvatarStyle(this)
+        val mode = ContactPhotoHelper.getPhotoMode(this)
+        val initial = if (contactName?.isNotEmpty() == true) {
+            contactName.first().uppercase()
+        } else if (number.isNotEmpty()) {
+            number.first().toString()
+        } else {
+            "?"
+        }
+        incomingAvatarText?.text = initial
+        applyAvatarClipToAllAvatars(shape, style)
+
+        if (isConference) {
+            contactPhotoLoadGeneration++
+            loadingContactPhotoKey = null
+            loadedContactPhotoKey = null
+            loadedContactPhoto = null
+            loadedContactPhotoSyncGeneration = -1L
+            showConferenceAvatarFallback()
+            return
+        }
+
+        avatarGroupIcon.visibility = View.GONE
+
+        if (mode == ContactPhotoHelper.MODE_OFF) {
+            contactPhotoLoadGeneration++
+            loadingContactPhotoKey = null
+            loadedContactPhotoKey = null
+            loadedContactPhoto = null
+            loadedContactPhotoSyncGeneration = -1L
+            showContactPhotoFallback()
+            return
+        }
+
+        val key = "$number|$mode|$shape|$style"
+        val syncGeneration = ContactsSyncState.generation
+        if (loadedContactPhotoKey == key &&
+            loadedContactPhotoSyncGeneration == syncGeneration
+        ) {
+            applyLoadedContactPhoto(loadedContactPhoto, mode, shape, style)
+            return
+        }
+        if (loadingContactPhotoKey == key) return
+
+        showContactPhotoFallback()
+        loadingContactPhotoKey = key
+        val generation = ++contactPhotoLoadGeneration
+        Thread {
+            val bitmap = ContactLookup.getContactPhotoUri(this, number)?.let {
+                ContactPhotoHelper.loadBitmap(this, it)
+            }
+            runOnUiThread {
+                if (isDestroyed || generation != contactPhotoLoadGeneration) {
+                    return@runOnUiThread
+                }
+                loadingContactPhotoKey = null
+                loadedContactPhotoKey = key
+                loadedContactPhoto = bitmap
+                loadedContactPhotoSyncGeneration = syncGeneration
+                applyLoadedContactPhoto(bitmap, mode, shape, style)
+            }
+        }.start()
+    }
+
+    private fun showConferenceAvatarFallback() {
+        callPhotoBackgroundView.setImageDrawable(null)
+        callPhotoBackgroundView.visibility = View.GONE
+        callPhotoScrimView.visibility = View.GONE
+        avatarContainer.visibility = View.VISIBLE
+        avatarImageView.setImageDrawable(null)
+        avatarImageView.visibility = View.GONE
+        avatarText.visibility = View.GONE
+        avatarGroupIcon.visibility = View.VISIBLE
+    }
+
+    private fun applyAvatarClipToAllAvatars(shape: String, style: String) {
+        if (::avatarContainer.isInitialized) {
+            avatarContainer.post {
+                ContactPhotoHelper.applyAvatarClip(avatarContainer, shape, style)
+            }
+        }
+        incomingAvatarContainer?.post {
+            incomingAvatarContainer?.let {
+                ContactPhotoHelper.applyAvatarClip(it, shape, style)
+            }
+        }
+    }
+
+    private fun showContactPhotoFallback() {
+        callPhotoBackgroundView.setImageDrawable(null)
+        callPhotoBackgroundView.visibility = View.GONE
+        callPhotoScrimView.visibility = View.GONE
+        avatarContainer.visibility = View.VISIBLE
+        avatarImageView.setImageDrawable(null)
+        avatarImageView.visibility = View.GONE
+        avatarGroupIcon.visibility = View.GONE
+        avatarText.visibility = View.VISIBLE
+
+        incomingPhotoBackgroundView?.setImageDrawable(null)
+        incomingPhotoBackgroundView?.visibility = View.GONE
+        incomingPhotoScrimView?.visibility = View.GONE
+        incomingAvatarContainer?.visibility = View.VISIBLE
+        incomingAvatarImageView?.setImageDrawable(null)
+        incomingAvatarImageView?.visibility = View.GONE
+        incomingAvatarText?.visibility = View.VISIBLE
+    }
+
+    private fun applyLoadedContactPhoto(
+        bitmap: Bitmap?,
+        mode: String,
+        shape: String,
+        style: String,
+    ) {
+        if (bitmap == null) {
+            showContactPhotoFallback()
+            return
+        }
+
+        if (mode == ContactPhotoHelper.MODE_FULLSCREEN) {
+            callPhotoBackgroundView.setImageBitmap(bitmap)
+            callPhotoBackgroundView.visibility = View.VISIBLE
+            callPhotoScrimView.visibility = View.VISIBLE
+            avatarContainer.visibility = View.GONE
+
+            incomingPhotoBackgroundView?.setImageBitmap(bitmap)
+            incomingPhotoBackgroundView?.visibility = View.VISIBLE
+            incomingPhotoScrimView?.visibility = View.VISIBLE
+            incomingAvatarContainer?.visibility = View.GONE
+            return
+        }
+
+        callPhotoBackgroundView.visibility = View.GONE
+        callPhotoScrimView.visibility = View.GONE
+        avatarContainer.visibility = View.VISIBLE
+        avatarImageView.setImageBitmap(bitmap)
+        avatarImageView.visibility = View.VISIBLE
+        avatarGroupIcon.visibility = View.GONE
+        avatarText.visibility = View.GONE
+
+        incomingPhotoBackgroundView?.visibility = View.GONE
+        incomingPhotoScrimView?.visibility = View.GONE
+        incomingAvatarContainer?.visibility = View.VISIBLE
+        incomingAvatarImageView?.setImageBitmap(bitmap)
+        incomingAvatarImageView?.visibility = View.VISIBLE
+        incomingAvatarText?.visibility = View.GONE
+        applyAvatarClipToAllAvatars(shape, style)
+    }
+
+    private fun applyIncomingOverlayPrivacy(
+        state: Int,
+        number: String,
+        contactName: String?,
+        isConference: Boolean = false,
+    ) {
+        val phase = callDisplayPhase(state)
+        incomingHeaderText?.let { header ->
+            val headerText = if (shouldHideCallingSim(phase) || selectedSimLabel == null) {
+                getString(R.string.in_call_call_from)
+            } else {
+                getString(R.string.in_call_call_via_from, selectedSimLabel)
+            }
+            header.text = android.text.Html.fromHtml(
+                headerText,
+                android.text.Html.FROM_HTML_MODE_LEGACY,
+            )
+        }
+        incomingNameText?.text = contactName ?: number
+        incomingNumberText?.let { numView ->
+            if (!isConference && contactName != null && !shouldHideContactNumber(phase)) {
+                numView.text = getString(R.string.in_call_mobile_number, number)
+                numView.visibility = View.VISIBLE
+            } else {
+                numView.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun bindToCurrentCall(call: Call?) {
+        if (call == null) {
+            try {
+                boundCall?.unregisterCallback(callCallback)
+            } catch (_: Exception) {
+            }
+            boundCall = null
+            if (!isChangingSim) {
+                dismissActiveDialog()
+                finish()
+            }
+            return
+        }
+        handler.removeCallbacks(finishRunnable)
+        val sameCall = boundCall === call
+        if (!sameCall) {
+            try {
+                boundCall?.unregisterCallback(callCallback)
+            } catch (_: Exception) {
+            }
+            boundCall = call
+            call.registerCallback(callCallback)
+            dtmfBuffer.clear()
+            dtmfDisplay?.text = ""
+            if (call.state == Call.STATE_RINGING) {
+                isKeypadVisible = false
+                if (::keypadContainer.isInitialized) keypadContainer.visibility = View.GONE
+            }
+        }
+
+        selectedSimLabel = getSimLabelForCall(call)
+
+        val audioState = GlyphInCallService.latestAudioState ?: GlyphInCallService.instance?.callAudioState
+        isMuted = audioState?.isMuted ?: false
+        currentRoute = audioState?.route ?: CallAudioState.ROUTE_EARPIECE
+        applyCallDisplayPrivacy(call.state)
+        updateUI(call.state)
+        refreshMultiCallUi()
+    }
+
+    private fun refreshMultiCallUi() {
+        if (!::secondaryCallBanner.isInitialized) return
+        updateSecondaryCallBanner()
+        updateConferenceUi()
+        updateControlStates()
+        if (isIncoming) {
+            updateIncomingMultiCallUi()
+        }
+        boundCall?.let { updateProximityWakeLock(it.state) }
+    }
+
+    private fun updateSecondaryCallBanner() {
+        val secondary = getSecondaryCall()
+        if (secondary == null || boundCall == null || boundCall?.state == Call.STATE_RINGING) {
+            if (secondaryCallBanner.visibility != View.GONE) {
+                secondaryCallBanner.visibility = View.GONE
+                adjustAvatarSizeForBanner(hasBanner = false)
+            }
+            return
+        }
+
+        if (secondaryCallBanner.visibility != View.VISIBLE) {
+            secondaryCallBanner.visibility = View.VISIBLE
+            adjustAvatarSizeForBanner(hasBanner = true)
+        }
+
+        val info = resolveCallDisplayInfo(secondary)
+        secondaryCallNameText.text = info.name
+
+        val connectTime = GlyphInCallService.getCallConnectTimeMillis(secondary)
+        val durationPart = if (connectTime > 0L &&
+            (secondary.state == Call.STATE_ACTIVE || secondary.state == Call.STATE_HOLDING)
+        ) {
+            val elapsed = ((System.currentTimeMillis() - connectTime) / 1000L).coerceAtLeast(0L)
+            " · ${formatDuration(elapsed)}"
+        } else {
+            ""
+        }
+
+        val (statusStr, dotColor) = when (secondary.state) {
+            Call.STATE_ACTIVE -> getString(R.string.in_call_active) to Color.parseColor("#34A853")
+            Call.STATE_HOLDING -> getString(R.string.in_call_on_hold) to Color.parseColor("#F9AB00")
+            Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT ->
+                getString(R.string.in_call_calling) to Color.parseColor("#8AB4F8")
+            Call.STATE_RINGING -> getString(R.string.in_call_incoming) to Color.parseColor("#34A853")
+            else -> "" to themeColors.onSurfaceVariant
+        }
+        secondaryCallStatusText.text = "$statusStr$durationPart"
+        (secondaryStatusDot.background as? GradientDrawable)?.setColor(dotColor)
+
+        val swappable = GlyphInCallService.canSwapCalls(boundCall, secondary)
+        secondarySwapBtn.visibility = if (swappable) View.VISIBLE else View.GONE
+        secondaryTextCol.isClickable = swappable
+    }
+
+    private fun adjustAvatarSizeForBanner(hasBanner: Boolean) {
+        if (!::avatarContainer.isInitialized) return
+        val size = dp(if (hasBanner) 86 else 104)
+        val topMargin = dp(if (hasBanner) 10 else 20)
+        val lp = avatarContainer.layoutParams as? LinearLayout.LayoutParams ?: return
+        if (lp.width != size || lp.topMargin != topMargin) {
+            lp.width = size
+            lp.height = size
+            lp.topMargin = topMargin
+            avatarContainer.layoutParams = lp
+            avatarText.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (hasBanner) 36f else 44f)
+            val shape = ContactPhotoHelper.getAvatarShape(this)
+            val style = ContactPhotoHelper.getAvatarStyle(this)
+            applyAvatarClipToAllAvatars(shape, style)
+        }
+    }
+
+    private fun updateConferenceUi() {
+        val call = boundCall
+        val isConf = GlyphInCallService.isConferenceCall(call) && (call?.children?.isNotEmpty() == true)
+        manageConferenceBtn.visibility = if (isConf) View.VISIBLE else View.GONE
+    }
+
+    private fun updateIncomingMultiCallUi() {
+        if (!::incomingOngoingBanner.isInitialized) return
+        val ongoing = GlyphInCallService.getLiveOngoingCalls(excluding = boundCall)
+        val hasOngoing = ongoing.isNotEmpty()
+
+        incomingOngoingBanner.visibility = if (hasOngoing) View.VISIBLE else View.GONE
+        endAndAnswerBtn.visibility = if (hasOngoing) View.VISIBLE else View.GONE
+
+        if (hasOngoing) {
+            val activeOrFirst = ongoing.firstOrNull { it.state == Call.STATE_ACTIVE } ?: ongoing.first()
+            val info = resolveCallDisplayInfo(activeOrFirst)
+            val stateLabel = when (activeOrFirst.state) {
+                Call.STATE_ACTIVE -> getString(R.string.in_call_active)
+                Call.STATE_HOLDING -> getString(R.string.in_call_on_hold)
+                else -> getString(R.string.in_call_calling)
+            }
+            val connectTime = GlyphInCallService.getCallConnectTimeMillis(activeOrFirst)
+            val durText = if (connectTime > 0L &&
+                (activeOrFirst.state == Call.STATE_ACTIVE || activeOrFirst.state == Call.STATE_HOLDING)
+            ) {
+                val elapsed = ((System.currentTimeMillis() - connectTime) / 1000L).coerceAtLeast(0L)
+                " · ${formatDuration(elapsed)}"
+            } else {
+                ""
+            }
+            val extraCount = if (ongoing.size > 1) " (+${ongoing.size - 1})" else ""
+            incomingOngoingTitleText.text = "${info.name}$extraCount · $stateLabel$durText"
+            incomingOngoingSubtitleText.text = getString(R.string.in_call_current_call_will_hold)
+            val dotColor = if (activeOrFirst.state == Call.STATE_ACTIVE) {
+                Color.parseColor("#34A853")
+            } else {
+                Color.parseColor("#F9AB00")
+            }
+            (incomingOngoingDot.background as? GradientDrawable)?.setColor(dotColor)
+
+            btnAnswerLabel?.text = if (activeOrFirst.state == Call.STATE_ACTIVE) {
+                getString(R.string.in_call_hold_and_answer)
+            } else {
+                getString(R.string.in_call_answer)
+            }
+        } else {
+            btnAnswerLabel?.text = getString(R.string.in_call_answer)
+        }
+
+        // Adjust incoming avatar and name size slightly when call-waiting banner is shown
+        incomingAvatarContainer?.let { container ->
+            val targetSize = dp(if (hasOngoing) 84 else 110)
+            val targetTop = dp(if (hasOngoing) 12 else 24)
+            val lp = container.layoutParams as? LinearLayout.LayoutParams
+            if (lp != null && (lp.width != targetSize || lp.topMargin != targetTop)) {
+                lp.width = targetSize
+                lp.height = targetSize
+                lp.topMargin = targetTop
+                container.layoutParams = lp
+                incomingAvatarText?.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (hasOngoing) 36f else 46f)
+            }
+        }
+        incomingNameText?.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (hasOngoing) 36f else 44f)
     }
 
     private fun initProximitySensor() {
@@ -230,97 +897,220 @@ class InCallActivity : Activity() {
                     PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK,
                     "NothingDialer:ProximityWakeLock"
                 )
+            } else {
+                Log.w(TAG, "PROXIMITY_SCREEN_OFF_WAKE_LOCK not supported on this device")
             }
-            sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
-            proximitySensor = sensorManager?.getDefaultSensor(Sensor.TYPE_PROXIMITY)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to init proximity sensor", e)
         }
     }
 
+    private fun acquireProximityWakeLock() {
+        if (proximityWakeLock?.isHeld == false) {
+            Log.d(TAG, "Acquiring proximity wake lock")
+            proximityWakeLock?.acquire()
+        }
+    }
+
+    private fun releaseProximityWakeLock() {
+        if (proximityWakeLock?.isHeld == true) {
+            Log.d(TAG, "Releasing proximity wake lock")
+            proximityWakeLock?.release(1 /* RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY */)
+        }
+    }
+
     private fun updateProximityWakeLock(state: Int) {
-        val shouldSupportProximity = when (state) {
+        val anyRinging = GlyphInCallService.getTopLevelCalls().any { it.state == Call.STATE_RINGING }
+        val shouldSupportProximity = !anyRinging && when (state) {
             Call.STATE_ACTIVE, Call.STATE_DIALING, Call.STATE_CONNECTING -> true
             else -> false
         }
 
-        // We only use proximity if NOT on speaker and NOT on bluetooth
-        val isReceiver = currentRoute == CallAudioState.ROUTE_EARPIECE
+        val isReceiver = currentRoute == CallAudioState.ROUTE_EARPIECE ||
+            currentRoute == CallAudioState.ROUTE_WIRED_HEADSET
 
         if (shouldSupportProximity && isReceiver) {
-            if (proximityWakeLock?.isHeld == false) {
-                Log.d(TAG, "Acquiring proximity wake lock")
-                proximityWakeLock?.acquire()
-                sensorManager?.registerListener(proximityListener, proximitySensor, SensorManager.SENSOR_DELAY_NORMAL)
-            }
+            acquireProximityWakeLock()
         } else {
-            if (proximityWakeLock?.isHeld == true) {
-                Log.d(TAG, "Releasing proximity wake lock")
-                proximityWakeLock?.release()
-                sensorManager?.unregisterListener(proximityListener)
-            }
+            releaseProximityWakeLock()
         }
     }
 
     // ── State Updates ─────────────────────────────────────────────────────────
 
+    private fun startOrSyncTimerForCall(call: Call?) {
+        val connectTime = GlyphInCallService.getCallConnectTimeMillis(call)
+        if (connectTime > 0L) {
+            callStartTime = connectTime
+        } else if (call?.state == Call.STATE_ACTIVE) {
+            callStartTime = System.currentTimeMillis()
+        } else {
+            timerRunning = false
+            handler.removeCallbacks(timerRunnable)
+            durationText.text = ""
+            durationText.visibility = View.GONE
+            return
+        }
+
+        val elapsed = ((System.currentTimeMillis() - callStartTime) / 1000L).coerceAtLeast(0L)
+        durationText.text = formatDuration(elapsed)
+        durationText.visibility = View.VISIBLE
+        if (!timerRunning) {
+            timerRunning = true
+            handler.postDelayed(timerRunnable, 1000L)
+        }
+    }
+
+    private fun setStatusBannerText(text: String, color: Int = themeColors.onSurfaceVariant) {
+        if (text.isEmpty()) {
+            statusText.text = ""
+            statusText.visibility = View.GONE
+        } else {
+            statusText.text = text
+            statusText.setTextColor(color)
+            statusText.visibility = View.VISIBLE
+        }
+    }
+
     private fun updateUI(state: Int) {
         when (state) {
-            Call.STATE_SELECT_PHONE_ACCOUNT -> { statusText.text = "Select SIM…"; showNativeSimPicker() }
+            Call.STATE_SELECT_PHONE_ACCOUNT -> {
+                handler.removeCallbacks(finishRunnable)
+                isIncoming = false
+                hideIncomingOverlay()
+                isCallActive = false
+                timerRunning = false
+                handler.removeCallbacks(timerRunnable)
+                durationText.text = ""
+                durationText.visibility = View.GONE
+                setStatusBannerText(getString(R.string.in_call_select_sim))
+                showNativeSimPicker()
+            }
             Call.STATE_CONNECTING, Call.STATE_DIALING -> {
-                statusText.text = "Calling…"; durationText.text = ""; isCallActive = false
+                handler.removeCallbacks(finishRunnable)
+                isIncoming = false
+                hideIncomingOverlay()
+                setStatusBannerText(getString(R.string.in_call_calling))
+                durationText.text = ""
+                durationText.visibility = View.GONE
+                isCallActive = false
+                timerRunning = false
+                handler.removeCallbacks(timerRunnable)
             }
             Call.STATE_RINGING -> {
-                statusText.text = "Incoming call"; durationText.text = ""; isCallActive = false
+                handler.removeCallbacks(finishRunnable)
+                dismissActiveDialog()
+                if (isKeypadVisible) {
+                    isKeypadVisible = false
+                    keypadContainer.visibility = View.GONE
+                }
+                setStatusBannerText(getString(R.string.in_call_incoming))
+                durationText.text = ""
+                durationText.visibility = View.GONE
+                isCallActive = false
+                timerRunning = false
+                handler.removeCallbacks(timerRunnable)
                 isIncoming = true
                 showIncomingOverlay()
             }
             Call.STATE_ACTIVE -> {
-                statusText.text = ""; isCallActive = true; isIncoming = false
+                handler.removeCallbacks(finishRunnable)
+                setStatusBannerText("")
+                isCallActive = true
+                isIncoming = false
                 hideIncomingOverlay()
-                if (!timerRunning) { timerRunning = true; callStartTime = System.currentTimeMillis(); handler.post(timerRunnable) }
+                startOrSyncTimerForCall(boundCall)
+            }
+            Call.STATE_HOLDING -> {
+                handler.removeCallbacks(finishRunnable)
+                setStatusBannerText(getString(R.string.in_call_on_hold), Color.parseColor("#F9AB00"))
+                isCallActive = true
+                isIncoming = false
+                hideIncomingOverlay()
+                startOrSyncTimerForCall(boundCall)
             }
             Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> {
+                val activeCurrentCall = GlyphInCallService.currentCall
+                if (activeCurrentCall != null && activeCurrentCall !== boundCall) {
+                    isCallActive = false
+                    timerRunning = false
+                    handler.removeCallbacks(timerRunnable)
+                    return
+                }
                 if (incomingOverlay.visibility != View.VISIBLE) {
-                    isIncoming = false; hideIncomingOverlay()
+                    isIncoming = false
+                    hideIncomingOverlay()
                 } else {
-                    (btnDeclineLayout?.background as? android.graphics.drawable.GradientDrawable)?.setColor(Color.parseColor("#49454f"))
+                    isIncoming = false
+                    (btnDeclineLayout?.background as? GradientDrawable)?.setColor(Color.parseColor("#49454f"))
                     (btnDeclineLayout?.getChildAt(0) as? ImageView)?.setColorFilter(Color.parseColor("#938F99"))
-                    (btnAnswerLayout?.background as? android.graphics.drawable.GradientDrawable)?.setColor(Color.parseColor("#49454f"))
+                    (btnAnswerLayout?.background as? GradientDrawable)?.setColor(Color.parseColor("#49454f"))
                     (btnAnswerLayout?.getChildAt(0) as? ImageView)?.setColorFilter(Color.parseColor("#938F99"))
                 }
-                statusText.text = if (isChangingSim) "Switching SIM…" else "Call Ended"
-                isCallActive = false; timerRunning = false
+                setStatusBannerText(
+                    if (isChangingSim) getString(R.string.in_call_switching_sim)
+                    else getString(R.string.in_call_call_ended)
+                )
+                isCallActive = false
+                timerRunning = false
                 handler.removeCallbacks(timerRunnable)
-                if (!isChangingSim) { handler.postDelayed({ finish() }, 1200) }
+                handler.removeCallbacks(finishRunnable)
+                if (!isChangingSim && !GlyphInCallService.hasOtherLiveCalls(excluding = boundCall)) {
+                    dismissActiveDialog()
+                    handler.postDelayed(finishRunnable, 1200)
+                }
             }
         }
+        applyCallDisplayPrivacy(state)
+        updateControlStates()
+        updateSecondaryCallBanner()
+        updateConferenceUi()
         updateProximityWakeLock(state)
     }
 
     private fun showNativeSimPicker() {
-        val call = GlyphInCallService.currentCall ?: return
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
         val accounts: List<PhoneAccountHandle> = tm.callCapablePhoneAccounts
-        if (accounts.isEmpty()) { call.disconnect(); finish(); return }
-        if (accounts.size == 1) { call.phoneAccountSelected(accounts[0], false); return }
+        if (accounts.isEmpty()) {
+            call.disconnect()
+            if (!GlyphInCallService.hasOtherLiveCalls(excluding = call)) finish()
+            return
+        }
+        if (accounts.size == 1) {
+            call.phoneAccountSelected(accounts[0], false)
+            return
+        }
 
         val labels = accounts.mapIndexed { index, account ->
-            try { tm.getPhoneAccount(account)?.label?.toString() ?: "SIM ${index + 1}" } catch (_: Exception) { "SIM ${index + 1}" }
+            try {
+                tm.getPhoneAccount(account)?.label?.toString()
+                    ?: getString(R.string.in_call_sim_slot, index + 1)
+            } catch (_: Exception) {
+                getString(R.string.in_call_sim_slot, index + 1)
+            }
         }
 
-        showStyledSimSheet("Choose SIM for this call", labels) { which ->
+        simSheetCancelsCallOnDismiss = true
+        showStyledSimSheet(getString(R.string.in_call_choose_sim), labels, call) { which ->
             call.phoneAccountSelected(accounts[which], false)
             selectedSimLabel = labels[which]
-            simLabel.text = android.text.Html.fromHtml("Calling via <font color='#00E676'>${labels[which]}</font>", android.text.Html.FROM_HTML_MODE_LEGACY)
-            simLabel.visibility = View.VISIBLE
+            applyCallDisplayPrivacy(call.state)
         }
+    }
+
+    private fun formatSimLabel(simName: String): android.text.Spanned {
+        return android.text.Html.fromHtml(
+            getString(R.string.in_call_calling_via_html, simName),
+            android.text.Html.FROM_HTML_MODE_LEGACY
+        )
     }
 
     // ── Change SIM ────────────────────────────────────────────────────────────
 
     private fun changeSim() {
-        val call = GlyphInCallService.currentCall ?: return
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        if (GlyphInCallService.getTopLevelCalls().size > 1) return
         val handle = call.details?.handle
         val number = handle?.schemeSpecificPart ?: return
 
@@ -329,30 +1119,44 @@ class InCallActivity : Activity() {
         if (accounts.size < 2) return
 
         val labels = accounts.mapIndexed { index, account ->
-            try { tm.getPhoneAccount(account)?.label?.toString() ?: "SIM ${index + 1}" } catch (_: Exception) { "SIM ${index + 1}" }
+            try {
+                tm.getPhoneAccount(account)?.label?.toString()
+                    ?: getString(R.string.in_call_sim_slot, index + 1)
+            } catch (_: Exception) {
+                getString(R.string.in_call_sim_slot, index + 1)
+            }
         }
 
-        showStyledSimSheet("Change SIM", labels) { which ->
+        simSheetCancelsCallOnDismiss = false
+        showStyledSimSheet(getString(R.string.in_call_change_sim), labels, call) { which ->
             isChangingSim = true
-            statusText.text = "Switching SIM…"
+            setStatusBannerText(getString(R.string.in_call_switching_sim))
             call.disconnect()
-            // Use static handler that survives activity destroy
             finish()
             simSwitchHandler.postDelayed({
                 val uri = android.net.Uri.fromParts("tel", number, null)
                 val extras = Bundle().apply {
                     putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, accounts[which])
                 }
-                try { tm.placeCall(uri, extras) } catch (e: SecurityException) { Log.e(TAG, "Failed to redial on new SIM", e) }
+                try {
+                    tm.placeCall(uri, extras)
+                } catch (e: SecurityException) {
+                    Log.e(TAG, "Failed to redial on new SIM", e)
+                }
             }, 500)
         }
     }
 
-    // ── Shared styled SIM picker (matches Flutter sim_picker_sheet.dart) ──────
-
-    private fun showStyledSimSheet(title: String, labels: List<String>, onSelect: (Int) -> Unit) {
-        val dialog = android.app.Dialog(this)
-        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+    private fun showStyledSimSheet(
+        title: String,
+        labels: List<String>,
+        targetCall: Call?,
+        onSelect: (Int) -> Unit,
+    ) {
+        dismissActiveDialog()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        activeDialog = dialog
 
         val sheet = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -362,7 +1166,6 @@ class InCallActivity : Activity() {
             }
         }
 
-        // Drag handle
         sheet.addView(View(this).apply {
             background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply {
@@ -370,21 +1173,13 @@ class InCallActivity : Activity() {
             }
         })
 
-        // Title
         sheet.addView(TextView(this).apply {
             text = title
             setTextColor(themeColors.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-            typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle)
             setPadding(dp(24), dp(16), dp(24), dp(8))
         })
-
-        // SIM options — matching Flutter's sim_picker_sheet colours
-        val accentColors = intArrayOf(
-            Color.parseColor("#D0BCFF"),  // Purple
-            Color.parseColor("#81C784"),  // Green
-            Color.parseColor("#4FC3F7")   // Blue
-        )
 
         for (i in labels.indices) {
             val row = LinearLayout(this).apply {
@@ -393,33 +1188,39 @@ class InCallActivity : Activity() {
                 isClickable = true; isFocusable = true
                 setPadding(dp(24), dp(16), dp(24), dp(16))
 
-                setOnClickListener { dialog.dismiss(); onSelect(i) }
+                setOnClickListener {
+                    simSheetCancelsCallOnDismiss = false
+                    dialog.dismiss()
+                    onSelect(i)
+                }
             }
 
-            // SIM card icon in colored circle
-            val color = accentColors[i % accentColors.size]
+            val resolved = SimIconColors.resolve(
+                this,
+                i,
+                !themeColors.isLight,
+                themeColors.onSurfaceVariant,
+            )
             val iconContainer = FrameLayout(this).apply {
-                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
                 layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) }
             }
             val simIcon = ImageView(this).apply {
                 setImageResource(R.drawable.ic_sim_card)
-                setColorFilter(Color.parseColor("#141218"))
                 layoutParams = FrameLayout.LayoutParams(dp(20), dp(20)).apply { gravity = Gravity.CENTER }
             }
+            SimIconColors.applySimRowIcon(iconContainer, simIcon, resolved, strokeDp = 2)
             iconContainer.addView(simIcon)
             row.addView(iconContainer)
 
-            // Label + slot
             val textCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             textCol.addView(TextView(this).apply {
                 text = labels[i]
                 setTextColor(themeColors.onSurface)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                DialerTypefaces.apply(this, DialerTypefaces.Role.button)
             })
             textCol.addView(TextView(this).apply {
-                text = "SIM ${i + 1}"
+                text = getString(R.string.in_call_sim_slot, i + 1)
                 setTextColor(themeColors.onSurfaceVariant)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             })
@@ -428,7 +1229,6 @@ class InCallActivity : Activity() {
             sheet.addView(row)
         }
 
-        // Bottom padding
         sheet.addView(View(this).apply {
             layoutParams = LinearLayout.LayoutParams(0, dp(16))
         })
@@ -440,158 +1240,568 @@ class InCallActivity : Activity() {
             attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
         }
         dialog.setCancelable(true)
-        dialog.setOnCancelListener { if (title == "Choose SIM for this call") { GlyphInCallService.currentCall?.disconnect(); finish() } }
+        dialog.setOnCancelListener {
+            if (simSheetCancelsCallOnDismiss) {
+                simSheetCancelsCallOnDismiss = false
+                targetCall?.disconnect()
+                if (!GlyphInCallService.hasOtherLiveCalls(excluding = targetCall)) {
+                    finish()
+                }
+            }
+        }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
+        }
         dialog.show()
+    }
+
+    private fun dismissActiveDialog() {
+        try {
+            activeDialog?.dismiss()
+        } catch (_: Exception) {
+        }
+        activeDialog = null
     }
 
     // ── Call Controls ─────────────────────────────────────────────────────────
 
-    private fun toggleMute() { isMuted = !isMuted; GlyphInCallService.instance?.setMuted(isMuted); updateControlStates() }
+    private fun toggleMute() {
+        isMuted = !isMuted
+        GlyphInCallService.instance?.setMuted(isMuted)
+        updateControlStates()
+    }
 
-    private fun cycleSpeaker() {
-        val audioState = GlyphInCallService.instance?.callAudioState
-        val supported = audioState?.supportedRouteMask ?: CallAudioState.ROUTE_EARPIECE
-        val hasBluetooth = (supported and CallAudioState.ROUTE_BLUETOOTH) != 0
-        currentRoute = when (currentRoute) {
-            CallAudioState.ROUTE_EARPIECE -> CallAudioState.ROUTE_SPEAKER
-            CallAudioState.ROUTE_SPEAKER -> if (hasBluetooth) CallAudioState.ROUTE_BLUETOOTH else CallAudioState.ROUTE_EARPIECE
-            CallAudioState.ROUTE_BLUETOOTH -> CallAudioState.ROUTE_EARPIECE
-            else -> CallAudioState.ROUTE_EARPIECE
-        }
-        GlyphInCallService.instance?.setAudioRoute(currentRoute); updateControlStates()
-        val call = GlyphInCallService.currentCall
-        if (call != null) {
-            updateProximityWakeLock(call.state)
+    private fun toggleHold() {
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        when (call.state) {
+            Call.STATE_HOLDING -> call.unhold()
+            Call.STATE_ACTIVE -> {
+                if (call.details?.can(Call.Details.CAPABILITY_HOLD) == true) {
+                    call.hold()
+                }
+            }
         }
     }
 
-    private fun sendDtmf(digit: Char) { GlyphInCallService.currentCall?.playDtmfTone(digit); GlyphInCallService.currentCall?.stopDtmfTone() }
-    private fun hangUp() { GlyphInCallService.currentCall?.disconnect() }
+    private fun onContextActionClicked() {
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        val secondary = getSecondaryCall()
+        if (secondary != null) {
+            if (GlyphInCallService.canMergeCalls(call, secondary)) {
+                GlyphInCallService.mergeCalls(call, secondary)
+            } else if (GlyphInCallService.canSwapCalls(call, secondary)) {
+                GlyphInCallService.swapCalls(call, secondary)
+            }
+        } else if (call.details?.can(Call.Details.CAPABILITY_SWAP_CONFERENCE) == true) {
+            call.swapConference()
+        } else if (canAddCallNow()) {
+            launchAddCallDialpad()
+        }
+    }
+
+    private fun canAddCallNow(): Boolean {
+        val call = boundCall ?: return false
+        val state = call.state
+        if (state != Call.STATE_ACTIVE && state != Call.STATE_HOLDING) return false
+        return GlyphInCallService.instance?.canAddAnotherCall()
+            ?: (GlyphInCallService.getTopLevelCalls().size < 2)
+    }
+
+    private fun showAudioPicker() {
+        val audioState = GlyphInCallService.latestAudioState ?: GlyphInCallService.instance?.callAudioState
+        val supported = audioState?.supportedRouteMask ?: CallAudioState.ROUTE_EARPIECE
+        val hasBluetooth = (supported and CallAudioState.ROUTE_BLUETOOTH) != 0
+
+        if (!hasBluetooth) {
+            val nextRoute = when (currentRoute) {
+                CallAudioState.ROUTE_EARPIECE -> CallAudioState.ROUTE_SPEAKER
+                else -> CallAudioState.ROUTE_EARPIECE
+            }
+            applyAudioRoute(nextRoute)
+            return
+        }
+
+        dismissActiveDialog()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        activeDialog = dialog
+
+        val sheet = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(themeColors.surfaceContainer)
+                cornerRadii = floatArrayOf(dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), 0f, 0f, 0f, 0f)
+            }
+            setPadding(dp(24), dp(16), dp(24), dp(24))
+        }
+
+        sheet.addView(View(this).apply {
+            background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
+            layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(20) }
+        })
+
+        fun option(label: String, route: Int) {
+            val isSelected = currentRoute == route
+            sheet.addView(TextView(this).apply {
+                text = if (isSelected) getString(R.string.in_call_audio_route_current, label) else label
+                setTextColor(if (isSelected) themeColors.onSurface else themeColors.onSurfaceVariant)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+                setPadding(dp(20), dp(16), dp(20), dp(16))
+                background = GradientDrawable().apply { setColor(themeColors.surfaceContainerHigh); cornerRadius = dp(12).toFloat() }
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
+                setOnClickListener {
+                    applyAudioRoute(route)
+                    dialog.dismiss()
+                }
+            })
+        }
+
+        option(getString(R.string.in_call_phone), CallAudioState.ROUTE_EARPIECE)
+        option(getString(R.string.in_call_speaker), CallAudioState.ROUTE_SPEAKER)
+        option(getString(R.string.in_call_bluetooth), CallAudioState.ROUTE_BLUETOOTH)
+
+        dialog.setContentView(sheet)
+        dialog.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setGravity(Gravity.BOTTOM); setBackgroundDrawableResource(android.R.color.transparent)
+            attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
+        }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
+        }
+        dialog.show()
+    }
+
+    private fun applyAudioRoute(route: Int) {
+        currentRoute = route
+        GlyphInCallService.instance?.setAudioRoute(route)
+        updateControlStates()
+        val call = boundCall ?: GlyphInCallService.currentCall
+        if (call != null) updateProximityWakeLock(call.state)
+    }
+
+    private fun updateSpeakerButtonUi() {
+        when (currentRoute) {
+            CallAudioState.ROUTE_BLUETOOTH -> {
+                speakerIcon.setImageResource(R.drawable.ic_bluetooth)
+                speakerLabel.text = getString(R.string.in_call_bluetooth)
+            }
+            CallAudioState.ROUTE_SPEAKER -> {
+                speakerIcon.setImageResource(R.drawable.ic_volume_up)
+                speakerLabel.text = getString(R.string.in_call_speaker)
+            }
+            else -> {
+                speakerIcon.setImageResource(R.drawable.ic_phone_in_talk)
+                speakerLabel.text = getString(R.string.in_call_phone)
+            }
+        }
+    }
+
+    private fun sendDtmf(digit: Char) {
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        call.playDtmfTone(digit)
+        call.stopDtmfTone()
+        dtmfBuffer.append(digit)
+        dtmfDisplay?.text = dtmfBuffer.toString()
+    }
+
+    private fun hangUp() {
+        (boundCall ?: GlyphInCallService.currentCall)?.disconnect()
+    }
 
     private fun updateControlStates() {
+        if (!::muteBtn.isInitialized) return
         val onBg = if (themeColors.isLight) themeColors.onSurface else Color.WHITE
         val offBg = themeColors.surfaceContainer
         val onIcon = if (themeColors.isLight) themeColors.background else Color.parseColor("#141218")
         val offIcon = themeColors.onSurface
 
-        fun setState(btn: LinearLayout, icon: ImageView, active: Boolean) {
+        fun setState(
+            btn: LinearLayout,
+            icon: ImageView,
+            label: TextView,
+            active: Boolean,
+            enabled: Boolean = true,
+        ) {
             (btn.background as GradientDrawable).setColor(if (active) onBg else offBg)
             icon.setColorFilter(if (active) onIcon else offIcon)
+            btn.isEnabled = enabled
+            btn.isClickable = enabled
+            val alpha = if (enabled) 1f else 0.38f
+            btn.alpha = alpha
+            label.alpha = alpha
         }
 
-        setState(muteBtn, muteIcon, isMuted)
-        setState(speakerBtn, speakerIcon, currentRoute == CallAudioState.ROUTE_SPEAKER)
-        setState(keypadBtn, keypadIcon, isKeypadVisible)
+        val call = boundCall
+        val state = call?.state ?: Call.STATE_DISCONNECTED
+        val isEnded = state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING
+
+        setState(muteBtn, muteIcon, muteLabel, isMuted, enabled = !isEnded)
+        setState(
+            speakerBtn,
+            speakerIcon,
+            speakerLabel,
+            currentRoute != CallAudioState.ROUTE_EARPIECE,
+            enabled = !isEnded,
+        )
+        setState(
+            keypadBtn,
+            keypadIcon,
+            keypadLabel,
+            isKeypadVisible,
+            enabled = !isEnded && state != Call.STATE_RINGING && state != Call.STATE_SELECT_PHONE_ACCOUNT,
+        )
+        updateSpeakerButtonUi()
+
+        val isHeld = state == Call.STATE_HOLDING
+        val canHold = state == Call.STATE_ACTIVE && (call?.details?.can(Call.Details.CAPABILITY_HOLD) == true)
+        holdIcon.setImageResource(if (isHeld) R.drawable.ic_play_arrow else R.drawable.ic_pause)
+        holdLabel.text = getString(if (isHeld) R.string.in_call_unhold else R.string.in_call_hold)
+        setState(holdBtn, holdIcon, holdLabel, active = isHeld, enabled = !isEnded && (isHeld || canHold))
+
+        val secondary = getSecondaryCall()
+        if (secondary != null) {
+            if (GlyphInCallService.canMergeCalls(call, secondary)) {
+                contextActionIcon.setImageResource(R.drawable.ic_call_merge)
+                contextActionLabel.text = getString(R.string.in_call_merge)
+                setState(contextActionBtn, contextActionIcon, contextActionLabel, active = false, enabled = !isEnded)
+            } else {
+                contextActionIcon.setImageResource(R.drawable.ic_swap_calls)
+                contextActionLabel.text = getString(R.string.in_call_swap)
+                val swappable = GlyphInCallService.canSwapCalls(call, secondary)
+                setState(contextActionBtn, contextActionIcon, contextActionLabel, active = false, enabled = !isEnded && swappable)
+            }
+        } else if (call?.details?.can(Call.Details.CAPABILITY_SWAP_CONFERENCE) == true) {
+            contextActionIcon.setImageResource(R.drawable.ic_swap_calls)
+            contextActionLabel.text = getString(R.string.in_call_swap)
+            setState(contextActionBtn, contextActionIcon, contextActionLabel, active = false, enabled = !isEnded)
+        } else {
+            contextActionIcon.setImageResource(R.drawable.ic_add_call)
+            contextActionLabel.text = getString(R.string.in_call_add_call)
+            setState(contextActionBtn, contextActionIcon, contextActionLabel, active = false, enabled = !isEnded && canAddCallNow())
+        }
+
+        setState(moreBtn, moreIcon, moreLabel, active = false, enabled = !isEnded)
     }
 
     override fun onDestroy() {
-        timerRunning = false; handler.removeCallbacksAndMessages(null)
-        try { GlyphInCallService.currentCall?.unregisterCallback(callCallback) } catch (_: Exception) {}
-        if (proximityWakeLock?.isHeld == true) {
-            proximityWakeLock?.release()
+        dismissActiveDialog()
+        contactPhotoLoadGeneration++
+        loadingContactPhotoKey = null
+        loadedContactPhotoKey = null
+        loadedContactPhoto = null
+        loadedContactPhotoSyncGeneration = -1L
+        isUiResumed = false
+        if (activeInstance === this) activeInstance = null
+        if (!isChangingConfigurations) {
+            expectingUi = false
+            userLeftCallUi = false
         }
-        sensorManager?.unregisterListener(proximityListener)
+        timerRunning = false
+        handler.removeCallbacksAndMessages(null)
+        try { boundCall?.unregisterCallback(callCallback) } catch (_: Exception) {}
+        GlyphInCallService.currentCallListeners.remove(currentCallListener)
+        GlyphInCallService.callsChangedListeners.remove(callsChangedListener)
+        GlyphInCallService.audioStateListeners.remove(audioStateListener)
+        releaseProximityWakeLock()
+        GlyphInCallService.instance?.refreshForegroundNotification()
         super.onDestroy()
     }
 
     override fun onResume() {
         super.onResume()
+        isUiResumed = true
+        expectingUi = false
+        userLeftCallUi = false
         MainActivity.isAppInForeground = true
+        if (!GlyphInCallService.currentCallListeners.contains(currentCallListener)) {
+            GlyphInCallService.currentCallListeners.add(currentCallListener)
+        }
+        if (!GlyphInCallService.callsChangedListeners.contains(callsChangedListener)) {
+            GlyphInCallService.callsChangedListeners.add(callsChangedListener)
+        }
+        if (!GlyphInCallService.audioStateListeners.contains(audioStateListener)) {
+            GlyphInCallService.audioStateListeners.add(audioStateListener)
+        }
+        currentCallListener(GlyphInCallService.currentCall)
+        val latestAudio = GlyphInCallService.latestAudioState ?: GlyphInCallService.instance?.callAudioState
+        if (latestAudio != null) {
+            isMuted = latestAudio.isMuted
+            currentRoute = latestAudio.route
+            updateControlStates()
+        }
+        val call = boundCall ?: GlyphInCallService.currentCall
+        if (call != null) {
+            updateProximityWakeLock(call.state)
+        }
+        GlyphInCallService.instance?.refreshForegroundNotification()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && ::themeColors.isInitialized) {
+            applyEdgeToEdge(themeColors)
+            if (::rootLayout.isInitialized) {
+                ViewCompat.requestApplyInsets(rootLayout)
+            }
+        }
+    }
 
     override fun onPause() {
         super.onPause()
-        if (isChangingSim) {
-            // Keep it foreground logically during brief SIM swap jump
-        } else {
+        isUiResumed = false
+        if (!isChangingSim) {
             MainActivity.isAppInForeground = false
         }
-        // Release wake lock when activity is not in foreground to be safe
-        // though PROXIMITY_SCREEN_OFF_WAKE_LOCK is usually handled by the system
-        if (proximityWakeLock?.isHeld == true) {
-            proximityWakeLock?.release()
-        }
-        sensorManager?.unregisterListener(proximityListener)
     }
 
-    override fun onBackPressed() { if (isIncoming) { /* ignore back during ringing */ } else { finish() } }
-    override fun onUserLeaveHint() { super.onUserLeaveHint(); if (!isIncoming) finish() }
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        userLeftCallUi = false
+        currentCallListener(GlyphInCallService.currentCall)
+    }
+
+    override fun onBackPressed() {
+        if (isIncoming) {
+            /* ignore back during ringing */
+        } else if (isKeypadVisible) {
+            toggleKeypad()
+        } else {
+            finish()
+        }
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        userLeftCallUi = true
+        expectingUi = false
+        GlyphInCallService.instance?.refreshForegroundNotification()
+        if (!isIncoming) finish()
+    }
 
     // ── Incoming Call Overlay ─────────────────────────────────────────────────
 
     private fun buildIncomingOverlay(theme: ThemeColors) {
-        val prefs = getSharedPreferences("FlutterSharedPreferences", MODE_PRIVATE)
-        val useSlide = prefs.getString("flutter.answer_method", "slide") == "slide"
-
         incomingOverlay = FrameLayout(this).apply {
             setBackgroundColor(theme.background)
             visibility = View.GONE
-            isClickable = true  // consume touch events
+            isClickable = true
         }
+
+        incomingPhotoBackgroundView = ImageView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            visibility = View.GONE
+        }
+        incomingPhotoScrimView = View(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            setBackgroundColor(
+                Color.parseColor(if (theme.isLight) "#99FFFFFF" else "#99000000")
+            )
+            visibility = View.GONE
+        }
+        incomingOverlay.addView(incomingPhotoBackgroundView)
+        incomingOverlay.addView(incomingPhotoScrimView)
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(0, dp(80), 0, dp(0))
+        }
+        incomingContent = content
+
+        // Call-waiting ongoing call banner (shown only when another call is active/held)
+        incomingOngoingBanner = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainerHigh)
+                cornerRadius = dp(18).toFloat()
+                setStroke(dp(1), theme.handle)
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                leftMargin = dp(20)
+                rightMargin = dp(20)
+                topMargin = dp(8)
+                bottomMargin = dp(8)
+            }
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+        }
+        incomingOngoingDot = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#34A853"))
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) }
+        }
+        incomingOngoingBanner.addView(incomingOngoingDot)
+
+        val ongoingTextCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        incomingOngoingTitleText = TextView(this).apply {
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.primary)
+        }
+        incomingOngoingSubtitleText = TextView(this).apply {
+            text = getString(R.string.in_call_current_call_will_hold)
+            setTextColor(theme.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.secondary)
+        }
+        ongoingTextCol.addView(incomingOngoingTitleText)
+        ongoingTextCol.addView(incomingOngoingSubtitleText)
+        incomingOngoingBanner.addView(ongoingTextCol)
+        content.addView(incomingOngoingBanner)
+
+        // Scrollable top info section so call-waiting banner + long names never push controls off-screen
+        val infoScroll = ScrollView(this).apply {
+            isFillViewport = true
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isVerticalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0,
+                1f,
+            )
+        }
+        val infoBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, dp(12), 0, dp(12))
         }
 
         val call = GlyphInCallService.currentCall
-        val number = call?.details?.handle?.schemeSpecificPart ?: "Unknown"
-        val contactName = getContactName(number)
-        val selectedSimLabel = call?.let { getSimLabelForCall(it) }
-        
-        val headerText = if (selectedSimLabel != null) "Call via <font color='#00E676'>$selectedSimLabel</font> from" else "Call from"
-        
-        content.addView(TextView(this).apply {
+        val info = resolveCallDisplayInfo(call)
+        selectedSimLabel = call?.let { getSimLabelForCall(it) }
+
+        val headerText = if (selectedSimLabel != null) {
+            getString(R.string.in_call_call_via_from, selectedSimLabel)
+        } else {
+            getString(R.string.in_call_call_from)
+        }
+
+        incomingHeaderText = TextView(this).apply {
             text = android.text.Html.fromHtml(headerText, android.text.Html.FROM_HTML_MODE_LEGACY)
             setTextColor(theme.onSurfaceVariant)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-        })
-
-        // ── Avatar ──
-        val avatarSize = dp(110)
-        val avatarBg = FrameLayout(this).apply {
-            background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(theme.surfaceContainerHigh) }
-            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(24) }
         }
-        val avText = TextView(this).apply {
-            text = if (contactName?.isNotEmpty() == true) contactName.first().uppercase() else if (number.isNotEmpty()) number.first().toString() else "?"
+        infoBox.addView(incomingHeaderText)
+
+        val avatarSize = dp(110)
+        incomingAvatarContainer = ContactAvatarFrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                setColor(theme.surfaceContainerHigh)
+            }
+            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(24)
+            }
+        }
+        incomingAvatarImageView = ImageView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            visibility = View.GONE
+        }
+        incomingAvatarText = TextView(this).apply {
+            text = if (info.contactName?.isNotEmpty() == true) {
+                info.contactName.first().uppercase()
+            } else if (info.number.isNotEmpty()) {
+                info.number.first().toString()
+            } else {
+                "?"
+            }
             setTextColor(theme.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 46f)
-            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.primary)
             gravity = Gravity.CENTER
             layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
-        avatarBg.addView(avText)
-        content.addView(avatarBg)
+        incomingAvatarContainer?.addView(incomingAvatarImageView)
+        incomingAvatarContainer?.addView(incomingAvatarText)
+        infoBox.addView(incomingAvatarContainer)
 
-        // Amma (Name)
-        content.addView(TextView(this).apply {
-            text = contactName ?: number
+        incomingNameText = TextView(this).apply {
+            text = info.name
             setTextColor(theme.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
-            typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle)
             gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(16) }
-        })
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(16)
+                leftMargin = dp(20)
+                rightMargin = dp(20)
+            }
+        }
+        infoBox.addView(incomingNameText)
 
-        // Mobile 077 049 9787
-        content.addView(TextView(this).apply {
-            text = if (contactName != null) "Mobile $number" else ""
+        incomingNumberText = TextView(this).apply {
+            text = if (info.contactName != null) getString(R.string.in_call_mobile_number, info.number) else ""
             setTextColor(theme.onSurfaceVariant)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             gravity = Gravity.CENTER
-            visibility = if (contactName != null) View.VISIBLE else View.GONE
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) }
-        })
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            visibility = if (info.contactName != null) View.VISIBLE else View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(4)
+                leftMargin = dp(24)
+                rightMargin = dp(24)
+            }
+        }
+        infoBox.addView(incomingNumberText)
 
-        // Spacer pushes controls to bottom
-        content.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(0, 0, 1f) })
+        infoScroll.addView(infoBox, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+        ))
+        content.addView(infoScroll)
 
-        // ── Message Button ──
+        // ── Secondary Action Row (Message + optional End & Answer) ──
+        val secondaryActionsRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                leftMargin = dp(16)
+                rightMargin = dp(16)
+                bottomMargin = dp(28)
+            }
+        }
+
         val msgButton = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -599,32 +1809,64 @@ class InCallActivity : Activity() {
                 setColor(theme.surfaceContainer)
                 cornerRadius = dp(24).toFloat()
             }
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(48)).apply {
-                bottomMargin = dp(48)
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46)).apply {
+                marginEnd = dp(6)
+                marginStart = dp(6)
             }
-            setPadding(dp(20), 0, dp(24), 0)
+            setPadding(dp(18), 0, dp(20), 0)
             setOnClickListener { showQuickResponseDialog(theme) }
         }
-        
         msgButton.addView(ImageView(this).apply {
             setImageResource(android.R.drawable.sym_action_chat)
             setColorFilter(Color.parseColor("#D0BCFF"))
-            layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply { rightMargin = dp(8) }
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { rightMargin = dp(8) }
         })
-        
         msgButton.addView(TextView(this).apply {
-            text = "Message"
+            text = getString(R.string.in_call_message)
             setTextColor(theme.onSurfaceVariant)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
         })
-        
-        content.addView(msgButton)
+        secondaryActionsRow.addView(msgButton)
 
-        if (useSlide) {
-            content.addView(buildSlideToAnswer(theme))
-        } else {
-            content.addView(buildAnswerDeclineButtons(theme))
+        endAndAnswerBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainer)
+                cornerRadius = dp(24).toFloat()
+                setStroke(dp(1), Color.parseColor("#EA4335"))
+            }
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46)).apply {
+                marginStart = dp(6)
+                marginEnd = dp(6)
+            }
+            setPadding(dp(18), 0, dp(20), 0)
+            setOnClickListener { answerWaitingAndEndCurrent() }
         }
+        endAndAnswerBtn.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_handset_answer_bold)
+            setColorFilter(Color.parseColor("#EA4335"))
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { rightMargin = dp(8) }
+        })
+        endAndAnswerLabel = TextView(this).apply {
+            text = getString(R.string.in_call_end_and_answer)
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+        }
+        endAndAnswerBtn.addView(endAndAnswerLabel)
+        secondaryActionsRow.addView(endAndAnswerBtn)
+
+        content.addView(secondaryActionsRow)
+
+        val answerControls = buildIncomingAnswerControls(theme)
+        incomingAnswerControls = answerControls
+        content.addView(answerControls)
 
         incomingOverlay.addView(content, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
@@ -635,36 +1877,38 @@ class InCallActivity : Activity() {
     }
 
     private fun showQuickResponseDialog(theme: ThemeColors) {
-        val dialog = android.app.Dialog(this).apply {
-            requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dismissActiveDialog()
+        val dialog = Dialog(this).apply {
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
             setContentView(LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 background = GradientDrawable().apply {
                     setColor(theme.surfaceContainer)
                     cornerRadius = dp(16).toFloat()
                 }
-                
+
                 val msgs = arrayOf("In class", "I'll call you back.", "I'll call you later.", "In bus", "Write your own...")
                 msgs.forEachIndexed { index, msg ->
                     addView(TextView(context).apply {
                         text = msg
-                        setTextColor(Color.WHITE)
+                        setTextColor(theme.onSurface)
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
                         setPadding(dp(24), dp(16), dp(24), dp(16))
                         setOnClickListener {
+                            val call = boundCall ?: GlyphInCallService.currentCall
                             if (index < msgs.size - 1) {
-                                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                                    GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                    call?.reject(Call.REJECT_REASON_DECLINED)
                                 } else {
                                     @Suppress("DEPRECATION")
-                                    GlyphInCallService.currentCall?.reject(true, msg)
+                                    call?.reject(true, msg)
                                 }
                             } else {
-                                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                                    GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                    call?.reject(Call.REJECT_REASON_DECLINED)
                                 } else {
                                     @Suppress("DEPRECATION")
-                                    GlyphInCallService.currentCall?.reject(false, null)
+                                    call?.reject(false, null)
                                 }
                             }
                             dismiss()
@@ -673,33 +1917,57 @@ class InCallActivity : Activity() {
                 }
             })
         }
+        activeDialog = dialog
         dialog.window?.apply {
-            setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.BOTTOM)
-            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
         }
         dialog.show()
+    }
+
+    private fun incomingAnswerMethod(): String =
+        FlutterPrefs.getString(this, "answer_method") ?: "slide"
+
+    private fun buildIncomingAnswerControls(theme: ThemeColors): View =
+        when (incomingAnswerMethod()) {
+            "huawei" -> buildHuaweiDragToAnswer(theme)
+            "button" -> buildAnswerDeclineButtons(theme)
+            else -> buildSlideToAnswer(theme)
+        }
+
+    fun rebuildIncomingAnswerControls() {
+        if (!::incomingContent.isInitialized) return
+        btnDeclineLayout = null
+        btnAnswerLayout = null
+        btnAnswerLabel = null
+        incomingAnswerControls?.let { incomingContent.removeView(it) }
+        val controls = buildIncomingAnswerControls(themeColors)
+        incomingAnswerControls = controls
+        incomingContent.addView(controls)
+        updateIncomingMultiCallUi()
     }
 
     private fun buildSlideToAnswer(theme: ThemeColors): FrameLayout {
         val container = FrameLayout(this).apply {
             layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(90)
-            ).apply { leftMargin = dp(24); rightMargin = dp(24); bottomMargin = dp(100) }
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(88)
+            ).apply { leftMargin = dp(24); rightMargin = dp(24); bottomMargin = dp(52) }
         }
 
-        // Track Background
         val trackBg = FrameLayout(this).apply {
             background = GradientDrawable().apply {
                 setColor(theme.surfaceContainer)
-                cornerRadius = dp(45).toFloat()
+                cornerRadius = dp(44).toFloat()
             }
             layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
-        
-        // Decline text (Left)
+
         trackBg.addView(TextView(this).apply {
-            text = "Decline"
+            text = getString(R.string.in_call_decline)
             setTextColor(theme.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             gravity = Gravity.CENTER_VERTICAL or Gravity.START
@@ -707,10 +1975,9 @@ class InCallActivity : Activity() {
                 leftMargin = dp(32)
             }
         })
-        
-        // Answer text (Right)
+
         trackBg.addView(TextView(this).apply {
-            text = "Answer"
+            text = getString(R.string.in_call_answer)
             setTextColor(theme.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             gravity = Gravity.CENTER_VERTICAL or Gravity.END
@@ -719,11 +1986,10 @@ class InCallActivity : Activity() {
                 gravity = Gravity.END
             }
         })
-        
+
         container.addView(trackBg)
 
-        // Slide Handle
-        val handleSize = dp(74)
+        val handleSize = dp(72)
         val slideHandle = FrameLayout(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
@@ -734,34 +2000,34 @@ class InCallActivity : Activity() {
             }
         }
         val phoneIcon = ImageView(this).apply {
-             setImageResource(R.drawable.ic_call_end) // standard phone icon base
-             setColorFilter(if (theme.isLight) theme.background else Color.parseColor("#34A853"))
-             rotation = 135f
-             layoutParams = FrameLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER }
+            setImageResource(R.drawable.ic_call_end)
+            setColorFilter(if (theme.isLight) theme.background else Color.parseColor("#34A853"))
+            rotation = 135f
+            layoutParams = FrameLayout.LayoutParams(dp(34), dp(34)).apply { gravity = Gravity.CENTER }
         }
         slideHandle.addView(phoneIcon)
         container.addView(slideHandle)
 
-        // Touch handling
         var startX = 0f
         var answered = false
         var isDragging = false
         container.setOnTouchListener { view, event ->
             val trackW = view.width.toFloat()
-            val maxSlide = (trackW / 2f) - (handleSize / 2f) - dp(8).toFloat()
+            if (trackW <= 0f) return@setOnTouchListener true
+            val maxSlide = ((trackW / 2f) - (handleSize / 2f) - dp(8).toFloat()).coerceAtLeast(1f)
             when (event.action) {
-                MotionEvent.ACTION_DOWN -> { 
+                MotionEvent.ACTION_DOWN -> {
                     startX = event.rawX
                     answered = false
                     isDragging = true
-                    true 
+                    true
                 }
                 MotionEvent.ACTION_MOVE -> {
                     if (answered || !isDragging) return@setOnTouchListener true
                     val deltaX = event.rawX - startX
                     val clamped = deltaX.coerceIn(-maxSlide, maxSlide)
                     slideHandle.translationX = clamped
-                    
+
                     if (clamped < -maxSlide * 0.8f) { answered = true; declineCall() }
                     if (clamped > maxSlide * 0.8f) { answered = true; answerCall() }
                     true
@@ -780,16 +2046,261 @@ class InCallActivity : Activity() {
         return container
     }
 
+    private fun buildHuaweiDragToAnswer(theme: ThemeColors): FrameLayout {
+        val endpointSize = dp(60)
+        val handleSize = dp(76)
+        val endpointInset = dp(24)
+        val trackHeight = dp(96)
+        val snapThreshold = dp(24).toFloat()
+        val handleStrokeColor = if (theme.isLight) theme.onSurface else Color.WHITE
+
+        val track = FrameLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                trackHeight
+            ).apply { leftMargin = dp(24); rightMargin = dp(24); bottomMargin = dp(52) }
+        }
+
+        val endpointOuter = endpointInset + endpointSize / 2f + dp(10)
+
+        val guideLines = HuaweiOutwardGuideLinesView(this).apply {
+            setDotColor(handleStrokeColor)
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            setGapFromCenter(handleSize / 2f + dp(32))
+            setGapFromEdge(endpointOuter)
+        }
+
+        val declineTarget = FrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#EA4335"))
+            }
+            layoutParams = FrameLayout.LayoutParams(
+                endpointSize,
+                endpointSize,
+                Gravity.START or Gravity.CENTER_VERTICAL
+            ).apply { leftMargin = endpointInset }
+        }
+        declineTarget.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_call_end)
+            setColorFilter(Color.WHITE)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            layoutParams = FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER)
+        })
+
+        val answerTarget = FrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#34A853"))
+            }
+            layoutParams = FrameLayout.LayoutParams(
+                endpointSize,
+                endpointSize,
+                Gravity.END or Gravity.CENTER_VERTICAL
+            ).apply { rightMargin = endpointInset }
+        }
+        answerTarget.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_call_end)
+            setColorFilter(Color.WHITE)
+            rotation = 135f
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            layoutParams = FrameLayout.LayoutParams(dp(30), dp(30), Gravity.CENTER)
+        })
+
+        val dragHandle = FrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.TRANSPARENT)
+                setStroke(dp(2), handleStrokeColor)
+            }
+            layoutParams = FrameLayout.LayoutParams(handleSize, handleSize, Gravity.CENTER)
+            elevation = dp(4).toFloat()
+        }
+
+        track.addView(guideLines)
+        track.addView(declineTarget)
+        track.addView(answerTarget)
+        track.addView(dragHandle)
+
+        track.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {
+                guideLines.start()
+            }
+            override fun onViewDetachedFromWindow(v: View) {
+                guideLines.stop()
+            }
+        })
+
+        var answered = false
+        var touchStartRawX = 0f
+        var translationAtDown = 0f
+
+        dragHandle.setOnTouchListener { view, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    touchStartRawX = event.rawX
+                    translationAtDown = view.translationX
+                    answered = false
+                    guideLines.pause()
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (answered) return@setOnTouchListener true
+                    val trackW = track.width.toFloat()
+                    if (trackW <= 0f) return@setOnTouchListener true
+                    val endpointCenterInset = endpointInset + endpointSize / 2f
+                    val txMin = endpointCenterInset - trackW / 2f
+                    val txMax = trackW / 2f - endpointCenterInset
+                    val delta = event.rawX - touchStartRawX
+                    view.translationX = (translationAtDown + delta).coerceIn(txMin, txMax)
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (answered) return@setOnTouchListener true
+                    val trackW = track.width.toFloat()
+                    if (trackW <= 0f) return@setOnTouchListener true
+                    val handleCenterX = trackW / 2f + view.translationX
+                    val endpointCenterInset = endpointInset + endpointSize / 2f
+                    val leftCenter = endpointCenterInset
+                    val rightCenter = trackW - endpointCenterInset
+                    when {
+                        kotlin.math.abs(handleCenterX - rightCenter) <= snapThreshold -> {
+                            answered = true
+                            guideLines.stop()
+                            answerCall()
+                        }
+                        kotlin.math.abs(handleCenterX - leftCenter) <= snapThreshold -> {
+                            answered = true
+                            guideLines.stop()
+                            declineCall()
+                        }
+                        else -> {
+                            view.animate().translationX(0f).setDuration(200).start()
+                            guideLines.resume()
+                        }
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+
+        return track
+    }
+
+    private class HuaweiOutwardGuideLinesView(context: Context) : View(context) {
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+        }
+        private var phase = 0f
+        private var gapFromCenter = 0f
+        private var gapFromEdge = 0f
+        private var dotRadius = 0f
+        private var dotSpacing = 0f
+        private var animator: ValueAnimator? = null
+
+        init {
+            val dm = resources.displayMetrics
+            dotRadius = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2.5f, dm)
+            dotSpacing = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10f, dm)
+        }
+
+        fun setDotColor(color: Int) {
+            paint.color = color
+        }
+
+        fun setGapFromCenter(px: Float) {
+            gapFromCenter = px
+        }
+
+        fun setGapFromEdge(px: Float) {
+            gapFromEdge = px
+        }
+
+        fun start() {
+            if (animator?.isRunning == true) return
+            animator = ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 2800L
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = LinearInterpolator()
+                addUpdateListener {
+                    phase = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
+        }
+
+        fun pause() {
+            animator?.pause()
+            visibility = INVISIBLE
+        }
+
+        fun resume() {
+            visibility = VISIBLE
+            val a = animator
+            if (a == null) start() else a.resume()
+        }
+
+        fun stop() {
+            animator?.cancel()
+            animator = null
+            visibility = INVISIBLE
+        }
+
+        override fun onDetachedFromWindow() {
+            stop()
+            super.onDetachedFromWindow()
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            val w = width.toFloat()
+            val h = height.toFloat()
+            if (w <= 0f || h <= 0f) return
+
+            val cy = h / 2f
+            val centerX = w / 2f
+            val minGap = dotSpacing * 0.5f
+
+            fun drawSide(toLeft: Boolean) {
+                val inner = if (toLeft) centerX - gapFromCenter else centerX + gapFromCenter
+                val outer = if (toLeft) gapFromEdge else w - gapFromEdge
+                val span = if (toLeft) inner - outer else outer - inner
+                if (span <= minGap) return
+
+                val dotCount = (span / dotSpacing).toInt().coerceAtLeast(2)
+                val travelOffset = phase * span * 0.85f
+                val twoPi = (2f * kotlin.math.PI).toFloat()
+                for (i in 0 until dotCount) {
+                    val along = (i * dotSpacing + travelOffset) % span
+                    val x = if (toLeft) inner - along else inner + along
+                    val norm = along / span
+                    val shimmer = 0.5f + 0.5f * kotlin.math.cos(
+                        twoPi * (phase * 0.9f + norm * 0.55f)
+                    )
+                    val alpha = 0.26f + 0.54f * shimmer
+                    paint.alpha = (alpha * 255).toInt().coerceIn(0, 255)
+                    canvas.drawCircle(x, cy, dotRadius, paint)
+                }
+            }
+
+            drawSide(toLeft = true)
+            drawSide(toLeft = false)
+        }
+    }
+
     private fun buildAnswerDeclineButtons(theme: ThemeColors): LinearLayout {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(100) }
+            ).apply { bottomMargin = dp(52) }
         }
 
-        // Decline
         val declineCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -807,13 +2318,12 @@ class InCallActivity : Activity() {
         btnDeclineLayout = decBtn
         declineCol.addView(decBtn)
         declineCol.addView(TextView(this).apply {
-            text = "Decline"; setTextColor(Color.parseColor("#EA4335"))
+            text = getString(R.string.in_call_decline); setTextColor(Color.parseColor("#EA4335"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) }
         })
         row.addView(declineCol)
 
-        // Answer
         val answerCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -831,18 +2341,26 @@ class InCallActivity : Activity() {
         }
         btnAnswerLayout = ansBtn
         answerCol.addView(ansBtn)
-        answerCol.addView(TextView(this).apply {
-            text = "Answer"; setTextColor(Color.parseColor("#34A853"))
+        val ansLbl = TextView(this).apply {
+            text = getString(R.string.in_call_answer); setTextColor(Color.parseColor("#34A853"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) }
-        })
+        }
+        btnAnswerLabel = ansLbl
+        answerCol.addView(ansLbl)
         row.addView(answerCol)
 
         return row
     }
 
     private fun showIncomingOverlay() {
-        if (::incomingOverlay.isInitialized) incomingOverlay.visibility = View.VISIBLE
+        if (::incomingOverlay.isInitialized) {
+            // Rebuild answer controls cleanly so handles are reset from any previous ringing call.
+            rebuildIncomingAnswerControls()
+            applyCallDisplayPrivacy(Call.STATE_RINGING)
+            updateIncomingMultiCallUi()
+            incomingOverlay.visibility = View.VISIBLE
+        }
     }
 
     private fun hideIncomingOverlay() {
@@ -850,15 +2368,22 @@ class InCallActivity : Activity() {
     }
 
     private fun answerCall() {
-        GlyphInCallService.currentCall?.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+        (boundCall ?: GlyphInCallService.currentCall)?.answer(VideoProfile.STATE_AUDIO_ONLY)
+    }
+
+    private fun answerWaitingAndEndCurrent() {
+        val ringing = boundCall ?: GlyphInCallService.currentCall ?: return
+        GlyphInCallService.instance?.answerWaitingAndEndCurrent(ringing)
+            ?: ringing.answer(VideoProfile.STATE_AUDIO_ONLY)
     }
 
     private fun declineCall() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-            GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            call.reject(Call.REJECT_REASON_DECLINED)
         } else {
             @Suppress("DEPRECATION")
-            GlyphInCallService.currentCall?.reject(false, null)
+            call.reject(false, null)
         }
     }
 
@@ -867,42 +2392,87 @@ class InCallActivity : Activity() {
     private fun toggleKeypad() {
         isKeypadVisible = !isKeypadVisible
         keypadContainer.visibility = if (isKeypadVisible) View.VISIBLE else View.GONE
+        updateKeypadBottomMargin()
         updateControlStates()
+    }
+
+    private fun updateKeypadBottomMargin() {
+        if (!::keypadContainer.isInitialized || !::bottomControlsContainer.isInitialized) return
+        val lp = keypadContainer.layoutParams as? FrameLayout.LayoutParams ?: return
+        val bottomHeight = bottomControlsContainer.height
+        val targetMargin = if (bottomHeight > 0) {
+            bottomHeight + lastBottomInset + dp(10)
+        } else {
+            dp(296)
+        }
+        if (lp.bottomMargin != targetMargin) {
+            lp.bottomMargin = targetMargin
+            keypadContainer.layoutParams = lp
+        }
     }
 
     private fun buildKeypadSection(theme: ThemeColors): LinearLayout {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
+            isClickable = true
             background = GradientDrawable().apply {
                 setColor(theme.background)
                 cornerRadii = floatArrayOf(
-                    dp(32).toFloat(), dp(32).toFloat(), 
-                    dp(32).toFloat(), dp(32).toFloat(), 
-                    0f, 0f, 0f, 0f
+                    dp(32).toFloat(), dp(32).toFloat(),
+                    dp(32).toFloat(), dp(32).toFloat(),
+                    dp(24).toFloat(), dp(24).toFloat(),
+                    dp(24).toFloat(), dp(24).toFloat(),
                 )
                 setStroke(dp(1), theme.handle)
             }
-            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
                 gravity = Gravity.BOTTOM
-                bottomMargin = dp(285) // Absolute positioning ~20dp above control row
+                leftMargin = dp(8)
+                rightMargin = dp(8)
+                bottomMargin = dp(296)
             }
-            setPadding(dp(16), dp(16), dp(16), dp(8))
+            setPadding(dp(16), dp(12), dp(16), dp(12))
         }
 
-        // Close button at top left using a Unicode X
+        val topBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { bottomMargin = dp(10) }
+        }
+
         val closeBtn = TextView(this).apply {
             text = "✕"
             setTextColor(theme.onSurfaceVariant)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
             gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(dp(48), dp(48)).apply {
-                gravity = Gravity.START
-                bottomMargin = dp(16)
-            }
+            layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
             setOnClickListener { toggleKeypad() }
         }
-        container.addView(closeBtn)
+        topBar.addView(closeBtn)
+
+        val dtmfTv = TextView(this).apply {
+            text = ""
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.dialKey)
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.START
+            layoutParams = LinearLayout.LayoutParams(0, dp(44), 1f).apply {
+                marginStart = dp(12)
+                marginEnd = dp(8)
+            }
+        }
+        dtmfDisplay = dtmfTv
+        topBar.addView(dtmfTv)
+        container.addView(topBar)
 
         val keysInfo = listOf(
             listOf("1" to "oo", "2" to "ABC", "3" to "DEF"),
@@ -927,22 +2497,22 @@ class InCallActivity : Activity() {
                     gravity = Gravity.CENTER
                     background = GradientDrawable().apply {
                         shape = GradientDrawable.RECTANGLE
-                        cornerRadius = dp(35).toFloat()
+                        cornerRadius = dp(32).toFloat()
                         setColor(theme.surfaceContainer)
                     }
-                    layoutParams = LinearLayout.LayoutParams(0, dp(64), 1f).apply {
-                        setMargins(dp(6), dp(6), dp(6), dp(6))
+                    layoutParams = LinearLayout.LayoutParams(0, dp(60), 1f).apply {
+                        setMargins(dp(5), dp(5), dp(5), dp(5))
                     }
-                    
+
                     addView(TextView(this@InCallActivity).apply {
-                        text = key; setTextColor(Color.WHITE)
-                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
-                        typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+                        text = key; setTextColor(theme.onSurface)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
+                        DialerTypefaces.apply(this, DialerTypefaces.Role.dialKey)
                         gravity = Gravity.CENTER
                     })
                     if (sub.isNotEmpty()) {
                         addView(TextView(this@InCallActivity).apply {
-                            text = sub; setTextColor(Color.parseColor("#A0A0A0"))
+                            text = sub; setTextColor(theme.onSurfaceVariant)
                             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
                             letterSpacing = 0.05f
                             gravity = Gravity.CENTER
@@ -964,56 +2534,236 @@ class InCallActivity : Activity() {
     private fun buildUI(theme: ThemeColors) {
         rootLayout = FrameLayout(this).apply { setBackgroundColor(theme.background) }
 
+        callPhotoBackgroundView = ImageView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            visibility = View.GONE
+        }
+        callPhotoScrimView = View(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            setBackgroundColor(
+                Color.parseColor(if (theme.isLight) "#99FFFFFF" else "#99000000")
+            )
+            visibility = View.GONE
+        }
+        rootLayout.addView(callPhotoBackgroundView)
+        rootLayout.addView(callPhotoScrimView)
+
         mainContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(0, dp(56), 0, dp(80))
         }
 
-        // ── Top Section (avatar + info) ──
+        // ── Secondary Call Card (visible only when a 2nd call exists) ──
+        secondaryCallBanner = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainerHigh)
+                cornerRadius = dp(20).toFloat()
+                setStroke(dp(1), theme.handle)
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                leftMargin = dp(16)
+                rightMargin = dp(16)
+                topMargin = dp(8)
+                bottomMargin = dp(4)
+            }
+            setPadding(dp(14), dp(10), dp(12), dp(10))
+        }
+
+        secondaryStatusDot = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#F9AB00"))
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) }
+        }
+        secondaryCallBanner.addView(secondaryStatusDot)
+
+        secondaryTextCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = dp(8)
+            }
+            setOnClickListener {
+                val sec = getSecondaryCall() ?: return@setOnClickListener
+                if (GlyphInCallService.canSwapCalls(boundCall, sec)) {
+                    GlyphInCallService.swapCalls(boundCall, sec)
+                }
+            }
+        }
+        secondaryCallNameText = TextView(this).apply {
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.primary)
+        }
+        secondaryCallStatusText = TextView(this).apply {
+            setTextColor(theme.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.secondary)
+        }
+        secondaryTextCol.addView(secondaryCallNameText)
+        secondaryTextCol.addView(secondaryCallStatusText)
+        secondaryCallBanner.addView(secondaryTextCol)
+
+        secondarySwapBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainer)
+                cornerRadius = dp(16).toFloat()
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                dp(34),
+            ).apply { marginEnd = dp(8) }
+            setPadding(dp(12), 0, dp(12), 0)
+            setOnClickListener {
+                val sec = getSecondaryCall() ?: return@setOnClickListener
+                GlyphInCallService.swapCalls(boundCall, sec)
+            }
+        }
+        secondarySwapBtn.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_swap_calls)
+            setColorFilter(theme.onSurface)
+            layoutParams = LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(5) }
+        })
+        secondarySwapLabel = TextView(this).apply {
+            text = getString(R.string.in_call_swap)
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+        }
+        secondarySwapBtn.addView(secondarySwapLabel)
+        secondaryCallBanner.addView(secondarySwapBtn)
+
+        secondaryEndBtn = LinearLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#EA4335"))
+            }
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+            setOnClickListener {
+                getSecondaryCall()?.disconnect()
+            }
+        }
+        secondaryEndBtn.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_call_end)
+            setColorFilter(Color.WHITE)
+            layoutParams = LinearLayout.LayoutParams(dp(16), dp(16))
+        })
+        secondaryCallBanner.addView(secondaryEndBtn)
+        mainContent.addView(secondaryCallBanner)
+
+        // ── Top Section (avatar + info inside weight-1 ScrollView so bottom controls never clip) ──
+        topScrollView = ScrollView(this).apply {
+            isFillViewport = true
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isVerticalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+        }
+
         topSection = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            setPadding(0, dp(8), 0, dp(12))
+            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
         }
 
         simLabel = TextView(this).apply {
-            setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER; visibility = View.GONE
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
         topSection.addView(simLabel)
 
-        // Avatar
-        val avatarSize = dp(110)
-        val avatarContainer = FrameLayout(this).apply {
-            background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(theme.surfaceContainerHigh) }
-            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(24) }
+        val avatarSize = dp(104)
+        avatarContainer = ContactAvatarFrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                setColor(theme.surfaceContainerHigh)
+            }
+            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(20)
+            }
+        }
+        avatarImageView = ImageView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            visibility = View.GONE
+        }
+        avatarGroupIcon = ImageView(this).apply {
+            setImageResource(R.drawable.ic_group)
+            setColorFilter(theme.onSurface)
+            layoutParams = FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER)
+            visibility = View.GONE
         }
         avatarText = TextView(this).apply {
-            setTextColor(theme.onSurface); setTextSize(TypedValue.COMPLEX_UNIT_SP, 46f)
-            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER
+            setTextColor(theme.onSurface); setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.primary); gravity = Gravity.CENTER
             layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
+        avatarContainer.addView(avatarImageView)
+        avatarContainer.addView(avatarGroupIcon)
         avatarContainer.addView(avatarText)
         topSection.addView(avatarContainer)
 
         nameText = TextView(this).apply {
-            setTextColor(theme.onSurface); setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
-            typeface = Typeface.create("sans-serif", Typeface.NORMAL); gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(16); leftMargin = dp(16); rightMargin = dp(16) }
+            setTextColor(theme.onSurface); setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle); gravity = Gravity.CENTER
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(14)
+                leftMargin = dp(20)
+                rightMargin = dp(20)
+            }
         }
         topSection.addView(nameText)
 
         numberText = TextView(this).apply {
-            setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             gravity = Gravity.CENTER; visibility = View.GONE
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) }
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(4)
+                leftMargin = dp(24)
+                rightMargin = dp(24)
+            }
         }
         topSection.addView(numberText)
 
         statusText = TextView(this).apply {
-            text = "Calling…"; setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            text = getString(R.string.in_call_calling)
+            setTextColor(theme.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) }
         }
@@ -1021,82 +2771,151 @@ class InCallActivity : Activity() {
 
         durationText = TextView(this).apply {
             setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            typeface = Typeface.create("sans-serif", Typeface.NORMAL); gravity = Gravity.CENTER
+            DialerTypefaces.apply(this, DialerTypefaces.Role.secondary); gravity = Gravity.CENTER
+            visibility = View.GONE
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) }
         }
         topSection.addView(durationText)
 
-        mainContent.addView(topSection)
+        manageConferenceBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainer)
+                cornerRadius = dp(18).toFloat()
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                dp(36),
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(12)
+            }
+            setPadding(dp(14), 0, dp(16), 0)
+            setOnClickListener { showManageConferenceSheet() }
+        }
+        manageConferenceBtn.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_group)
+            setColorFilter(theme.onSurface)
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(8) }
+        })
+        manageConferenceLabel = TextView(this).apply {
+            text = getString(R.string.in_call_manage_conference)
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+        }
+        manageConferenceBtn.addView(manageConferenceLabel)
+        topSection.addView(manageConferenceBtn)
 
-        // ── Flexible Spacer (pushes controls to the bottom) ──
-        mainContent.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f) })
+        topScrollView.addView(topSection)
+        mainContent.addView(topScrollView)
 
-        // ── Single row: Mute · Keypad · Speaker · More ──
-        mainContent.addView(buildControlsRow(theme))
+        // ── Bottom Controls Container (3x2 grid + End Call) ──
+        bottomControlsContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+            setPadding(0, dp(8), 0, dp(4))
+        }
+        bottomControlsContainer.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            updateKeypadBottomMargin()
+        }
 
-        // ── Spacer ──
-        mainContent.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(0, dp(20)) })
+        bottomControlsContainer.addView(buildControlsGrid(theme))
+        bottomControlsContainer.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(0, dp(18)) })
+        bottomControlsContainer.addView(buildEndCallButton(theme))
+        mainContent.addView(bottomControlsContainer)
 
-        // ── End Call ──
-        mainContent.addView(buildEndCallButton(theme))
-
-        // Add main flow to root
         rootLayout.addView(mainContent, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-        
-        // Add keypad overlay on top of everything
+
         keypadContainer = buildKeypadSection(theme)
         rootLayout.addView(keypadContainer)
-        
+
         setContentView(rootLayout)
     }
 
-    private fun buildControlsRow(theme: ThemeColors): LinearLayout {
-        val row = LinearLayout(this).apply {
+    private fun buildControlsGrid(theme: ThemeColors): LinearLayout {
+        val grid = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { leftMargin = dp(20); rightMargin = dp(20) }
+        }
+
+        val row1 = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { leftMargin = dp(16); rightMargin = dp(16) }
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { bottomMargin = dp(12) }
         }
 
-        val m = makeBtn(R.drawable.ic_mic_off, "Mute", theme) { toggleMute() }
+        val m = makeBtn(R.drawable.ic_mic_off, getString(R.string.in_call_mute), theme) { toggleMute() }
         muteBtn = m.first; muteIcon = m.second; muteLabel = m.third
-        row.addView(wrap(muteBtn, muteLabel))
+        row1.addView(wrap(muteBtn, muteLabel))
 
-        val k = makeBtn(R.drawable.ic_dialpad, "Keypad", theme) { toggleKeypad() }
+        val k = makeBtn(R.drawable.ic_dialpad, getString(R.string.in_call_keypad), theme) { toggleKeypad() }
         keypadBtn = k.first; keypadIcon = k.second; keypadLabel = k.third
-        row.addView(wrap(keypadBtn, keypadLabel))
+        row1.addView(wrap(keypadBtn, keypadLabel))
 
-        val s = makeBtn(R.drawable.ic_volume_up, "Speaker", theme) { cycleSpeaker() }
+        val s = makeBtn(R.drawable.ic_phone_in_talk, getString(R.string.in_call_phone), theme) { showAudioPicker() }
         speakerBtn = s.first; speakerIcon = s.second; speakerLabel = s.third
-        row.addView(wrap(speakerBtn, speakerLabel))
+        row1.addView(wrap(speakerBtn, speakerLabel))
 
-        val mo = makeBtn(R.drawable.ic_more_vert, "More", theme) { showMoreMenu(theme) }
+        val row2 = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+        }
+
+        val h = makeBtn(R.drawable.ic_pause, getString(R.string.in_call_hold), theme) { toggleHold() }
+        holdBtn = h.first; holdIcon = h.second; holdLabel = h.third
+        row2.addView(wrap(holdBtn, holdLabel))
+
+        val c = makeBtn(R.drawable.ic_add_call, getString(R.string.in_call_add_call), theme) { onContextActionClicked() }
+        contextActionBtn = c.first; contextActionIcon = c.second; contextActionLabel = c.third
+        row2.addView(wrap(contextActionBtn, contextActionLabel))
+
+        val mo = makeBtn(R.drawable.ic_more_vert, getString(R.string.in_call_more), theme) { showMoreMenu(theme) }
         moreBtn = mo.first; moreIcon = mo.second; moreLabel = mo.third
-        row.addView(wrap(moreBtn, moreLabel))
+        row2.addView(wrap(moreBtn, moreLabel))
 
-        return row
+        grid.addView(row1)
+        grid.addView(row2)
+        return grid
     }
 
     private fun makeBtn(iconRes: Int, label: String, theme: ThemeColors, onClick: () -> Unit): Triple<LinearLayout, ImageView, TextView> {
         val icon = ImageView(this).apply {
             setImageResource(iconRes); setColorFilter(theme.onSurface)
-            layoutParams = LinearLayout.LayoutParams(dp(28), dp(28))
+            layoutParams = LinearLayout.LayoutParams(dp(26), dp(26))
         }
         val btn = LinearLayout(this).apply {
-            background = GradientDrawable().apply { 
+            background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                cornerRadius = dp(24).toFloat()
-                setColor(theme.surfaceContainer) 
+                cornerRadius = dp(22).toFloat()
+                setColor(theme.surfaceContainer)
             }
             gravity = Gravity.CENTER; addView(icon)
-            layoutParams = LinearLayout.LayoutParams(dp(72), dp(72))
+            layoutParams = LinearLayout.LayoutParams(dp(66), dp(66))
             setOnClickListener { onClick() }
         }
         val lbl = TextView(this).apply {
-            text = label; setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            text = label; setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) }
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(5) }
         }
         return Triple(btn, icon, lbl)
     }
@@ -1112,26 +2931,161 @@ class InCallActivity : Activity() {
     private fun buildEndCallButton(theme: ThemeColors): LinearLayout {
         val icon = ImageView(this).apply {
             setImageResource(R.drawable.ic_call_end); setColorFilter(Color.WHITE)
-            layoutParams = LinearLayout.LayoutParams(dp(32), dp(32))
+            layoutParams = LinearLayout.LayoutParams(dp(30), dp(30))
         }
         return LinearLayout(this).apply {
-            background = GradientDrawable().apply { 
+            background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(Color.parseColor("#EA4335")) 
+                setColor(Color.parseColor("#EA4335"))
             }
             gravity = Gravity.CENTER; addView(icon)
             layoutParams = LinearLayout.LayoutParams(
-                dp(80), dp(80)
-            ).apply { 
+                dp(76), dp(76)
+            ).apply {
                 gravity = Gravity.CENTER_HORIZONTAL
             }
             setOnClickListener { hangUp() }
         }
     }
 
+    private fun showManageConferenceSheet() {
+        val call = boundCall ?: return
+        val children = call.children.toList()
+        if (children.isEmpty()) return
+
+        dismissActiveDialog()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        activeDialog = dialog
+
+        val sheet = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(themeColors.surfaceContainer)
+                cornerRadii = floatArrayOf(dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), 0f, 0f, 0f, 0f)
+            }
+            setPadding(dp(24), dp(16), dp(24), dp(28))
+        }
+
+        sheet.addView(View(this).apply {
+            background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
+            layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(16) }
+        })
+
+        sheet.addView(TextView(this).apply {
+            text = getString(R.string.in_call_manage_conference)
+            setTextColor(themeColors.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle)
+            setPadding(0, 0, 0, dp(12))
+        })
+
+        for (child in children) {
+            val info = resolveCallDisplayInfo(child)
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = GradientDrawable().apply {
+                    setColor(themeColors.surfaceContainerHigh)
+                    cornerRadius = dp(14).toFloat()
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { bottomMargin = dp(8) }
+                setPadding(dp(16), dp(12), dp(12), dp(12))
+            }
+
+            val textCol = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            textCol.addView(TextView(this).apply {
+                text = info.name
+                setTextColor(themeColors.onSurface)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                DialerTypefaces.apply(this, DialerTypefaces.Role.primary)
+            })
+            if (info.contactName != null && info.contactName != info.number) {
+                textCol.addView(TextView(this).apply {
+                    text = info.number
+                    setTextColor(themeColors.onSurfaceVariant)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    maxLines = 1
+                    ellipsize = TextUtils.TruncateAt.END
+                    DialerTypefaces.apply(this, DialerTypefaces.Role.secondary)
+                })
+            }
+            row.addView(textCol)
+
+            if (child.details?.can(Call.Details.CAPABILITY_SEPARATE_FROM_CONFERENCE) == true) {
+                val splitBtn = TextView(this).apply {
+                    text = getString(R.string.in_call_split)
+                    setTextColor(themeColors.onSurface)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+                    background = GradientDrawable().apply {
+                        setColor(themeColors.surfaceContainer)
+                        cornerRadius = dp(14).toFloat()
+                    }
+                    setPadding(dp(12), dp(6), dp(12), dp(6))
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                    ).apply { marginEnd = dp(8) }
+                    setOnClickListener {
+                        child.splitFromConference()
+                        dialog.dismiss()
+                    }
+                }
+                row.addView(splitBtn)
+            }
+
+            if (child.details?.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE) == true) {
+                val endBtn = LinearLayout(this).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(Color.parseColor("#EA4335"))
+                    }
+                    gravity = Gravity.CENTER
+                    layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+                    setOnClickListener {
+                        child.disconnect()
+                        dialog.dismiss()
+                    }
+                }
+                endBtn.addView(ImageView(this).apply {
+                    setImageResource(R.drawable.ic_call_end)
+                    setColorFilter(Color.WHITE)
+                    layoutParams = LinearLayout.LayoutParams(dp(16), dp(16))
+                })
+                row.addView(endBtn)
+            }
+
+            sheet.addView(row)
+        }
+
+        dialog.setContentView(sheet)
+        dialog.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setGravity(Gravity.BOTTOM)
+            setBackgroundDrawableResource(android.R.color.transparent)
+            attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
+        }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
+        }
+        dialog.show()
+    }
+
     private fun showMoreMenu(theme: ThemeColors) {
-        val dialog = android.app.Dialog(this)
-        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dismissActiveDialog()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        activeDialog = dialog
+
         val sheet = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
@@ -1141,37 +3095,116 @@ class InCallActivity : Activity() {
             setPadding(dp(24), dp(16), dp(24), dp(32))
         }
 
-        // Handle
         sheet.addView(View(this).apply {
             background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(20) }
         })
 
-        fun opt(txt: String, onClick: () -> Unit) {
+        fun opt(txt: String, enabled: Boolean = true, onClick: () -> Unit) {
             sheet.addView(TextView(this@InCallActivity).apply {
-                text = txt; setTextColor(theme.onSurface); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                text = txt
+                setTextColor(if (enabled) theme.onSurface else theme.onSurfaceVariant)
+                alpha = if (enabled) 1f else 0.5f
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                DialerTypefaces.apply(this, DialerTypefaces.Role.button)
                 setPadding(dp(20), dp(16), dp(20), dp(16))
                 background = GradientDrawable().apply { setColor(theme.surfaceContainerHigh); cornerRadius = dp(12).toFloat() }
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
-                setOnClickListener { onClick(); dialog.dismiss() }
+                isClickable = enabled
+                isEnabled = enabled
+                if (enabled) {
+                    setOnClickListener {
+                        dialog.dismiss()
+                        onClick()
+                    }
+                }
             })
         }
 
-        // Add call — always visible, but disabled when not active
-        val addCallTv = TextView(this@InCallActivity).apply {
-            text = "Add call"
-            setTextColor(if (isCallActive) theme.onSurface else theme.onSurfaceVariant)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setPadding(dp(20), dp(16), dp(20), dp(16))
-            background = GradientDrawable().apply { setColor(theme.surfaceContainerHigh); cornerRadius = dp(12).toFloat() }
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
-            isClickable = isCallActive
-            if (isCallActive) { setOnClickListener { dialog.dismiss() } }
+        val call = boundCall
+        val secondary = getSecondaryCall()
+        val isHeld = call?.state == Call.STATE_HOLDING
+        val canHold = call?.state == Call.STATE_ACTIVE && (call.details?.can(Call.Details.CAPABILITY_HOLD) == true)
+        if (isHeld || canHold) {
+            opt(getString(if (isHeld) R.string.in_call_unhold else R.string.in_call_hold)) {
+                toggleHold()
+            }
         }
-        sheet.addView(addCallTv)
-        opt("Change SIM") { changeSim() }
+
+        if (secondary != null && GlyphInCallService.canSwapCalls(call, secondary)) {
+            opt(getString(R.string.in_call_swap_calls)) {
+                GlyphInCallService.swapCalls(call, secondary)
+            }
+        }
+
+        if (secondary != null && GlyphInCallService.canMergeCalls(call, secondary)) {
+            opt(getString(R.string.in_call_merge_calls)) {
+                GlyphInCallService.mergeCalls(call, secondary)
+            }
+        }
+
+        if (GlyphInCallService.isConferenceCall(call) && (call?.children?.isNotEmpty() == true)) {
+            opt(getString(R.string.in_call_manage_conference)) {
+                showManageConferenceSheet()
+            }
+        }
+
+        opt(getString(R.string.in_call_add_call), enabled = canAddCallNow()) {
+            launchAddCallDialpad()
+        }
+
+        val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
+        val simCount = try { tm.callCapablePhoneAccounts.size } catch (_: Exception) { 0 }
+        if (simCount >= 2 && GlyphInCallService.getTopLevelCalls().size <= 1) {
+            opt(getString(R.string.in_call_change_sim)) { changeSim() }
+        }
+
+        val isRec = CallRecorder.isRecording
+        val isArmed = !isCallActive && GlyphInCallService.instance?.isManualRecordArmed(boundCall) == true
+        val recLabel = when {
+            isRec -> getString(R.string.in_call_stop_recording)
+            isArmed -> getString(R.string.in_call_cancel_record_on_answer)
+            !isCallActive -> getString(R.string.in_call_record_when_answered)
+            else -> getString(R.string.in_call_record)
+        }
+        opt(recLabel) {
+            if (CallRecorder.isRecording) {
+                CallRecorder.stopRecording(this@InCallActivity)
+                GlyphInCallService.instance?.refreshForegroundNotification()
+            } else if (!isCallActive) {
+                if (isArmed) {
+                    GlyphInCallService.instance?.setManualRecordArmed(boundCall, false)
+                    Toast.makeText(
+                        this@InCallActivity,
+                        getString(R.string.in_call_recording_cancelled),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else if (!CallRecorder.canRecord(this@InCallActivity)) {
+                    pendingRecordAfterPermission = true
+                    ActivityCompat.requestPermissions(
+                        this@InCallActivity,
+                        arrayOf(Manifest.permission.RECORD_AUDIO),
+                        REQUEST_RECORD_AUDIO
+                    )
+                } else {
+                    GlyphInCallService.instance?.setManualRecordArmed(boundCall, true)
+                    Toast.makeText(
+                        this@InCallActivity,
+                        getString(R.string.in_call_recording_scheduled),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            } else if (!CallRecorder.canRecord(this@InCallActivity)) {
+                pendingRecordAfterPermission = true
+                ActivityCompat.requestPermissions(
+                    this@InCallActivity,
+                    arrayOf(Manifest.permission.RECORD_AUDIO),
+                    REQUEST_RECORD_AUDIO
+                )
+            } else {
+                startManualRecording()
+            }
+        }
 
         dialog.setContentView(sheet)
         dialog.window?.apply {
@@ -1179,7 +3212,116 @@ class InCallActivity : Activity() {
             setGravity(Gravity.BOTTOM); setBackgroundDrawableResource(android.R.color.transparent)
             attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
         }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
+        }
         dialog.show()
+    }
+
+    private fun startManualRecording() {
+        val call = boundCall
+        if (call == null || call.state != Call.STATE_ACTIVE) {
+            GlyphInCallService.instance?.setManualRecordArmed(call, true)
+            Toast.makeText(
+                this,
+                getString(R.string.in_call_recording_scheduled),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val number = call.details?.handle?.schemeSpecificPart ?: ""
+        GlyphInCallService.instance?.prepareForRecording()
+        val ok = CallRecorder.startRecording(this@InCallActivity, number)
+        GlyphInCallService.instance?.refreshForegroundNotification()
+        if (!ok) {
+            Toast.makeText(this, getString(R.string.in_call_recording_failed), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQUEST_RECORD_AUDIO) {
+            val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+            val shouldStart = pendingRecordAfterPermission
+            pendingRecordAfterPermission = false
+            if (granted && shouldStart && (boundCall ?: GlyphInCallService.currentCall) != null) {
+                startManualRecording()
+            } else if (!granted && shouldStart) {
+                Toast.makeText(
+                    this,
+                    getString(R.string.in_call_recording_mic_required),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    private fun launchAddCallDialpad() {
+        try {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                )
+                putExtra("EXTRA_SHOW_DIALPAD", true)
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to launch dialpad for add call: ${e.message}")
+        }
+    }
+
+    private fun applyEdgeToEdge(theme: ThemeColors) {
+        @Suppress("DEPRECATION")
+        window.apply {
+            clearFlags(
+                WindowManager.LayoutParams.FLAG_FULLSCREEN or
+                    WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS or
+                    WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION
+            )
+            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        }
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.setBackgroundDrawable(ColorDrawable(theme.background))
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = theme.isLight
+            isAppearanceLightNavigationBars = theme.isLight
+            show(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
+        }
+    }
+
+    private fun applyCallScreenInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val bottomExtra = dp(8)
+            lastBottomInset = bars.bottom + bottomExtra
+            mainContent.setPadding(0, bars.top, 0, lastBottomInset)
+            if (::incomingContent.isInitialized) {
+                incomingContent.setPadding(0, bars.top, 0, lastBottomInset)
+            }
+            updateKeypadBottomMargin()
+            WindowInsetsCompat.CONSUMED
+        }
+        ViewCompat.requestApplyInsets(rootLayout)
     }
 
     private fun dp(v: Int): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -1194,21 +3336,15 @@ class InCallActivity : Activity() {
         val isLight: Boolean
     ) {
         companion object {
+            private const val DEFAULT_CALL_BG = 0xFF000000.toInt()
+
             fun get(context: Context): ThemeColors {
-                val prefs = context.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-                val themeMode = prefs.getString("flutter.theme_mode", "system") ?: "system"
-                
-                val isLight = when (themeMode) {
-                    "light" -> true
-                    "dark" -> false
-                    else -> {
-                        (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_NO
-                    }
-                }
-                
+                val background = FlutterPrefs.getInt(context, "call_bg_color") ?: DEFAULT_CALL_BG
+                val isLight = ColorUtils.calculateLuminance(background) > 0.5
+
                 return if (isLight) {
                     ThemeColors(
-                        background = Color.parseColor("#F3F3F3"),
+                        background = background,
                         onSurface = Color.parseColor("#1C1B1F"),
                         onSurfaceVariant = Color.parseColor("#49454F"),
                         surfaceContainer = Color.parseColor("#E6E1E5"),
@@ -1218,7 +3354,7 @@ class InCallActivity : Activity() {
                     )
                 } else {
                     ThemeColors(
-                        background = Color.parseColor("#141218"),
+                        background = background,
                         onSurface = Color.parseColor("#E6E1E5"),
                         onSurfaceVariant = Color.parseColor("#B0B0B0"),
                         surfaceContainer = Color.parseColor("#2B2930"),

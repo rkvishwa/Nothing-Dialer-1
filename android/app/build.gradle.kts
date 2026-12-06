@@ -1,3 +1,6 @@
+import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,9 +8,33 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
+/** Nothing Glyph SDK key: "test" in repo; override in gitignored android/local.properties */
+fun readNothingGlyphKey(): String {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        val local = Properties()
+        localPropertiesFile.inputStream().use { local.load(it) }
+        local.getProperty("nothing.glyph.key")?.trim()?.takeIf { it.isNotEmpty() }?.let {
+            return it
+        }
+    }
+    keystoreProperties.getProperty("nothingGlyphKey")?.trim()?.takeIf { it.isNotEmpty() }?.let {
+        return it
+    }
+    return "test"
+}
+
+val nothingGlyphKey = readNothingGlyphKey()
+
 android {
     namespace = "com.rkkvishva.nothing_dialer"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -16,8 +43,9 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+    buildFeatures {
+        aidl = true
+        buildConfig = true
     }
 
     defaultConfig {
@@ -29,14 +57,35 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["nothingGlyphKey"] = nothingGlyphKey
+    }
+
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+            val stFile = keystoreProperties.getProperty("storeFile")
+            if (stFile != null) {
+                storeFile = file(stFile)
+            }
+            storePassword = keystoreProperties.getProperty("storePassword")
+        }
     }
 
     buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            
+            isMinifyEnabled = false
+            isShrinkResources = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -53,4 +102,8 @@ dependencies {
     
     // Nothing Ketchum SDK for native Glyph control
     compileOnly(files("libs/KetchumSDK_Community_20250805.jar"))
+
+    // Shizuku SDK for privileged uid=2000 call audio capture when user enables Shizuku
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 }
