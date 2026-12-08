@@ -13,6 +13,7 @@ import 'screens/dialer_shell.dart';
 import 'screens/default_dialer_screen.dart';
 import 'services/app_locale.dart';
 import 'services/app_font_config.dart';
+import 'services/app_font_size_config.dart';
 import 'services/app_fonts.dart';
 import 'services/contact_photo_picker_recovery.dart';
 import 'services/contact_photo_style.dart';
@@ -135,6 +136,9 @@ final ValueNotifier<String> localeNotifier = ValueNotifier(kAppLocaleSystem);
 
 final ValueNotifier<AppFontConfig> fontConfigNotifier =
     ValueNotifier<AppFontConfig>(AppFontConfig.defaults);
+
+final ValueNotifier<AppFontSizeConfig> fontSizeConfigNotifier =
+    ValueNotifier<AppFontSizeConfig>(AppFontSizeConfig.defaults);
 
 /// Contact photo display: off | avatar | fullscreen.
 final ValueNotifier<ContactPhotoMode> contactPhotoModeNotifier =
@@ -270,6 +274,9 @@ Future<void> loadAppSettingsFromPrefs() async {
 
   fontConfigNotifier.value = AppFontConfig.fromPrefString(
     prefs.getString(kFontConfigPrefKey),
+  );
+  fontSizeConfigNotifier.value = AppFontSizeConfig.fromPrefString(
+    prefs.getString(kFontSizeConfigPrefKey),
   );
 
   contactPhotoModeNotifier.value = ContactPhotoMode.fromPref(
@@ -466,6 +473,7 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
         darkAccentColorNotifier,
         localeNotifier,
         fontConfigNotifier,
+        fontSizeConfigNotifier,
       ]),
       builder: (context, _) {
         final themeStr = themeModeNotifier.value;
@@ -498,6 +506,7 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
         );
 
         final fontConfig = fontConfigNotifier.value;
+        final fontSizeConfig = fontSizeConfigNotifier.value;
         final lightBase = ThemeData(
           useMaterial3: true,
           colorScheme: lightScheme,
@@ -542,6 +551,7 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
               config: fontConfig,
               colorScheme: lightScheme,
               base: lightBase,
+              sizeConfig: fontSizeConfig,
             ),
           ),
           darkTheme: ThemeData(
@@ -552,6 +562,7 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
               config: fontConfig,
               colorScheme: darkScheme,
               base: darkBase,
+              sizeConfig: fontSizeConfig,
             ),
           ),
           home: ValueListenableBuilder<bool>(

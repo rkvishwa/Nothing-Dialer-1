@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart' as main_app;
 import '../services/app_font_config.dart';
+import '../services/app_font_size_config.dart';
 import '../services/app_fonts.dart';
 
 class DialerFontScope extends StatelessWidget {
@@ -32,12 +33,22 @@ class DialerFontScope extends StatelessWidget {
         ?.config;
   }
 
+  static AppFontSizeConfig? sizeConfigOf(BuildContext context) {
+    return context
+        .dependOnInheritedWidgetOfExactType<_DialerFontScopeData>()
+        ?.sizeConfig;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: main_app.fontConfigNotifier,
+      listenable: Listenable.merge([
+        main_app.fontConfigNotifier,
+        main_app.fontSizeConfigNotifier,
+      ]),
       builder: (context, _) {
         final config = main_app.fontConfigNotifier.value;
+        final sizeConfig = main_app.fontSizeConfigNotifier.value;
         final parent = Theme.of(context);
         // Rebuild from a clean Material 3 base so customize / system choices
         // are not stuck under the app-wide (shell) fontFamily baked into Theme.
@@ -51,6 +62,7 @@ class DialerFontScope extends StatelessWidget {
           colorScheme: parent.colorScheme,
           base: cleanBase,
           surface: surface,
+          sizeConfig: sizeConfig,
         );
         final primaryChoice =
             config.choiceFor(surface, DialerFontRole.primary);
@@ -69,6 +81,7 @@ class DialerFontScope extends StatelessWidget {
         return _DialerFontScopeData(
           surface: surface,
           config: config,
+          sizeConfig: sizeConfig,
           child: Theme(
             data: parent.copyWith(
               textTheme: textTheme,
@@ -92,13 +105,17 @@ class _DialerFontScopeData extends InheritedWidget {
   const _DialerFontScopeData({
     required this.surface,
     required this.config,
+    required this.sizeConfig,
     required super.child,
   });
 
   final DialerFontSurface surface;
   final AppFontConfig config;
+  final AppFontSizeConfig sizeConfig;
 
   @override
   bool updateShouldNotify(_DialerFontScopeData oldWidget) =>
-      oldWidget.surface != surface || oldWidget.config != config;
+      oldWidget.surface != surface ||
+      oldWidget.config != config ||
+      oldWidget.sizeConfig != sizeConfig;
 }

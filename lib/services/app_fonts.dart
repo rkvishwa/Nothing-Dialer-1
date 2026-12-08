@@ -2,7 +2,22 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app_font_config.dart';
+import 'app_font_size_config.dart';
 import 'noto_font_pack.dart';
+
+/// Scales [base.fontSize] by the user-selected size for [role].
+TextStyle applyDialerFontSize(
+  DialerFontRole role,
+  TextStyle base, [
+  AppFontSizeConfig? sizeConfig,
+]) {
+  final size = base.fontSize;
+  if (size == null) return base;
+  final scale =
+      (sizeConfig ?? AppFontSizeConfig.defaults).scaleForRole(role);
+  if (scale == kFontSizeScaleDefault) return base;
+  return base.copyWith(fontSize: size * scale);
+}
 
 /// Ndot 55 Caps — page titles and section headers when NDot is selected.
 const String kNdotCapsFontFamily = 'NDot55Caps';
@@ -207,12 +222,14 @@ TextTheme buildDialerTextTheme({
   required ColorScheme colorScheme,
   required TextTheme base,
   DialerFontSurface surface = DialerFontSurface.shell,
+  AppFontSizeConfig sizeConfig = AppFontSizeConfig.defaults,
 }) {
   TextStyle apply(TextStyle? style, {required DialerFontRole role}) {
     final s = style ?? const TextStyle();
     final colored = s.copyWith(color: s.color ?? colorScheme.onSurface);
+    final sized = applyDialerFontSize(role, colored, sizeConfig);
     final choice = config.choiceFor(surface, role);
-    return applyDialerFontChoice(choice, colored, role: role);
+    return applyDialerFontChoice(choice, sized, role: role);
   }
 
   return base.copyWith(

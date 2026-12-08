@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../main.dart' as main_app;
 import '../services/app_font_config.dart';
+import '../services/app_font_size_config.dart';
 import '../services/app_fonts.dart';
 import '../services/noto_font_pack.dart';
 import '../widgets/settings_picker_sheet.dart';
@@ -103,6 +104,12 @@ Future<void> _persistFontConfig(AppFontConfig config) async {
   } catch (_) {}
 }
 
+Future<void> _persistFontSizeConfig(AppFontSizeConfig config) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(kFontSizeConfigPrefKey, config.encodeForPrefs());
+  main_app.fontSizeConfigNotifier.value = config;
+}
+
 class _FontSettingsSheet extends StatefulWidget {
   const _FontSettingsSheet({required this.parentContext});
 
@@ -124,6 +131,11 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
   Future<void> _commit(AppFontConfig next) async {
     setState(() => _draft = next);
     await _persistFontConfig(next);
+  }
+
+  Future<void> _openTextSizeSheet(AppLocalizations l10n) async {
+    await showFontTextSizeSheet(context);
+    if (mounted) setState(() {});
   }
 
   Future<void> _downloadNoto(AppLocalizations l10n) async {
@@ -241,52 +253,85 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
         final busy = NotoFontPack.downloading.value;
         final scheme = Theme.of(context).colorScheme;
 
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-          child: Row(
-            children: [
-              Expanded(
-                child: SettingsPickerTitle(title: l10n.fontPickerTitle),
-              ),
-              if (ready && !busy)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Tooltip(
-                    message: l10n.fontNotoReady,
-                    child: InkWell(
-                      onTap: () => _showNotoInfo(l10n),
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: scheme.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.check_rounded,
-                              size: 14,
+        return Row(
+          children: [
+            Expanded(
+              child: SettingsPickerTitle(title: l10n.fontPickerTitle),
+            ),
+            if (ready && !busy)
+              Padding(
+                padding: const EdgeInsets.only(right: 20, top: 8),
+                child: Tooltip(
+                  message: l10n.fontNotoReady,
+                  child: InkWell(
+                    onTap: () => _showNotoInfo(l10n),
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: scheme.primary.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.check_rounded,
+                            size: 14,
+                            color: scheme.primary,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            l10n.fontChipNoto,
+                            style: TextStyle(
                               color: scheme.primary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
                             ),
-                            const SizedBox(width: 4),
-                            Text(
-                              l10n.fontChipNoto,
-                              style: TextStyle(
-                                color: scheme.primary,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildFontCards(AppLocalizations l10n) {
+    final choices = DialerFontChoice.values;
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        NotoFontPack.ready,
+        NotoFontPack.downloading,
+      ]),
+      builder: (context, _) {
+        final notoReady = NotoFontPack.ready.value;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+          child: GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 1.4,
+            children: [
+              for (final choice in choices)
+                _FontChoiceCard(
+                  choice: choice,
+                  label: fontChoiceChipLabel(l10n, choice),
+                  sample: l10n.fontPreviewSample,
+                  selected: _draft.defaultChoice == choice,
+                  needsDownload:
+                      choice == DialerFontChoice.noto && !notoReady,
+                  onTap: () => _selectFont(choice, l10n),
                 ),
             ],
           ),
@@ -295,32 +340,7 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
     );
   }
 
-  Widget _buildFontCards(AppLocalizations l10n) {
-    final choices = DialerFontChoice.values;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: GridView.count(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        childAspectRatio: 1.35,
-        children: [
-          for (final choice in choices)
-            _FontChoiceCard(
-              choice: choice,
-              label: fontChoiceChipLabel(l10n, choice),
-              sample: l10n.fontPreviewSample,
-              selected: _draft.defaultChoice == choice,
-              onTap: () => _selectFont(choice, l10n),
-            ),
-        ],
-      ),
-    );
-  }
-
-  /// Prominent when not downloaded; compact progress while downloading.
+  /// Subtle download row at the bottom when Noto isn't downloaded yet.
   Widget _buildMultilingualCallout(AppLocalizations l10n) {
     return ListenableBuilder(
       listenable: Listenable.merge([
@@ -341,33 +361,37 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
         final total = NotoFontPack.totalCount.value;
 
         return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
           child: Material(
-            color: scheme.primary.withValues(alpha: 0.08),
+            color: scheme.surfaceContainerHighest.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(16),
             child: InkWell(
               onTap: busy ? null : () => _downloadNoto(l10n),
               borderRadius: BorderRadius.circular(16),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: scheme.outlineVariant.withValues(alpha: 0.35),
+                  ),
+                ),
+                padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: scheme.primary.withValues(alpha: 0.14),
-                            shape: BoxShape.circle,
-                          ),
+                        SizedBox(
+                          width: 36,
+                          height: 36,
                           child: Icon(
                             busy
                                 ? Icons.downloading_rounded
                                 : Icons.download_rounded,
-                            color: scheme.primary,
-                            size: 20,
+                            color: busy
+                                ? scheme.primary
+                                : scheme.onSurfaceVariant,
+                            size: 21,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -381,8 +405,8 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
                                     : l10n.fontNotoDownload,
                                 style: TextStyle(
                                   color: scheme.onSurface,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -402,23 +426,27 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
                         IconButton(
                           tooltip: l10n.fontNotoDownload,
                           onPressed: () => _showNotoInfo(l10n),
+                          visualDensity: VisualDensity.compact,
                           icon: Icon(
                             Icons.info_outline_rounded,
                             color: scheme.onSurfaceVariant,
-                            size: 20,
+                            size: 19,
                           ),
                         ),
                       ],
                     ),
                     if (busy) ...[
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(999),
-                        child: LinearProgressIndicator(
-                          value: progress > 0 ? progress : null,
-                          minHeight: 4,
-                          backgroundColor: scheme.surface.withValues(
-                            alpha: 0.55,
+                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: progress > 0 ? progress : null,
+                            minHeight: 3,
+                            backgroundColor: scheme.surface.withValues(
+                              alpha: 0.55,
+                            ),
                           ),
                         ),
                       ),
@@ -436,6 +464,7 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(widget.parentContext);
+    final scheme = Theme.of(context).colorScheme;
 
     return wrapSettingsPickerSheet(
       context,
@@ -447,7 +476,7 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
           _buildTitleRow(l10n),
           SettingsPickerSectionLabel(label: l10n.fontAppWide),
           _buildFontCards(l10n),
-          _buildMultilingualCallout(l10n),
+          const SizedBox(height: 8),
           SettingsPickerSectionLabel(label: l10n.fontApplyTo),
           SettingsPickerOption(
             icon: Icons.title_rounded,
@@ -492,6 +521,22 @@ class _FontSettingsSheetState extends State<_FontSettingsSheet> {
                   : l10n.fontApplyCustomizeSubtitle,
               onTap: () => _openCustomizeEditor(l10n),
             ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+            child: Divider(
+              height: 1,
+              color: scheme.outlineVariant.withValues(alpha: 0.35),
+            ),
+          ),
+          SettingsPickerNavRow(
+            icon: Icons.format_size_rounded,
+            label: l10n.fontTextSizeSection,
+            subtitle: main_app.fontSizeConfigNotifier.value.isDefault
+                ? l10n.fontTextSizeDefault
+                : l10n.fontTextSizeCustom,
+            onTap: () => _openTextSizeSheet(l10n),
+          ),
+          _buildMultilingualCallout(l10n),
           const SizedBox(height: 16),
         ],
       ),
@@ -505,6 +550,7 @@ class _FontChoiceCard extends StatelessWidget {
     required this.label,
     required this.sample,
     required this.selected,
+    required this.needsDownload,
     required this.onTap,
   });
 
@@ -512,6 +558,7 @@ class _FontChoiceCard extends StatelessWidget {
   final String label;
   final String sample;
   final bool selected;
+  final bool needsDownload;
   final VoidCallback onTap;
 
   @override
@@ -519,10 +566,10 @@ class _FontChoiceCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final borderColor = selected
         ? scheme.primary
-        : scheme.outlineVariant.withValues(alpha: 0.55);
+        : scheme.outlineVariant.withValues(alpha: 0.45);
     final fill = selected
         ? scheme.primary.withValues(alpha: 0.1)
-        : scheme.surfaceContainerHighest.withValues(alpha: 0.35);
+        : scheme.surfaceContainerHighest.withValues(alpha: 0.3);
 
     return Material(
       color: fill,
@@ -538,7 +585,7 @@ class _FontChoiceCard extends StatelessWidget {
               width: selected ? 1.6 : 1,
             ),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          padding: const EdgeInsets.all(14),
           child: Stack(
             children: [
               Column(
@@ -565,7 +612,7 @@ class _FontChoiceCard extends StatelessWidget {
                     style: previewTextStyleForChoice(
                       choice,
                       TextStyle(
-                        fontSize: 13,
+                        fontSize: 13.5,
                         fontWeight:
                             selected ? FontWeight.w600 : FontWeight.w500,
                         color: selected ? scheme.primary : scheme.onSurface,
@@ -581,7 +628,7 @@ class _FontChoiceCard extends StatelessWidget {
                     style: previewTextStyleForChoice(
                       choice,
                       TextStyle(
-                        fontSize: 11,
+                        fontSize: 11.5,
                         color: scheme.onSurfaceVariant,
                       ),
                       role: DialerFontRole.secondary,
@@ -597,6 +644,16 @@ class _FontChoiceCard extends StatelessWidget {
                     Icons.check_circle_rounded,
                     size: 18,
                     color: scheme.primary,
+                  ),
+                )
+              else if (needsDownload)
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Icon(
+                    Icons.download_rounded,
+                    size: 16,
+                    color: scheme.onSurfaceVariant.withValues(alpha: 0.75),
                   ),
                 ),
             ],
@@ -617,5 +674,462 @@ String fontSettingsSubtitle(AppLocalizations l10n, AppFontConfig config) {
       return l10n.fontSubtitleTitlesOnly(name);
     case DialerFontApplyMode.customize:
       return l10n.fontSubtitleCustomize;
+  }
+}
+
+Future<void> showFontTextSizeSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    isDismissible: true,
+    enableDrag: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const _FontTextSizeSheet(),
+  );
+}
+
+class _FontTextSizeSheet extends StatefulWidget {
+  const _FontTextSizeSheet();
+
+  @override
+  State<_FontTextSizeSheet> createState() => _FontTextSizeSheetState();
+}
+
+class _FontTextSizeSheetState extends State<_FontTextSizeSheet> {
+  late AppFontSizeConfig _draft;
+
+  @override
+  void initState() {
+    super.initState();
+    _draft = main_app.fontSizeConfigNotifier.value;
+  }
+
+  void _updateDraft(AppFontSizeConfig next) {
+    if (next == _draft) return;
+    setState(() => _draft = next);
+  }
+
+  Future<void> _saveDraft() => _persistFontSizeConfig(_draft);
+
+  Future<void> _applyDraft(AppFontSizeConfig next) async {
+    _updateDraft(next);
+    await _persistFontSizeConfig(next);
+  }
+
+  Future<void> _reset() async {
+    if (_draft.isDefault) return;
+    await _applyDraft(AppFontSizeConfig.defaults);
+  }
+
+  double _stepDown(double value) {
+    const span = kFontSizeScaleMax - kFontSizeScaleMin;
+    final index =
+        ((value - kFontSizeScaleMin) / span * kFontSizeScaleDivisions)
+                .round()
+                .clamp(0, kFontSizeScaleDivisions) -
+            1;
+    return snapFontSizeScale(
+      kFontSizeScaleMin + index * span / kFontSizeScaleDivisions,
+    );
+  }
+
+  double _stepUp(double value) {
+    const span = kFontSizeScaleMax - kFontSizeScaleMin;
+    final index =
+        ((value - kFontSizeScaleMin) / span * kFontSizeScaleDivisions)
+                .round()
+                .clamp(0, kFontSizeScaleDivisions) +
+            1;
+    return snapFontSizeScale(
+      kFontSizeScaleMin + index * span / kFontSizeScaleDivisions,
+    );
+  }
+
+  void _onTitleScaleChanged(double value) {
+    _updateDraft(_draft.copyWith(titleScale: snapFontSizeScale(value)));
+  }
+
+  void _onSubtitleScaleChanged(double value) {
+    _updateDraft(_draft.copyWith(subtitleScale: snapFontSizeScale(value)));
+  }
+
+  void _onContentScaleChanged(double value) {
+    _updateDraft(_draft.copyWith(contentScale: snapFontSizeScale(value)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final fontConfig = main_app.fontConfigNotifier.value;
+    final titleChoice =
+        fontConfig.choiceFor(DialerFontSurface.sheets, DialerFontRole.pageTitle);
+    final subtitleChoice =
+        fontConfig.choiceFor(DialerFontSurface.sheets, DialerFontRole.secondary);
+    final contentChoice =
+        fontConfig.choiceFor(DialerFontSurface.sheets, DialerFontRole.primary);
+
+    return wrapSettingsPickerSheet(
+      context,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SettingsPickerHandle(),
+          SettingsPickerSubpageHeader(
+            title: l10n.fontTextSizeSection,
+            onBack: () => Navigator.pop(context),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: scheme.outlineVariant.withValues(alpha: 0.35),
+                ),
+              ),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.fontTextSizePreviewLabel.toUpperCase(),
+                    style: TextStyle(
+                      color: scheme.onSurfaceVariant,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.7,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(
+                      l10n.fontTextSizeTitle,
+                      style: applyDialerFontChoice(
+                        titleChoice,
+                        TextStyle(
+                          color: scheme.onSurface,
+                          fontSize: 22 * _draft.titleScale,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0.2,
+                          height: 1.25,
+                        ),
+                        role: DialerFontRole.pageTitle,
+                      ),
+                    ),
+                  ),
+                  Divider(
+                    height: 1,
+                    color: scheme.outlineVariant.withValues(alpha: 0.22),
+                  ),
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(
+                      l10n.fontTextSizeSubtitle,
+                      style: applyDialerFontChoice(
+                        subtitleChoice,
+                        TextStyle(
+                          color: scheme.onSurfaceVariant,
+                          fontSize: 13.5 * _draft.subtitleScale,
+                          fontWeight: FontWeight.w500,
+                          height: 1.35,
+                        ),
+                        role: DialerFontRole.secondary,
+                      ),
+                    ),
+                  ),
+                  Divider(
+                    height: 1,
+                    color: scheme.outlineVariant.withValues(alpha: 0.22),
+                  ),
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      l10n.fontTextSizeContent,
+                      style: applyDialerFontChoice(
+                        contentChoice,
+                        TextStyle(
+                          color: scheme.onSurface.withValues(alpha: 0.9),
+                          fontSize: 15.5 * _draft.contentScale,
+                          fontWeight: FontWeight.w400,
+                          height: 1.4,
+                        ),
+                        role: DialerFontRole.primary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Container(
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHighest.withValues(alpha: 0.25),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: scheme.outlineVariant.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Column(
+                children: [
+                  _FontSizeSliderRow(
+                    label: l10n.fontTextSizeTitle,
+                    value: _draft.titleScale,
+                    defaultLabel: l10n.fontTextSizeDefault,
+                    onChanged: _onTitleScaleChanged,
+                    onChangeEnd: (_) => _saveDraft(),
+                    onDecrement: _draft.titleScale > kFontSizeScaleMin + 0.001
+                        ? () => _applyDraft(
+                              _draft.copyWith(
+                                titleScale: _stepDown(_draft.titleScale),
+                              ),
+                            )
+                        : null,
+                    onIncrement: _draft.titleScale < kFontSizeScaleMax - 0.001
+                        ? () => _applyDraft(
+                              _draft.copyWith(
+                                titleScale: _stepUp(_draft.titleScale),
+                              ),
+                            )
+                        : null,
+                  ),
+                  Divider(
+                    height: 1,
+                    indent: 16,
+                    endIndent: 16,
+                    color: scheme.outlineVariant.withValues(alpha: 0.25),
+                  ),
+                  _FontSizeSliderRow(
+                    label: l10n.fontTextSizeSubtitle,
+                    value: _draft.subtitleScale,
+                    defaultLabel: l10n.fontTextSizeDefault,
+                    onChanged: _onSubtitleScaleChanged,
+                    onChangeEnd: (_) => _saveDraft(),
+                    onDecrement:
+                        _draft.subtitleScale > kFontSizeScaleMin + 0.001
+                            ? () => _applyDraft(
+                                  _draft.copyWith(
+                                    subtitleScale:
+                                        _stepDown(_draft.subtitleScale),
+                                  ),
+                                )
+                            : null,
+                    onIncrement:
+                        _draft.subtitleScale < kFontSizeScaleMax - 0.001
+                            ? () => _applyDraft(
+                                  _draft.copyWith(
+                                    subtitleScale:
+                                        _stepUp(_draft.subtitleScale),
+                                  ),
+                                )
+                            : null,
+                  ),
+                  Divider(
+                    height: 1,
+                    indent: 16,
+                    endIndent: 16,
+                    color: scheme.outlineVariant.withValues(alpha: 0.25),
+                  ),
+                  _FontSizeSliderRow(
+                    label: l10n.fontTextSizeContent,
+                    value: _draft.contentScale,
+                    defaultLabel: l10n.fontTextSizeDefault,
+                    onChanged: _onContentScaleChanged,
+                    onChangeEnd: (_) => _saveDraft(),
+                    onDecrement:
+                        _draft.contentScale > kFontSizeScaleMin + 0.001
+                            ? () => _applyDraft(
+                                  _draft.copyWith(
+                                    contentScale:
+                                        _stepDown(_draft.contentScale),
+                                  ),
+                                )
+                            : null,
+                    onIncrement:
+                        _draft.contentScale < kFontSizeScaleMax - 0.001
+                            ? () => _applyDraft(
+                                  _draft.copyWith(
+                                    contentScale: _stepUp(_draft.contentScale),
+                                  ),
+                                )
+                            : null,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            child: OutlinedButton.icon(
+              onPressed: _draft.isDefault ? null : _reset,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                side: BorderSide(
+                  color: _draft.isDefault
+                      ? scheme.outlineVariant.withValues(alpha: 0.25)
+                      : scheme.outlineVariant.withValues(alpha: 0.6),
+                ),
+              ),
+              icon: const Icon(Icons.restart_alt_rounded, size: 18),
+              label: Text(l10n.fontTextSizeReset),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FontSizeSliderRow extends StatefulWidget {
+  const _FontSizeSliderRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    required this.defaultLabel,
+    this.onChangeEnd,
+    this.onDecrement,
+    this.onIncrement,
+  });
+
+  final String label;
+  final double value;
+  final ValueChanged<double> onChanged;
+  final ValueChanged<double>? onChangeEnd;
+  final String defaultLabel;
+  final VoidCallback? onDecrement;
+  final VoidCallback? onIncrement;
+
+  @override
+  State<_FontSizeSliderRow> createState() => _FontSizeSliderRowState();
+}
+
+class _FontSizeSliderRowState extends State<_FontSizeSliderRow> {
+  bool _dragging = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final displayValue = snapFontSizeScale(widget.value);
+    final isDefault =
+        (displayValue - kFontSizeScaleDefault).abs() < 0.001;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    color: scheme.onSurface,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: isDefault
+                      ? scheme.surfaceContainerHighest.withValues(alpha: 0.7)
+                      : scheme.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  isDefault
+                      ? widget.defaultLabel
+                      : '${(displayValue * 100).round()}%',
+                  style: TextStyle(
+                    color:
+                        isDefault ? scheme.onSurfaceVariant : scheme.primary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              IconButton(
+                onPressed: widget.onDecrement,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  Icons.remove_rounded,
+                  size: 18,
+                  color: widget.onDecrement != null
+                      ? scheme.onSurfaceVariant
+                      : scheme.onSurfaceVariant.withValues(alpha: 0.3),
+                ),
+              ),
+              Expanded(
+                child: SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 4,
+                    thumbShape: RoundSliderThumbShape(
+                      enabledThumbRadius: _dragging ? 11 : 8,
+                    ),
+                    overlayShape: RoundSliderOverlayShape(
+                      overlayRadius: _dragging ? 20 : 14,
+                    ),
+                    tickMarkShape: const RoundSliderTickMarkShape(
+                      tickMarkRadius: 1.5,
+                    ),
+                    activeTickMarkColor:
+                        scheme.onPrimary.withValues(alpha: 0.45),
+                    inactiveTickMarkColor:
+                        scheme.onSurfaceVariant.withValues(alpha: 0.35),
+                  ),
+                  child: Slider(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    value: displayValue,
+                    min: kFontSizeScaleMin,
+                    max: kFontSizeScaleMax,
+                    divisions: kFontSizeScaleDivisions,
+                    onChangeStart: (_) {
+                      if (!_dragging) setState(() => _dragging = true);
+                    },
+                    onChanged: (v) => widget.onChanged(snapFontSizeScale(v)),
+                    onChangeEnd: (v) {
+                      if (_dragging) setState(() => _dragging = false);
+                      widget.onChangeEnd?.call(snapFontSizeScale(v));
+                    },
+                  ),
+                ),
+              ),
+              IconButton(
+                onPressed: widget.onIncrement,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  Icons.add_rounded,
+                  size: 18,
+                  color: widget.onIncrement != null
+                      ? scheme.onSurfaceVariant
+                      : scheme.onSurfaceVariant.withValues(alpha: 0.3),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

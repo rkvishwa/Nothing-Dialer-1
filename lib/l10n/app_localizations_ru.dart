@@ -283,6 +283,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fontSubtitleCustomize => 'Пользовательский для каждого экрана';
 
   @override
+  String get fontTextSizeSection => 'Размер текста';
+
+  @override
+  String get fontTextSizeTitle => 'Заголовки';
+
+  @override
+  String get fontTextSizeSubtitle => 'Подзаголовки';
+
+  @override
+  String get fontTextSizeContent => 'Основной текст';
+
+  @override
+  String get fontTextSizeHint =>
+      'Текущий размер — посередине. Можно слегка уменьшить или увеличить.';
+
+  @override
+  String get fontTextSizeDefault => 'По умолчанию';
+
+  @override
+  String get fontTextSizeCustom => 'Свои размеры';
+
+  @override
+  String get fontTextSizeReset => 'Сбросить по умолчанию';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Предпросмотр';
+
+  @override
   String get background => 'Фон';
 
   @override

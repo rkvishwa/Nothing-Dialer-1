@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../main.dart' as main_app;
 import 'app_font_config.dart';
+import 'app_font_size_config.dart';
 import 'call_display_prefs.dart';
 import 'app_locale.dart';
 import 'contact_photo_style.dart';
@@ -27,6 +28,7 @@ Future<void> resetAppearanceCustomizationToDefaults({
   await prefs.remove('dark_accent_color');
   await prefs.remove('call_bg_color');
   await prefs.remove(kFontConfigPrefKey);
+  await prefs.remove(kFontSizeConfigPrefKey);
   await prefs.remove(kAppLocalePrefKey);
 
   await prefs.remove('answer_method');
@@ -78,6 +80,7 @@ Future<void> resetAppearanceCustomizationToDefaults({
   main_app.lightAccentColorNotifier.value = kDefaultLightAccent;
   main_app.darkAccentColorNotifier.value = kDefaultDarkAccent;
   main_app.fontConfigNotifier.value = AppFontConfig.defaults;
+  main_app.fontSizeConfigNotifier.value = AppFontSizeConfig.defaults;
   main_app.localeNotifier.value = kAppLocaleSystem;
   main_app.contactPhotoModeNotifier.value = kDefaultContactPhotoMode;
   main_app.contactAvatarShapeNotifier.value = kDefaultContactAvatarShape;

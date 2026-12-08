@@ -768,6 +768,60 @@ abstract class AppLocalizations {
   /// **'Custom per screen'**
   String get fontSubtitleCustomize;
 
+  /// No description provided for @fontTextSizeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get fontTextSizeSection;
+
+  /// No description provided for @fontTextSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get fontTextSizeTitle;
+
+  /// No description provided for @fontTextSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitles'**
+  String get fontTextSizeSubtitle;
+
+  /// No description provided for @fontTextSizeContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Body text'**
+  String get fontTextSizeContent;
+
+  /// No description provided for @fontTextSizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Current size is in the middle. Nudge smaller or larger as needed.'**
+  String get fontTextSizeHint;
+
+  /// No description provided for @fontTextSizeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get fontTextSizeDefault;
+
+  /// No description provided for @fontTextSizeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom sizes'**
+  String get fontTextSizeCustom;
+
+  /// No description provided for @fontTextSizeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get fontTextSizeReset;
+
+  /// No description provided for @fontTextSizePreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get fontTextSizePreviewLabel;
+
   /// No description provided for @background.
   ///
   /// In en, this message translates to:

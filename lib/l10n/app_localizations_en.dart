@@ -282,6 +282,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fontSubtitleCustomize => 'Custom per screen';
 
   @override
+  String get fontTextSizeSection => 'Text size';
+
+  @override
+  String get fontTextSizeTitle => 'Titles';
+
+  @override
+  String get fontTextSizeSubtitle => 'Subtitles';
+
+  @override
+  String get fontTextSizeContent => 'Body text';
+
+  @override
+  String get fontTextSizeHint =>
+      'Current size is in the middle. Nudge smaller or larger as needed.';
+
+  @override
+  String get fontTextSizeDefault => 'Default';
+
+  @override
+  String get fontTextSizeCustom => 'Custom sizes';
+
+  @override
+  String get fontTextSizeReset => 'Reset to default';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Preview';
+
+  @override
   String get background => 'Background';
 
   @override

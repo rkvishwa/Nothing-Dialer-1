@@ -16,6 +16,12 @@ extension DialerTextStyleContext on BuildContext {
     final config =
         DialerFontScope.configOf(this) ?? main_app.fontConfigNotifier.value;
     final choice = config.choiceFor(resolvedSurface, role);
-    return applyDialerFontChoice(choice, base, role: role);
+    final sized = applyDialerFontSize(
+      role,
+      base,
+      DialerFontScope.sizeConfigOf(this) ??
+          main_app.fontSizeConfigNotifier.value,
+    );
+    return applyDialerFontChoice(choice, sized, role: role);
   }
 }
