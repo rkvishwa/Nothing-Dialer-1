@@ -40,6 +40,13 @@ class ContactsChangeStreamHandler(
             true,
             observer!!,
         )
+        // Phone numbers are stored on Data, not on the contact row. Google
+        // Contacts often notifies only this URI after a number is saved.
+        resolver.registerContentObserver(
+            ContactsContract.Data.CONTENT_URI,
+            true,
+            observer!!,
+        )
     }
 
     override fun onCancel(arguments: Any?) {

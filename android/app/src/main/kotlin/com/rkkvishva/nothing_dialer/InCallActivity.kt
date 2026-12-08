@@ -23,6 +23,7 @@ import android.telecom.TelecomManager
 import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
+import kotlin.concurrent.thread
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -163,6 +164,7 @@ class InCallActivity : Activity() {
     private var boundCall: Call? = null
     @Volatile private var contactPhotoLoadGeneration = 0
     private var loadingContactPhotoKey: String? = null
+    private var lookupInFlightFor: String? = null
     private var loadedContactPhotoKey: String? = null
     private var loadedContactPhoto: Bitmap? = null
     private var loadedContactPhotoSyncGeneration: Long = -1L
@@ -265,22 +267,23 @@ class InCallActivity : Activity() {
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
-    private fun getContactName(phoneNumber: String): String? {
-        val uri = android.net.Uri.withAppendedPath(
-            android.provider.ContactsContract.PhoneLookup.CONTENT_FILTER_URI,
-            android.net.Uri.encode(phoneNumber)
-        )
-        val projection = arrayOf(android.provider.ContactsContract.PhoneLookup.DISPLAY_NAME)
-        var name: String? = null
-        try {
-            contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val idx = cursor.getColumnIndex(android.provider.ContactsContract.PhoneLookup.DISPLAY_NAME)
-                    if (idx != -1) name = cursor.getString(idx)
-                }
+    private fun getContactName(phoneNumber: String): String? =
+        ContactLookup.peekName(phoneNumber)
+
+    private fun resolveContactNameAsync(number: String, state: Int) {
+        if (number.isBlank() || ContactLookup.isResolved(number)) return
+        if (lookupInFlightFor == number) return
+        lookupInFlightFor = number
+        thread(name = "in-call-contact", isDaemon = true) {
+            ContactLookup.getContactName(this, number)
+            runOnUiThread {
+                if (lookupInFlightFor == number) lookupInFlightFor = null
+                if (isDestroyed) return@runOnUiThread
+                val current = boundCall?.details?.handle?.schemeSpecificPart
+                if (current != null && current != number) return@runOnUiThread
+                applyCallDisplayPrivacy(boundCall?.state ?: state)
             }
-        } catch (_: Exception) {}
-        return name
+        }
     }
 
     private fun getSimLabelForCall(call: Call): String? {
@@ -336,6 +339,7 @@ class InCallActivity : Activity() {
 
         applyIncomingOverlayPrivacy(state, number, contactName)
         applyContactPhotoUi(number, contactName)
+        resolveContactNameAsync(number, state)
     }
 
     private fun applyContactPhotoUi(number: String, contactName: String?) {

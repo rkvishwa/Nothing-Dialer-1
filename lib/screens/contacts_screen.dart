@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
@@ -34,6 +33,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
   int _totalContactsOnDevice = 0;
   bool _loading = true;
   bool _permissionDenied = false;
+  bool _contactsLoadedOnce = false;
   final _searchController = TextEditingController();
   final ScrollController _listScrollController = ScrollController();
   bool _searching = false;
@@ -53,6 +53,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
 
   @override
   void dispose() {
+    _searchRebuild?.cancel();
     main_app.contactsRefreshTickNotifier.removeListener(
       _handleContactsRefreshTick,
     );
@@ -67,19 +68,20 @@ class _ContactsScreenState extends State<ContactsScreen> {
 
   void _handleExternalClearSearch() {
     if (!mounted || _searchController.text.isEmpty) return;
+    _searchRebuild?.cancel();
     _searchController.clear();
     setState(() => _searching = false);
     main_app.contactsSearchActiveNotifier.value = false;
     final snap = ContactsCache.snapshot;
     if (snap != null) {
-      unawaited(_rebuildFlatList(snap, ''));
+      _rebuildFlatList(snap, '');
     }
     _scheduleResetScrollToTop();
   }
 
   void _handleContactsRefreshTick() {
     if (!mounted) return;
-    unawaited(_loadContacts(forceRefresh: true));
+    unawaited(_loadContacts());
   }
 
   void _scheduleResetScrollToTop() {
@@ -90,11 +92,17 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   Future<void> _loadContacts({bool forceRefresh = false}) async {
-    setState(() => _loading = true);
+    // Don't blank the list when a contact save triggers a refresh.
+    if (!_contactsLoadedOnce) {
+      setState(() => _loading = true);
+    }
     if (forceRefresh) {
       ContactPhotoCache.clear();
     }
-    final status = await Permission.contacts.request();
+    var status = await Permission.contacts.status;
+    if (!status.isGranted) {
+      status = await Permission.contacts.request();
+    }
     if (!status.isGranted) {
       setState(() {
         _loading = false;
@@ -112,8 +120,9 @@ class _ContactsScreenState extends State<ContactsScreen> {
       );
       if (!mounted) return;
       _totalContactsOnDevice = contacts.length;
-      await _rebuildFlatList(contacts, _searchController.text);
+      _rebuildFlatList(contacts, _searchController.text);
       if (mounted) {
+        _contactsLoadedOnce = true;
         setState(() {
           _loading = false;
           _permissionDenied = false;
@@ -124,27 +133,22 @@ class _ContactsScreenState extends State<ContactsScreen> {
     }
   }
 
-  Future<void> _rebuildFlatList(List<Contact> contacts, String query) async {
-    final sorted = [...contacts]
-      ..sort(
-        (a, b) =>
-            a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()),
-      );
-    final rows = sorted
-        .map(
-          (c) => <String, dynamic>{
-            'id': c.id,
-            'displayName': c.displayName,
-            'phones': c.phones.map((p) => p.number).join(' '),
-          },
-        )
-        .toList();
-    final flatMaps = await compute(
-      contactsComputeMain,
+  void _rebuildFlatList(List<Contact> contacts, String query) {
+    final rows = <Map<String, dynamic>>[
+      for (final c in contacts)
+        <String, dynamic>{
+          'id': c.id,
+          'displayName': c.displayName,
+          'phones': c.phones.map((p) => p.number).join(' '),
+        },
+    ];
+    // Group on this isolate. Sending the whole address book through
+    // compute() copied every row and made the page hitch.
+    final flatMaps = contactsComputeMain(
       ContactsComputeArgs(rows: rows, query: query),
     );
     if (!mounted) return;
-    final byId = {for (final c in sorted) c.id: c};
+    final byId = {for (final c in contacts) c.id: c};
     final next = <Object>[];
     for (final m in flatMaps) {
       final kind = m['kind'] as String;
@@ -161,12 +165,18 @@ class _ContactsScreenState extends State<ContactsScreen> {
     setState(() => _flatItems = next);
   }
 
+  Timer? _searchRebuild;
+
   void _onSearch() {
     main_app.contactsSearchActiveNotifier.value =
         _searchController.text.isNotEmpty;
-    final snap = ContactsCache.snapshot;
-    if (snap == null) return;
-    unawaited(_rebuildFlatList(snap, _searchController.text));
+    _searchRebuild?.cancel();
+    _searchRebuild = Timer(const Duration(milliseconds: 60), () {
+      if (!mounted) return;
+      final snap = ContactsCache.snapshot;
+      if (snap == null) return;
+      _rebuildFlatList(snap, _searchController.text);
+    });
   }
 
   Future<void> _call(String number) async {

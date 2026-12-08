@@ -274,7 +274,10 @@ class _RecentsScreenState extends State<RecentsScreen>
   }
 
   void _handleRecentsRefreshTick() {
-    if (mounted) unawaited(_loadCallLog());
+    if (!mounted || _entries.isEmpty) return;
+    // Names only. Reloading the call log here made Recents hitch every time
+    // a contact was saved or the app came back to the foreground.
+    unawaited(_scheduleRebuild());
   }
 
   void _handleExternalClearSearch() {
@@ -299,7 +302,11 @@ class _RecentsScreenState extends State<RecentsScreen>
 
   Future<void> _loadCallLog() async {
     final loadSerial = ++_callLogLoadSerial;
-    setState(() => _loading = true);
+    // Keep the current list on screen while names are refreshed after a
+    // contact save. The spinner is only for the first load.
+    if (_entries.isEmpty && mounted) {
+      setState(() => _loading = true);
+    }
 
     final status = await Permission.phone.request();
     if (!mounted || loadSerial != _callLogLoadSerial) return;
@@ -371,7 +378,11 @@ class _RecentsScreenState extends State<RecentsScreen>
       return;
     }
 
-    final serialized = _entries.map(serializeCallLogEntry).toList();
+    final contacts = await _contactsForNameLookup();
+    if (!mounted) return;
+    final serialized = [
+      for (final entry in _entries) _entryWithLiveName(entry, contacts),
+    ];
     final args = _recentsComputeArgs(serialized);
     RecentsProcessOutput output;
     try {
@@ -386,6 +397,40 @@ class _RecentsScreenState extends State<RecentsScreen>
     setState(() {
       _flatItems = _flatItemsFromOutput(output);
     });
+  }
+
+  /// Address book is the source of truth for Recents names. The call log keeps
+  /// the name from when the call happened, so a number saved afterwards stays
+  /// blank there until Android rewrites that cache — which it often does not.
+  Future<List<Contact>?> _contactsForNameLookup() async {
+    final status = await Permission.contacts.status;
+    if (!status.isGranted) return null;
+    try {
+      return await ContactsCache.load(
+        fetch: () => FlutterContacts.getContacts(
+          withProperties: true,
+          withThumbnail: false,
+        ),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Map<String, dynamic> _entryWithLiveName(
+    CallLogEntry entry,
+    List<Contact>? contacts,
+  ) {
+    final map = serializeCallLogEntry(entry);
+    if (contacts == null) return map;
+    final live =
+        findContactByPhone(
+          entry.number ?? '',
+          contacts: contacts,
+        )?.displayName.trim() ??
+        '';
+    if (live.isNotEmpty) map['name'] = live;
+    return map;
   }
 
   Future<void> _scheduleRebuild() async {
@@ -1252,13 +1297,12 @@ class _RecentsScreenState extends State<RecentsScreen>
         ? normalizedTarget.substring(normalizedTarget.length - 7)
         : normalizedTarget;
 
-    if (group.name.isNotEmpty) {
-      final contacts = await FlutterContacts.getContacts(
-        withProperties: true,
-        withPhoto: true,
-      );
+    final contacts = await FlutterContacts.getContacts(
+      withProperties: true,
+      withPhoto: true,
+    );
 
-      Contact? found;
+    Contact? found;
 
       // Pass 1: Exact normalized number match
       for (final c in contacts) {
@@ -1286,7 +1330,7 @@ class _RecentsScreenState extends State<RecentsScreen>
       // Pass 3: Match by display name (handles Google account contacts
       // where the call log has the name from Android's caller ID but
       // the number format differs between accounts)
-      if (found == null) {
+      if (found == null && group.name.trim().isNotEmpty) {
         final lowerName = group.name.toLowerCase().trim();
         for (final c in contacts) {
           if (c.displayName.toLowerCase().trim() == lowerName) {
@@ -1296,28 +1340,27 @@ class _RecentsScreenState extends State<RecentsScreen>
         }
       }
 
-      if (!mounted) return;
-      if (found != null) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => ContactDetailScreen(contact: found!),
-          ),
-        );
-      } else {
-        final l10n = AppLocalizations.of(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.contactNotOnDevice),
-            backgroundColor: Theme.of(
-              context,
-            ).colorScheme.surfaceContainerHighest,
-          ),
-        );
-      }
-    } else {
+    if (!mounted) return;
+    if (found != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ContactDetailScreen(contact: found!),
+        ),
+      );
+    } else if (group.name.isEmpty) {
       await FlutterContacts.openExternalInsert(
         Contact(phones: [Phone(group.number)]),
+      );
+    } else {
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.contactNotOnDevice),
+          backgroundColor: Theme.of(
+            context,
+          ).colorScheme.surfaceContainerHighest,
+        ),
       );
     }
   }
@@ -1681,8 +1724,10 @@ class _CallTileState extends State<_CallTile>
   Widget build(BuildContext context) {
     final group = widget.group;
     final l10n = AppLocalizations.of(context);
-    final displayName = group.name.isNotEmpty ? group.name : group.number;
     final matchedContact = findContactByPhone(group.number);
+    final liveName = matchedContact?.displayName.trim() ?? '';
+    final resolvedName = liveName.isNotEmpty ? liveName : group.name;
+    final displayName = resolvedName.isNotEmpty ? resolvedName : group.number;
     final isMissed =
         group.callType == CallType.missed ||
         group.callType == CallType.rejected;
@@ -1790,7 +1835,7 @@ class _CallTileState extends State<_CallTile>
                             const SizedBox(width: 6),
                             Flexible(
                               child: Text(
-                                group.name.isNotEmpty
+                                resolvedName.isNotEmpty
                                     ? group.number
                                     : callTypeLabel(l10n, group.callType),
                                 style: context.dialerTextStyle(
@@ -2100,8 +2145,8 @@ class _CallTileState extends State<_CallTile>
                             MaterialPageRoute(
                               builder: (_) => CallHistoryScreen(
                                 number: group.number,
-                                contactName: group.name.isNotEmpty
-                                    ? group.name
+                                contactName: resolvedName.isNotEmpty
+                                    ? resolvedName
                                     : null,
                               ),
                             ),
@@ -2115,10 +2160,10 @@ class _CallTileState extends State<_CallTile>
                         ).colorScheme.onSurface.withValues(alpha: 0.08),
                       ),
                       _ActionItem(
-                        icon: group.name.isNotEmpty
+                        icon: resolvedName.isNotEmpty
                             ? Icons.person_outline
                             : Icons.person_add_outlined,
-                        label: group.name.isNotEmpty
+                        label: resolvedName.isNotEmpty
                             ? l10n.viewContact
                             : l10n.addToContact,
                         onTap: () {

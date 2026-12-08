@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -11,15 +12,42 @@ class ContactPhotoReader {
 
   static bool _nativeUnavailable = false;
 
+  static int _inFlight = 0;
+  static const int _maxInFlight = 2;
+  static final List<Completer<void>> _waiters = [];
+
   /// Android's aggregate-contact photo API respects the selected primary photo
   /// when a person has linked Google, device, or messaging raw contacts.
   static Future<Uint8List?> load(
     String contactId, {
     required bool preferFullPhoto,
   }) async {
-    final native = await _loadNative(contactId, preferFullPhoto);
-    if (native != null && native.isNotEmpty) return native;
-    return _loadViaPlugin(contactId, preferFullPhoto);
+    await _acquire();
+    try {
+      final native = await _loadNative(contactId, preferFullPhoto);
+      if (native != null && native.isNotEmpty) return native;
+      return await _loadViaPlugin(contactId, preferFullPhoto);
+    } finally {
+      _release();
+    }
+  }
+
+  static Future<void> _acquire() async {
+    if (_inFlight < _maxInFlight) {
+      _inFlight++;
+      return;
+    }
+    final gate = Completer<void>();
+    _waiters.add(gate);
+    await gate.future;
+    _inFlight++;
+  }
+
+  static void _release() {
+    _inFlight--;
+    if (_waiters.isNotEmpty) {
+      _waiters.removeAt(0).complete();
+    }
   }
 
   static Future<Uint8List?> _loadNative(

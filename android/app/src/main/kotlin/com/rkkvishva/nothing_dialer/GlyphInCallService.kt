@@ -16,6 +16,7 @@ import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
 import android.util.Log
+import kotlin.concurrent.thread
 
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
@@ -138,16 +139,20 @@ class GlyphInCallService : InCallService() {
         if (ussd) {
             Log.d(TAG, "onCallAdded: USSD/MMI, leaving the system session dialog in front")
         } else {
-            // Handle the initial state immediately.
-            handleCallState(call.state)
-
-            // Launch the in-call screen for ALL states including RINGING.
-            // On locked devices, InCallActivity handles showWhenLocked/turnScreenOn/keyguard dismissal.
+            // Show the call screen before any contact lookup. PhoneLookup scans
+            // the address book and was blocking this callback, so the incoming
+            // UI waited until that query finished.
             launchInCallActivity()
-
-            // Start Foreground Notification so user can answer/decline or return to call.
-            // While our full-screen UI is launching/showing, suppress the CallStyle popup card.
-            updateForegroundNotification(call.state)
+            val number = call.details?.handle?.schemeSpecificPart
+            thread(name = "in-call-contact", isDaemon = true) {
+                if (!number.isNullOrBlank()) {
+                    ContactLookup.getContactName(this, number)
+                }
+                Handler(Looper.getMainLooper()).post {
+                    if (!activeCalls.contains(call)) return@post
+                    handleCallState(call.state)
+                }
+            }
         }
 
         // If neither the call UI nor the main app appears, fall back to the popup card.
@@ -212,8 +217,8 @@ class GlyphInCallService : InCallService() {
         if (state == Call.STATE_RINGING) {
             val handle = call.details?.handle
             val number = handle?.schemeSpecificPart ?: "Unknown"
-            val contactName = ContactLookup.getContactName(this, number)
-            
+            val contactName = ContactLookup.peekName(number)
+
             val title = contactName ?: number
             val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
             
@@ -299,7 +304,7 @@ class GlyphInCallService : InCallService() {
 
             val handle = call.details?.handle
             val number = handle?.schemeSpecificPart ?: "Unknown"
-            val contactName = ContactLookup.getContactName(this, number)
+            val contactName = ContactLookup.peekName(number)
             val title = contactName ?: number
             val text = if (state == Call.STATE_DIALING || state == Call.STATE_CONNECTING) {
                 "Calling…"
@@ -553,7 +558,7 @@ class GlyphInCallService : InCallService() {
         val payload: Map<String, Any?>? = if (call != null) {
             val handle = call.details?.handle
             val number = handle?.schemeSpecificPart ?: "Unknown"
-            val contactName = ContactLookup.getContactName(this, number)
+            val contactName = ContactLookup.peekName(number)
             mapOf(
                 "state" to call.state,
                 "number" to number,
