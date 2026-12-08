@@ -21,37 +21,37 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsSearchNoResults => 'Nu s-au găsit setări';
 
   @override
-  String get general => 'General';
+  String get general => 'general';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Aspectul';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Ecran pentru apeluri';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM și apeluri';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Liste de apeluri';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Contacte și recente';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - chemare';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glifă — în timpul apelului';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Sosire';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Ieșire';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'În timpul apelului';
 
   @override
   String get theme => 'Temă';
@@ -103,20 +103,20 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Unele fonturi nu includ fiecare sistem de scriere. Descărcați acest pachet pentru a se afișa corect toate limbile.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Aceste fonturi sunt deja descărcate pe acest dispozitiv.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Fonturi multilingve';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Se descarcă...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Descărcat';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Descărcați fonturi multilingve pentru suport complet pentru limbi';
 
   @override
   String get fontPickerTitle => 'Font';
@@ -164,47 +164,47 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Alegeți un font pentru fiecare stil de text. Stilurile neschimbate folosesc fontul aplicației de mai sus.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Resetați';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'La fel ca fontul aplicației';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Stiluri personalizate $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Apeluri și oameni';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Apelator';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Aplicație și sistem';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Editați fonturile pe ecran';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Atingeți un ecran, apoi ajustați stilurile de text';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Ecrane $count personalizate';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Font pentru $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistem';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsRo extends AppLocalizations {
   String get fontSubtitleCustomize => 'Personalizat pe ecran';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Dimensiunea textului';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Titluri';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Subtitrări';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Corpul textului';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Dimensiunea actuală este la mijloc. Împingeți mai mic sau mai mare, după cum este necesar.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Implicit';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Dimensiuni personalizate';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Resetați la valoarea implicită';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Previzualizare';
 
   @override
   String get background => 'Fundal';
@@ -332,120 +332,121 @@ class AppLocalizationsRo extends AppLocalizations {
   String get callBackground => 'Fundalul apelului';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Fotografii de contact';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Modul de afișare';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Oprit';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Afișați doar inițialele, fără fotografii de contact';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Afișați fotografiile tăiate într-o formă în liste și apeluri';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Ecran complet';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Utilizați fotografia de contact ca fundal pe ecranele de detalii și în apeluri';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Forma avatarului';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Forma utilizată pentru avataruri în contacte, favorite și pe ecranul de apel';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Cercul';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Pătrat rotunjit';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Diamant';
 
   @override
   String get contactAvatarShapeHexagon => 'Hexagon';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Octogon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Steaua';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Scut';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Pentagonul';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Recente';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Afișați fotografiile în Recente';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Afișați fotografiile de contact pe ecranul Recente. Oprit implicit.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Forma avatarului recent';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Forma utilizată pentru avatare numai în ecranul Recente';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Contacte';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Recente';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Fotografii afișate în Contacte și Recente';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Fotografii numai în contacte — Recente arată inițialele';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Alegeți din galerie';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Eliminați fotografia';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Fotografia de contact a fost actualizată';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Fotografia de contact a fost eliminată';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Nu s-a putut actualiza fotografia de contact';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Decupați fotografia';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Gata';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Anulează';
 
   @override
   String get appIcon => 'Pictograma aplicației';
@@ -481,91 +482,94 @@ class AppLocalizationsRo extends AppLocalizations {
   String get calling => 'Apel';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Afișaj apel';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Afișați numele și numărul';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Numele numai la intrare';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Numele numai la ieșire';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall =>
+      'Numele numai în timpul apelului';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM ascuns la intrare';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM ascuns la ieșire';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM ascuns în timpul apelului';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Afișaj apel';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Ascunde numărul';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Numai pentru contactele salvate. Numerele necunoscute arată încă numărul.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Ascunde SIM pentru apelare';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Apeluri primite';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Apeluri efectuate';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'În timpul apelului';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Apeluri primite';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Apeluri efectuate';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'În timpul apelului';
 
   @override
   String get defaultSim => 'SIM implicit';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Culorile pictogramei SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Culoarea pictogramei $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Istoricul insignei la apeluri';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Tema implicită';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Contur';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Umpleți';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Stil';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Culoare';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker =>
+      'Culoarea pictogramei SIM personalizată';
 
   @override
   String get askEveryTime => 'Întreabă de fiecare dată';
@@ -1352,10 +1356,11 @@ class AppLocalizationsRo extends AppLocalizations {
       'Ton de apel setat la nivel global pentru această persoană de contact';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Tonul de apel de contact resetat la implicit';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Tăcut';
 
   @override
   String failedPickRingtone(String error) {
@@ -1364,7 +1369,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Nu s-a putut seta tonul de apel: $error';
   }
 
   @override
@@ -1538,7 +1543,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get reviewRateOnPlay => 'Evaluați pe Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Deschide lista din Magazin Play';
 
   @override
   String get reviewCouldNotOpen => 'Google Play nu a putut fi deschis';
@@ -1687,26 +1692,26 @@ class AppLocalizationsRo extends AppLocalizations {
   String get alreadyDefaultDialer => 'Deja setat ca dialer implicit';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Resetați personalizarea';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Restabiliți setările selectate la valorile implicite';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Ce se resetează';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Acestea revin la valorile implicite:\n\n• Limbă (prestabilită a dispozitivului)\n• Temă, fundal, accent și culori de fundal pentru apeluri\n• Fonturi și pictograma aplicației\n• Culori și stiluri ale insigna SIM\n• Metoda de răspuns\n• Lampă intermitentă în timpul apelurilor\n• Apel glif și animații în apel\n• Numărarea frecventă a perioadei de timp\nBR> SIM, numere blocate, căutare recentă și favorite.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Resetați personalizarea?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Setările selectate vor reveni la valorile implicite. SIM-ul implicit, numerele blocate, recentele și favoritele rămân așa cum sunt.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Setările revin la valorile implicite';
 }

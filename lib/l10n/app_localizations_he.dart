@@ -24,34 +24,34 @@ class AppLocalizationsHe extends AppLocalizations {
   String get general => 'כְּלָלִי';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'מראה';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'מסך בשיחה';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'סים ושיחות';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'רשימות שיחות';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'אנשי קשר ואחרונים';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'גליף - מתקשר';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'גליף - במהלך שיחה';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'נכנסות';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'יוצא';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'במהלך שיחה';
 
   @override
   String get theme => 'נוֹשֵׂא';
@@ -103,20 +103,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'גופנים מסוימים אינם כוללים כל מערכת כתיבה. הורד את החבילה הזו כדי שכל השפות יוצגו כהלכה.';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+  String get fontNotoAlreadyDownloaded => 'הגופנים האלה כבר הורדו במכשיר הזה.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'גופנים רב לשוניים';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'מוריד...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'הורד';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +123,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'הורד גופנים רב לשוניים לתמיכה מלאה בשפה';
 
   @override
   String get fontPickerTitle => 'גוֹפָן';
@@ -161,53 +160,53 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'בחר גופן עבור כל סגנון טקסט. סגנונות ללא שינוי משתמשים בגופן האפליקציה שלמעלה.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'אפס';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'זהה לגופן האפליקציה';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count סגנונות מותאמים אישית';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'שיחות ואנשים';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'חייגן';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'אפליקציה ומערכת';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'ערוך גופנים לכל מסך';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'הקש על מסך ולאחר מכן התאם סגנונות טקסט';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'מסכי $count מותאמים אישית';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'גופן עבור $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'מערכת';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'סריף';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -280,32 +279,32 @@ class AppLocalizationsHe extends AppLocalizations {
   String get fontSubtitleCustomize => 'מותאם אישית לכל מסך';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'גודל טקסט';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'כותרות';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'כתוביות';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'טקסט גוף';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'הגודל הנוכחי הוא באמצע. דחף קטן או גדול לפי הצורך.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'ברירת מחדל';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'גדלים מותאמים אישית';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'אפס לברירת המחדל';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'תצוגה מקדימה';
 
   @override
   String get background => 'רֶקַע';
@@ -329,120 +328,119 @@ class AppLocalizationsHe extends AppLocalizations {
   String get callBackground => 'רקע שיחה';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'תמונות ליצירת קשר';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'מצב תצוגה';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'כבוי';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'הצג ראשי תיבות בלבד, ללא תמונות איש קשר';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'אווטאר';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'הצג תמונות חתוכות לצורה ברשימות ובשיחות';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'מסך מלא';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'השתמש בתמונת איש קשר כרקע בפרטים ובמסכי שיחה';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'צורת אווטאר';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'צורה המשמשת לאוואטרים באנשי קשר, במועדפים ובמסך השיחה';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'מעגל';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'ריבוע מעוגל';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'סקוורקל';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'יהלום';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'משושה';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'אוקטגון';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'כוכב';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'מגן';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'הפנטגון';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'אחרונים';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'הצג תמונות ב-Recents';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'הצג תמונות של אנשי קשר במסך \'אחרונים\'. כבוי כברירת מחדל.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'צורת האוואטר האחרונה';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'צורה המשמשת לאוואטרים במסך אחרונים בלבד';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'אנשי קשר';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'אחרונים';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => 'תמונות המוצגות באנשי קשר ובאחרונים';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'תמונות באנשי קשר בלבד — \'אחרונים\' מציג ראשי תיבות';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'בחר מתוך הגלריה';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'הסר תמונה';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'תמונת איש קשר עודכנה';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'תמונת איש קשר הוסרה';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'לא ניתן היה לעדכן את תמונת איש הקשר';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'חתוך תמונה';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'בוצע';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'בטל';
 
   @override
   String get appIcon => 'סמל אפליקציה';
@@ -475,91 +473,91 @@ class AppLocalizationsHe extends AppLocalizations {
   String get calling => 'יִעוּד';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'תצוגת שיחות';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'הצג שם ומספר';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'שם רק על נכנסות';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'שם רק על יוצא';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'שם רק במהלך השיחה';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM מוסתר בכניסה';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM מוסתר ביציאה';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM מוסתר במהלך שיחה';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'תצוגת שיחות';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'הסתר מספר';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'לאנשי קשר שמורים בלבד. מספרים לא ידועים עדיין מראים את המספר.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'הסתר SIM מתקשר';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'שיחות נכנסות';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'שיחות יוצאות';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'במהלך שיחה';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'שיחות נכנסות';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'שיחות יוצאות';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'במהלך שיחה';
 
   @override
   String get defaultSim => 'סים ברירת מחדל';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'צבעי סמל ה-SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'צבע סמל $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'תג על היסטוריית השיחות';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'ברירת המחדל של ערכת הנושא';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'מתאר';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'למלא';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'סגנון';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'צבע';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'צבע סמל סים מותאם אישית';
 
   @override
   String get askEveryTime => 'תשאל כל פעם';
@@ -1326,10 +1324,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get ringtoneSetForContact => 'רינגטון מוגדר גלובלי עבור איש קשר זה';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => 'רינגטון איש קשר אופס לברירת המחדל';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'שקט';
 
   @override
   String failedPickRingtone(String error) {
@@ -1338,7 +1336,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'הגדרת הרינגטון נכשלה: $error';
   }
 
   @override
@@ -1511,7 +1509,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get reviewRateOnPlay => 'דרג ב-Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'פותח את הרישום של חנות Play';
 
   @override
   String get reviewCouldNotOpen => 'לא ניתן היה לפתוח את Google Play';
@@ -1661,26 +1659,26 @@ class AppLocalizationsHe extends AppLocalizations {
   String get alreadyDefaultDialer => 'כבר מוגדר כחייגן ברירת מחדל';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'אפס התאמה אישית';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'שחזר את ההגדרות שנבחרו לברירות המחדל';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'מה מתאפס';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'אלה חוזרים לברירות המחדל שלהם:\n\n• שפה (ברירת מחדל של מכשיר)\n• ערכת נושא, רקע, מבטא וצבעי רקע של שיחות\n• גופנים וסמל אפליקציה\n• צבעים וסגנונות של תג SIM\n• שיטת תשובה\n• הבהוב לפיד במהלך שיחות\n• שיחות גליפים ושיחות בשיחות\nפרק זמן לא ספירה ויצירת קשר\nתכופות\nשונה: SIM ברירת מחדל, מספרים חסומים, חיפוש אחרונים ומועדפים.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'לאפס התאמה אישית?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'ההגדרות שנבחרו יחזרו לברירות המחדל שלהן. ברירת המחדל של SIM, מספרים חסומים, אחרונים ומועדפים נשארים כפי שהם.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'ההגדרות אופסו לברירות המחדל';
 }

@@ -24,34 +24,34 @@ class AppLocalizationsSk extends AppLocalizations {
   String get general => 'generál';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Vzhľad';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Obrazovka počas hovoru';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM a hovory';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Zoznamy hovorov';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kontakty a aktuálne informácie';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph — volanie';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph — počas hovoru';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Prichádzajúce';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Odchádzajúce';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Počas hovoru';
 
   @override
   String get theme => 'Téma';
@@ -103,20 +103,20 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Niektoré písma nezahŕňajú každý systém písania. Stiahnite si tento balík, aby sa všetky jazyky zobrazovali správne.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Tieto písma sú už v tomto zariadení stiahnuté.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Viacjazyčné fonty';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Sťahuje sa…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Stiahnuté';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Stiahnite si viacjazyčné písma pre plnú jazykovú podporu';
 
   @override
   String get fontPickerTitle => 'Písmo';
@@ -164,47 +164,47 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Vyberte písmo pre každý štýl textu. Nezmenené štýly používajú písmo aplikácie vyššie.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Resetovať';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Rovnaké ako písmo aplikácie';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Vlastné štýly $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Hovory a ľudia';
 
   @override
   String get fontCustomizeGroupDialer => 'Dialer';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Aplikácia a systém';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Upravte písma na obrazovke';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Klepnite na obrazovku a potom upravte štýly textu';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Obrazovky $count prispôsobené';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Písmo pre $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Systém';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsSk extends AppLocalizations {
   String get fontSubtitleCustomize => 'Vlastné na obrazovku';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Veľkosť textu';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Tituly';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'titulky';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Text tela';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Aktuálna veľkosť je v strede. Podľa potreby posuňte menšie alebo väčšie.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Predvolené';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Vlastné veľkosti';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Obnoviť predvolené nastavenie';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Ukážka';
 
   @override
   String get background => 'Pozadie';
@@ -332,120 +332,121 @@ class AppLocalizationsSk extends AppLocalizations {
   String get callBackground => 'Pozadie hovoru';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Kontaktné fotografie';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Režim zobrazenia';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Vypnuté';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Zobrazovať iba iniciály, žiadne fotografie kontaktov';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Zobrazte fotografie orezané do tvaru v zoznamoch a hovoroch';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Celá obrazovka';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Použite fotografiu kontaktu ako pozadie na obrazovkách detailov a počas hovoru';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Tvar avatara';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Tvar používaný pre avatarov v kontaktoch, obľúbených a na obrazovke hovoru';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Kruh';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Zaoblený štvorec';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Diamantový';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'šesťuholník';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'osemuholník';
 
   @override
   String get contactAvatarShapeStar => 'Star';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Štít';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Nedávne';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Zobraziť fotografie v Nedávnych';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Zobrazte fotografie kontaktov na obrazovke Nedávne. Predvolene vypnuté.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Nedávny tvar avatara';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Tvar použitý pre avatarov iba na obrazovke Nedávne';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kontakty';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Nedávne';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Fotografie zobrazené v kontaktoch a nedávnom';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Fotografie iba v kontaktoch — Nedávne zobrazuje iniciály';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Vyberte si z galérie';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Odstrániť fotografiu';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Fotografia kontaktu bola aktualizovaná';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Fotografia kontaktu bola odstránená';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Nepodarilo sa aktualizovať fotografiu kontaktu';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Orezať fotografiu';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Hotovo';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Zrušiť';
 
   @override
   String get appIcon => 'Ikona aplikácie';
@@ -482,91 +483,94 @@ class AppLocalizationsSk extends AppLocalizations {
   String get calling => 'Volanie';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Zobrazenie hovoru';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Zobraziť meno a číslo';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming =>
+      'Meno iba pri prichádzajúcich';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Meno iba na odchádzajúce';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Meno iba počas hovoru';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM skrytá pri prichádzajúcich';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM skrytá na odchádzajúcej';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM počas hovoru skrytá';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Zobrazenie hovoru';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Skryť číslo';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Len pre uložené kontakty. Neznáme čísla stále zobrazujú číslo.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Skryť SIM kartu na volanie';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Prichádzajúce hovory';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Odchádzajúce hovory';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Počas hovoru';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Prichádzajúce hovory';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Odchádzajúce hovory';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Počas hovoru';
 
   @override
   String get defaultSim => 'Predvolená SIM karta';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Farby ikony SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Farba ikony $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Odznak v histórii hovorov';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Predvolená téma';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Obrys';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Vyplňte';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'štýl';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Farba';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Vlastná farba ikony SIM';
 
   @override
   String get askEveryTime => 'Pýtajte sa zakaždým';
@@ -1350,10 +1354,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Tón zvonenia nastavený globálne pre tento kontakt';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Zvonenie kontaktu bolo obnovené na predvolené';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Tichý';
 
   @override
   String failedPickRingtone(String error) {
@@ -1362,7 +1367,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Nepodarilo sa nastaviť vyzváňací tón: $error';
   }
 
   @override
@@ -1536,7 +1541,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get reviewRateOnPlay => 'Ohodnoťte na Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Otvorí záznam v Obchode Play';
 
   @override
   String get reviewCouldNotOpen => 'Službu Google Play sa nepodarilo otvoriť';
@@ -1685,26 +1690,27 @@ class AppLocalizationsSk extends AppLocalizations {
   String get alreadyDefaultDialer => 'Už je nastavený ako predvolený číselník';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Obnoviť prispôsobenie';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Obnovte vybraté nastavenia na predvolené hodnoty';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Čo sa resetuje';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Tieto sa vrátia na predvolené hodnoty:\n\n• Jazyk (predvolené nastavenie zariadenia)\n• Téma, pozadie, zvýraznenie a farby pozadia hovoru\n• Písma a ikona aplikácie\n• Farby a štýly odznaku SIM\n• Spôsob odpovedania\n• Blikanie baterky počas hovorov\n• Volanie s glyfom a počas hovoru < animácie\n• Počet a častý interval> blokovanie SIM karty, počet kontaktov, počet kontaktov. čísla, posledné vyhľadávanie a obľúbené položky.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Obnoviť prispôsobenie?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Vybrané nastavenia sa vrátia na predvolené hodnoty. Predvolená SIM karta, blokované čísla, posledné a obľúbené položky zostanú tak, ako sú.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Nastavenia sa obnovia na predvolené hodnoty';
 }

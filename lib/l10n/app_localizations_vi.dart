@@ -24,34 +24,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String get general => 'Tổng quan';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Ngoại hình';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Màn hình trong cuộc gọi';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM và cuộc gọi';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Danh sách cuộc gọi';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Danh bạ & thông tin gần đây';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - gọi';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - trong khi gọi';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Đang đến';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Đi';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Trong cuộc gọi';
 
   @override
   String get theme => 'chủ đề';
@@ -103,20 +103,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Một số phông chữ không bao gồm mọi hệ thống chữ viết. Tải xuống gói này để tất cả các ngôn ngữ hiển thị chính xác.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Những phông chữ này đã được tải xuống trên thiết bị này.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Phông chữ đa ngôn ngữ';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Đang tải xuống…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Đã tải xuống';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Tải xuống phông chữ đa ngôn ngữ để được hỗ trợ ngôn ngữ đầy đủ';
 
   @override
   String get fontPickerTitle => 'Phông chữ';
@@ -163,47 +163,48 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Chọn phông chữ cho từng kiểu văn bản. Các kiểu không thay đổi sử dụng phông chữ ứng dụng ở trên.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Đặt lại';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Giống như phông chữ ứng dụng';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Kiểu tùy chỉnh $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Cuộc gọi và mọi người';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Trình quay số';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Ứng dụng & hệ thống';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens =>
+      'Chỉnh sửa phông chữ trên mỗi màn hình';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Chạm vào màn hình, sau đó điều chỉnh kiểu văn bản';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Màn hình $count được tùy chỉnh';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Phông chữ cho $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Hệ thống';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -282,32 +283,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fontSubtitleCustomize => 'Tùy chỉnh trên mỗi màn hình';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Kích thước văn bản';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Tiêu đề';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'phụ đề';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Nội dung văn bản';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Kích thước hiện tại là ở giữa. Di chuyển nhỏ hơn hoặc lớn hơn khi cần thiết.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Mặc định';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Kích thước tùy chỉnh';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Đặt lại về mặc định';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Xem trước';
 
   @override
   String get background => 'Lý lịch';
@@ -331,120 +332,120 @@ class AppLocalizationsVi extends AppLocalizations {
   String get callBackground => 'Nền cuộc gọi';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Ảnh liên hệ';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Chế độ hiển thị';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Tắt';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Chỉ hiển thị tên viết tắt, không có ảnh liên hệ';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'Hình đại diện';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Hiển thị ảnh được cắt thành hình trong danh sách và cuộc gọi';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Toàn màn hình';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Sử dụng ảnh liên hệ làm nền trên màn hình chi tiết và trong cuộc gọi';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Hình đại diện';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Hình dạng được sử dụng cho hình đại diện trong danh bạ, mục yêu thích và trên màn hình cuộc gọi';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'vòng tròn';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Hình vuông tròn';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'hình tròn';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'kim cương';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'lục giác';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'hình bát giác';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Ngôi sao';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Khiên';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Lầu Năm Góc';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Gần đây';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Hiển thị ảnh trong Gần đây';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Hiển thị ảnh liên hệ trên màn hình Gần đây. Tắt theo mặc định.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Hình đại diện gần đây';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Hình dạng chỉ được sử dụng cho hình đại diện trên màn hình Gần đây';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Danh bạ';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Gần đây';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Ảnh hiển thị trong danh bạ và Gần đây';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Chỉ ảnh trong danh bạ — Gần đây hiển thị tên viết tắt';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Chọn từ thư viện';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Xóa ảnh';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Đã cập nhật ảnh liên hệ';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Đã xóa ảnh liên hệ';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Không thể cập nhật ảnh liên hệ';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Cắt ảnh';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Xong';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Hủy bỏ';
 
   @override
   String get appIcon => 'Biểu tượng ứng dụng';
@@ -479,91 +480,91 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calling => 'Đang gọi';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Hiển thị cuộc gọi';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Hiển thị tên và số';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Chỉ tên khi đến';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Chỉ tên khi gửi đi';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Chỉ gọi tên khi gọi';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM bị ẩn khi đến';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM ẩn khi gửi đi';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM ẩn trong khi gọi';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Hiển thị cuộc gọi';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Ẩn số';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Chỉ dành cho các liên hệ đã lưu. Số chưa biết vẫn hiển thị số.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Ẩn SIM gọi điện';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Cuộc gọi đến';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Cuộc gọi đi';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Trong cuộc gọi';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Cuộc gọi đến';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Cuộc gọi đi';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Trong cuộc gọi';
 
   @override
   String get defaultSim => 'SIM mặc định';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Màu biểu tượng SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Màu biểu tượng $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Huy hiệu trên lịch sử cuộc gọi';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Mặc định chủ đề';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'phác thảo';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Điền vào';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'phong cách';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Màu sắc';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Màu biểu tượng SIM tùy chỉnh';
 
   @override
   String get askEveryTime => 'Hỏi mọi lúc';
@@ -1341,10 +1342,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhạc chuông được đặt chung cho liên hệ này';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Nhạc chuông liên hệ được đặt lại về mặc định';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Im lặng';
 
   @override
   String failedPickRingtone(String error) {
@@ -1353,7 +1355,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Không cài được nhạc chuông: $error';
   }
 
   @override
@@ -1526,7 +1528,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reviewRateOnPlay => 'Xếp hạng trên Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Mở danh sách Cửa hàng Play';
 
   @override
   String get reviewCouldNotOpen => 'Không thể mở Google Play';
@@ -1675,26 +1677,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String get alreadyDefaultDialer => 'Đã được đặt làm trình quay số mặc định';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Đặt lại tùy chỉnh';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Khôi phục cài đặt đã chọn về mặc định';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Những gì được thiết lập lại';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Các mục này trở về mặc định:\n\n• Ngôn ngữ (mặc định của thiết bị)\n• Chủ đề, hình nền, dấu nhấn và màu nền cuộc gọi\n• Phông chữ và biểu tượng ứng dụng\n• Màu sắc và kiểu huy hiệu SIM\n• Phương thức trả lời\n• Đèn pin nhấp nháy trong khi gọi\n• Hoạt ảnh Glyph khi gọi và trong cuộc gọi\n• Đã liên hệ thường xuyên (số lượng và khoảng thời gian)\n\nKhông thay đổi: SIM mặc định, số bị chặn, tìm kiếm gần đây và mục yêu thích.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Đặt lại tùy chỉnh?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Cài đặt đã chọn sẽ trở về mặc định. SIM mặc định, các số bị chặn, các cuộc gọi gần đây và các mục yêu thích vẫn giữ nguyên như cũ.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Cài đặt lại về mặc định';
 }

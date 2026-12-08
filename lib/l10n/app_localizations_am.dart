@@ -24,34 +24,34 @@ class AppLocalizationsAm extends AppLocalizations {
   String get general => 'አጠቃላይ';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'መልክ';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'የጥሪ ስክሪን';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'ሲም እና ጥሪዎች';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'የጥሪ ዝርዝሮች';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'እውቂያዎች እና የቅርብ ጊዜዎች';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'ግሊፍ - በመደወል ላይ';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'ግሊፍ - በጥሪ ጊዜ';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'ገቢ';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'ወጪ';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'በጥሪው ወቅት';
 
   @override
   String get theme => 'ጭብጥ';
@@ -103,28 +103,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'አንዳንድ ቅርጸ ቁምፊዎች እያንዳንዱን የአጻጻፍ ስርዓት አያካትቱም. ሁሉም ቋንቋዎች በትክክል እንዲታዩ ይህን ጥቅል ያውርዱ።';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'እነዚህ ቅርጸ ቁምፊዎች አስቀድመው በዚህ መሣሪያ ላይ ወርደዋል።';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'ባለብዙ ቋንቋ ቅርጸ-ቁምፊዎች';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'በማውረድ ላይ…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'ወርዷል';
 
   @override
   String get fontNotoDownloadFailed =>
       'ቅርጸ-ቁምፊ ማውረድ አልተሳካም። ግንኙነትዎን ይፈትሹ እና እንደገና ይሞክሩ።';
 
   @override
-  String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+  String get fontNotoUseAfterDownload => 'ለሙሉ ቋንቋ ድጋፍ ባለብዙ ቋንቋ ቅርጸ-ቁምፊዎችን ያውርዱ';
 
   @override
   String get fontPickerTitle => 'ቅርጸ-ቁምፊ';
@@ -162,53 +161,53 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'ለእያንዳንዱ የጽሑፍ ዘይቤ ቅርጸ-ቁምፊ ይምረጡ። ያልተለወጡ ቅጦች ከላይ ያለውን የመተግበሪያ ቅርጸ-ቁምፊ ይጠቀማሉ።';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'ዳግም አስጀምር';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'ከመተግበሪያ ቅርጸ-ቁምፊ ጋር ተመሳሳይ';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count ብጁ ቅጦች';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'ጥሪዎች እና ሰዎች';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'ደዋይ';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'መተግበሪያ እና ስርዓት';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'በማያ ገጽ ቅርጸ ቁምፊዎችን ያርትዑ';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'ስክሪን ይንኩ፣ ከዚያ የጽሑፍ ቅጦችን ያስተካክሉ';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count ስክሪኖች ተበጁ';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'ለ$role ቅርጸ-ቁምፊ';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'ስርዓት';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'ሰሪፍ';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -281,32 +280,32 @@ class AppLocalizationsAm extends AppLocalizations {
   String get fontSubtitleCustomize => 'በማያ ገጽ ብጁ';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'የጽሑፍ መጠን';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'ርዕሶች';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'የትርጉም ጽሑፎች';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'የሰውነት ጽሑፍ';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'የአሁኑ መጠን በመሃል ላይ ነው. እንደ አስፈላጊነቱ ትንሽ ወይም ትልቅ ያንቀሳቅሱ።';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'ነባሪ';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'ብጁ መጠኖች';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'ወደ ነባሪ ዳግም አስጀምር';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'ቅድመ እይታ';
 
   @override
   String get background => 'ዳራ';
@@ -330,120 +329,118 @@ class AppLocalizationsAm extends AppLocalizations {
   String get callBackground => 'ዳራ ይደውሉ';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'የእውቂያ ፎቶዎች';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'የማሳያ ሁነታ';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'ጠፍቷል';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'የመጀመሪያ ፊደላትን ብቻ አሳይ፣ ምንም የእውቂያ ፎቶዎች የሉም';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'አምሳያ';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'በዝርዝሮች እና ጥሪዎች ውስጥ ወደ ቅርጽ የተቀነጠቁ ፎቶዎችን አሳይ';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'ሙሉ ማያ';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'የእውቂያ ፎቶን እንደ ዳራ በዝርዝር እና በጥሪ ስክሪኖች ተጠቀም';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'የአቫታር ቅርጽ';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'በእውቂያዎች፣ ተወዳጆች እና በጥሪ ስክሪኑ ላይ ለአቫታሮች የሚያገለግል ቅርጽ';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'ክብ';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'የተጠጋጋ ካሬ';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'አልማዝ';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'ባለ ስድስት ጎን';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'ኦክታጎን';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'ኮከብ';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'ጋሻ';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'ፔንታጎን';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'የቅርብ ጊዜ';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'በቅርብ ጊዜ ውስጥ ፎቶዎችን አሳይ';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'የእውቂያ ፎቶዎችን በቅርብ ጊዜ ማያ ገጽ ላይ አሳይ። በነባሪ ጠፍቷል።';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'የቅርብ ጊዜ አምሳያ ቅርፅ';
 
   @override
-  String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+  String get recentsAvatarShapeSubtitle => 'የቅርቡ ማያ ገጽ ላይ ለአቫታሮች የሚያገለግል ቅርጽ';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'እውቂያዎች';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'የቅርብ ጊዜ';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => 'በእውቂያዎች እና በቅርብ ጊዜ ውስጥ የሚታዩ ፎቶዎች';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'ፎቶዎች በእውቂያዎች ውስጥ ብቻ - የቅርብ ጊዜ ፊደሎችን ያሳያል';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'ከጋለሪ ይምረጡ';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'ፎቶ አስወግድ';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'የእውቂያ ፎቶ ተዘምኗል';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'የእውቂያ ፎቶ ተወግዷል';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'የእውቂያ ፎቶ ማዘመን አልተቻለም';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'ፎቶ ይከርክሙ';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'ተከናውኗል';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'ሰርዝ';
 
   @override
   String get appIcon => 'የመተግበሪያ አዶ';
@@ -476,91 +473,91 @@ class AppLocalizationsAm extends AppLocalizations {
   String get calling => 'በመደወል ላይ';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'የጥሪ ማሳያ';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'ስም እና ቁጥር አሳይ';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'በመጪው ጊዜ ብቻ ስም ይስጡ';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'በሚወጣበት ጊዜ ብቻ ስም ይስጡ';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'በጥሪው ጊዜ ብቻ ይሰይሙ';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'ሲም ገቢ ላይ ተደብቋል';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'ሲም ሲወጣ ተደብቋል';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'ሲም በጥሪ ጊዜ ተደብቋል';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'የጥሪ ማሳያ';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'ቁጥር ደብቅ';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'ለተቀመጡ እውቂያዎች ብቻ። ያልታወቁ ቁጥሮች አሁንም ቁጥሩን ያሳያሉ.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'ሲም መደወልን ደብቅ';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'ገቢ ጥሪዎች';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'ወጪ ጥሪዎች';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'በጥሪው ወቅት';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'ገቢ ጥሪዎች';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'ወጪ ጥሪዎች';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'በጥሪው ወቅት';
 
   @override
   String get defaultSim => 'ነባሪ ሲም';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'የሲም አዶ ቀለሞች';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'የ$label አዶ ቀለም';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'በጥሪ ታሪክ ላይ ባጅ';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'የገጽታ ነባሪ';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'ዝርዝር';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'ሙላ';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'ቅጥ';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'ቀለም';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'ብጁ የሲም አዶ ቀለም';
 
   @override
   String get askEveryTime => 'ሁል ጊዜ ይጠይቁ';
@@ -1320,10 +1317,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get ringtoneSetForContact => 'ለዚህ እውቂያ የደወል ቅላጼ በአለምአቀፍ ደረጃ ተቀናብሯል።';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => 'የእውቂያ የስልክ ጥሪ ድምፅ ወደ ነባሪ ዳግም ማስጀመር';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'ዝም';
 
   @override
   String failedPickRingtone(String error) {
@@ -1332,7 +1329,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'የስልክ ጥሪ ድምፅ ማዘጋጀት አልተሳካም፡ $error';
   }
 
   @override
@@ -1505,7 +1502,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewRateOnPlay => 'Google Play ላይ ደረጃ ይስጡ';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'የPlay መደብር ዝርዝሩን ይከፍታል።';
 
   @override
   String get reviewCouldNotOpen => 'Google Playን መክፈት አልተቻለም';
@@ -1652,26 +1649,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get alreadyDefaultDialer => 'ቀድሞውንም እንደ ነባሪ መደወያ ተቀናብሯል።';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'ማበጀትን ዳግም አስጀምር';
 
   @override
-  String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+  String get resetCustomizationSubtitle => 'የተመረጡ ቅንብሮችን ወደ ነባሪዎች ይመልሱ';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'ምን ዳግም ይጀመራል።';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'እነዚህ ወደ ነባሪዎች ይመለሳሉ፡-\n\n• ቋንቋ (የመሣሪያ ነባሪ)\n• ገጽታ፣ ዳራ፣ አክሰንት እና የጥሪ የጀርባ ቀለሞች\n• የቅርጸ-ቁምፊዎች እና የመተግበሪያ አዶ\n• የሲም ባጅ ቀለሞች እና ቅጦች\n• የመልስ ዘዴ\n• በጥሪዎች ወቅት ብልጭ ድርግም የሚሉ ችቦዎች\n• የጂሊፍ ጥሪ እና የጥሪ እነማዎች\n\nብዙ ጊዜ አልተለወጠም ሲም፣ የታገዱ ቁጥሮች፣ የቅርብ ጊዜ ፍለጋዎች እና ተወዳጆች።';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'ማበጀትን ዳግም ይጀምር?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'የተመረጡ ቅንብሮች ወደ ነባሪ ይመለሳሉ። ነባሪ ሲም፣ የታገዱ ቁጥሮች፣ የቅርብ ጊዜዎች እና ተወዳጆች እንደነበሩ ይቆያሉ።';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'ቅንብሮች ወደ ነባሪዎች ዳግም ተጀምረዋል።';
 }

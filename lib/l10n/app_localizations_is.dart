@@ -24,34 +24,34 @@ class AppLocalizationsIs extends AppLocalizations {
   String get general => 'Almennt';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Útlit';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Innhringingarskjár';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM & símtöl';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Símtalalistar';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Tengiliðir og nýlegar';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph — kallar';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph — meðan á símtali stendur';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Komandi';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Sendandi';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Meðan á símtali stendur';
 
   @override
   String get theme => 'Þema';
@@ -103,20 +103,20 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Sumar leturgerðir innihalda ekki öll ritkerfi. Sæktu þennan pakka svo öll tungumál birtast rétt.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Þessum leturgerðum er þegar hlaðið niður á þetta tæki.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Fjöltyng leturgerð';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Sækir…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Hlaðið niður';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Sæktu fjöltyngt leturgerð fyrir fullan tungumálastuðning';
 
   @override
   String get fontPickerTitle => 'Leturgerð';
@@ -164,47 +164,47 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Veldu leturgerð fyrir hvern textastíl. Óbreyttir stílar nota app leturgerðina hér að ofan.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Endurstilla';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Sama og leturgerð fyrir app';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count sérsniðin stíll';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Símtöl og fólk';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Hringir';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'App & kerfi';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Breyttu leturgerðum á skjá';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Pikkaðu á skjá og breyttu síðan textastílum';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count skjáir sérsniðnir';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Leturgerð fyrir $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Kerfi';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsIs extends AppLocalizations {
   String get fontSubtitleCustomize => 'Sérsniðin fyrir hvern skjá';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Textastærð';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Titlar';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Textar';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Megintexti';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Núverandi stærð er í miðjunni. Snúðu minni eða stærri eftir þörfum.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Sjálfgefið';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Sérsniðnar stærðir';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Endurstilla sjálfgefið';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Forskoðun';
 
   @override
   String get background => 'Bakgrunnur';
@@ -332,120 +332,120 @@ class AppLocalizationsIs extends AppLocalizations {
   String get callBackground => 'Hringja bakgrunnur';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Hafðu myndir';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Sýnastilling';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Slökkt';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Sýna aðeins upphafsstafi, engar tengiliðamyndir';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Sýna myndir klipptar í form í listum og símtölum';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Fullur skjár';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Notaðu tengiliðamynd sem bakgrunn á smáatriðum og símtölum';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avatar lögun';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Form notað fyrir avatars í tengiliðum, uppáhaldi og á símtalsskjánum';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Hringur';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Ávalinn ferningur';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Demantur';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Sexhyrningur';
 
   @override
   String get contactAvatarShapeOctagon => 'Octagon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Stjarna';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Skjöldur';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Nýlega';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Sýna myndir í Recents';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Birta tengiliðamyndir á skjánum Nýlegar. Slökkt sjálfgefið.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Nýleg avatar lögun';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Form notað fyrir avatar á skjánum Nýlegar eingöngu';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Tengiliðir';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Nýlega';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Myndir sýndar í tengiliðum og Nýlegum';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Myndir eingöngu í tengiliðum — Nýlegar sýnir upphafsstafi';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Veldu úr myndasafni';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Fjarlægja mynd';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Tengiliðsmynd uppfærð';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Tengiliðsmynd fjarlægð';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Ekki tókst að uppfæra tengiliðamynd';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Skera mynd';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Búið';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Hætta við';
 
   @override
   String get appIcon => 'App tákn';
@@ -480,91 +480,93 @@ class AppLocalizationsIs extends AppLocalizations {
   String get calling => 'Hringir';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Hringjaskjár';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Sýnið nafn og númer';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Nafn aðeins á mótteknum';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Nafn aðeins á útleið';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall =>
+      'Nafn aðeins meðan á símtali stendur';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM falið við móttöku';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM falið við útsendingu';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM falið meðan á símtali stendur';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Hringjaskjár';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Fela númer';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Aðeins fyrir vistaða tengiliði. Óþekkt númer sýna enn númerið.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Fela símtala SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Innhringingar';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Úthringingar';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Meðan á símtali stendur';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Innhringingar';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Úthringingar';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Meðan á símtali stendur';
 
   @override
   String get defaultSim => 'Sjálfgefið SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Litir SIM-tákn';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Litur $label táknmyndar';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Merki um símtalasögu';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Þema sjálfgefið';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Útlínur';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Fylltu';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Stíll';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Litur';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Sérsniðinn SIM tákn litur';
 
   @override
   String get askEveryTime => 'Spurðu í hvert skipti';
@@ -1342,10 +1344,11 @@ class AppLocalizationsIs extends AppLocalizations {
       'Hringitónn stilltur á heimsvísu fyrir þennan tengilið';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Hringitónn tengiliða endurstilltur á sjálfgefið';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Þögull';
 
   @override
   String failedPickRingtone(String error) {
@@ -1354,7 +1357,7 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Mistókst að stilla hringitón: $error';
   }
 
   @override
@@ -1527,7 +1530,7 @@ class AppLocalizationsIs extends AppLocalizations {
   String get reviewRateOnPlay => 'Gefðu einkunn á Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Opnar skráningu Play Store';
 
   @override
   String get reviewCouldNotOpen => 'Gat ekki opnað Google Play';
@@ -1677,26 +1680,27 @@ class AppLocalizationsIs extends AppLocalizations {
       'Nú þegar stillt sem sjálfgefið hringikerfi';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Endurstilla sérstillingu';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Endurstilla valdar stillingar í sjálfgefnar stillingar';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Hvað verður endurstillt';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Þessar fara aftur í sjálfgefnar stillingar:\n\n• Tungumál (sjálfgefið tæki)\n• Þema, bakgrunnur, hreim og bakgrunnslitir símtala\n• Leturgerðir og forritatákn\n• Litir og stílar SIM-merkisins\n• Svaraðferð\n• Blikka blys meðan á símtölum stendur\n• Gljáhringingar og hringingar í símtölum\nTíð og tíðir\nhefur ekki samband\nbreytt: sjálfgefið SIM-kort, læst númer, nýleg leit og uppáhald.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Endurstilla sérstillingu?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Valdar stillingar fara aftur í sjálfgefnar stillingar. Sjálfgefið SIM-kort, læst númer, nýleg og eftirlæti haldast eins og þau eru.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Stillingar endurstilltar á sjálfgefnar stillingar';
 }

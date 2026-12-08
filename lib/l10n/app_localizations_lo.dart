@@ -24,34 +24,34 @@ class AppLocalizationsLo extends AppLocalizations {
   String get general => 'ທົ່ວໄປ';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'ຮູບລັກສະນະ';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'ໜ້າຈໍການໂທ';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM & ໂທ';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'ລາຍຊື່ການໂທ';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'ລາຍຊື່ຕິດຕໍ່ & ຫຼ້າສຸດ';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph — ການ​ໂທ​ຫາ​';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph — ໃນ​ລະ​ຫວ່າງ​ການ​ໂທ​';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'ຂາເຂົ້າ';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'ຂາອອກ';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'ໃນລະຫວ່າງການໂທ';
 
   @override
   String get theme => 'ຫົວຂໍ້';
@@ -103,20 +103,20 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'ບາງຕົວອັກສອນບໍ່ລວມທຸກລະບົບການຂຽນ. ດາວໂຫລດຊຸດນີ້ເພື່ອໃຫ້ທຸກພາສາສະແດງຢ່າງຖືກຕ້ອງ.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'ຟອນເຫຼົ່ານີ້ຖືກດາວໂຫຼດຢູ່ໃນອຸປະກອນນີ້ແລ້ວ.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'ຟອນຫຼາຍພາສາ';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'ກຳລັງດາວໂຫຼດ...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'ດາວໂຫຼດແລ້ວ';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'ດາວໂຫລດຟອນຫຼາຍພາສາເພື່ອຮອງຮັບພາສາເຕັມ';
 
   @override
   String get fontPickerTitle => 'ຟອນ';
@@ -164,47 +164,47 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'ເລືອກຟອນສໍາລັບແຕ່ລະຮູບແບບຂໍ້ຄວາມ. ຮູບແບບທີ່ບໍ່ປ່ຽນແປງໃຊ້ຕົວອັກສອນຂອງແອັບຯຂ້າງເທິງ.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'ຣີເຊັດ';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'ຄືກັນກັບຕົວອັກສອນແອັບ';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count ແບບກຳນົດເອງ';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'ໂທ ແລະ ຄົນ';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'ໂທອອກ';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'ແອັບ ແລະລະບົບ';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'ແກ້ໄຂຟອນຕໍ່ໜ້າຈໍ';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'ແຕະໜ້າຈໍ, ຈາກນັ້ນປັບຮູບແບບຂໍ້ຄວາມ';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'ໜ້າຈໍ $count ປັບແຕ່ງ';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'ຟອນສໍາລັບ $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'ລະບົບ';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsLo extends AppLocalizations {
   String get fontSubtitleCustomize => 'ກຳນົດເອງຕໍ່ໜ້າຈໍ';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'ຂະໜາດຕົວໜັງສື';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'ຫົວຂໍ້';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'ຄຳບັນຍາຍ';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'ເນື້ອໃນ';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'ຂະຫນາດປະຈຸບັນແມ່ນຢູ່ໃນກາງ. ເລື່ອນໃຫ້ນ້ອຍລົງ ຫຼືໃຫຍ່ກວ່າຕາມຄວາມຕ້ອງການ.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'ຄ່າເລີ່ມຕົ້ນ';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'ຂະໜາດທີ່ກຳນົດເອງ';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'ເບິ່ງຕົວຢ່າງ';
 
   @override
   String get background => 'ຄວາມເປັນມາ';
@@ -332,120 +332,120 @@ class AppLocalizationsLo extends AppLocalizations {
   String get callBackground => 'ປະຫວັດການໂທ';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'ຮູບພາບຕິດຕໍ່';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'ໂໝດສະແດງຜົນ';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'ປິດ';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'ສະແດງເບື້ອງຕົ້ນເທົ່ານັ້ນ, ບໍ່ມີຮູບຕິດຕໍ່';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'ຮູບແທນຕົວ';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'ສະແດງຮູບທີ່ຖືກຕັດເປັນຮູບຮ່າງໃນລາຍການ ແລະການໂທ';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'ເຕັມຈໍ';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'ໃຊ້ຮູບຕິດຕໍ່ເປັນພື້ນຫຼັງໃນລາຍລະອຽດ ແລະໜ້າຈໍໃນການໂທ';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'ຮູບແທນຕົວ';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'ຮູບຮ່າງທີ່ໃຊ້ສໍາລັບຮູບແທນຕົວໃນລາຍຊື່, ລາຍການທີ່ມັກ, ແລະໃນຫນ້າຈໍການໂທ';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'ວົງ';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'ສີ່ຫຼ່ຽມມົນ';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'ກະຮອກ';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'ເພັດ';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'ຫົກຫຼ່ຽມ';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'ສີ່ຫຼ່ຽມ';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'ດາວ';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'ໄສ້';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'ຫຼ້າສຸດ';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'ສະແດງຮູບພາບໃນບໍ່ດົນມານີ້';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'ສະແດງຮູບຕິດຕໍ່ໃນໜ້າຈໍຫຼ້າສຸດ. ປິດຕາມຄ່າເລີ່ມຕົ້ນ.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'ຮູບ​ຮ່າງ​ຕົວ​ແທນ​ທີ່​ຜ່ານ​ມາ​';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'ຮູບຮ່າງທີ່ໃຊ້ສຳລັບຮູບແທນຕົວໃນໜ້າຈໍຫຼ້າສຸດເທົ່ານັ້ນ';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'ຕິດຕໍ່ພົວພັນ';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'ຫຼ້າສຸດ';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'ຮູບພາບທີ່ສະແດງຢູ່ໃນລາຍຊື່ຕິດຕໍ່ແລະຫຼ້າສຸດ';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'ຮູບພາບຢູ່ໃນລາຍຊື່ຕິດຕໍ່ເທົ່ານັ້ນ - ຫຼ້າສຸດສະແດງໃຫ້ເຫັນເບື້ອງຕົ້ນ';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'ເລືອກຈາກຄັງຮູບ';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'ລຶບຮູບອອກ';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'ອັບເດດຮູບຕິດຕໍ່';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'ລຶບຮູບລາຍຊື່ຜູ້ຕິດຕໍ່ອອກແລ້ວ';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'ບໍ່ສາມາດອັບເດດຮູບຕິດຕໍ່ໄດ້';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'ຕັດຮູບ';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'ສຳເລັດແລ້ວ';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'ຍົກເລີກ';
 
   @override
   String get appIcon => 'ໄອຄອນແອັບ';
@@ -478,91 +478,91 @@ class AppLocalizationsLo extends AppLocalizations {
   String get calling => 'ໂທ';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'ການສະແດງການໂທ';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'ສະແດງຊື່ ແລະຕົວເລກ';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'ຊື່ພຽງແຕ່ຢູ່ໃນຂາເຂົ້າ';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'ຊື່ພຽງແຕ່ຢູ່ໃນຂາອອກ';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'ຊື່ພຽງແຕ່ໃນລະຫວ່າງການໂທ';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'ເຊື່ອງ SIM ຢູ່ໃນຂາເຂົ້າ';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'ເຊື່ອງ SIM ໃນເວລາອອກ';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'ເຊື່ອງ SIM ໃນລະຫວ່າງການໂທ';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'ການສະແດງການໂທ';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'ເຊື່ອງຕົວເລກ';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'ສໍາລັບລາຍຊື່ຜູ້ຕິດຕໍ່ທີ່ບັນທຶກໄວ້ເທົ່ານັ້ນ. ຕົວເລກທີ່ບໍ່ຮູ້ຈັກຍັງສະແດງຕົວເລກ.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'ເຊື່ອງ SIM ໂທ';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'ສາຍໂທເຂົ້າ';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'ໂທອອກ';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'ໃນລະຫວ່າງການໂທ';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'ສາຍໂທເຂົ້າ';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'ໂທອອກ';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'ໃນລະຫວ່າງການໂທ';
 
   @override
   String get defaultSim => 'SIM ເລີ່ມຕົ້ນ';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'ສີໄອຄອນ SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'ສີໄອຄອນ $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'ປ້າຍໃນປະຫວັດການໂທ';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'ຮູບແບບສີສັນເລີ່ມຕົ້ນ';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'ໂຄງຮ່າງ';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'ຕື່ມ';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'ແບບ';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'ສີ';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'ສີໄອຄອນ SIM ແບບກຳນົດເອງ';
 
   @override
   String get askEveryTime => 'ຖາມທຸກຄັ້ງ';
@@ -1336,10 +1336,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get ringtoneSetForContact => 'Ringtone ຕັ້ງທົ່ວໂລກສໍາລັບການຕິດຕໍ່ນີ້';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => 'ຣີດໂທນຕິດຕໍ່ຖືກຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'ງຽບ';
 
   @override
   String failedPickRingtone(String error) {
@@ -1348,7 +1348,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'ລົ້ມເຫລວໃນການຕັ້ງຄ່າລິງໂທນ: $error';
   }
 
   @override
@@ -1521,7 +1521,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get reviewRateOnPlay => 'ໃຫ້ຄະແນນໃນ Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'ເປີດລາຍການ Play Store';
 
   @override
   String get reviewCouldNotOpen => 'ບໍ່ສາມາດເປີດ Google Play ໄດ້';
@@ -1669,26 +1669,26 @@ class AppLocalizationsLo extends AppLocalizations {
   String get alreadyDefaultDialer => 'ຕັ້ງເປັນຕົວໂທເລີ່ມຕົ້ນແລ້ວ';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'ປັບການປັບແຕ່ງ';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'ຟື້ນຟູການຕັ້ງຄ່າທີ່ເລືອກໃຫ້ເປັນຄ່າເລີ່ມຕົ້ນ';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'ສິ່ງທີ່ໄດ້ຮັບການປັບ';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'ເຫຼົ່ານີ້ກັບຄືນສູ່ຄ່າເລີ່ມຕົ້ນຂອງພວກມັນ:\n\n• ພາສາ (ຄ່າເລີ່ມຕົ້ນຂອງອຸປະກອນ)\n• ຮູບແບບສີສັນ, ພື້ນຫຼັງ, ສຳນຽງ, ແລະສີພື້ນຫຼັງການໂທ\n• ຟອນ ແລະໄອຄອນແອັບ\n• ສີ ແລະຮູບແບບປ້າຍ SIM\n• ວິທີຮັບສາຍ\n• ໄຟກະພິບໃນລະຫວ່າງການໂທ\n• ການໂທແບບ Glyph ແລະໃນການໂທ • ບໍ່ມີເວລາຕິດຕໍ່ເລື້ອຍໆ (ບໍ່ຕິດຕໍ່ກັນ\n) ປ່ຽນແປງ: SIM ເລີ່ມຕົ້ນ, ຕົວເລກທີ່ຖືກບລັອກ, ການຊອກຫາຫຼ້າສຸດ, ແລະລາຍການທີ່ມັກ.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'ຣີເຊັດການປັບແຕ່ງບໍ?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'ການຕັ້ງຄ່າທີ່ເລືອກຈະກັບຄືນສູ່ຄ່າເລີ່ມຕົ້ນຂອງພວກມັນ. ຊິມເລີ່ມຕົ້ນ, ເບີທີ່ຖືກບລັອກ, ຫຼ້າສຸດ, ແລະລາຍການທີ່ມັກຢູ່ຄືເກົ່າ.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'ຕັ້ງຄ່າຄືນໃໝ່ເປັນຄ່າເລີ່ມຕົ້ນ';
 }

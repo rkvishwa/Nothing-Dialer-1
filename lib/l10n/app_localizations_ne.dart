@@ -24,34 +24,34 @@ class AppLocalizationsNe extends AppLocalizations {
   String get general => 'सामान्य';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'उपस्थिति';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'इन-कल स्क्रिन';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'सिम र कलहरू';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'कल सूचीहरू';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'सम्पर्क र भर्खरका';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - कल गर्दै';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - कल समयमा';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'आगमन';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'बहिर्गमन';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'कलको क्रममा';
 
   @override
   String get theme => 'विषयवस्तु';
@@ -103,20 +103,20 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'केही फन्टहरूले हरेक लेखन प्रणाली समावेश गर्दैनन्। यो प्याक डाउनलोड गर्नुहोस् ताकि सबै भाषाहरू सही रूपमा प्रदर्शन गर्नुहोस्।';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'यी फन्टहरू पहिले नै यस यन्त्रमा डाउनलोड गरिएका छन्।';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'बहुभाषिक फन्टहरू';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'डाउनलोड गर्दै...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'डाउनलोड गरियो';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'पूर्ण भाषा समर्थनको लागि बहुभाषी फन्टहरू डाउनलोड गर्नुहोस्';
 
   @override
   String get fontPickerTitle => 'फन्ट';
@@ -163,53 +163,54 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'प्रत्येक पाठ शैलीको लागि फन्ट छान्नुहोस्। अपरिवर्तित शैलीहरूले माथिको एप फन्ट प्रयोग गर्दछ।';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'रिसेट गर्नुहोस्';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'एप फन्ट जस्तै';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count अनुकूलन शैलीहरू';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'कल र मान्छे';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'डायलर';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'एप र प्रणाली';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens =>
+      'प्रति-स्क्रिन फन्टहरू सम्पादन गर्नुहोस्';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'स्क्रिनमा ट्याप गर्नुहोस्, त्यसपछि पाठ शैलीहरू समायोजन गर्नुहोस्';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count स्क्रिनहरू अनुकूलित';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role को लागि फन्ट';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'प्रणाली';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'सेरिफ';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -282,32 +283,32 @@ class AppLocalizationsNe extends AppLocalizations {
   String get fontSubtitleCustomize => 'प्रति स्क्रिन अनुकूलन';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'पाठ आकार';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'शीर्षकहरू';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'उपशीर्षकहरू';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'मुख्य पाठ';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'हालको आकार बीचमा छ। आवश्यकता अनुसार सानो वा ठूलो नज गर्नुहोस्।';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'पूर्वनिर्धारित';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'अनुकूलन आकारहरू';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'पूर्वनिर्धारितमा रिसेट गर्नुहोस्';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'पूर्वावलोकन';
 
   @override
   String get background => 'पृष्ठभूमि';
@@ -331,120 +332,121 @@ class AppLocalizationsNe extends AppLocalizations {
   String get callBackground => 'कल पृष्ठभूमि';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'सम्पर्क फोटोहरू';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'प्रदर्शन मोड';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'बन्द';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'प्रारम्भिक मात्र देखाउनुहोस्, कुनै सम्पर्क फोटोहरू छैनन्';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'अवतार';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'सूची र कलहरूमा आकारमा क्लिप गरिएका फोटोहरू देखाउनुहोस्';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'पूर्ण स्क्रिन';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'विवरण र इन-कल स्क्रिनहरूमा पृष्ठभूमिको रूपमा सम्पर्क फोटो प्रयोग गर्नुहोस्';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'अवतार आकार';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'सम्पर्क, मनपर्ने, र कल स्क्रिनमा अवतारहरूको लागि प्रयोग गरिएको आकार';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'सर्कल';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'गोलाकार वर्ग';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'गिलहरी';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'हीरा';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'हेक्सागन';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'अष्टभुज';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'तारा';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'ढाल';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'पेन्टागन';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'हालको';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'हालसालैका फोटोहरू देखाउनुहोस्';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'हालको स्क्रिनमा सम्पर्क फोटोहरू प्रदर्शन गर्नुहोस्। पूर्वनिर्धारित रूपमा बन्द।';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'हालको अवतार आकार';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'हालको स्क्रिनमा मात्र अवतारहरूका लागि प्रयोग गरिएको आकार';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'सम्पर्कहरू';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'हालको';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'सम्पर्क र भर्खरका फोटोहरूमा देखाइएको छ';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'सम्पर्कमा भएका तस्बिरहरू मात्र — हालसालैले प्रारम्भिक अक्षरहरू देखाउँछ';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'ग्यालरीबाट छान्नुहोस्';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'फोटो हटाउनुहोस्';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated =>
+      'सम्पर्क फोटो ले अाफ्नो प्रोफाइल तस्वीर अपडेट गर्नुभयो';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'सम्पर्क फोटो हटाइयो';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'सम्पर्क फोटो अपडेट गर्न सकिएन';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'फोटो काट्नुहोस्';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'सकियो';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'रद्द गर्नुहोस्';
 
   @override
   String get appIcon => 'एप आइकन';
@@ -478,91 +480,91 @@ class AppLocalizationsNe extends AppLocalizations {
   String get calling => 'कल गर्दै';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'कल प्रदर्शन';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'नाम र नम्बर देखाउनुहोस्';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'आगमनमा मात्र नाम';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'बहिर्गमनमा मात्र नाम';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'कल गर्दा मात्र नाम लिनुहोस्';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'आगमनमा लुकाइएको सिम';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'बहिर्गमनमा लुकाइएको सिम';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'कलको समयमा लुकाइएको सिम';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'कल प्रदर्शन';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'नम्बर लुकाउनुहोस्';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'बचत गरिएका सम्पर्कहरूका लागि मात्र। अज्ञात नम्बरहरूले अझै पनि नम्बर देखाउँछन्।';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'कलिङ सिम लुकाउनुहोस्';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'आगमन कलहरू';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'बाहिर जाने कलहरू';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'कलको क्रममा';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'आगमन कलहरू';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'बाहिर जाने कलहरू';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'कलको क्रममा';
 
   @override
   String get defaultSim => 'पूर्वनिर्धारित सिम';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'सिम आइकन रङहरू';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label आइकन रङ';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'कल इतिहासमा ब्याज';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'विषयवस्तु पूर्वनिर्धारित';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'रूपरेखा';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'भर्नुहोस्';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'शैली';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'रङ';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'अनुकूलन SIM प्रतिमा रङ';
 
   @override
   String get askEveryTime => 'हरेक पटक सोध्नुहोस्';
@@ -695,7 +697,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String torchIntervalSeconds(String seconds) {
-    return '⟦०⟧ सेकेन्ड';
+    return '$seconds सेकेन्ड';
   }
 
   @override
@@ -1212,7 +1214,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String recordsCount(int count) {
-    return '⟦०⟧';
+    return '$count';
   }
 
   @override
@@ -1340,10 +1342,11 @@ class AppLocalizationsNe extends AppLocalizations {
       'यस सम्पर्कको लागि विश्वव्यापी रूपमा रिङटोन सेट गरियो';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'सम्पर्क रिङ्टोन पूर्वनिर्धारितमा रिसेट गर्नुहोस्';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'मौन';
 
   @override
   String failedPickRingtone(String error) {
@@ -1352,7 +1355,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'रिङटोन सेट गर्न असफल: $error';
   }
 
   @override
@@ -1525,7 +1528,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get reviewRateOnPlay => 'Google Play मा मूल्याङ्कन गर्नुहोस्';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'प्ले स्टोर सूची खोल्छ';
 
   @override
   String get reviewCouldNotOpen => 'Google Play खोल्न सकिएन';
@@ -1674,26 +1677,27 @@ class AppLocalizationsNe extends AppLocalizations {
       'पहिले नै पूर्वनिर्धारित डायलरको रूपमा सेट गरिएको छ';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'अनुकूलन रिसेट गर्नुहोस्';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'चयन गरिएका सेटिङहरूलाई पूर्वनिर्धारितमा पुनर्स्थापित गर्नुहोस्';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'के रिसेट हुन्छ';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'यी तिनीहरूको पूर्वनिर्धारितमा फर्कन्छन्:\n\n• भाषा (उपकरण पूर्वनिर्धारित)\n• विषयवस्तु, पृष्ठभूमि, एक्सेन्ट, र कल पृष्ठभूमि रङहरू\n• फन्ट र एप आइकन\n• सिम ब्याज रङ र शैलीहरू\n• जवाफ विधि\n• कलको समयमा टर्च झिम्काउने\n• Glyph कलिङ र inquent-contact\nसमय अवधि)\n\nपरिवर्तन गरिएको छैन: पूर्वनिर्धारित सिम, अवरुद्ध नम्बरहरू, भर्खरको खोजी, र मनपर्नेहरू।';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'अनुकूलन रिसेट गर्ने हो?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'चयन गरिएका सेटिङहरू तिनीहरूको पूर्वनिर्धारितमा फर्किनेछन्। पूर्वनिर्धारित सिम, अवरुद्ध नम्बरहरू, भर्खरका, र मनपर्नेहरू तिनीहरू जस्तै रहन्छन्।';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'सेटिङहरू पूर्वनिर्धारितमा रिसेट गर्नुहोस्';
 }

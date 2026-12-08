@@ -24,34 +24,34 @@ class AppLocalizationsEl extends AppLocalizations {
   String get general => 'Γενικός';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Εμφάνιση';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Οθόνη κατά την κλήση';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM & κλήσεις';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Λίστες κλήσεων';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Επαφές & πρόσφατα';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Γλύφος — κλήση';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Γλύφος — κατά τη διάρκεια της κλήσης';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Εισερχόμενα';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Εξερχόμενη';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Κατά τη διάρκεια της κλήσης';
 
   @override
   String get theme => 'Θέμα';
@@ -103,20 +103,20 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Ορισμένες γραμματοσειρές δεν περιλαμβάνουν κάθε σύστημα γραφής. Κατεβάστε αυτό το πακέτο ώστε όλες οι γλώσσες να εμφανίζονται σωστά.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Αυτές οι γραμματοσειρές έχουν ήδη ληφθεί σε αυτήν τη συσκευή.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Πολύγλωσσες γραμματοσειρές';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Λήψη…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Λήψη';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Κατεβάστε πολύγλωσσες γραμματοσειρές για πλήρη γλωσσική υποστήριξη';
 
   @override
   String get fontPickerTitle => 'Γραμματοσειρά';
@@ -164,53 +164,53 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Επιλέξτε μια γραμματοσειρά για κάθε στυλ κειμένου. Τα αμετάβλητα στυλ χρησιμοποιούν την παραπάνω γραμματοσειρά της εφαρμογής.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Επαναφορά';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Το ίδιο με τη γραμματοσειρά της εφαρμογής';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Προσαρμοσμένα στυλ $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Κλήσεις και άτομα';
 
   @override
   String get fontCustomizeGroupDialer => 'Dialer';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Εφαρμογή και σύστημα';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Επεξεργασία γραμματοσειρών ανά οθόνη';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Πατήστε μια οθόνη και, στη συνέχεια, προσαρμόστε τα στυλ κειμένου';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Προσαρμοσμένες οθόνες $count';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Γραμματοσειρά για $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Σύστημα';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'Σερίφ';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -283,32 +283,32 @@ class AppLocalizationsEl extends AppLocalizations {
   String get fontSubtitleCustomize => 'Προσαρμογή ανά οθόνη';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Μέγεθος κειμένου';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Τίτλοι';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Υπότιτλοι';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Κείμενο σώματος';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Το τρέχον μέγεθος είναι στη μέση. Σπρώξτε μικρότερο ή μεγαλύτερο όπως χρειάζεται.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Προεπιλογή';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Προσαρμοσμένα μεγέθη';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Επαναφορά στην προεπιλογή';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Προεπισκόπηση';
 
   @override
   String get background => 'Φόντο';
@@ -332,120 +332,121 @@ class AppLocalizationsEl extends AppLocalizations {
   String get callBackground => 'Φόντο κλήσης';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Φωτογραφίες επαφών';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Λειτουργία εμφάνισης';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Απενεργοποίηση';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Εμφάνιση μόνο των αρχικών, χωρίς φωτογραφίες επαφών';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Εμφάνιση φωτογραφιών κομμένων σε σχήμα σε λίστες και κλήσεις';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Πλήρης οθόνη';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Χρησιμοποιήστε τη φωτογραφία επαφής ως φόντο στις οθόνες λεπτομερειών και κατά την κλήση';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Σχήμα avatar';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Σχήμα που χρησιμοποιείται για avatar στις επαφές, στα αγαπημένα και στην οθόνη κλήσης';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Κύκλος';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Στρογγυλεμένο τετράγωνο';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Διαμάντι';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Εξάγωνο';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Οκτάγωνο';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Αστέρι';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Ασπίδα';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Πεντάγωνο';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Πρόσφατα';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Εμφάνιση φωτογραφιών στα Πρόσφατα';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Εμφάνιση φωτογραφιών επαφών στην οθόνη Πρόσφατα. Απενεργοποίηση από προεπιλογή.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Πρόσφατο σχήμα avatar';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Σχήμα που χρησιμοποιείται για avatar μόνο στην οθόνη Πρόσφατα';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Επαφές';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Πρόσφατα';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Φωτογραφίες που εμφανίζονται στις επαφές και Πρόσφατες';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Φωτογραφίες μόνο στις επαφές — Το Recents δείχνει τα αρχικά';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Επιλέξτε από τη συλλογή';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Αφαίρεση φωτογραφίας';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Η φωτογραφία επαφής ενημερώθηκε';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Η φωτογραφία επαφής καταργήθηκε';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Δεν ήταν δυνατή η ενημέρωση της φωτογραφίας επαφής';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Περικοπή φωτογραφίας';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Έγινε';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Ακύρωση';
 
   @override
   String get appIcon => 'Εικονίδιο εφαρμογής';
@@ -480,91 +481,96 @@ class AppLocalizationsEl extends AppLocalizations {
   String get calling => 'Κλήση';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Εμφάνιση κλήσης';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Εμφάνιση ονόματος και αριθμού';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming =>
+      'Όνομα μόνο στις εισερχόμενες';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing =>
+      'Όνομα μόνο στις εξερχόμενες';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Όνομα μόνο κατά την κλήση';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'Η κάρτα SIM είναι κρυμμένη στις εισερχόμενες';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'Η κάρτα SIM είναι κρυμμένη στις εξερχόμενες';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'Η κάρτα SIM είναι κρυμμένη κατά τη διάρκεια της κλήσης';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Εμφάνιση κλήσης';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Απόκρυψη αριθμού';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Μόνο για αποθηκευμένες επαφές. Οι άγνωστοι αριθμοί εξακολουθούν να δείχνουν τον αριθμό.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Απόκρυψη κλήσης SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Εισερχόμενες κλήσεις';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Εξερχόμενες κλήσεις';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Κατά τη διάρκεια της κλήσης';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Εισερχόμενες κλήσεις';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Εξερχόμενες κλήσεις';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Κατά τη διάρκεια της κλήσης';
 
   @override
   String get defaultSim => 'Προεπιλεγμένη SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Χρώματα εικονιδίων SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Χρώμα εικονιδίου $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Σήμα στο ιστορικό κλήσεων';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Προεπιλογή θέματος';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Περίγραμμα';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Συμπληρώστε';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Στυλ';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Χρώμα';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Χρώμα εικονιδίου προσαρμοσμένης SIM';
 
   @override
   String get askEveryTime => 'Ρωτήστε κάθε φορά';
@@ -1356,10 +1362,11 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ο ήχος κλήσης ορίστηκε παγκοσμίως για αυτήν την επαφή';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Ο ήχος κλήσης επαφής επαναφέρεται στις προεπιλογές';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Σιωπηλός';
 
   @override
   String failedPickRingtone(String error) {
@@ -1368,7 +1375,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Αποτυχία ορισμού ήχου κλήσης: $error';
   }
 
   @override
@@ -1543,7 +1550,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get reviewRateOnPlay => 'Βαθμολογήστε στο Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle =>
+      'Ανοίγει την καταχώριση του Play Store';
 
   @override
   String get reviewCouldNotOpen => 'Δεν ήταν δυνατό το άνοιγμα του Google Play';
@@ -1695,26 +1703,27 @@ class AppLocalizationsEl extends AppLocalizations {
       'Έχει ήδη οριστεί ως προεπιλεγμένο πρόγραμμα κλήσης';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Επαναφορά προσαρμογής';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Επαναφέρετε τις επιλεγμένες ρυθμίσεις στις προεπιλογές';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Τι επαναφέρεται';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Αυτά επιστρέφουν στις προεπιλογές τους:\n\n• Γλώσσα (προεπιλογή συσκευής)\n• Χρώματα φόντου θέματος, φόντου, τονισμού και κλήσεων\n• Γραμματοσειρές και εικονίδιο εφαρμογής\n• Χρώματα και στυλ σημάτων SIM\n• Μέθοδος απάντησης\n• Ο φακός αναβοσβήνει κατά τη διάρκεια των κλήσεων\n• Γλυφικές κλήσεις και ενδιάμεσες κλήσεις (\nκινούμενες εικόνες\nσυχνές επαφές) Δεν άλλαξε: προεπιλεγμένη SIM, αποκλεισμένοι αριθμοί, πρόσφατη αναζήτηση και αγαπημένα.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Επαναφορά προσαρμογής;';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Οι επιλεγμένες ρυθμίσεις θα επιστρέψουν στις προεπιλογές τους. Η προεπιλεγμένη SIM, οι αποκλεισμένοι αριθμοί, οι πρόσφατοι και τα αγαπημένα παραμένουν ως έχουν.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Οι ρυθμίσεις επαναφέρονται στις προεπιλογές';
 }

@@ -24,34 +24,34 @@ class AppLocalizationsCy extends AppLocalizations {
   String get general => 'Cyffredinol';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Ymddangosiad';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Sgrin mewn galwad';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM a galwadau';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Rhestrau galwadau';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Cysylltiadau a diweddar';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph—galw';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph—yn ystod galwad';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Yn dod i mewn';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Yn mynd allan';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Yn ystod galwad';
 
   @override
   String get theme => 'Thema';
@@ -103,20 +103,20 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Nid yw rhai ffontiau yn cynnwys pob system ysgrifennu. Lawrlwythwch y pecyn hwn fel bod pob iaith yn cael ei harddangos yn gywir.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Mae\'r ffontiau hyn eisoes wedi\'u llwytho i lawr ar y ddyfais hon.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Ffontiau amlieithog';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Wrthi\'n llwytho i lawr…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Wedi\'i lawrlwytho';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Dadlwythwch ffontiau amlieithog i gael cefnogaeth iaith lawn';
 
   @override
   String get fontPickerTitle => 'Ffont';
@@ -164,43 +164,43 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Dewiswch ffont ar gyfer pob arddull testun. Mae arddulliau digyfnewid yn defnyddio\'r ffont app uchod.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Ailosod';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Yr un peth â ffont app';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Arddulliau arfer $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Galwadau a phobl';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Deialydd';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Ap a system';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Golygu ffontiau fesul sgrin';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Tapiwch sgrin, yna addaswch arddulliau testun';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Sgriniau $count wedi\'u haddasu';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Ffont ar gyfer $role';
   }
 
   @override
@@ -283,32 +283,32 @@ class AppLocalizationsCy extends AppLocalizations {
   String get fontSubtitleCustomize => 'Custom fesul sgrin';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Maint testun';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Teitlau';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Isdeitlau';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Testun corff';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Mae maint presennol yn y canol. Anogwch lai neu fwy yn ôl yr angen.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Diofyn';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Meintiau personol';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Ailosod i ddiofyn';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Rhagolwg';
 
   @override
   String get background => 'Cefndir';
@@ -332,120 +332,120 @@ class AppLocalizationsCy extends AppLocalizations {
   String get callBackground => 'Cefndir galwad';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Lluniau cyswllt';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Modd arddangos';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'I ffwrdd';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Dangos blaenlythrennau yn unig, dim lluniau cyswllt';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Dangos lluniau wedi\'u clipio i siâp mewn rhestrau a galwadau';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Sgrin lawn';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Defnyddiwch y llun cyswllt fel cefndir ar fanylion a sgriniau mewn galwad';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Siâp avatar';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Siâp a ddefnyddir ar gyfer avatars mewn cysylltiadau, ffefrynnau, ac ar y sgrin alwad';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Cylch';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Sgwâr crwn';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'Gwiwer';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Diemwnt';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Hecsagon';
 
   @override
   String get contactAvatarShapeOctagon => 'Octagon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Seren';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Tarian';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Diweddar';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Dangos lluniau yn y Diweddar';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Arddangos lluniau cyswllt ar sgrin y Diweddar. Wedi\'i ddiffodd yn ddiofyn.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Siâp avatar diweddar';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Siâp a ddefnyddir ar gyfer avatars ar y sgrin Recents yn unig';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Cysylltiadau';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Diweddar';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Lluniau a ddangosir mewn cysylltiadau a Diweddar';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Lluniau mewn cysylltiadau yn unig — Mae diweddar yn dangos llythrennau blaen';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Dewiswch o\'r oriel';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Tynnu llun';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Llun cyswllt wedi\'i ddiweddaru';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Llun cyswllt wedi\'i dynnu';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Methu â diweddaru llun cyswllt';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Llun tocio';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Wedi\'i wneud';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Canslo';
 
   @override
   String get appIcon => 'Eicon ap';
@@ -479,91 +479,96 @@ class AppLocalizationsCy extends AppLocalizations {
   String get calling => 'Yn galw';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Arddangosfa galwadau';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Dangoswch enw a rhif';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming =>
+      'Enw yn unig wrth ddod i mewn';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing =>
+      'Enw yn unig wrth fynd allan';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Enw yn unig yn ystod galwad';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM wedi\'i guddio wrth ddod i mewn';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM wedi\'i guddio wrth fynd allan';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM wedi\'i guddio yn ystod galwad';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Arddangosfa galwadau';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Cuddio rhif';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Ar gyfer cysylltiadau sydd wedi\'u cadw yn unig. Mae rhifau anhysbys yn dal i ddangos y rhif.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Cuddio ffonio SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Galwadau sy\'n dod i mewn';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Galwadau sy\'n mynd allan';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Yn ystod galwad';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Galwadau sy\'n dod i mewn';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Galwadau sy\'n mynd allan';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Yn ystod galwad';
 
   @override
   String get defaultSim => 'SIM diofyn';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Lliwiau eicon SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Lliw eicon $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Hanes bathodyn ar alwad';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Thema diofyn';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Amlinelliad';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Llenwch';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Arddull';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Lliw';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Lliw eicon SIM personol';
 
   @override
   String get askEveryTime => 'Gofynnwch bob tro';
@@ -1346,10 +1351,11 @@ class AppLocalizationsCy extends AppLocalizations {
       'Ringtone wedi\'i osod yn fyd-eang ar gyfer y cyswllt hwn';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Gosod tôn ffôn cyswllt i\'r rhagosodiad';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Tawel';
 
   @override
   String failedPickRingtone(String error) {
@@ -1358,7 +1364,7 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Wedi methu gosod tôn ffôn: $error';
   }
 
   @override
@@ -1531,7 +1537,7 @@ class AppLocalizationsCy extends AppLocalizations {
   String get reviewRateOnPlay => 'Cyfradd ar Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Yn agor y rhestr Play Store';
 
   @override
   String get reviewCouldNotOpen => 'Methu agor Google Play';
@@ -1679,26 +1685,26 @@ class AppLocalizationsCy extends AppLocalizations {
   String get alreadyDefaultDialer => 'Eisoes wedi\'i osod fel deialydd diofyn';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Ailosod addasu';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Adfer gosodiadau dethol i rhagosodiadau';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Beth sy\'n cael ei ailosod';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Mae\'r rhain yn dychwelyd i\'w rhagosodiadau:\n\n• Iaith (diofyn dyfais)\n• Thema, cefndir, acen, a lliwiau cefndir galwadau\n• Ffontiau ac eicon ap\n• Lliwiau ac arddulliau bathodyn SIM\n• Dull ateb\n• Amrantiad tortsh yn ystod galwadau\n• Galwadau glyff ac animeiddiadau mewn-alwad\n• Ni newidiwyd y rhifau SIM a\'r cyfnod amser rhagosodedig (cyfrif amser diofyn)\n• Heb ei newid yn aml, rhif ffôn rhagosodedig a rhwystriad amser; chwiliad diweddar, a ffefrynnau.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Ailosod addasu?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Bydd y gosodiadau a ddewiswyd yn dychwelyd i\'w rhagosodiadau. Mae\'r SIM diofyn, y niferoedd sydd wedi\'u blocio, y rhai diweddar, a\'r ffefrynnau yn aros fel y maent.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Gosodiadau ailosod i rhagosodiadau';
 }

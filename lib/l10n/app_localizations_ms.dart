@@ -24,34 +24,34 @@ class AppLocalizationsMs extends AppLocalizations {
   String get general => 'Umum';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Penampilan';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Skrin dalam panggilan';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM & panggilan';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Senarai panggilan';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kenalan & terkini';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph — memanggil';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph — semasa panggilan';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'masuk';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Keluar';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Semasa panggilan';
 
   @override
   String get theme => 'Tema';
@@ -103,20 +103,20 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Sesetengah fon tidak termasuk setiap sistem penulisan. Muat turun pek ini supaya semua bahasa dipaparkan dengan betul.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Fon ini telah dimuat turun pada peranti ini.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Fon berbilang bahasa';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Memuat turun…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Dimuat turun';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Muat turun fon berbilang bahasa untuk sokongan bahasa penuh';
 
   @override
   String get fontPickerTitle => 'fon';
@@ -164,47 +164,47 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Pilih fon untuk setiap gaya teks. Gaya tidak berubah menggunakan fon apl di atas.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Tetapkan semula';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Sama seperti fon aplikasi';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Gaya tersuai $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Panggilan & orang';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Pendail';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Apl & sistem';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Edit fon setiap skrin';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Ketik skrin, kemudian laraskan gaya teks';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Skrin $count disesuaikan';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Fon untuk $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistem';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsMs extends AppLocalizations {
   String get fontSubtitleCustomize => 'Tersuai setiap skrin';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Saiz teks';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Tajuk';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Sari kata';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Teks badan';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Saiz semasa adalah di tengah. Tunduk lebih kecil atau lebih besar mengikut keperluan.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Lalai';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Saiz tersuai';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Tetapkan semula kepada lalai';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Pratonton';
 
   @override
   String get background => 'Latar belakang';
@@ -332,120 +332,120 @@ class AppLocalizationsMs extends AppLocalizations {
   String get callBackground => 'Latar belakang panggilan';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Foto kenalan';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Mod paparan';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Mati';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Tunjukkan inisial sahaja, tiada foto kenalan';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Tunjukkan foto yang dipotong kepada bentuk dalam senarai dan panggilan';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Skrin penuh';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Gunakan foto kenalan sebagai latar belakang pada skrin perincian dan dalam panggilan';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Bentuk avatar';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Bentuk yang digunakan untuk avatar dalam kenalan, kegemaran dan pada skrin panggilan';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Bulatan';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Petak bulat';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'Tupai';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Berlian';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Heksagon';
 
   @override
   String get contactAvatarShapeOctagon => 'Octagon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Bintang';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Perisai';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Terkini';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Tunjukkan foto dalam Terbaru';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Paparkan foto kenalan pada skrin Terbaharu. Mati secara lalai.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Bentuk avatar terkini';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Bentuk yang digunakan untuk avatar pada skrin Terbaharu sahaja';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kenalan';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Terkini';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Foto ditunjukkan dalam kenalan dan Terbaru';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Foto dalam kenalan sahaja — Terbaru menunjukkan parap';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Pilih daripada galeri';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Alih keluar foto';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Foto kenalan dikemas kini';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Foto kenalan dialih keluar';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Tidak dapat mengemas kini foto kenalan';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Pangkas foto';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Selesai';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Batal';
 
   @override
   String get appIcon => 'Ikon apl';
@@ -480,91 +480,94 @@ class AppLocalizationsMs extends AppLocalizations {
   String get calling => 'Memanggil';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Paparan panggilan';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Tunjukkan nama dan nombor';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Nama hanya pada masuk';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Nama hanya pada keluar';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Nama hanya semasa panggilan';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM disembunyikan semasa masuk';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM disembunyikan semasa keluar';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM disembunyikan semasa panggilan';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Paparan panggilan';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Sembunyikan nombor';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Untuk kenalan yang disimpan sahaja. Nombor yang tidak diketahui masih menunjukkan nombor tersebut.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Sembunyikan panggilan SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Panggilan masuk';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Panggilan keluar';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Semasa panggilan';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Panggilan masuk';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Panggilan keluar';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Semasa panggilan';
 
   @override
   String get defaultSim => 'SIM lalai';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Warna ikon SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Warna ikon $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Lencana pada sejarah panggilan';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Tema lalai';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Garis besar';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'isi';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Gaya';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'warna';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Warna ikon SIM tersuai';
 
   @override
   String get askEveryTime => 'Tanya setiap masa';
@@ -1346,10 +1349,11 @@ class AppLocalizationsMs extends AppLocalizations {
       'Nada dering ditetapkan secara global untuk kenalan ini';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Hubungi tetapan semula nada dering kepada lalai';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'senyap';
 
   @override
   String failedPickRingtone(String error) {
@@ -1358,7 +1362,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Gagal menetapkan nada dering: $error';
   }
 
   @override
@@ -1532,7 +1536,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reviewRateOnPlay => 'Nilaikan di Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Membuka penyenaraian Gedung Play';
 
   @override
   String get reviewCouldNotOpen => 'Tidak dapat membuka Google Play';
@@ -1682,26 +1686,26 @@ class AppLocalizationsMs extends AppLocalizations {
   String get alreadyDefaultDialer => 'Sudah ditetapkan sebagai pendail lalai';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Tetapkan semula penyesuaian';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Pulihkan tetapan yang dipilih kepada lalai';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Perkara yang ditetapkan semula';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Ini kembali kepada lalainya:\n\n• Bahasa (lalai peranti)\n• Tema, latar belakang, aksen dan warna latar belakang panggilan\n• Fon dan ikon apl\n• Warna dan gaya lencana SIM\n• Kaedah jawapan\n• Obor berkelip semasa panggilan\n• Panggilan Glyph dan animasi dalam panggilan\n• Tidak dikira dan lalai dalam tempoh masa\n•\ntidak dikira dan lalai. nombor disekat, carian terkini dan kegemaran.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Tetapkan semula penyesuaian?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Tetapan yang dipilih akan kembali kepada lalainya. SIM lalai, nombor disekat, terbaharu dan kegemaran kekal seperti sedia ada.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Tetapan ditetapkan semula kepada lalai';
 }

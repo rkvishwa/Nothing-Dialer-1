@@ -24,34 +24,34 @@ class AppLocalizationsBg extends AppLocalizations {
   String get general => 'генерал';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Външен вид';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Екран при повикване';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM и обаждания';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Списъци с повиквания';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Контакти и скорошни';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Глиф — зов';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Глиф — по време на разговор';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Входящи';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Изходящ';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'По време на разговор';
 
   @override
   String get theme => 'Тема';
@@ -103,20 +103,20 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Някои шрифтове не включват всяка система за писане. Изтеглете този пакет, така че всички езици да се показват правилно.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Тези шрифтове вече са изтеглени на това устройство.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Многоезични шрифтове';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Изтегля се...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Изтеглено';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Изтеглете многоезични шрифтове за пълна езикова поддръжка';
 
   @override
   String get fontPickerTitle => 'Шрифт';
@@ -164,47 +164,47 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Изберете шрифт за всеки стил на текст. Непроменените стилове използват шрифта на приложението по-горе.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Нулиране';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Същото като шрифта на приложението';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'Персонализирани стилове на $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Обаждания и хора';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Дайлер';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Приложение и система';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Редактирайте шрифтовете на екрана';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Докоснете екран, след което коригирайте стиловете на текста';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count екрани персонализирани';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Шрифт за $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'система';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsBg extends AppLocalizations {
   String get fontSubtitleCustomize => 'Персонализирано за екран';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Размер на текста';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Заглавия';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'субтитри';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Основен текст';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Текущият размер е в средата. Намалете или по-голямо, ако е необходимо.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'По подразбиране';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Персонализирани размери';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Нулирайте по подразбиране';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Преглед';
 
   @override
   String get background => 'Фон';
@@ -332,120 +332,121 @@ class AppLocalizationsBg extends AppLocalizations {
   String get callBackground => 'Фон на обаждането';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Снимки на контакти';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Режим на показване';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Изкл';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Показват се само инициали, без снимки на контакти';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'Аватар';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Показвайте снимки, изрязани на фигура, в списъци и обаждания';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Цял екран';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Използвайте снимка на контакт като фон на детайли и екрани по време на разговор';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Форма на аватар';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Форма, използвана за аватари в контакти, любими и на екрана за повикване';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'кръг';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Заоблен квадрат';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Диамант';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Шестоъгълник';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Осмоъгълник';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'звезда';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Щит';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Пентагон';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Скорошни';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Показване на снимки в Скорошни';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Показване на снимки на контакти на екрана Последни. Изключено по подразбиране.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Скорошна форма на аватар';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Форма, използвана само за аватари на екрана „Последни“.';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Контакти';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Скорошни';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Снимките се показват в контакти и скорошни';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Снимки само в контактите — Скорошни показва инициали';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Изберете от галерията';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Премахване на снимка';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Снимката на контакта е актуализирана';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Снимката на контакта е премахната';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Снимката на контакта не можа да се актуализира';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Изрязване на снимка';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Готово';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Отказ';
 
   @override
   String get appIcon => 'Икона на приложението';
@@ -480,91 +481,95 @@ class AppLocalizationsBg extends AppLocalizations {
   String get calling => 'Обаждане';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Дисплей за повикване';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Показване на име и номер';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Име само при входящи';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Име само при изходящи';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall =>
+      'Име само по време на разговор';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM скрита при входящи';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM скрита при изходящи';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM скрита по време на разговор';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Дисплей за повикване';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Скриване на номера';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Само за запазени контакти. Неизвестните номера все още показват номера.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection =>
+      'Скриване на SIM картата за повикване';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Входящи повиквания';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Изходящи повиквания';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'По време на разговор';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Входящи повиквания';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Изходящи повиквания';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'По време на разговор';
 
   @override
   String get defaultSim => 'SIM по подразбиране';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Цветове на иконите на SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Цвят на иконата $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Значка в историята на обажданията';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Тема по подразбиране';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Контур';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Напълнете';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'стил';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Цвят';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker =>
+      'Персонализиран цвят на иконата на SIM';
 
   @override
   String get askEveryTime => 'Питай всеки път';
@@ -1350,10 +1355,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Тон на звънене, зададен глобално за този контакт';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Възстановяване на мелодията за контакт по подразбиране';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Безшумен';
 
   @override
   String failedPickRingtone(String error) {
@@ -1362,7 +1368,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Неуспешно задаване на мелодия: $error';
   }
 
   @override
@@ -1537,7 +1543,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get reviewRateOnPlay => 'Оценете в Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Отваря списъка в Play Store';
 
   @override
   String get reviewCouldNotOpen => 'Google Play не можа да се отвори';
@@ -1688,26 +1694,27 @@ class AppLocalizationsBg extends AppLocalizations {
       'Вече е зададено като набиране по подразбиране';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Нулирайте персонализирането';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Възстановете избраните настройки до настройките по подразбиране';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Какво се нулира';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Те се връщат към своите настройки по подразбиране:\n\n• Език (по подразбиране на устройството)\n• Тема, фон, акцент и цветове на фона на обаждането\n• Шрифтове и икона на приложението\n• Цветове и стилове на значката на SIM картата\n• Метод на отговор\n• Мигане на фенерче по време на разговори\n• Глифове при повикване и анимации по време на разговор\n• Често контактувани (брой и период от време)\n\nНе е променено: SIM по подразбиране, блокирани номера, скорошно търсене и любими.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Нулиране на персонализирането?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Избраните настройки ще се върнат към техните настройки по подразбиране. SIM картата по подразбиране, блокираните номера, последните и любимите остават такива, каквито са.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Настройките се нулират до стойностите по подразбиране';
 }

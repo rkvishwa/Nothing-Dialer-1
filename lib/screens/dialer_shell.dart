@@ -366,7 +366,8 @@ class _DialerShellState extends State<DialerShell>
   }
 
   AppBar _buildAppBar() {
-    final titles = ['Recents', 'Contacts'];
+    final l10n = AppLocalizations.of(context);
+    final titles = [l10n.recents, l10n.contacts];
     final titleSurface = _currentIndex == 0
         ? DialerFontSurface.recents
         : DialerFontSurface.contacts;
@@ -392,8 +393,8 @@ class _DialerShellState extends State<DialerShell>
           builder: (context, stripVisible, _) {
             return IconButton(
               tooltip: stripVisible
-                  ? 'Hide favourites on Recents'
-                  : 'Show favourites on Recents',
+                  ? l10n.hideFavouritesOnRecents
+                  : l10n.showFavouritesOnRecents,
               icon: _favouritesStripToggleIcon(context, stripVisible),
               onPressed: _toggleFavouritesStrip,
             );

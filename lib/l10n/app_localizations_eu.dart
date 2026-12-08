@@ -24,34 +24,34 @@ class AppLocalizationsEu extends AppLocalizations {
   String get general => 'Orokorra';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Itxura';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Dei barruko pantaila';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM eta deiak';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Dei-zerrendak';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kontaktuak eta azken berriak';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glifoa - deitzea';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glifoa — deian zehar';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Sarrera';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Irteerakoa';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Deian zehar';
 
   @override
   String get theme => 'Gaia';
@@ -103,20 +103,20 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Letra-tipo batzuek ez dute idazketa-sistema guztiak sartzen. Deskargatu pakete hau hizkuntza guztiak behar bezala bistaratzeko.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Letra-tipo hauek dagoeneko deskargatuta daude gailu honetan.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Letra-tipo eleaniztunak';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Deskargatzen…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Deskargatuta';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Deskargatu letra-tipo eleaniztunak hizkuntza osoko laguntza lortzeko';
 
   @override
   String get fontPickerTitle => 'Letra-tipoa';
@@ -164,47 +164,48 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Aukeratu letra-tipo bat testu-estilo bakoitzerako. Aldatzen ez diren estiloek goiko aplikazioaren letra-tipoa erabiltzen dute.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Berrezarri';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Aplikazioaren letra-tipo berdina';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count estilo pertsonalizatuak';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Deiak eta jendea';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Markagailua';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Aplikazioa eta sistema';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens =>
+      'Editatu pantaila bakoitzeko letra-tipoak';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Ukitu pantaila bat, eta doitu testu-estiloak';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count pantaila pertsonalizatuak';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role-rako letra-tipoa';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistema';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +284,32 @@ class AppLocalizationsEu extends AppLocalizations {
   String get fontSubtitleCustomize => 'Pantaila bakoitzeko pertsonalizatua';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Testuaren tamaina';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Izenburuak';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Azpitituluak';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Gorputz testua';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Egungo tamaina erdian dago. Mugitu txikiagoa edo handiagoa behar den moduan.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Lehenetsia';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Neurri pertsonalizatuak';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Berrezarri lehenespenera';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Aurrebista';
 
   @override
   String get background => 'Aurrekariak';
@@ -332,120 +333,121 @@ class AppLocalizationsEu extends AppLocalizations {
   String get callBackground => 'Deiaren atzeko planoa';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Harremanetarako argazkiak';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Bistaratzeko modua';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Desaktibatuta';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Erakutsi inizialak soilik, ez kontaktu argazkirik';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'Avatarra';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Erakutsi forma batera moztutako argazkiak zerrendetan eta deietan';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Pantaila osoa';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Erabili kontaktuaren argazkia atzeko plano gisa xehetasun eta deien pantailetan';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avatar forma';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Kontaktuetan, gogokoetan eta deien pantailan avatarrentzako erabiltzen den forma';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Zirkulua';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Plaza biribildua';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Diamantea';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Hexagonoa';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Oktogonoa';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Izarra';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Ezkutua';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Pentagonoa';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Berriak';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Erakutsi argazkiak Azkenaldian';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Erakutsi kontaktuen argazkiak Azken pantailan. Desaktibatuta lehenespenez.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Azkenengo avatar forma';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Avatarretarako erabiltzen den forma Azkenak pantailan soilik';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kontaktuak';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Berriak';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Kontaktuetan eta Azkenaldian agertzen diren argazkiak';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Argazkiak kontaktuetan soilik — Azkenak hasierakoak erakusten ditu';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Aukeratu galeriatik';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Kendu argazkia';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Harremanetarako argazkia eguneratu da';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Kontaktuaren argazkia kendu da';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Ezin izan da eguneratu kontaktuaren argazkia';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Moztu argazkia';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Eginda';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Utzi';
 
   @override
   String get appIcon => 'Aplikazioaren ikonoa';
@@ -480,91 +482,94 @@ class AppLocalizationsEu extends AppLocalizations {
   String get calling => 'Deitzen';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Deiak bistaratzea';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Erakutsi izena eta zenbakia';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Izena sarreran bakarrik';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Irteeran bakarrik izena';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Izena deian zehar bakarrik';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM ezkutatuta dago sarreran';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM ezkutatuta dago irteeran';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM ezkutatuta dago deian zehar';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Deiak bistaratzea';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Ezkutatu zenbakia';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Gordetako kontaktuetarako soilik. Zenbaki ezezagunek oraindik erakusten dute zenbakia.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Ezkutatu deitzeko SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Jasotako deiak';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Irteerako deiak';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Deian zehar';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Jasotako deiak';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Irteerako deiak';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Deian zehar';
 
   @override
   String get defaultSim => 'SIM lehenetsia';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM ikonoen koloreak';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label ikonoaren kolorea';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Txapa deien historia';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Gaiaren lehenetsia';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Eskema';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Bete';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Estiloa';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Kolorea';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'SIM ikonoaren kolore pertsonalizatua';
 
   @override
   String get askEveryTime => 'Galdetu aldiro';
@@ -1350,10 +1355,11 @@ class AppLocalizationsEu extends AppLocalizations {
       'Kontaktu honetarako dei-tonua ezarri da globalki';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Kontaktuen dei-tonua lehenespenera berrezarri';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Isilik';
 
   @override
   String failedPickRingtone(String error) {
@@ -1362,7 +1368,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Ezin izan da ezarri dei-tonua: $error';
   }
 
   @override
@@ -1536,7 +1542,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get reviewRateOnPlay => 'Baloratu Google Play-n';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Play Store zerrenda irekitzen du';
 
   @override
   String get reviewCouldNotOpen => 'Ezin izan da Google Play ireki';
@@ -1686,26 +1692,26 @@ class AppLocalizationsEu extends AppLocalizations {
       'Dagoeneko markatzaile lehenetsi gisa ezarri duzu';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Berrezarri pertsonalizazioa';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Berrezarri hautatutako ezarpenak lehenespenetara';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Berrezarri egiten dena';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Hauek lehenespenetara itzultzen dira:\n\n• Hizkuntza (gailu lehenetsia)\n• Gaia, atzeko planoa, azentua eta deien atzeko planoko koloreak\n• Letra-tipoak eta aplikazioaren ikonoa\n• SIM bereizgarriaren koloreak eta estiloak\n• Erantzun metodoa\n• Deietan zehar linterna keinuka\n• Glifo deiak eta dei barruko animazioak\n• Maiz aldatzen da\neta denbora lehenetsia. SIM, blokeatutako zenbakiak, azken bilaketak eta gogokoak.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Pertsonalizazioa berrezarri?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Hautatutako ezarpenak lehenespenetara itzuliko dira. SIM lehenetsiak, blokeatutako zenbakiak, azken berriak eta gogokoenak dauden bezala geratzen dira.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Ezarpenak lehenespenetara berrezarri';
 }

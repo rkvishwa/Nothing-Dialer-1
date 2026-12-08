@@ -24,34 +24,34 @@ class AppLocalizationsFa extends AppLocalizations {
   String get general => 'ژنرال';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'ظاهر';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'صفحه نمایش در تماس';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'سیم‌کارت و تماس‌ها';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'لیست تماس ها';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'مخاطبین و موارد اخیر';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - فراخوانی';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'گلیف - در حین تماس';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'ورودی';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'خروجی';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'در حین تماس';
 
   @override
   String get theme => 'موضوع';
@@ -103,20 +103,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'برخی از فونت ها شامل هر سیستم نوشتاری نمی شوند. این بسته را دانلود کنید تا همه زبان ها به درستی نمایش داده شوند.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'این فونت‌ها قبلاً در این دستگاه دانلود شده‌اند.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'فونت های چند زبانه';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'در حال دانلود…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'دانلود شد';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'فونت های چند زبانه را برای پشتیبانی کامل از زبان دانلود کنید';
 
   @override
   String get fontPickerTitle => 'فونت';
@@ -163,53 +163,53 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'برای هر سبک متن یک فونت انتخاب کنید. سبک های بدون تغییر از فونت برنامه بالا استفاده می کنند.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'بازنشانی کنید';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'مانند فونت برنامه';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return 'سبک های سفارشی $count';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'تماس ها و افراد';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'شماره گیر';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'برنامه و سیستم';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'فونت های هر صفحه را ویرایش کنید';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'روی یک صفحه ضربه بزنید، سپس سبک های متن را تنظیم کنید';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'صفحه نمایش $count سفارشی شده است';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'فونت برای $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'سیستم';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'سریف';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -282,32 +282,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String get fontSubtitleCustomize => 'سفارشی در هر صفحه نمایش';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'اندازه متن';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'عناوین';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'زیرنویس';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'متن متن';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'اندازه فعلی در وسط است. در صورت لزوم کوچکتر یا بزرگتر را تکان دهید.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'پیش فرض';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'اندازه های سفارشی';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'به حالت پیش فرض بازنشانی کنید';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'پیش نمایش';
 
   @override
   String get background => 'پس زمینه';
@@ -331,120 +331,120 @@ class AppLocalizationsFa extends AppLocalizations {
   String get callBackground => 'پس زمینه تماس';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'عکس های تماس';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'حالت نمایش';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'خاموش';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'فقط حروف اول را نشان دهید، بدون عکس مخاطب';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'آواتار';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'عکس‌های بریده‌شده به شکلی را در فهرست‌ها و تماس‌ها نشان دهید';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'تمام صفحه';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'از عکس مخاطب به عنوان پس‌زمینه در صفحه‌های جزئیات و حین تماس استفاده کنید';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'شکل آواتار';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'شکل مورد استفاده برای آواتارها در مخاطبین، موارد دلخواه و در صفحه تماس';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'دایره';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'مربع گرد';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'سنجاب';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'الماس';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'شش ضلعی';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'هشت ضلعی';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'ستاره';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'سپر';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'پنتاگون';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'اخیر';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'نمایش عکس‌ها در Recents';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'عکس های مخاطبین را در صفحه نمایش اخیر نمایش دهید. به طور پیش فرض خاموش است.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'شکل آواتار اخیر';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'شکلی که فقط برای آواتارها در صفحه نمایش اخیر استفاده می شود';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'مخاطبین';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'اخیر';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'عکس ها در مخاطبین و موارد اخیر نشان داده شده است';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'عکس‌ها فقط در مخاطبین - Recents حروف اول را نشان می‌دهد';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'از گالری انتخاب کنید';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'حذف عکس';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'عکس مخاطب به روز شد';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'عکس مخاطب حذف شد';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'عکس مخاطب به‌روزرسانی نشد';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'برش عکس';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'انجام شد';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'لغو کنید';
 
   @override
   String get appIcon => 'نماد برنامه';
@@ -479,91 +479,94 @@ class AppLocalizationsFa extends AppLocalizations {
   String get calling => 'تماس گرفتن';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'نمایش تماس';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'نمایش نام و شماره';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'نام فقط در ورودی';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'نام فقط در خروجی';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'نام فقط در هنگام تماس';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'سیم کارت در ورودی پنهان است';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'سیم کارت در خروجی پنهان است';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'سیم کارت در حین تماس مخفی شد';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'نمایش تماس';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'پنهان کردن شماره';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'فقط برای مخاطبین ذخیره شده اعداد ناشناس هنوز عدد را نشان می دهند.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'پنهان کردن سیم کارت';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'تماس های دریافتی';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'تماس های خروجی';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'در حین تماس';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'تماس های دریافتی';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'تماس های خروجی';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'در حین تماس';
 
   @override
   String get defaultSim => 'سیم کارت پیش فرض';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'رنگ نماد سیم کارت';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'رنگ آیکون $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'نشان سابقه تماس';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'پیش‌فرض تم';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'طرح کلی';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'پر کنید';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'سبک';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'رنگ';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'رنگ نماد سیم کارت سفارشی';
 
   @override
   String get askEveryTime => 'هر بار بپرس';
@@ -1345,10 +1348,11 @@ class AppLocalizationsFa extends AppLocalizations {
       'آهنگ زنگ به صورت جهانی برای این مخاطب تنظیم شده است';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'آهنگ زنگ تماس به حالت پیش فرض بازنشانی شد';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'بی صدا';
 
   @override
   String failedPickRingtone(String error) {
@@ -1357,7 +1361,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'آهنگ زنگ تنظیم نشد: $error';
   }
 
   @override
@@ -1530,7 +1534,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reviewRateOnPlay => 'در گوگل پلی امتیاز دهید';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'فهرست فروشگاه Play را باز می کند';
 
   @override
   String get reviewCouldNotOpen => 'Google Play باز نشد';
@@ -1679,26 +1683,27 @@ class AppLocalizationsFa extends AppLocalizations {
       'قبلاً به عنوان شماره گیر پیش فرض تنظیم شده است';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'بازنشانی سفارشی سازی';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'تنظیمات انتخاب شده را به حالت پیش فرض بازگردانید';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'چیزی که ریست می شود';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'اینها به پیش‌فرض‌های خود باز می‌گردند:\n\n• زبان (پیش‌فرض دستگاه)\n• رنگ‌های پس‌زمینه طرح زمینه، پس‌زمینه، تاکید و تماس\n• قلم‌ها و نماد برنامه\n• رنگ‌ها و سبک‌های نشان سیم‌کارت\n• روش پاسخ‌گویی\n• چشمک زدن مشعل در حین تماس\n• علامت‌های علامت‌گذاری و علامت‌گذاری و تعداد متحرک‌های درون تماس\nدوره زمانی تماس مکرر\nتغییر نکرده است: سیم کارت پیش فرض، شماره های مسدود شده، جستجوی اخیر و موارد دلخواه.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'بازنشانی سفارشی سازی؟';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'تنظیمات انتخاب شده به حالت پیش فرض خود باز می گردند. سیم‌کارت پیش‌فرض، شماره‌های مسدود شده، موارد اخیر و موارد دلخواه همچنان باقی می‌مانند.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'تنظیمات به حالت پیش فرض بازنشانی می شود';
 }

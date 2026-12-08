@@ -24,34 +24,34 @@ class AppLocalizationsFi extends AppLocalizations {
   String get general => 'Kenraali';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Ulkonäkö';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Puhelun näyttö';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM ja puhelut';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Puhelulistat';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Yhteystiedot ja viimeisimmät tiedot';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - soittaminen';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph – puhelun aikana';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Saapuva';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Lähtevät';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Puhelun aikana';
 
   @override
   String get theme => 'Teema';
@@ -103,20 +103,20 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Jotkut kirjasimet eivät sisällä kaikkia kirjoitusjärjestelmiä. Lataa tämä paketti, jotta kaikki kielet näkyvät oikein.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Nämä fontit on jo ladattu tälle laitteelle.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Monikieliset fontit';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Ladataan…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Ladattu';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Lataa monikieliset kirjasimet saadaksesi täyden kielen tuen';
 
   @override
   String get fontPickerTitle => 'Fontti';
@@ -164,47 +164,47 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Valitse kirjasin jokaiselle tekstityylille. Muuttumattomat tyylit käyttävät yllä olevaa sovellusfonttia.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Nollaa';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Sama kuin sovelluksen fontti';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count mukautetut tyylit';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Puhelut & ihmiset';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Soittaja';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Sovellus ja järjestelmä';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Muokkaa näyttökohtaisia fontteja';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Napauta näyttöä ja säädä sitten tekstin tyylejä';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Räätälöidyt $count-näytöt';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Fontti $role:lle';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Järjestelmä';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +283,32 @@ class AppLocalizationsFi extends AppLocalizations {
   String get fontSubtitleCustomize => 'Mukautettu näyttöä kohden';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Tekstin koko';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Otsikot';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Tekstitykset';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Runkoteksti';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Nykyinen koko on keskellä. Työnnä pienemmäksi tai suuremmaksi tarpeen mukaan.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Oletus';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Mukautetut koot';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Palauta oletusarvo';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Esikatselu';
 
   @override
   String get background => 'Tausta';
@@ -332,120 +332,121 @@ class AppLocalizationsFi extends AppLocalizations {
   String get callBackground => 'Puhelun tausta';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Yhteystiedot kuvat';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Näyttötila';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Pois päältä';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Näytä vain nimikirjaimet, ei yhteystietoja';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Näytä muotoon leikatut valokuvat luetteloissa ja puheluissa';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Koko näyttö';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Käytä yhteystietokuvaa taustana yksityiskohdissa ja puhelun aikana';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avatarin muoto';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Muoto, jota käytetään avatareissa yhteystiedoissa, suosikeissa ja puhelunäytössä';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Ympyrä';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Pyöristetty neliö';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Timantti';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Kuusikulmainen';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Kahdeksankulmio';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Tähti';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Kilpi';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Viimeaikaiset';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Näytä kuvat viimeisimmistä';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Näytä kontaktien valokuvat Viimeaikaiset-näytössä. Oletuksena pois päältä.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Viimeaikainen avatar-muoto';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Muoto, jota käytetään avatareille vain Äskettäin -näytössä';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Yhteystiedot';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Viimeaikaiset';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Valokuvat näkyvät yhteystiedoissa ja Viimeaikaisissa';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Valokuvat vain yhteystiedoissa — Äskettäiset näyttää nimikirjaimet';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Valitse galleriasta';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Poista valokuva';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Yhteystiedot päivitetty';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Yhteyshenkilön kuva poistettu';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Yhteystietokuvan päivittäminen epäonnistui';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Rajaa valokuva';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Valmis';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Peruuta';
 
   @override
   String get appIcon => 'Sovelluskuvake';
@@ -481,91 +482,95 @@ class AppLocalizationsFi extends AppLocalizations {
   String get calling => 'Soittaminen';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Puhelun näyttö';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Näytä nimi ja numero';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Nimi vain saapuessa';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing =>
+      'Nimi vain lähtevissä tapauksissa';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Nimeä vain puhelun aikana';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM piilotettu saapuville';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM piilotettu lähtevissä yhteyksissä';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM piilotettu puhelun aikana';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Puhelun näyttö';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Piilota numero';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Vain tallennetuille yhteystiedoille. Tuntemattomat numerot näyttävät edelleen numeron.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Piilota soittava SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Saapuvat puhelut';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Lähtevät puhelut';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Puhelun aikana';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Saapuvat puhelut';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Lähtevät puhelut';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Puhelun aikana';
 
   @override
   String get defaultSim => 'Oletus-SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM-kuvakkeen värit';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label kuvakkeen väri';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Tunnus puheluhistoriassa';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Teeman oletus';
 
   @override
   String get simIconStyleOutline => 'Outline';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Täytä';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Tyyli';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Väri';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Mukautettu SIM-kuvakkeen väri';
 
   @override
   String get askEveryTime => 'Kysy joka kerta';
@@ -1348,10 +1353,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Soittoääni asetettu maailmanlaajuisesti tälle yhteyshenkilölle';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Yhteyshenkilön soittoääni palautettu oletusasetuksiin';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Hiljainen';
 
   @override
   String failedPickRingtone(String error) {
@@ -1360,7 +1366,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Soittoäänen asettaminen epäonnistui: $error';
   }
 
   @override
@@ -1535,7 +1541,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get reviewRateOnPlay => 'Arvioi Google Playssa';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Avaa Play Kaupan tiedot';
 
   @override
   String get reviewCouldNotOpen => 'Google Playta ei voitu avata';
@@ -1684,26 +1690,26 @@ class AppLocalizationsFi extends AppLocalizations {
   String get alreadyDefaultDialer => 'Asetettu jo oletusvalitsijaksi';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Nollaa mukauttaminen';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Palauta valitut asetukset oletusasetuksiin';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Mikä nollataan';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Nämä palaavat oletusasetuksiinsa:\n\n• Kieli (laitteen oletus)\n• Teeman, taustan, korostuksen ja puhelun taustavärit\n• Fontit ja sovelluskuvake\n• SIM-tunnuksen värit ja tyylit\n• Vastaustapa\n• Taskulamppu vilkkuu puheluiden aikana\n• Glyfipuhelut ja puhelunaikaiset animaatiot\n•BR>\nYhteydenottoaikaa ei ole vaihdettu. oletus-SIM, estetyt numerot, viimeisimmät haut ja suosikit.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Nollataanko mukauttaminen?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Valitut asetukset palautuvat oletusasetuksiinsa. Oletus-SIM, estetyt numerot, viimeisimmät ja suosikit pysyvät ennallaan.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Asetukset palautetaan oletusasetuksiin';
 }

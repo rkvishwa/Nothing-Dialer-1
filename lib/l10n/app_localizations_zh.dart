@@ -24,34 +24,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get general => '一般的';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => '外观';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => '通话中屏幕';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM 卡和通话';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => '通话清单';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => '联系人和最近记录';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => '字形 — 呼叫';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => '字形 — 通话期间';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => '传入';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => '传出';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => '通话期间';
 
   @override
   String get theme => '主题';
@@ -102,28 +102,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+  String get fontNotoInfo => '有些字体并不包含所有书写系统。下载此包以便所有语言都能正确显示。';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+  String get fontNotoAlreadyDownloaded => '这些字体已下载到该设备上。';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => '多语言字体';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => '正在下载...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => '已下载';
 
   @override
   String get fontNotoDownloadFailed => '字体下载失败。检查您的连接并重试。';
 
   @override
-  String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+  String get fontNotoUseAfterDownload => '下载多语言字体以获得完整的语言支持';
 
   @override
   String get fontPickerTitle => '字体';
@@ -159,54 +156,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fontCustomizeSection => '按屏幕定制';
 
   @override
-  String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+  String get fontCustomizeScreenHint => '为每种文本样式选择一种字体。未更改的样式使用上面的应用程序字体。';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => '重置';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => '与应用程序字体相同';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count 自定义样式';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => '电话和人员';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => '拨号器';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => '应用程序和系统';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => '编辑每屏字体';
 
   @override
-  String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+  String get fontCustomizeEditScreensSubtitle => '点按屏幕，然后调整文本样式';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count屏幕定制';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role 字体';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => '系统';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => '衬线';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -279,32 +274,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fontSubtitleCustomize => '每个屏幕自定义';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => '文字大小';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => '标题';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => '字幕';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => '正文';
 
   @override
-  String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+  String get fontTextSizeHint => '当前尺寸位于中间。根据需要微移更小或更大。';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => '默认';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => '定制尺寸';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => '重置为默认值';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => '预览';
 
   @override
   String get background => '背景';
@@ -328,120 +322,112 @@ class AppLocalizationsZh extends AppLocalizations {
   String get callBackground => '来电背景';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => '联系照片';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => '显示方式';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => '关闭';
 
   @override
-  String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+  String get contactPhotoModeOffSubtitle => '仅显示姓名缩写，不显示联系照片';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => '阿凡达';
 
   @override
-  String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+  String get contactPhotoModeAvatarSubtitle => '在列表和通话中显示剪裁成形状的照片';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => '全屏';
 
   @override
-  String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+  String get contactPhotoModeFullscreenSubtitle => '在详细信息和通话屏幕上使用联系人照片作为背景';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => '头像形状';
 
   @override
-  String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+  String get contactAvatarShapeSubtitle => '用于联系人、收藏夹和通话屏幕上的头像的形状';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => '圆';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => '圆角方形';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => '松鼠';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => '钻石';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => '六边形';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => '八边形';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => '明星';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => '盾牌';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => '五角大楼';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => '最近的内容';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => '显示“最近”中的照片';
 
   @override
-  String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+  String get recentsShowContactPhotosSubtitle => '在“最近”屏幕上显示联系人照片。默认关闭。';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => '最近的头像形状';
 
   @override
-  String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+  String get recentsAvatarShapeSubtitle => '仅用于最近屏幕上头像的形状';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => '联系方式';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => '最近的内容';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => '联系人和最近通话中显示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 — 最近显示姓名缩写';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => '从画廊中选择';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => '删除照片';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => '联系照片已更新';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => '联系照片已删除';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => '无法更新联系人照片';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => '裁剪照片';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => '完成';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => '取消';
 
   @override
   String get appIcon => '应用程序图标';
@@ -474,91 +460,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calling => '呼唤';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => '来电显示';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => '显示姓名和号码';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => '仅在传入时显示姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => '仅在传出时提供姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => '通话时仅显示姓名';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM 卡在传入时隐藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM 卡在传出时隐藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通话期间隐藏';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => '来电显示';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => '隐藏号码';
 
   @override
-  String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+  String get callDisplayHideNumberSectionSubtitle => '仅适用于已保存的联系人。未知数字仍显示该数字。';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => '隐藏通话 SIM 卡';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => '来电';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => '拨出电话';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => '通话期间';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => '来电';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => '拨出电话';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => '通话期间';
 
   @override
   String get defaultSim => '默认SIM卡';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM 卡图标颜色';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label 图标颜色';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => '通话记录上有徽章';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => '主题默认';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => '概要';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => '填充';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => '风格';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => '颜色';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => '自定义 SIM 卡图标颜色';
 
   @override
   String get askEveryTime => '每次都问';
@@ -1315,10 +1300,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ringtoneSetForContact => '为此联系人全局设置的铃声';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => '联系人铃声重置为默认值';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => '沉默';
 
   @override
   String failedPickRingtone(String error) {
@@ -1327,7 +1312,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return '设置铃声失败：$error';
   }
 
   @override
@@ -1494,7 +1479,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reviewRateOnPlay => '在 Google Play 上评分';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => '打开 Play 商店列表';
 
   @override
   String get reviewCouldNotOpen => '无法打开 Google Play';
@@ -1641,28 +1626,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get alreadyDefaultDialer => '已设置为默认拨号器';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => '重置定制';
 
   @override
-  String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+  String get resetCustomizationSubtitle => '将所选设置恢复为默认值';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => '什么被重置';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      '这些选项将恢复为默认设置：\n\n• 语言（设备默认）\n• 主题、背景、重音和通话背景颜色\n• 字体和应用程序图标\n• SIM 卡徽章颜色和样式\n• 接听方法\n• 通话期间手电筒闪烁\n• 字形通话和通话中动画\n• 经常联系（计数和时间段）\n\n未更改：默认 SIM 卡、阻止的号码、最近的搜索和最喜欢的。';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => '重置自定义？';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      '选定的设置将恢复为默认值。默认 SIM 卡、阻止的号码、最近使用的号码和收藏夹保持原样。';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => '设置重置为默认值';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1685,34 +1669,34 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get general => '通用';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => '外观';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => '通话中屏幕';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM 卡和通话';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => '通话清单';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => '联系人和最近记录';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => '字形 — 呼叫';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => '字形 — 通话期间';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => '传入';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => '传出';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => '通话期间';
 
   @override
   String get theme => '主题';
@@ -1763,28 +1747,25 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+  String get fontNotoInfo => '有些字体并不包含所有书写系统。下载此包以便所有语言都能正确显示。';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+  String get fontNotoAlreadyDownloaded => '这些字体已下载到该设备上。';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => '多语言字体';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => '正在下载...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => '已下载';
 
   @override
   String get fontNotoDownloadFailed => '字体下载失败。检查您的连接并重试。';
 
   @override
-  String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+  String get fontNotoUseAfterDownload => '下载多语言字体以获得完整的语言支持';
 
   @override
   String get fontPickerTitle => '字体';
@@ -1820,54 +1801,52 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get fontCustomizeSection => '按屏幕定制';
 
   @override
-  String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+  String get fontCustomizeScreenHint => '为每种文本样式选择一种字体。未更改的样式使用上面的应用程序字体。';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => '重置';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => '与应用程序字体相同';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count 自定义样式';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => '电话和人员';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => '拨号器';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => '应用程序和系统';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => '编辑每屏字体';
 
   @override
-  String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+  String get fontCustomizeEditScreensSubtitle => '点按屏幕，然后调整文本样式';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count屏幕定制';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role 字体';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => '系统';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => '衬线';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -1940,6 +1919,33 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get fontSubtitleCustomize => '每个屏幕自定义';
 
   @override
+  String get fontTextSizeSection => '文字大小';
+
+  @override
+  String get fontTextSizeTitle => '标题';
+
+  @override
+  String get fontTextSizeSubtitle => '字幕';
+
+  @override
+  String get fontTextSizeContent => '正文';
+
+  @override
+  String get fontTextSizeHint => '当前尺寸位于中间。根据需要微移更小或更大。';
+
+  @override
+  String get fontTextSizeDefault => '默认';
+
+  @override
+  String get fontTextSizeCustom => '定制尺寸';
+
+  @override
+  String get fontTextSizeReset => '重置为默认值';
+
+  @override
+  String get fontTextSizePreviewLabel => '预览';
+
+  @override
   String get background => '背景';
 
   @override
@@ -1961,120 +1967,112 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get callBackground => '来电背景';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => '联系照片';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => '显示方式';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => '关闭';
 
   @override
-  String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+  String get contactPhotoModeOffSubtitle => '仅显示姓名缩写，不显示联系照片';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => '阿凡达';
 
   @override
-  String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+  String get contactPhotoModeAvatarSubtitle => '在列表和通话中显示剪裁成形状的照片';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => '全屏';
 
   @override
-  String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+  String get contactPhotoModeFullscreenSubtitle => '在详细信息和通话屏幕上使用联系人照片作为背景';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => '头像形状';
 
   @override
-  String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+  String get contactAvatarShapeSubtitle => '用于联系人、收藏夹和通话屏幕上的头像的形状';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => '圆';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => '圆角方形';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => '松鼠';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => '钻石';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => '六边形';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => '八边形';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => '明星';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => '盾牌';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => '五角大楼';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => '最近的内容';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => '显示“最近”中的照片';
 
   @override
-  String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+  String get recentsShowContactPhotosSubtitle => '在“最近”屏幕上显示联系人照片。默认关闭。';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => '最近的头像形状';
 
   @override
-  String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+  String get recentsAvatarShapeSubtitle => '仅用于最近屏幕上头像的形状';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => '联系方式';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => '最近的内容';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => '联系人和最近通话中显示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 — 最近显示姓名缩写';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => '从画廊中选择';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => '删除照片';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => '联系照片已更新';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => '联系照片已删除';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => '无法更新联系人照片';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => '裁剪照片';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => '完成';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => '取消';
 
   @override
   String get appIcon => '应用程序图标';
@@ -2107,91 +2105,90 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get calling => '呼唤';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => '来电显示';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => '显示姓名和号码';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => '仅在传入时显示姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => '仅在传出时提供姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => '通话时仅显示姓名';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM 卡在传入时隐藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM 卡在传出时隐藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通话期间隐藏';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => '来电显示';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => '隐藏号码';
 
   @override
-  String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+  String get callDisplayHideNumberSectionSubtitle => '仅适用于已保存的联系人。未知数字仍显示该数字。';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => '隐藏通话 SIM 卡';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => '来电';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => '拨出电话';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => '通话期间';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => '来电';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => '拨出电话';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => '通话期间';
 
   @override
   String get defaultSim => '默认SIM卡';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM 卡图标颜色';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label 图标颜色';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => '通话记录上有徽章';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => '主题默认';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => '概要';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => '填充';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => '风格';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => '颜色';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => '自定义 SIM 卡图标颜色';
 
   @override
   String get askEveryTime => '每次都问';
@@ -2948,10 +2945,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get ringtoneSetForContact => '为此联系人全局设置的铃声';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => '联系人铃声重置为默认值';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => '沉默';
 
   @override
   String failedPickRingtone(String error) {
@@ -2960,7 +2957,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return '设置铃声失败：$error';
   }
 
   @override
@@ -3275,28 +3272,27 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get alreadyDefaultDialer => '已是默认拨号应用';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => '重置定制';
 
   @override
-  String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+  String get resetCustomizationSubtitle => '将所选设置恢复为默认值';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => '什么被重置';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      '这些选项将恢复为默认设置：\n\n• 语言（设备默认）\n• 主题、背景、重音和通话背景颜色\n• 字体和应用程序图标\n• SIM 卡徽章颜色和样式\n• 接听方法\n• 通话期间手电筒闪烁\n• 字形通话和通话中动画\n• 经常联系（计数和时间段）\n\n未更改：默认 SIM 卡、阻止的号码、最近的搜索和最喜欢的。';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => '重置自定义？';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      '选定的设置将恢复为默认值。默认 SIM 卡、阻止的号码、最近使用的号码和收藏夹保持原样。';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => '设置重置为默认值';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -3319,34 +3315,34 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get general => '一般的';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => '外觀';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => '通話中螢幕';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM 卡和通話';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => '通話清單';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => '聯絡人和最近記錄';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => '字形 — 呼叫';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => '字形 — 通話期間';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => '傳入';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => '傳出';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => '通話期間';
 
   @override
   String get theme => '主題';
@@ -3397,28 +3393,25 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+  String get fontNotoInfo => '有些字體並不包含所有書寫系統。下載此套件以便所有語言都能正確顯示。';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+  String get fontNotoAlreadyDownloaded => '這些字體已下載到該裝置上。';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => '多語言字體';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => '正在下載...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => '已下載';
 
   @override
   String get fontNotoDownloadFailed => '字型下載失敗。檢查您的連線並重試。';
 
   @override
-  String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+  String get fontNotoUseAfterDownload => '下載多語言字體以獲得完整的語言支持';
 
   @override
   String get fontPickerTitle => '字體';
@@ -3454,54 +3447,52 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get fontCustomizeSection => '按螢幕定制';
 
   @override
-  String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+  String get fontCustomizeScreenHint => '為每種文字樣式選擇一種字體。未更改的樣式使用上面的應用程式字體。';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => '重置';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => '與應用程式字體相同';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count 自訂樣式';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => '電話和人員';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => '撥號器';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => '應用程式和系統';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => '編輯每螢幕字體';
 
   @override
-  String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+  String get fontCustomizeEditScreensSubtitle => '點選螢幕，然後調整文字樣式';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count螢幕定制';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role 字體';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => '系統';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => '襯線';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -3574,6 +3565,33 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get fontSubtitleCustomize => '每個螢幕自訂';
 
   @override
+  String get fontTextSizeSection => '文字大小';
+
+  @override
+  String get fontTextSizeTitle => '標題';
+
+  @override
+  String get fontTextSizeSubtitle => '字幕';
+
+  @override
+  String get fontTextSizeContent => '正文';
+
+  @override
+  String get fontTextSizeHint => '目前尺寸位於中間。根據需要微移更小或更大。';
+
+  @override
+  String get fontTextSizeDefault => '預設';
+
+  @override
+  String get fontTextSizeCustom => '客製尺寸';
+
+  @override
+  String get fontTextSizeReset => '重設為預設值';
+
+  @override
+  String get fontTextSizePreviewLabel => '預覽';
+
+  @override
   String get background => '背景';
 
   @override
@@ -3595,120 +3613,112 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get callBackground => '來電背景';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => '聯絡照片';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => '顯示方式';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => '關閉';
 
   @override
-  String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+  String get contactPhotoModeOffSubtitle => '僅顯示姓名縮寫，不顯示聯絡照片';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => '阿凡達';
 
   @override
-  String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+  String get contactPhotoModeAvatarSubtitle => '在清單和通話中顯示剪裁成形狀的照片';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => '全螢幕';
 
   @override
-  String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+  String get contactPhotoModeFullscreenSubtitle => '在詳細資訊和通話螢幕上使用聯絡人照片作為背景';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => '頭像形狀';
 
   @override
-  String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+  String get contactAvatarShapeSubtitle => '用於聯絡人、收藏夾和通話螢幕上的頭像的形狀';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => '圓';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => '圓角方形';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => '松鼠';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => '鑽石';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => '六邊形';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => '八邊形';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => '明星';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => '盾牌';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => '五角大廈';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => '最近的內容';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => '顯示「最近」中的照片';
 
   @override
-  String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+  String get recentsShowContactPhotosSubtitle => '在「最近」畫面上顯示聯絡人照片。預設關閉。';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => '最近的頭像形狀';
 
   @override
-  String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+  String get recentsAvatarShapeSubtitle => '僅用於最近螢幕上頭像的形狀';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => '聯絡方式';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => '最近的內容';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => '聯絡人和最近通話中顯示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 — 最近顯示姓名縮寫';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => '從畫廊中選擇';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => '刪除照片';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => '聯絡照片已更新';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => '聯絡照片已刪除';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => '無法更新聯絡人照片';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => '裁切照片';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => '完成';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => '取消';
 
   @override
   String get appIcon => '應用程式圖標';
@@ -3741,91 +3751,90 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get calling => '呼喚';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => '來電顯示';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => '顯示姓名和號碼';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => '僅在傳入時顯示姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => '僅在傳出時提供姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => '通話時僅顯示姓名';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM 卡在傳入時隱藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM 卡傳出時隱藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通話期間隱藏';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => '來電顯示';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => '隱藏號碼';
 
   @override
-  String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+  String get callDisplayHideNumberSectionSubtitle => '僅適用於已儲存的聯絡人。未知數字仍顯示該數字。';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => '隱藏通話 SIM 卡';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => '來電';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => '撥出電話';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => '通話期間';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => '來電';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => '撥出電話';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => '通話期間';
 
   @override
   String get defaultSim => '預設SIM卡';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM 卡圖示顏色';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label 圖示顏色';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => '通話記錄上有徽章';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => '主題預設';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => '概要';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => '填充';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => '風格';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => '顏色';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => '自訂 SIM 卡圖示顏色';
 
   @override
   String get askEveryTime => '每次都問';
@@ -4582,10 +4591,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get ringtoneSetForContact => '為此聯絡人全域設定的鈴聲';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => '聯絡人鈴聲重設為預設值';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => '沉默';
 
   @override
   String failedPickRingtone(String error) {
@@ -4594,7 +4603,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return '設定鈴聲失敗：$error';
   }
 
   @override
@@ -4761,7 +4770,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get reviewRateOnPlay => '在 Google Play 上評分';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => '開啟 Play 商店列表';
 
   @override
   String get reviewCouldNotOpen => '無法開啟 Google Play';
@@ -4908,28 +4917,27 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get alreadyDefaultDialer => '已設定為預設撥號器';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => '重置客製化';
 
   @override
-  String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+  String get resetCustomizationSubtitle => '將所選設定恢復為預設值';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => '什麼被重置';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      '這些選項將恢復為預設設定：\n\n• 語言（裝置預設）\n• 主題、背景、重音和通話背景顏色\n• 字體和應用程式圖示\n• SIM 卡徽章顏色和樣式\n• 接聽方法\n• 通話期間手電筒頻繁\n• 通話和時間段中未更改字詞和時間段 SIMBR> 預設值 編號卡、封鎖的號碼、最近的搜尋和最喜歡的。';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => '重置自訂？';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      '選定的設定將恢復為預設值。預設 SIM 卡、封鎖的號碼、最近使用的號碼和收藏夾保持原樣。';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => '設定重設為預設值';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4952,34 +4960,34 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get general => '一般的';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => '外觀';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => '通話中螢幕';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM 卡和通話';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => '通話清單';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => '聯絡人和最近記錄';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => '字形 — 呼叫';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => '字形 — 通話期間';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => '傳入';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => '傳出';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => '通話期間';
 
   @override
   String get theme => '主題';
@@ -5030,28 +5038,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+  String get fontNotoInfo => '有些字體並不包含所有書寫系統。下載此套件以便所有語言都能正確顯示。';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+  String get fontNotoAlreadyDownloaded => '這些字體已下載到該裝置上。';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => '多語言字體';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => '正在下載...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => '已下載';
 
   @override
   String get fontNotoDownloadFailed => '字型下載失敗。檢查您的連線並重試。';
 
   @override
-  String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+  String get fontNotoUseAfterDownload => '下載多語言字體以獲得完整的語言支持';
 
   @override
   String get fontPickerTitle => '字體';
@@ -5087,54 +5092,52 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fontCustomizeSection => '按螢幕定制';
 
   @override
-  String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+  String get fontCustomizeScreenHint => '為每種文字樣式選擇一種字體。未更改的樣式使用上面的應用程式字體。';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => '重置';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => '與應用程式字體相同';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count 自訂樣式';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => '電話和人員';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => '撥號器';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => '應用程式和系統';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => '編輯每螢幕字體';
 
   @override
-  String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+  String get fontCustomizeEditScreensSubtitle => '點選螢幕，然後調整文字樣式';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count螢幕定制';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role 字體';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => '系統';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => '襯線';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -5207,6 +5210,33 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fontSubtitleCustomize => '每個螢幕自訂';
 
   @override
+  String get fontTextSizeSection => '文字大小';
+
+  @override
+  String get fontTextSizeTitle => '標題';
+
+  @override
+  String get fontTextSizeSubtitle => '字幕';
+
+  @override
+  String get fontTextSizeContent => '正文';
+
+  @override
+  String get fontTextSizeHint => '目前尺寸位於中間。根據需要微移更小或更大。';
+
+  @override
+  String get fontTextSizeDefault => '預設';
+
+  @override
+  String get fontTextSizeCustom => '客製尺寸';
+
+  @override
+  String get fontTextSizeReset => '重設為預設值';
+
+  @override
+  String get fontTextSizePreviewLabel => '預覽';
+
+  @override
   String get background => '背景';
 
   @override
@@ -5228,120 +5258,112 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get callBackground => '來電背景';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => '聯絡照片';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => '顯示方式';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => '關閉';
 
   @override
-  String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+  String get contactPhotoModeOffSubtitle => '僅顯示姓名縮寫，不顯示聯絡照片';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => '阿凡達';
 
   @override
-  String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+  String get contactPhotoModeAvatarSubtitle => '在清單和通話中顯示剪裁成形狀的照片';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => '全螢幕';
 
   @override
-  String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+  String get contactPhotoModeFullscreenSubtitle => '在詳細資訊和通話螢幕上使用聯絡人照片作為背景';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => '頭像形狀';
 
   @override
-  String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+  String get contactAvatarShapeSubtitle => '用於聯絡人、收藏夾和通話螢幕上的頭像的形狀';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => '圓';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => '圓角方形';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => '松鼠';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => '鑽石';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => '六邊形';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => '八邊形';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => '明星';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => '盾牌';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => '五角大廈';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => '最近的內容';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => '顯示「最近」中的照片';
 
   @override
-  String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+  String get recentsShowContactPhotosSubtitle => '在「最近」畫面上顯示聯絡人照片。預設關閉。';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => '最近的頭像形狀';
 
   @override
-  String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+  String get recentsAvatarShapeSubtitle => '僅用於最近螢幕上頭像的形狀';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => '聯絡方式';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => '最近的內容';
 
   @override
-  String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+  String get contactPhotoPreviewBothOn => '聯絡人和最近通話中顯示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 — 最近顯示姓名縮寫';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => '從畫廊中選擇';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => '刪除照片';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => '聯絡照片已更新';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => '聯絡照片已刪除';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => '無法更新聯絡人照片';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => '裁切照片';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => '完成';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => '取消';
 
   @override
   String get appIcon => '應用程式圖標';
@@ -5374,91 +5396,90 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get calling => '呼喚';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => '來電顯示';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => '顯示姓名和號碼';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => '僅在傳入時顯示姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => '僅在傳出時提供姓名';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => '通話時僅顯示姓名';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM 卡在傳入時隱藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM 卡傳出時隱藏';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通話期間隱藏';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => '來電顯示';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => '隱藏號碼';
 
   @override
-  String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+  String get callDisplayHideNumberSectionSubtitle => '僅適用於已儲存的聯絡人。未知數字仍顯示該數字。';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => '隱藏通話 SIM 卡';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => '來電';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => '撥出電話';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => '通話期間';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => '來電';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => '撥出電話';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => '通話期間';
 
   @override
   String get defaultSim => '預設SIM卡';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM 卡圖示顏色';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label 圖示顏色';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => '通話記錄上有徽章';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => '主題預設';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => '概要';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => '填充';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => '風格';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => '顏色';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => '自訂 SIM 卡圖示顏色';
 
   @override
   String get askEveryTime => '每次都問';
@@ -6215,10 +6236,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get ringtoneSetForContact => '為此聯絡人全域設定的鈴聲';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact => '聯絡人鈴聲重設為預設值';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => '沉默';
 
   @override
   String failedPickRingtone(String error) {
@@ -6227,7 +6248,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return '設定鈴聲失敗：$error';
   }
 
   @override
@@ -6394,7 +6415,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get reviewRateOnPlay => '在 Google Play 上評分';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => '開啟 Play 商店列表';
 
   @override
   String get reviewCouldNotOpen => '無法開啟 Google Play';
@@ -6541,26 +6562,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get alreadyDefaultDialer => '已設定為預設撥號器';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => '重置客製化';
 
   @override
-  String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+  String get resetCustomizationSubtitle => '將所選設定恢復為預設值';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => '什麼被重置';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      '這些選項將恢復為預設設定：\n\n• 語言（裝置預設）\n• 主題、背景、重音和通話背景顏色\n• 字體和應用程式圖示\n• SIM 卡徽章顏色和樣式\n• 接聽方法\n• 通話期間手電筒頻繁\n• 通話和時間段中未更改字詞和時間段 SIMBR> 預設值 編號卡、封鎖的號碼、最近的搜尋和最喜歡的。';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => '重置自訂？';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      '選定的設定將恢復為預設值。預設 SIM 卡、封鎖的號碼、最近使用的號碼和收藏夾保持原樣。';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => '設定重設為預設值';
 }

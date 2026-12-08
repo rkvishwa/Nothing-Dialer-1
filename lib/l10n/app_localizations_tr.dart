@@ -24,34 +24,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String get general => 'Genel';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Görünüm';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Görüşme ekranı';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM ve çağrılar';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Arama listeleri';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kişiler ve son arananlar';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glif — çağırıyor';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glif — çağrı sırasında';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Gelen';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Giden';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Arama sırasında';
 
   @override
   String get theme => 'Tema';
@@ -103,20 +103,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Bazı yazı tipleri her yazı sistemini içermez. Tüm dillerin doğru görüntülenmesi için bu paketi indirin.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Bu yazı tipleri bu cihaza zaten indirilmiş.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Çok dilli yazı tipleri';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'İndiriliyor…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'İndirildi';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Tam dil desteği için çok dilli yazı tiplerini indirin';
 
   @override
   String get fontPickerTitle => 'Yazı tipi';
@@ -164,47 +164,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Her metin stili için bir yazı tipi seçin. Değiştirilmemiş stiller yukarıdaki uygulama yazı tipini kullanır.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Sıfırla';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Uygulama yazı tipiyle aynı';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count özel stilleri';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Aramalar ve kişiler';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Çevirici';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Uygulama ve sistem';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens =>
+      'Ekran başına yazı tiplerini düzenleyin';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Bir ekrana dokunun, ardından metin stillerini ayarlayın';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count ekranları özelleştirilmiş';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role için yazı tipi';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistem';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +284,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fontSubtitleCustomize => 'Ekran başına özel';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Metin boyutu';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Başlıklar';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Altyazılar';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Gövde metni';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Mevcut boyut ortadadır. Gerektiğinde daha küçük veya daha büyük itin.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Varsayılan';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Özel boyutlar';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Varsayılana sıfırla';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Önizleme';
 
   @override
   String get background => 'Arka plan';
@@ -332,120 +333,121 @@ class AppLocalizationsTr extends AppLocalizations {
   String get callBackground => 'Arama arka planı';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'İletişim fotoğrafları';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Ekran modu';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Kapalı';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Yalnızca baş harfleri göster, kişi fotoğrafları yok';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Listelerde ve aramalarda bir şekle kırpılmış fotoğrafları gösterme';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Tam ekran';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Kişi fotoğrafını ayrıntı ve çağrı ekranlarında arka plan olarak kullanın';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avatar şekli';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Kişilerdeki, favorilerdeki ve çağrı ekranındaki avatarlar için kullanılan şekil';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'daire';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Yuvarlak kare';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'sincap';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Elmas';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Altıgen';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'sekizgen';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Yıldız';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Kalkan';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Son Kullanılanlar';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos =>
+      'Fotoğrafları Son Kullanılanlar\'da göster';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Kişi fotoğraflarını Son Kullanılanlar ekranında görüntüleyin. Varsayılan olarak kapalıdır.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'En son avatar şekli';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Yalnızca Son Kullanılanlar ekranındaki avatarlar için kullanılan şekil';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kişiler';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Son Kullanılanlar';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Kişilerde ve Son Kullanılanlarda gösterilen fotoğraflar';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Yalnızca kişilerdeki fotoğraflar — Son kullanılanlar baş harfleri gösterir';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Galeriden seç';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Fotoğrafı kaldır';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'İletişim fotoğrafı güncellendi';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Kişi fotoğrafı kaldırıldı';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Kişi fotoğrafı güncellenemedi';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Fotoğrafı kırp';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Bitti';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'İptal';
 
   @override
   String get appIcon => 'Uygulama simgesi';
@@ -481,91 +483,93 @@ class AppLocalizationsTr extends AppLocalizations {
   String get calling => 'Arama';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Arama ekranı';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Adı ve numarayı göster';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Gelenlerde yalnızca isim';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Gidenlerde yalnızca ad';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall =>
+      'Arama sırasında yalnızca isim verin';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM gelenlerde gizlendi';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'Gidenlerde SIM gizlendi';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'Arama sırasında SIM gizlendi';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Arama ekranı';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Numarayı gizle';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Yalnızca kayıtlı kişiler için. Bilinmeyen numaralar hala numarayı gösteriyor.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Arama SIM\'ini gizle';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Gelen aramalar';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Giden aramalar';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Arama sırasında';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Gelen aramalar';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Giden aramalar';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Arama sırasında';
 
   @override
   String get defaultSim => 'Varsayılan SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM simge renkleri';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label simge rengi';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Arama geçmişindeki rozet';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Tema varsayılanı';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Taslak';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Doldur';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Stil';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Renk';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Özel SIM simgesi rengi';
 
   @override
   String get askEveryTime => 'Her zaman sor';
@@ -1346,10 +1350,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu kişi için genel olarak zil sesi ayarlandı';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Kişi zil sesi varsayılana sıfırlandı';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Sessiz';
 
   @override
   String failedPickRingtone(String error) {
@@ -1358,7 +1363,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Zil sesi ayarlanamadı: $error';
   }
 
   @override
@@ -1532,7 +1537,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reviewRateOnPlay => 'Google Play\'de puan verin';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Play Store girişini açar';
 
   @override
   String get reviewCouldNotOpen => 'Google Play açılamadı';
@@ -1683,26 +1688,26 @@ class AppLocalizationsTr extends AppLocalizations {
       'Zaten varsayılan çevirici olarak ayarlandı';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Özelleştirmeyi sıfırla';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Seçilen ayarları varsayılanlara geri yükle';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Neler sıfırlanır?';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Bunlar varsayılan ayarlarına döner:\n\n• Dil (cihaz varsayılanı)\n• Tema, arka plan, aksan ve çağrı arka plan renkleri\n• Yazı tipleri ve uygulama simgesi\n• SIM rozeti renkleri ve stilleri\n• Yanıt yöntemi\n• Çağrılar sırasında meşale yanıp sönüyor\n• Glif arama ve çağrı içi animasyonlar\n• Sık iletişim kurulan (sayım ve zaman aralığı)\n\nDeğişmedi: varsayılan SIM, engellenen numaralar, son arananlar arama ve favoriler.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Özelleştirme sıfırlansın mı?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Seçilen ayarlar varsayılan değerlerine dönecektir. Varsayılan SIM, engellenen numaralar, son arananlar ve favoriler oldukları gibi kalır.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone => 'Ayarlar varsayılanlara sıfırlandı';
 }

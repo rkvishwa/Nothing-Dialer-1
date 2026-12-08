@@ -24,34 +24,34 @@ class AppLocalizationsKa extends AppLocalizations {
   String get general => 'გენერალი';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'გარეგნობა';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'ზარის ეკრანი';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM და ზარები';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'ზარების სიები';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'კონტაქტები და უახლესი ამბები';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'გლიფი - მოწოდება';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'გლიფი - ზარის დროს';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'შემომავალი';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'გამავალი';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'ზარის დროს';
 
   @override
   String get theme => 'თემა';
@@ -103,20 +103,20 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'ზოგიერთი შრიფტი არ შეიცავს ყველა წერილობით სისტემას. ჩამოტვირთეთ ეს პაკეტი, რათა ყველა ენა სწორად გამოჩნდეს.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'ეს შრიფტები უკვე ჩამოტვირთულია ამ მოწყობილობაზე.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'მრავალენოვანი შრიფტები';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'მიმდინარეობს ჩამოტვირთვა…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'ჩამოტვირთულია';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'ჩამოტვირთეთ მრავალენოვანი შრიფტები სრული ენის მხარდაჭერისთვის';
 
   @override
   String get fontPickerTitle => 'შრიფტი';
@@ -164,53 +164,53 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'აირჩიეთ შრიფტი თითოეული ტექსტის სტილისთვის. უცვლელი სტილი იყენებს ზემოთ მოცემულ აპის შრიფტს.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'გადატვირთვა';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'იგივეა, რაც აპლიკაციის შრიფტი';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count მორგებული სტილები';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'ზარები და ხალხი';
 
   @override
   String get fontCustomizeGroupDialer => 'Dialer';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'აპლიკაცია და სისტემა';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'თითო ეკრანის შრიფტების რედაქტირება';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'შეეხეთ ეკრანს, შემდეგ შეცვალეთ ტექსტის სტილი';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count ეკრანები მორგებულია';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'შრიფტი $role-ისთვის';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'სისტემა';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'სერიფ';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -283,32 +283,32 @@ class AppLocalizationsKa extends AppLocalizations {
   String get fontSubtitleCustomize => 'მორგებულია თითო ეკრანზე';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'ტექსტის ზომა';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'ტიტულები';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'სუბტიტრები';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'სხეულის ტექსტი';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'ამჟამინდელი ზომა შუაშია. საჭიროებისამებრ შეახვიეთ პატარა ან უფრო დიდი.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'ნაგულისხმევი';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'მორგებული ზომები';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'ნაგულისხმევად გადატვირთვა';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'გადახედვა';
 
   @override
   String get background => 'ფონი';
@@ -332,120 +332,120 @@ class AppLocalizationsKa extends AppLocalizations {
   String get callBackground => 'ზარის ფონი';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'საკონტაქტო ფოტოები';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'ჩვენების რეჟიმი';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'გამორთულია';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'მხოლოდ ინიციალების ჩვენება, კონტაქტის ფოტოების გარეშე';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'ავატარი';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'აჩვენეთ ფორმაში ამოჭრილი ფოტოები სიებში და ზარებში';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'სრული ეკრანი';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'გამოიყენეთ საკონტაქტო ფოტო, როგორც ფონი დეტალების და ზარის ეკრანებზე';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'ავატარის ფორმა';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'ფორმა, რომელიც გამოიყენება ავატარებისთვის კონტაქტებში, ფავორიტებში და ზარის ეკრანზე';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'წრე';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'მომრგვალებული მოედანი';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'ციყვი';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'ბრილიანტი';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'ექვსკუთხედი';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'რვაკუთხედი';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'ვარსკვლავი';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'ფარი';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'პენტაგონი';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'ბოლო დროს';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'ფოტოების ჩვენება ბოლო პერიოდში';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'კონტაქტის ფოტოების ჩვენება ბოლო ეკრანზე. ნაგულისხმევად გამორთულია.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'ბოლო ავატარის ფორმა';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'ფორმა გამოიყენება ავატარებისთვის მხოლოდ ბოლო ეკრანზე';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'კონტაქტები';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'ბოლო დროს';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'ფოტოები ნაჩვენებია კონტაქტებში და ბოლო დროს';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'ფოტოები მხოლოდ კონტაქტებში — Recents აჩვენებს ინიციალებს';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'აირჩიეთ გალერეიდან';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'ფოტოს წაშლა';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'საკონტაქტო ფოტო განახლებულია';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'საკონტაქტო ფოტო წაშლილია';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'კონტაქტის ფოტო ვერ განახლდა';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'ფოტოს ამოჭრა';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'შესრულებულია';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'გაუქმება';
 
   @override
   String get appIcon => 'აპლიკაციის ხატულა';
@@ -480,91 +480,94 @@ class AppLocalizationsKa extends AppLocalizations {
   String get calling => 'რეკავს';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'ზარის ჩვენება';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'აჩვენე სახელი და ნომერი';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming =>
+      'დასახელება მხოლოდ შემოსულზე';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing =>
+      'დასახელება მხოლოდ გამავალზე';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'სახელი მხოლოდ ზარის დროს';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM დამალულია შემომავალზე';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM დამალულია გამავალზე';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall => 'SIM დამალულია ზარის დროს';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'ზარის ჩვენება';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'ნომრის დამალვა';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'მხოლოდ შენახული კონტაქტებისთვის. უცნობი ნომრები კვლავ აჩვენებს ნომერს.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'დარეკვის SIM-ის დამალვა';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'შემომავალი ზარები';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'გამავალი ზარები';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'ზარის დროს';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'შემომავალი ზარები';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'გამავალი ზარები';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'ზარის დროს';
 
   @override
   String get defaultSim => 'ნაგულისხმევი SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM-ის ხატულა ფერები';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label ხატის ფერი';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'ბეჯი ზარების ისტორიაზე';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'ნაგულისხმევი თემა';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'მონახაზი';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'შეავსეთ';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'სტილი';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'ფერი';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'მორგებული SIM ხატის ფერი';
 
   @override
   String get askEveryTime => 'იკითხეთ ყოველ ჯერზე';
@@ -1344,10 +1347,11 @@ class AppLocalizationsKa extends AppLocalizations {
       'ზარის მელოდია დაყენებულია გლობალურად ამ კონტაქტისთვის';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'კონტაქტის ზარის მელოდია გადატვირთულია ნაგულისხმევად';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'ჩუმად';
 
   @override
   String failedPickRingtone(String error) {
@@ -1356,7 +1360,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'ზარის მელოდიის დაყენება ვერ მოხერხდა: $error';
   }
 
   @override
@@ -1529,7 +1533,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get reviewRateOnPlay => 'შეაფასეთ Google Play-ზე';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'ხსნის Play Store-ის ჩამონათვალს';
 
   @override
   String get reviewCouldNotOpen => 'Google Play ვერ გაიხსნა';
@@ -1679,26 +1683,27 @@ class AppLocalizationsKa extends AppLocalizations {
   String get alreadyDefaultDialer => 'უკვე დაყენებულია ნაგულისხმევ აკრიფეთ';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'პერსონალიზაციის გადატვირთვა';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'აღადგინეთ არჩეული პარამეტრები ნაგულისხმევად';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'რაც გადატვირთულია';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'ისინი უბრუნდებიან ნაგულისხმევს:\n\n• ენა (მოწყობილობის ნაგულისხმევი)\n• თემის, ფონის, აქცენტისა და ზარის ფონის ფერები\n• შრიფტები და აპის ხატულა\n• SIM ბეჯის ფერები და სტილი\n• პასუხის მეთოდი\n• ჩირაღდანი ციმციმებს ზარების დროს\n• გლიფური ზარები და ზარის დროს • ანიმაციები (\nდა ზარის ხშირი პერიოდი\n) არ შეცვლილა: ნაგულისხმევი SIM, დაბლოკილი ნომრები, უახლესი ძიება და რჩეულები.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'გსურთ მორგების გადაყენება?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'არჩეული პარამეტრები დაუბრუნდება ნაგულისხმევს. ნაგულისხმევი SIM, დაბლოკილი ნომრები, უახლესი ამბები და რჩეულები რჩება ისე, როგორც არის.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'პარამეტრები გადატვირთულია ნაგულისხმევად';
 }

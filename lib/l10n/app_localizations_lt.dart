@@ -24,34 +24,34 @@ class AppLocalizationsLt extends AppLocalizations {
   String get general => 'Generolas';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Išvaizda';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Skambučio ekranas';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM ir skambučiai';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Skambučių sąrašai';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kontaktai ir naujausi';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glifas - skambinimas';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph – skambučio metu';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Įeinantys';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Išeinantis';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Pokalbio metu';
 
   @override
   String get theme => 'tema';
@@ -103,20 +103,20 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Kai kurie šriftai neapima visų rašymo sistemų. Atsisiųskite šį paketą, kad visos kalbos būtų rodomos teisingai.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Šie šriftai jau atsisiųsti į šį įrenginį.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Daugiakalbiai šriftai';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Atsisiunčiama…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Atsisiųsta';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Atsisiųskite daugiakalbius šriftus, kad galėtumėte visiškai palaikyti kalbą';
 
   @override
   String get fontPickerTitle => 'Šriftas';
@@ -164,53 +164,53 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Pasirinkite kiekvieno teksto stiliaus šriftą. Nepakeistuose stiliuose naudojamas aukščiau pateiktas programos šriftas.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Nustatyti iš naujo';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Toks pat kaip programos šriftas';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count pasirinktiniai stiliai';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Skambučiai ir žmonės';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Rinkiklis';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Programa ir sistema';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Redaguoti ekrano šriftus';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Bakstelėkite ekraną, tada sureguliuokite teksto stilius';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count ekranai pritaikyti';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role šriftas';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistema';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'Serifas';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -283,32 +283,32 @@ class AppLocalizationsLt extends AppLocalizations {
   String get fontSubtitleCustomize => 'Pritaikyta kiekvienam ekranui';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Teksto dydis';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Pavadinimai';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Subtitrai';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Turinio tekstas';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Dabartinis dydis yra viduryje. Jei reikia, stumkite mažesnį arba didesnį.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Numatytoji';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Individualūs dydžiai';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Atstatyti į numatytuosius nustatymus';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Peržiūra';
 
   @override
   String get background => 'Fonas';
@@ -332,120 +332,120 @@ class AppLocalizationsLt extends AppLocalizations {
   String get callBackground => 'Skambučio fonas';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Kontaktinės nuotraukos';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Ekrano režimas';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Išjungta';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Rodyti tik inicialus, jokių kontaktų nuotraukų';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'Avataras';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Rodyti nuotraukas, apkarpytas pagal formą sąrašuose ir skambučiuose';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Visas ekranas';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Naudokite kontakto nuotrauką kaip foną išsamiuose ir skambučio ekranuose';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avataro forma';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Kontaktų, parankinių ir skambučio ekrano avatarų forma';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Apskritimas';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Apvalus kvadratas';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Deimantas';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Šešiakampis';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Aštuonkampis';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Žvaigždė';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Skydas';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Pentagonas';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Neseniai';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Rodyti nuotraukas skiltyje Naujausi';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Rodyti kontaktų nuotraukas naujausių ekrane. Išjungta pagal numatytuosius nustatymus.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Naujausia avataro forma';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Forma naudojama tik pseudoportretams ekrane „Naujausi“.';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kontaktai';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Neseniai';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Nuotraukos rodomos kontaktuose ir Naujausiose';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Nuotraukos tik adresatuose — Naujausi rodo inicialus';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Pasirinkite iš galerijos';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Pašalinti nuotrauką';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Kontakto nuotrauka atnaujinta';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Kontakto nuotrauka pašalinta';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError => 'Nepavyko atnaujinti kontakto nuotraukos';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Apkarpyti nuotrauką';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Atlikta';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Atšaukti';
 
   @override
   String get appIcon => 'Programėlės piktograma';
@@ -481,91 +481,94 @@ class AppLocalizationsLt extends AppLocalizations {
   String get calling => 'Skambina';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Skambučio ekranas';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Rodyti vardą ir numerį';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Vardas tik gavus';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Vardas tik siunčiant';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Vardas tik skambučio metu';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'SIM kortelė paslėpta, kai gaunama';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM kortelė paslėpta siunčiant';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM kortelė pokalbio metu paslėpta';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Skambučio ekranas';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Slėpti numerį';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Tik išsaugotiems kontaktams. Nežinomi numeriai vis dar rodo numerį.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Slėpti skambinimo SIM kortelę';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Įeinantys skambučiai';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Išeinantys skambučiai';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Pokalbio metu';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Įeinantys skambučiai';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Išeinantys skambučiai';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Pokalbio metu';
 
   @override
   String get defaultSim => 'Numatytoji SIM kortelė';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM piktogramos spalvos';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label piktogramos spalva';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Ženklas skambučių istorijoje';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Temos numatytoji';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Kontūras';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Užpildykite';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Stilius';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Spalva';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Pasirinktinė SIM piktogramos spalva';
 
   @override
   String get askEveryTime => 'Klauskite kiekvieną kartą';
@@ -1351,10 +1354,11 @@ class AppLocalizationsLt extends AppLocalizations {
       'Šio kontakto skambėjimo tonas nustatytas visame pasaulyje';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Iš naujo nustatytas numatytasis kontakto skambėjimo tonas';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Tyli';
 
   @override
   String failedPickRingtone(String error) {
@@ -1363,7 +1367,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Nepavyko nustatyti skambėjimo tono: $error';
   }
 
   @override
@@ -1536,7 +1540,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reviewRateOnPlay => 'Įvertinkite „Google Play“.';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Atidaromas „Play“ parduotuvės įrašas';
 
   @override
   String get reviewCouldNotOpen => 'Nepavyko atidaryti „Google Play“.';
@@ -1686,26 +1690,27 @@ class AppLocalizationsLt extends AppLocalizations {
       'Jau nustatytas kaip numatytasis rinkiklis';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Iš naujo nustatyti tinkinimą';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Atkurti pasirinktus nustatymus į numatytuosius nustatymus';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Kas atstatoma';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Grąžinamos į numatytuosius nustatymus:\n\n• Kalba (įrenginio numatytoji)\n• Temos, fono, kirčio ir skambučio fono spalvos\n• Šriftai ir programos piktograma\n• SIM ženklelio spalvos ir stiliai\n• Atsiliepimo būdas\n• Skambučio metu mirksi žibintuvėlis\n• Glifų skambučiai ir skambučio animacijos\n• BR laikas\nnepasikeitė. numatytoji SIM kortelė, užblokuoti numeriai, naujausių įrašų paieška ir mėgstamiausi.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Iš naujo nustatyti tinkinimą?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Pasirinkti nustatymai grįš į numatytuosius nustatymus. Numatytoji SIM kortelė, užblokuoti numeriai, naujausi ir mėgstamiausi numeriai išlieka tokie, kokie yra.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Nustatymai atstatyti į numatytuosius nustatymus';
 }

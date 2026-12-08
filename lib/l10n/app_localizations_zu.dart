@@ -24,34 +24,34 @@ class AppLocalizationsZu extends AppLocalizations {
   String get general => 'Okujwayelekile';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Ukubukeka';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Isikrini esingaphakathi kwekholi';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'I-SIM namakholi';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Uhlu lwezingcingo';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Oxhumana nabo nokwakamuva';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - ukubiza';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - ngesikhathi socingo';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Okungenayo';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Okuphumayo';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Ngesikhathi socingo';
 
   @override
   String get theme => 'Itimu';
@@ -103,20 +103,20 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Amanye amafonti awafaki zonke izinhlelo zokubhala. Landa leli phekhi ukuze zonke izilimi zibonakale kahle.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Lawa mafonti asevele alandiwe kule divayisi.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Amafonti ezilimi eziningi';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Iyalanda...';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Ilandiwe';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Landa amafonti ezilimi eziningi ukuze uthole ukwesekwa kwezilimi ezigcwele';
 
   @override
   String get fontPickerTitle => 'Ifonti';
@@ -164,53 +164,53 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Khetha ifonti yesitayela sombhalo ngasinye. Izitayela ezingashintshiwe zisebenzisa ifonti yohlelo lokusebenza ngenhla.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Setha kabusha';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Kuyafana nefonti yohlelo lokusebenza';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count izitayela zangokwezifiso';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Izingcingo nabantu';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Ukudayela';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Uhlelo lokusebenza nesistimu';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Hlela amafonti esikrini ngasinye';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Thepha isikrini, bese ulungisa izitayela zombhalo';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count izikrini ezenziwe ngokwezifiso';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Ifonti ye-$role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Uhlelo';
 
   @override
   String get fontChipNdot => 'NDot';
 
   @override
-  String get fontChipSerif => 'Serif';
+  String get fontChipSerif => 'I-Serif';
 
   @override
   String get fontChipNoto => 'Noto';
@@ -284,32 +284,32 @@ class AppLocalizationsZu extends AppLocalizations {
   String get fontSubtitleCustomize => 'Ngokwezifiso isikrini ngasinye';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Usayizi wombhalo';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Izihloko';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Imibhalo engezansi';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Umbhalo womzimba';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'Usayizi wamanje umaphakathi. Gudluza okuncane noma okukhulu njengoba kudingeka.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Okuzenzakalelayo';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Osayizi bangokwezifiso';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Setha kabusha kube okumisiwe';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Buka kuqala';
 
   @override
   String get background => 'Ingemuva';
@@ -333,120 +333,121 @@ class AppLocalizationsZu extends AppLocalizations {
   String get callBackground => 'Ingemuva lekholi';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Izithombe zoxhumana naye';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Imodi yokubonisa';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Valiwe';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Bonisa amagama okuqala kuphela, azikho izithombe zoxhumana nabo';
 
   @override
-  String get contactPhotoModeAvatar => 'Avatar';
+  String get contactPhotoModeAvatar => 'Isithombe';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Bonisa izithombe ezinamathiselwe kwisakhiwo ezinhlwini nasezicingweni';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Isikrini esigcwele';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Sebenzisa isithombe soxhumana naye njengengemuva lemininingwane nezikrini ezingaphakathi kwekholi';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Umumo we-avatar';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Umumo osetshenziselwa ama-avatar koxhumana nabo, izintandokazi, nasesikrinini sezingcingo';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Umbuthano';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Isikwele esiyindilinga';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Idayimane';
 
   @override
   String get contactAvatarShapeHexagon => 'Hexagon';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'I-Octagon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Inkanyezi';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Isihlangu';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'I-Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Kwakamuva';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Bonisa izithombe kokuthi Kwakamuva';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Bonisa izithombe zoxhumana nabo esikrinini Sakamuva. Vala ngokuzenzakalelayo.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Umumo we-avatar wakamuva';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Umumo osetshenziselwa ama-avatar esikrinini Sakamuva kuphela';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Oxhumana nabo';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Kwakamuva';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Izithombe eziboniswe koxhumana nabo kanye nokwakamuva';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Izithombe koxhumana nabo kuphela - Okwakamuva kubonisa amagama okuqala';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Khetha kugalari';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Susa isithombe';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Isithombe soxhumana naye sibuyekeziwe';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Isithombe soxhumana naye sisusiwe';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Ayikwazanga ukubuyekeza isithombe soxhumana naye';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Nqampuna isithombe';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Kwenziwe';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Khansela';
 
   @override
   String get appIcon => 'Isithonjana sohlelo lokusebenza';
@@ -483,91 +484,97 @@ class AppLocalizationsZu extends AppLocalizations {
   String get calling => 'Iyafona';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Isibonisi sekholi';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Bonisa igama nenombolo';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming =>
+      'Yisho kwabangenayo kuphela';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Yisho kuphela kokuphumayo';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall =>
+      'Yisho kuphela ngesikhathi socingo';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming =>
+      'I-SIM ifihliwe kokungenayo';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'I-SIM ifihliwe kokuphumayo';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'I-SIM ifihliwe ngesikhathi socingo';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Isibonisi sekholi';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Fihla inombolo';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Oxhumana nabo abagciniwe kuphela. Izinombolo ezingaziwa zisabonisa inombolo.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Fihla ukushayela i-SIM';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Amakholi angenayo';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Amakholi aphumayo';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Ngesikhathi socingo';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Amakholi angenayo';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Amakholi aphumayo';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Ngesikhathi socingo';
 
   @override
   String get defaultSim => 'I-SIM ezenzakalelayo';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Imibala yesithonjana se-SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label umbala wesithonjana';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Ibheji emlandweni wekholi';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Okuzenzakalelayo kwetimu';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Uhlaka';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Gcwalisa';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Isitayela';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Umbala';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker =>
+      'Umbala wesithonjana se-SIM ngokwezifiso';
 
   @override
   String get askEveryTime => 'Buza njalo';
@@ -1355,10 +1362,11 @@ class AppLocalizationsZu extends AppLocalizations {
       'Iringithoni isethwe emhlabeni wonke kulo oxhumana naye';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'Iringithoni yokuxhumana isethwe kabusha ibe yidifolthi';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Athule';
 
   @override
   String failedPickRingtone(String error) {
@@ -1367,7 +1375,7 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Yehlulekile ukusetha iringithoni: $error';
   }
 
   @override
@@ -1540,7 +1548,7 @@ class AppLocalizationsZu extends AppLocalizations {
   String get reviewRateOnPlay => 'Linganisa ku-Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Ivula uhlu lwe-Google Play Isitolo';
 
   @override
   String get reviewCouldNotOpen => 'Ayikwazanga ukuvula i-Google Play';
@@ -1692,26 +1700,28 @@ class AppLocalizationsZu extends AppLocalizations {
       'Sekuvele kusethwe njengokudayela okuzenzakalelayo';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Setha kabusha ukwenza ngendlela oyifisayo';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Buyisela izilungiselelo ezikhethiwe kokumisiwe';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Yini ehlelwa kabusha';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Lokhu kubuyela kokumisiwe kwazo:\n\n• Ulimi (okuzenzakalelayo kwedivayisi)\n• Itimu, ingemuva, indlela yokuphimisa, nemibala yangemuva yekholi\n• Isithonjana samafonti nesithonjana sohlelo lokusebenza\n• Imibala yebheji ye-SIM nezitayela\n• Indlela yokuphendula\n• Ithoshi licwayiza phakathi namakholi\n• Ukushaya kwe-Glyph nokugqwayiza ocingweni\n\nIsibalo asishintshiwe (BR> Ayishintshiwe isikhathi esimisiwe> BR> I-SIM, izinombolo ezivinjiwe, usesho lwakamuva, nezintandokazi.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle =>
+      'Setha kabusha ukwenza ngendlela oyifisayo?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'Izilungiselelo ezikhethiwe zizobuyela kokumisiwe kwazo. I-SIM ezenzakalelayo, izinombolo ezivinjiwe, okwakamuva, nezintandokazi zihlala zinjengoba zinjalo.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'Izilungiselelo zisethwe kabusha zibe okumisiwe';
 }

@@ -24,34 +24,34 @@ class AppLocalizationsCa extends AppLocalizations {
   String get general => 'General';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Aparença';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Pantalla de trucada';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM i trucades';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Llistes de trucades';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Contactes i recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glif: trucada';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glif — durant la trucada';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Entrant';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Sortint';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Durant la trucada';
 
   @override
   String get theme => 'Tema';
@@ -103,20 +103,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Alguns tipus de lletra no inclouen tots els sistemes d\'escriptura. Baixeu aquest paquet perquè tots els idiomes es mostrin correctament.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Aquests tipus de lletra ja estan baixats en aquest dispositiu.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Tipus de lletra multilingües';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'S\'està baixant…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Descarregat';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Baixeu tipus de lletra multilingües per a un suport complet d\'idiomes';
 
   @override
   String get fontPickerTitle => 'Font';
@@ -164,47 +164,48 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Trieu un tipus de lletra per a cada estil de text. Els estils sense canvis fan servir el tipus de lletra de l\'aplicació anterior.';
 
   @override
-  String get fontResetScreen => 'Reset';
+  String get fontResetScreen => 'Restableix';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault =>
+      'Igual que el tipus de lletra de l\'aplicació';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count estils personalitzats';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Trucades i persones';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Marcador';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Aplicació i sistema';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens => 'Editeu tipus de lletra per pantalla';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Toqueu una pantalla i, a continuació, ajusteu els estils de text';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return 'Pantalles $count personalitzades';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return 'Tipus de lletra per a $role';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Sistema';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +284,32 @@ class AppLocalizationsCa extends AppLocalizations {
   String get fontSubtitleCustomize => 'Personalitzat per pantalla';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Mida del text';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Títols';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Subtítols';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Text corporal';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'La mida actual es troba al mig. Fes-ho més petit o més gran segons sigui necessari.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Per defecte';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Mides personalitzades';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Restableix els valors predeterminats';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Vista prèvia';
 
   @override
   String get background => 'Fons';
@@ -332,120 +333,121 @@ class AppLocalizationsCa extends AppLocalizations {
   String get callBackground => 'Fons de la trucada';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Fotos de contacte';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Mode de visualització';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Apagat';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Mostra només les inicials, no hi ha fotos de contacte';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Mostra fotos retallades a una forma a llistes i trucades';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Pantalla completa';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Utilitzeu la foto de contacte com a fons a les pantalles de detalls i de trucades';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Forma d\'avatar';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'Forma que s\'utilitza per als avatars als contactes, als preferits i a la pantalla de trucades';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Cercle';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Quadrat arrodonit';
 
   @override
-  String get contactAvatarShapeSquircle => 'Squircle';
+  String get contactAvatarShapeSquircle => 'Esquirol';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Diamant';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Hexàgon';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Octògon';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Estrella';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Escut';
 
   @override
-  String get contactAvatarShapePentagon => 'Pentagon';
+  String get contactAvatarShapePentagon => 'Pentàgon';
 
   @override
   String get recentsContactPhotosSection => 'Recents';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos => 'Mostra les fotos a Recents';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Mostra les fotos dels contactes a la pantalla Recents. Desactivat per defecte.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Forma d\'avatar recents';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Forma utilitzada per als avatars només a la pantalla Recents';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Contactes';
 
   @override
   String get contactPhotoPreviewRecents => 'Recents';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'Fotos mostrades a contactes i recents';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Fotos només als contactes — Recents mostra inicials';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Trieu de la galeria';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Elimina la foto';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'Foto de contacte actualitzada';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'S\'ha eliminat la foto del contacte';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'No s\'ha pogut actualitzar la foto de contacte';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Retalla la foto';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Fet';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Cancel·la';
 
   @override
   String get appIcon => 'Icona de l\'aplicació';
@@ -481,91 +483,92 @@ class AppLocalizationsCa extends AppLocalizations {
   String get calling => 'Trucant';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Visualització de trucades';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Mostra nom i número';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Nom només a l\'entrada';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Nom només a la sortida';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Nom només durant la trucada';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'SIM amagada a l\'entrada';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM amagada a la sortida';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'SIM oculta durant la trucada';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Visualització de trucades';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Amaga el número';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Només per a contactes desats. Els números desconeguts encara mostren el número.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Amaga la SIM de trucada';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Trucades entrants';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Trucades sortints';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Durant la trucada';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Trucades entrants';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Trucades sortints';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Durant la trucada';
 
   @override
   String get defaultSim => 'SIM per defecte';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'Colors de la icona SIM';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return 'Color de la icona $label';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Insígnia a l\'historial de trucades';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Tema predeterminat';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Esquema';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Omplir';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Estil';
 
   @override
   String get simIconBadgeColor => 'Color';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Color de la icona SIM personalitzada';
 
   @override
   String get askEveryTime => 'Preguntar cada cop';
@@ -1355,10 +1358,11 @@ class AppLocalizationsCa extends AppLocalizations {
       'To de trucada establert globalment per a aquest contacte';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'El to de trucada del contacte es restableix al valor predeterminat';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'En silenci';
 
   @override
   String failedPickRingtone(String error) {
@@ -1367,7 +1371,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'No s\'ha pogut establir el to de trucada: $error';
   }
 
   @override
@@ -1543,7 +1547,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get reviewRateOnPlay => 'Valora a Google Play';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Obre la fitxa de Play Store';
 
   @override
   String get reviewCouldNotOpen => 'No s\'ha pogut obrir Google Play';
@@ -1695,26 +1699,27 @@ class AppLocalizationsCa extends AppLocalizations {
       'Ja està configurat com a marcador predeterminat';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Restableix la personalització';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'Restaura la configuració seleccionada als valors predeterminats';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'El que es reinicia';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Aquests tornen als seus valors predeterminats:\n\n• Idioma (predeterminat del dispositiu)\n• Tema, fons, accent i colors de fons de la trucada\n• Tipus de lletra i icona de l\'aplicació\n• Colors i estils de la insígnia SIM\n• Mètode de resposta\n• Parpelleig de la torxa durant les trucades\n• Trucades i animacions de trucades glifs\n• Període de contacte predeterminat i sense canvis freqüents SIM, números bloquejats, cerca recent i preferits.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Restableix la personalització?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'La configuració seleccionada tornarà als valors predeterminats. La SIM predeterminada, els números bloquejats, els recents i els preferits es mantenen com estan.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'La configuració es restableix als valors predeterminats';
 }

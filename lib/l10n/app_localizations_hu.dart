@@ -24,34 +24,34 @@ class AppLocalizationsHu extends AppLocalizations {
   String get general => 'Általános';
 
   @override
-  String get appearanceSection => 'Appearance';
+  String get appearanceSection => 'Megjelenés';
 
   @override
-  String get inCallScreenSection => 'In-call screen';
+  String get inCallScreenSection => 'Hívás közbeni képernyő';
 
   @override
-  String get simAndCallsSection => 'SIM & calls';
+  String get simAndCallsSection => 'SIM és hívások';
 
   @override
-  String get callListsSection => 'Call lists';
+  String get callListsSection => 'Híváslisták';
 
   @override
-  String get contactsAndRecentsSection => 'Contacts & recents';
+  String get contactsAndRecentsSection => 'Kapcsolatok és friss hírek';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph – hívás';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Jelkép – hívás közben';
 
   @override
-  String get torchIncomingGroup => 'Incoming';
+  String get torchIncomingGroup => 'Bejövő';
 
   @override
-  String get torchOutgoingGroup => 'Outgoing';
+  String get torchOutgoingGroup => 'Kimenő';
 
   @override
-  String get torchDuringCallGroup => 'During call';
+  String get torchDuringCallGroup => 'Hívás közben';
 
   @override
   String get theme => 'Téma';
@@ -103,20 +103,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Some fonts don’t include every writing system. Download this pack so all languages display correctly.';
+      'Egyes betűtípusok nem tartalmaznak minden írási rendszert. Töltse le ezt a csomagot, hogy minden nyelv megfelelően jelenjen meg.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'These fonts are already downloaded on this device.';
+      'Ezek a betűtípusok már letöltve vannak erre az eszközre.';
 
   @override
-  String get fontNotoDownload => 'Multilingual fonts';
+  String get fontNotoDownload => 'Többnyelvű betűtípusok';
 
   @override
-  String get fontNotoDownloading => 'Downloading…';
+  String get fontNotoDownloading => 'Letöltés…';
 
   @override
-  String get fontNotoReady => 'Downloaded';
+  String get fontNotoReady => 'Letöltve';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Download multilingual fonts for full language support';
+      'Töltse le a többnyelvű betűtípusokat a teljes nyelvi támogatáshoz';
 
   @override
   String get fontPickerTitle => 'Betűtípus';
@@ -164,47 +164,48 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fontCustomizeScreenHint =>
-      'Choose a font for each text style. Unchanged styles use the app font above.';
+      'Válasszon betűtípust minden szövegstílushoz. A változatlan stílusok a fenti alkalmazás betűtípusát használják.';
 
   @override
   String get fontResetScreen => 'Reset';
 
   @override
-  String get fontUsesAppDefault => 'Same as app font';
+  String get fontUsesAppDefault => 'Ugyanaz, mint az alkalmazás betűtípusa';
 
   @override
   String fontCustomizeRolesCount(int count) {
-    return '$count custom styles';
+    return '$count egyedi stílusok';
   }
 
   @override
-  String get fontCustomizeGroupCalls => 'Calls & people';
+  String get fontCustomizeGroupCalls => 'Hívások és emberek';
 
   @override
-  String get fontCustomizeGroupDialer => 'Dialer';
+  String get fontCustomizeGroupDialer => 'Tárcsázó';
 
   @override
-  String get fontCustomizeGroupApp => 'App & system';
+  String get fontCustomizeGroupApp => 'Alkalmazás és rendszer';
 
   @override
-  String get fontCustomizeEditScreens => 'Edit per-screen fonts';
+  String get fontCustomizeEditScreens =>
+      'Képernyőnkénti betűtípusok szerkesztése';
 
   @override
   String get fontCustomizeEditScreensSubtitle =>
-      'Tap a screen, then adjust text styles';
+      'Érintsen meg egy képernyőt, majd állítsa be a szövegstílusokat';
 
   @override
   String fontCustomizeScreensCount(int count) {
-    return '$count screens customized';
+    return '$count képernyők testre szabva';
   }
 
   @override
   String fontRolePickerTitle(String role) {
-    return 'Font for $role';
+    return '$role betűtípusa';
   }
 
   @override
-  String get fontChipSystem => 'System';
+  String get fontChipSystem => 'Rendszer';
 
   @override
   String get fontChipNdot => 'NDot';
@@ -283,32 +284,32 @@ class AppLocalizationsHu extends AppLocalizations {
   String get fontSubtitleCustomize => 'Egyedi képernyőnként';
 
   @override
-  String get fontTextSizeSection => 'Text size';
+  String get fontTextSizeSection => 'Szöveg mérete';
 
   @override
-  String get fontTextSizeTitle => 'Titles';
+  String get fontTextSizeTitle => 'Címek';
 
   @override
-  String get fontTextSizeSubtitle => 'Subtitles';
+  String get fontTextSizeSubtitle => 'Feliratok';
 
   @override
-  String get fontTextSizeContent => 'Body text';
+  String get fontTextSizeContent => 'Törzsszöveg';
 
   @override
   String get fontTextSizeHint =>
-      'Current size is in the middle. Nudge smaller or larger as needed.';
+      'A jelenlegi mérete középen van. Szükség szerint tolja kisebbre vagy nagyobbra.';
 
   @override
-  String get fontTextSizeDefault => 'Default';
+  String get fontTextSizeDefault => 'Alapértelmezett';
 
   @override
-  String get fontTextSizeCustom => 'Custom sizes';
+  String get fontTextSizeCustom => 'Egyedi méretek';
 
   @override
-  String get fontTextSizeReset => 'Reset to default';
+  String get fontTextSizeReset => 'Visszaállítás alapértelmezettre';
 
   @override
-  String get fontTextSizePreviewLabel => 'Preview';
+  String get fontTextSizePreviewLabel => 'Előnézet';
 
   @override
   String get background => 'Háttér';
@@ -332,120 +333,122 @@ class AppLocalizationsHu extends AppLocalizations {
   String get callBackground => 'Hívás háttér';
 
   @override
-  String get contactPhotos => 'Contact photos';
+  String get contactPhotos => 'Kapcsolatfelvételi fotók';
 
   @override
-  String get contactPhotoDisplayMode => 'Display mode';
+  String get contactPhotoDisplayMode => 'Megjelenítési mód';
 
   @override
-  String get contactPhotoModeOff => 'Off';
+  String get contactPhotoModeOff => 'Ki';
 
   @override
   String get contactPhotoModeOffSubtitle =>
-      'Show initials only, no contact photos';
+      'Csak kezdőbetűk megjelenítése, névjegyfotók nélkül';
 
   @override
   String get contactPhotoModeAvatar => 'Avatar';
 
   @override
   String get contactPhotoModeAvatarSubtitle =>
-      'Show photos clipped to a shape in lists and calls';
+      'Az alakzatra vágott fényképek megjelenítése listákban és hívásokban';
 
   @override
-  String get contactPhotoModeFullscreen => 'Full screen';
+  String get contactPhotoModeFullscreen => 'Teljes képernyő';
 
   @override
   String get contactPhotoModeFullscreenSubtitle =>
-      'Use contact photo as background on detail and in-call screens';
+      'Használja a névjegy fényképét háttérként a részleteken és a hívás közbeni képernyőkön';
 
   @override
-  String get contactAvatarShape => 'Avatar shape';
+  String get contactAvatarShape => 'Avatar forma';
 
   @override
   String get contactAvatarShapeSubtitle =>
-      'Shape used for avatars in contacts, favourites, and on the call screen';
+      'A névjegyekben, a kedvencekben és a hívás képernyőjén lévő avatarokhoz használt alakzat';
 
   @override
-  String get contactAvatarShapeCircle => 'Circle';
+  String get contactAvatarShapeCircle => 'Kör';
 
   @override
-  String get contactAvatarShapeRoundedSquare => 'Rounded square';
+  String get contactAvatarShapeRoundedSquare => 'Lekerekített négyzet';
 
   @override
   String get contactAvatarShapeSquircle => 'Squircle';
 
   @override
-  String get contactAvatarShapeDiamond => 'Diamond';
+  String get contactAvatarShapeDiamond => 'Gyémánt';
 
   @override
-  String get contactAvatarShapeHexagon => 'Hexagon';
+  String get contactAvatarShapeHexagon => 'Hatszög';
 
   @override
-  String get contactAvatarShapeOctagon => 'Octagon';
+  String get contactAvatarShapeOctagon => 'Nyolcszög';
 
   @override
-  String get contactAvatarShapeStar => 'Star';
+  String get contactAvatarShapeStar => 'Csillag';
 
   @override
-  String get contactAvatarShapeShield => 'Shield';
+  String get contactAvatarShapeShield => 'Pajzs';
 
   @override
   String get contactAvatarShapePentagon => 'Pentagon';
 
   @override
-  String get recentsContactPhotosSection => 'Recents';
+  String get recentsContactPhotosSection => 'Legutóbbiak';
 
   @override
-  String get recentsShowContactPhotos => 'Show photos in Recents';
+  String get recentsShowContactPhotos =>
+      'Fényképek megjelenítése a Legutóbbi részben';
 
   @override
   String get recentsShowContactPhotosSubtitle =>
-      'Display contact photos on the Recents screen. Off by default.';
+      'Névjegyfotók megjelenítése a Legutóbbi képernyőn. Alapértelmezés szerint ki.';
 
   @override
-  String get recentsAvatarShape => 'Recents avatar shape';
+  String get recentsAvatarShape => 'Legutóbbi avatar alakzat';
 
   @override
   String get recentsAvatarShapeSubtitle =>
-      'Shape used for avatars on the Recents screen only';
+      'Csak a Legutóbbi képernyőn az avatarokhoz használt alakzat';
 
   @override
-  String get contactPhotoPreviewContacts => 'Contacts';
+  String get contactPhotoPreviewContacts => 'Kapcsolatok';
 
   @override
-  String get contactPhotoPreviewRecents => 'Recents';
+  String get contactPhotoPreviewRecents => 'Legutóbbiak';
 
   @override
   String get contactPhotoPreviewBothOn =>
-      'Photos shown in contacts and Recents';
+      'A kapcsolatok és a Legutóbbi mappában látható fotók';
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Fényképek csak a névjegyekben — A Legutóbbiak kezdőbetűket jelenítenek meg';
 
   @override
-  String get contactPhotoPickFromGallery => 'Choose from gallery';
+  String get contactPhotoPickFromGallery => 'Válassz a galériából';
 
   @override
-  String get contactPhotoRemove => 'Remove photo';
+  String get contactPhotoRemove => 'Fotó eltávolítása';
 
   @override
-  String get contactPhotoUpdated => 'Contact photo updated';
+  String get contactPhotoUpdated => 'A kapcsolatfelvétel fotója frissítve';
 
   @override
-  String get contactPhotoRemoved => 'Contact photo removed';
+  String get contactPhotoRemoved => 'Névjegyfotó eltávolítva';
 
   @override
-  String get contactPhotoPickError => 'Could not update contact photo';
+  String get contactPhotoPickError =>
+      'Nem sikerült frissíteni a névjegy fotóját';
 
   @override
-  String get contactPhotoCropTitle => 'Crop photo';
+  String get contactPhotoCropTitle => 'Fénykép kivágása';
 
   @override
-  String get contactPhotoCropDone => 'Done';
+  String get contactPhotoCropDone => 'Kész';
 
   @override
-  String get contactPhotoCropCancel => 'Cancel';
+  String get contactPhotoCropCancel => 'Mégse';
 
   @override
   String get appIcon => 'App ikonra';
@@ -481,91 +484,93 @@ class AppLocalizationsHu extends AppLocalizations {
   String get calling => 'Hívás';
 
   @override
-  String get callDisplay => 'Call display';
+  String get callDisplay => 'Hívás kijelző';
 
   @override
-  String get callDisplaySubtitleDefault => 'Show name and number';
+  String get callDisplaySubtitleDefault => 'Név és szám megjelenítése';
 
   @override
-  String get callDisplaySubtitleNameOnlyIncoming => 'Name only on incoming';
+  String get callDisplaySubtitleNameOnlyIncoming => 'Név csak bejövőnél';
 
   @override
-  String get callDisplaySubtitleNameOnlyOutgoing => 'Name only on outgoing';
+  String get callDisplaySubtitleNameOnlyOutgoing => 'Név csak kimenőnél';
 
   @override
-  String get callDisplaySubtitleNameOnlyInCall => 'Name only during call';
+  String get callDisplaySubtitleNameOnlyInCall => 'Nevezd csak hívás közben';
 
   @override
-  String get callDisplaySubtitleSimHiddenIncoming => 'SIM hidden on incoming';
+  String get callDisplaySubtitleSimHiddenIncoming => 'A SIM rejtett bejövőnél';
 
   @override
-  String get callDisplaySubtitleSimHiddenOutgoing => 'SIM hidden on outgoing';
+  String get callDisplaySubtitleSimHiddenOutgoing =>
+      'SIM rejtve a kimenő üzeneteknél';
 
   @override
-  String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+  String get callDisplaySubtitleSimHiddenInCall =>
+      'A SIM hívás közben elrejtve';
 
   @override
-  String get callDisplaySheetTitle => 'Call display';
+  String get callDisplaySheetTitle => 'Hívás kijelző';
 
   @override
-  String get callDisplayHideNumberSection => 'Hide number';
+  String get callDisplayHideNumberSection => 'Szám elrejtése';
 
   @override
   String get callDisplayHideNumberSectionSubtitle =>
-      'For saved contacts only. Unknown numbers still show the number.';
+      'Csak a mentett névjegyekhez. Az ismeretlen számok továbbra is a számot mutatják.';
 
   @override
-  String get callDisplayHideSimSection => 'Hide calling SIM';
+  String get callDisplayHideSimSection => 'Hívó SIM elrejtése';
 
   @override
-  String get callDisplayHideNumberIncoming => 'Incoming calls';
+  String get callDisplayHideNumberIncoming => 'Bejövő hívások';
 
   @override
-  String get callDisplayHideNumberOutgoing => 'Outgoing calls';
+  String get callDisplayHideNumberOutgoing => 'Kimenő hívások';
 
   @override
-  String get callDisplayHideNumberInCall => 'During call';
+  String get callDisplayHideNumberInCall => 'Hívás közben';
 
   @override
-  String get callDisplayHideSimIncoming => 'Incoming calls';
+  String get callDisplayHideSimIncoming => 'Bejövő hívások';
 
   @override
-  String get callDisplayHideSimOutgoing => 'Outgoing calls';
+  String get callDisplayHideSimOutgoing => 'Kimenő hívások';
 
   @override
-  String get callDisplayHideSimInCall => 'During call';
+  String get callDisplayHideSimInCall => 'Hívás közben';
 
   @override
   String get defaultSim => 'Alapértelmezett SIM';
 
   @override
-  String get simIconColor => 'SIM icon colors';
+  String get simIconColor => 'SIM ikon színei';
 
   @override
   String simIconColorFor(String label) {
-    return '$label icon color';
+    return '$label ikon színe';
   }
 
   @override
-  String get simIconColorSubtitle => 'Badge on call history';
+  String get simIconColorSubtitle => 'Jelvény a híváslistában';
 
   @override
-  String get simIconColorDefault => 'Theme default';
+  String get simIconColorDefault => 'Alapértelmezett téma';
 
   @override
-  String get simIconStyleOutline => 'Outline';
+  String get simIconStyleOutline => 'Vázlat';
 
   @override
-  String get simIconStyleFill => 'Fill';
+  String get simIconStyleFill => 'Töltse ki';
 
   @override
-  String get simIconStyleSection => 'Style';
+  String get simIconStyleSection => 'Stílus';
 
   @override
-  String get simIconBadgeColor => 'Color';
+  String get simIconBadgeColor => 'Szín';
 
   @override
-  String get customSimIconColorPicker => 'Custom SIM icon color';
+  String get customSimIconColorPicker => 'Egyedi SIM ikon színe';
 
   @override
   String get askEveryTime => 'Kérdezd meg minden alkalommal';
@@ -1185,7 +1190,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phone => 'Telefon';
 
   @override
-  String get email => 'Email';
+  String get email => 'E-mail';
 
   @override
   String get ringtone => 'Csengőhang';
@@ -1350,10 +1355,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Csengőhang globálisan beállítva ehhez a névjegyhez';
 
   @override
-  String get ringtoneClearedForContact => 'Contact ringtone reset to default';
+  String get ringtoneClearedForContact =>
+      'A kapcsolattartó csengőhangja visszaállt az alapértelmezettre';
 
   @override
-  String get ringtoneSilent => 'Silent';
+  String get ringtoneSilent => 'Néma';
 
   @override
   String failedPickRingtone(String error) {
@@ -1362,7 +1368,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String failedSetRingtone(String error) {
-    return 'Failed to set ringtone: $error';
+    return 'Nem sikerült beállítani a csengőhangot: $error';
   }
 
   @override
@@ -1535,7 +1541,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reviewRateOnPlay => 'Értékeljen a Google Playen';
 
   @override
-  String get reviewRateOnPlaySubtitle => 'Opens the Play Store listing';
+  String get reviewRateOnPlaySubtitle => 'Megnyitja a Play Áruház adatlapját';
 
   @override
   String get reviewCouldNotOpen => 'Nem sikerült megnyitni a Google Playt';
@@ -1685,26 +1691,27 @@ class AppLocalizationsHu extends AppLocalizations {
       'Már be van állítva alapértelmezett tárcsázóként';
 
   @override
-  String get resetCustomization => 'Reset customization';
+  String get resetCustomization => 'Állítsa vissza a testreszabást';
 
   @override
   String get resetCustomizationSubtitle =>
-      'Restore selected settings to defaults';
+      'A kiválasztott beállítások visszaállítása az alapértelmezett értékekre';
 
   @override
-  String get resetCustomizationInfoTitle => 'What gets reset';
+  String get resetCustomizationInfoTitle => 'Mi lesz visszaállítva';
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'Ezek visszaállnak az alapértelmezett értékekre:\n\n• Nyelv (alapértelmezett eszköz)\n• Téma, háttér, ékezet és hívás háttérszínei\n• Betűtípusok és alkalmazásikon\n• SIM-jelvény színei és stílusai\n• Válaszmód\n• A zseblámpa villog hívás közben\n• Glifhívások és hívás közbeni animációk\n• A jelek hívása és a hívás közbeni animációk\nnem változott alapértelmezett SIM, blokkolt számok, legutóbbi keresés és kedvencek.';
 
   @override
-  String get resetCustomizationConfirmTitle => 'Reset customization?';
+  String get resetCustomizationConfirmTitle => 'Visszaállítja a testreszabást?';
 
   @override
   String get resetCustomizationConfirmBody =>
-      'Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.';
+      'A kiválasztott beállítások visszaállnak az alapértelmezett értékekre. Az alapértelmezett SIM-kártya, a blokkolt számok, a legutóbbi számok és a kedvencek változatlanok maradnak.';
 
   @override
-  String get resetCustomizationDone => 'Settings reset to defaults';
+  String get resetCustomizationDone =>
+      'A beállítások visszaállnak az alapértelmezett értékekre';
 }
