@@ -47,4 +47,10 @@ app.*.map.json
 # Local Gradle user home when using a project-local GRADLE_USER_HOME
 .gradle-user-home/
 
+# This machine only: disk layout and USB troubleshooting. Not part of the app.
+/scripts/clean-c-drive-dev-caches.ps1
+/scripts/diagnose-phone-usb.ps1
+/scripts/fix-android-usb-driver.ps1
+/scripts/setup-build-on-e-drive.ps1
+
 .cursor/
