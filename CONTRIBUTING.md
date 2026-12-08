@@ -325,15 +325,18 @@ Rebuild after changing either file (`flutter run` / clean build if the manifest 
 ## Pull request workflow
 
 1. Fork the repository (or create a branch if you are a maintainer).
-2. Create a branch from the default branch, for example `fix/recents-filter` or `feat/locale-pl`.
-3. Make focused commits with clear messages.
-4. Run `flutter analyze`, `flutter test`, and **`bash tool/check_user_visible_strings.sh`** if you changed UI copy. After ARB or translation JSON edits, run **`bash scripts/regenerate_l10n.sh`** and commit generated `lib/l10n/` and Android `values-*/strings.xml` when applicable.
-5. Describe **what** changed and **how you tested** (device vs emulator).
-6. Open a pull request against the main repository.
-7. Respond to review feedback and keep the branch updated with the base branch if requested.
+2. **One issue per feature or fix.** Create a GitHub issue for each feature you want to add or each bug you want to fix before opening a PR. Do not bundle unrelated work into one mega-change.
+3. Create a branch from **`main`**, for example `fix/recents-filter` or `feat/locale-pl`. Name the branch after that single issue.
+4. Make focused commits with clear messages. Keep the branch scoped to **that one issue only**.
+5. Run `flutter analyze`, `flutter test`, and **`bash tool/check_user_visible_strings.sh`** if you changed UI copy. After ARB or translation JSON edits, run **`bash scripts/regenerate_l10n.sh`** and commit generated `lib/l10n/` and Android `values-*/strings.xml` when applicable.
+6. Describe **what** changed and **how you tested** (device vs emulator). Link the related issue.
+7. Open a pull request against **`main`** (not `release/*` or other long-lived branches). Set the PR base branch to **`main`**.
+8. **One PR per issue.** Do not combine multiple features or fixes into a single PR. Separate PRs are easier to review, track, and merge.
+9. Respond to review feedback and keep the branch updated with `main` if requested.
 
 ### Good pull request description
 
+- Link to the related GitHub issue (one issue per PR)
 - Problem or feature request summary
 - Screenshots or screen recordings for UI changes
 - Test device: e.g. "Nothing Phone (1), Android 14" or "Pixel 6 emulator API 34"
