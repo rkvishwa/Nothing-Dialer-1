@@ -174,6 +174,7 @@ class _SimIconColorsSheetState extends State<_SimIconColorsSheet> {
                   displayThumbColor: true,
                   paletteType: PaletteType.hsvWithHue,
                   pickerAreaHeightPercent: 0.72,
+                  hexInputBar: true,
                 ),
               );
             },

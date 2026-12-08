@@ -1414,6 +1414,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   displayThumbColor: true,
                   paletteType: PaletteType.hsvWithHue,
                   pickerAreaHeightPercent: 0.72,
+                  hexInputBar: true,
                 ),
               );
             },
@@ -1468,6 +1469,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   displayThumbColor: true,
                   paletteType: PaletteType.hsvWithHue,
                   pickerAreaHeightPercent: 0.72,
+                  hexInputBar: true,
                 ),
               );
             },
@@ -1526,6 +1528,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   displayThumbColor: true,
                   paletteType: PaletteType.hsvWithHue,
                   pickerAreaHeightPercent: 0.72,
+                  hexInputBar: true,
                 ),
               );
             },
