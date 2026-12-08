@@ -57,6 +57,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Dialer chrome stays LTR even for RTL locales (Hebrew/Arabic).
+        window.decorView.layoutDirection = android.view.View.LAYOUT_DIRECTION_LTR
         try {
             LauncherIconManager.ensureLauncherEntry(this)
         } catch (e: Exception) {

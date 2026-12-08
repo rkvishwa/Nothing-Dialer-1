@@ -629,137 +629,146 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     final hasDigits = digits.isNotEmpty;
     final len = digits.length;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Number display (center)
-          Expanded(
-            child: TextField(
-              controller: _numberController,
-              focusNode: _focusNode,
-              readOnly: true, // Prevents system keyboard
-              showCursor: _cursorVisible,
-              autofocus: false,
-              contextMenuBuilder: (context, editableTextState) {
-                final buttonItems = editableTextState.contextMenuButtonItems
-                    .toList();
+    // Keep number entry LTR even in RTL locales (Hebrew/Arabic).
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Number display (center)
+            Expanded(
+              child: TextField(
+                controller: _numberController,
+                focusNode: _focusNode,
+                readOnly: true, // Prevents system keyboard
+                showCursor: _cursorVisible,
+                autofocus: false,
+                textDirection: TextDirection.ltr,
+                contextMenuBuilder: (context, editableTextState) {
+                  final buttonItems = editableTextState.contextMenuButtonItems
+                      .toList();
 
-                // Add paste option if not already present
-                if (!buttonItems.any(
-                  (item) => item.type == ContextMenuButtonType.paste,
-                )) {
-                  buttonItems.add(
-                    ContextMenuButtonItem(
-                      type: ContextMenuButtonType.paste,
-                      onPressed: () async {
-                        editableTextState.hideToolbar();
-                        final data = await Clipboard.getData(
-                          Clipboard.kTextPlain,
-                        );
-                        if (data?.text != null) {
-                          // Keep digits, +, *, #
-                          final textToPaste = data!.text!.replaceAll(
-                            _pasteSanitize,
-                            '',
+                  // Add paste option if not already present
+                  if (!buttonItems.any(
+                    (item) => item.type == ContextMenuButtonType.paste,
+                  )) {
+                    buttonItems.add(
+                      ContextMenuButtonItem(
+                        type: ContextMenuButtonType.paste,
+                        onPressed: () async {
+                          editableTextState.hideToolbar();
+                          final data = await Clipboard.getData(
+                            Clipboard.kTextPlain,
                           );
-                          if (textToPaste.isNotEmpty) {
-                            _insertText(textToPaste);
+                          if (data?.text != null) {
+                            // Keep digits, +, *, #
+                            final textToPaste = data!.text!.replaceAll(
+                              _pasteSanitize,
+                              '',
+                            );
+                            if (textToPaste.isNotEmpty) {
+                              _insertText(textToPaste);
+                            }
                           }
-                        }
-                      },
-                    ),
+                        },
+                      ),
+                    );
+                  }
+
+                  return AdaptiveTextSelectionToolbar.buttonItems(
+                    anchors: editableTextState.contextMenuAnchors,
+                    buttonItems: buttonItems,
                   );
-                }
-
-                return AdaptiveTextSelectionToolbar.buttonItems(
-                  anchors: editableTextState.contextMenuAnchors,
-                  buttonItems: buttonItems,
-                );
-              },
-              textAlign: TextAlign.center,
-              style: context.dialerTextStyle(
-                DialerFontRole.primary,
-                TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
-                  fontSize: len > 12 ? 26 : 36,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: hasDigits ? 1.5 : 0,
+                },
+                textAlign: TextAlign.center,
+                style: context.dialerTextStyle(
+                  DialerFontRole.primary,
+                  TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: len > 12 ? 26 : 36,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: hasDigits ? 1.5 : 0,
+                  ),
                 ),
+                cursorColor: Theme.of(context).colorScheme.primary,
+                cursorWidth: 1.5,
+                cursorHeight: len > 12 ? 22 : 30,
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                  isDense: true,
+                ),
+                onTap: () {
+                  if (!_cursorVisible) {
+                    setState(() => _cursorVisible = true);
+                  }
+                  _focusNode.requestFocus();
+                },
               ),
-              cursorColor: Theme.of(context).colorScheme.primary,
-              cursorWidth: 1.5,
-              cursorHeight: len > 12 ? 22 : 30,
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                isDense: true,
-              ),
-              onTap: () {
-                if (!_cursorVisible) {
-                  setState(() => _cursorVisible = true);
-                }
-                _focusNode.requestFocus();
-              },
             ),
-          ),
 
-          // Backspace (right)
-          GestureDetector(
-            onTap: hasDigits ? _onDelete : null,
-            onLongPress: hasDigits ? _onClearAll : null,
-            child: AnimatedOpacity(
-              opacity: hasDigits ? 1.0 : 0.2,
-              duration: const Duration(milliseconds: 200),
-              child: Container(
-                width: 44,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.backspace_outlined,
-                  color: Theme.of(context).colorScheme.onSurface,
-                  size: 18,
+            // Backspace (right)
+            GestureDetector(
+              onTap: hasDigits ? _onDelete : null,
+              onLongPress: hasDigits ? _onClearAll : null,
+              child: AnimatedOpacity(
+                opacity: hasDigits ? 1.0 : 0.2,
+                duration: const Duration(milliseconds: 200),
+                child: Container(
+                  width: 44,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.backspace_outlined,
+                    color: Theme.of(context).colorScheme.onSurface,
+                    size: 18,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildDialPad() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: _rows.map((row) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Row(
-              children: row.map((key) {
-                return Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: RepaintBoundary(
-                      child: _DialKey(
-                        key: ValueKey('key_$key'),
-                        label: key,
-                        subLabel: _subLabels[key] ?? '',
-                        onTap: () => _onKey(key),
-                        onLongPress: () => _onLongKey(key),
+    // Phone keypads stay LTR worldwide — do not mirror in RTL locales.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: _rows.map((row) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: row.map((key) {
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: RepaintBoundary(
+                        child: _DialKey(
+                          key: ValueKey('key_$key'),
+                          label: key,
+                          subLabel: _subLabels[key] ?? '',
+                          onTap: () => _onKey(key),
+                          onLongPress: () => _onLongKey(key),
+                        ),
                       ),
                     ),
-                  ),
-                );
-              }).toList(),
-            ),
-          );
-        }).toList(),
+                  );
+                }).toList(),
+              ),
+            );
+          }).toList(),
+        ),
       ),
     );
   }

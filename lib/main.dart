@@ -542,6 +542,14 @@ class _NothingDialerAppState extends State<NothingDialerApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          // Dialer chrome stays LTR (nav, lists, settings, FAB). Locale still
+          // drives translations; Hebrew/Arabic glyphs keep correct bidi order.
+          builder: (context, child) {
+            return Directionality(
+              textDirection: TextDirection.ltr,
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           themeMode: themeMode,
           theme: ThemeData(
             colorScheme: lightScheme,

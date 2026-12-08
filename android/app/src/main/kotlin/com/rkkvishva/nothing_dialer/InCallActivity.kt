@@ -228,6 +228,10 @@ class InCallActivity : Activity() {
         // from turning off when the phone is held to the ear.
 
         
+        // Keep call UI chrome LTR (controls, keypad, answer/decline). Locale
+        // strings still resolve; Hebrew/Arabic text uses normal bidi shaping.
+        window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
+
         themeColors = ThemeColors.get(this)
         applyEdgeToEdge(themeColors)
 
@@ -1677,14 +1681,17 @@ class InCallActivity : Activity() {
             listOf("*" to "", "0" to "+", "#" to "")
         )
 
+        // Phone keypads stay LTR worldwide — do not mirror in RTL locales.
         val keysContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
 
         for (row in keysInfo) {
             val rowLayout = LinearLayout(this@InCallActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             }
             for ((key, sub) in row) {
@@ -1728,7 +1735,10 @@ class InCallActivity : Activity() {
     // ── Build UI ──────────────────────────────────────────────────────────────
 
     private fun buildUI(theme: ThemeColors) {
-        rootLayout = FrameLayout(this).apply { setBackgroundColor(theme.background) }
+        rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(theme.background)
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
 
         callPhotoBackgroundView = ImageView(this).apply {
             layoutParams = FrameLayout.LayoutParams(

@@ -77,62 +77,71 @@ class _DialerScreenState extends State<DialerScreen> {
   }
 
   Widget _buildDisplay(AppLocalizations l10n) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Text(
-              _digits.isEmpty ? l10n.enterPhoneNumber : _digits,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: _digits.isEmpty
-                    ? Theme.of(context).colorScheme.onSurfaceVariant
-                    : Theme.of(context).colorScheme.onSurface,
-                fontSize: _digits.length > 12 ? 24 : 36,
-                fontWeight: FontWeight.w300,
-                letterSpacing: 2,
-              ),
-            ),
-          ),
-          if (_digits.isNotEmpty)
-            GestureDetector(
-              onTap: _onDelete,
-              onLongPress: () => setState(() => _digits = ''),
-              child: Padding(
-                padding: EdgeInsets.all(8),
-                child: Icon(
-                  Icons.backspace_outlined,
-                  color: Theme.of(context).colorScheme.outline,
-                  size: 22,
+    // Keep number entry LTR even in RTL locales (Hebrew/Arabic).
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                _digits.isEmpty ? l10n.enterPhoneNumber : _digits,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(
+                  color: _digits.isEmpty
+                      ? Theme.of(context).colorScheme.onSurfaceVariant
+                      : Theme.of(context).colorScheme.onSurface,
+                  fontSize: _digits.length > 12 ? 24 : 36,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: 2,
                 ),
               ),
             ),
-        ],
+            if (_digits.isNotEmpty)
+              GestureDetector(
+                onTap: _onDelete,
+                onLongPress: () => setState(() => _digits = ''),
+                child: Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(
+                    Icons.backspace_outlined,
+                    color: Theme.of(context).colorScheme.outline,
+                    size: 22,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildDialPad() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: Column(
-        children: _dialPadKeys.map((row) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Row(
-              children: row.map((key) {
-                return Expanded(
-                  child: _DialKey(
-                    label: key,
-                    onTap: () => _onKey(key),
-                  ),
-                );
-              }).toList(),
-            ),
-          );
-        }).toList(),
+    // Phone keypads stay LTR worldwide — do not mirror in RTL locales.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Column(
+          children: _dialPadKeys.map((row) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                children: row.map((key) {
+                  return Expanded(
+                    child: _DialKey(
+                      label: key,
+                      onTap: () => _onKey(key),
+                    ),
+                  );
+                }).toList(),
+              ),
+            );
+          }).toList(),
+        ),
       ),
     );
   }

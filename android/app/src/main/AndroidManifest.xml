@@ -36,7 +36,9 @@
         android:label="Nothing Dialer"
         android:icon="@mipmap/launcher_icon_default"
         android:roundIcon="@mipmap/launcher_icon_default"
-        android:name="${applicationName}">
+        android:name="${applicationName}"
+        android:supportsRtl="false"
+        tools:replace="android:supportsRtl">
 
         <!-- Nothing Glyph API Key: defaults to "test"; set nothing.glyph.key in android/local.properties -->
         <meta-data
