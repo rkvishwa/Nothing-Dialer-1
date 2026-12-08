@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Bundle
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
@@ -38,7 +37,7 @@ object OutgoingCallHelper {
         }
 
         val simIndex = DefaultSimResolver.resolveSimIndexForOutgoing(app)
-        val uri = Uri.parse("tel:${Uri.encode(cleaned)}")
+        val uri = TelUris.fromNumber(cleaned)
         val tm = app.getSystemService(TelecomManager::class.java) ?: return
 
         try {

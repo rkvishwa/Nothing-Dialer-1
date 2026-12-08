@@ -131,16 +131,24 @@ class GlyphInCallService : InCallService() {
         callCallbacks[call] = callback
         call.registerCallback(callback)
 
-        // Handle the initial state immediately.
-        handleCallState(call.state)
+        // USSD / MMI is not a voice call. The system phone process shows the
+        // carrier session dialog; covering it with the in-call screen makes the
+        // code look like a failed normal call.
+        val ussd = TelUris.isUssdOrMmi(call.details?.handle?.schemeSpecificPart.orEmpty())
+        if (ussd) {
+            Log.d(TAG, "onCallAdded: USSD/MMI, leaving the system session dialog in front")
+        } else {
+            // Handle the initial state immediately.
+            handleCallState(call.state)
 
-        // Launch the in-call screen for ALL states including RINGING.
-        // On locked devices, InCallActivity handles showWhenLocked/turnScreenOn/keyguard dismissal.
-        launchInCallActivity()
+            // Launch the in-call screen for ALL states including RINGING.
+            // On locked devices, InCallActivity handles showWhenLocked/turnScreenOn/keyguard dismissal.
+            launchInCallActivity()
 
-        // Start Foreground Notification so user can answer/decline or return to call.
-        // While our full-screen UI is launching/showing, suppress the CallStyle popup card.
-        updateForegroundNotification(call.state)
+            // Start Foreground Notification so user can answer/decline or return to call.
+            // While our full-screen UI is launching/showing, suppress the CallStyle popup card.
+            updateForegroundNotification(call.state)
+        }
 
         // If neither the call UI nor the main app appears, fall back to the popup card.
         if (call.state == Call.STATE_RINGING) {
@@ -420,7 +428,10 @@ class GlyphInCallService : InCallService() {
                 if (state == Call.STATE_RINGING) m.everRang = true
                 if (state == Call.STATE_ACTIVE) m.everActive = true
             }
-            handleCallState(state)
+            val ussd = TelUris.isUssdOrMmi(
+                call.details?.handle?.schemeSpecificPart.orEmpty(),
+            )
+            if (!ussd) handleCallState(state)
         }
     }
 

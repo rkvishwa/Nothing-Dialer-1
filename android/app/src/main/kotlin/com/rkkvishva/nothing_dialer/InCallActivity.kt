@@ -661,7 +661,7 @@ class InCallActivity : Activity() {
             // Use static handler that survives activity destroy
             finish()
             simSwitchHandler.postDelayed({
-                val uri = android.net.Uri.fromParts("tel", number, null)
+                val uri = TelUris.fromNumber(number)
                 val extras = Bundle().apply {
                     putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, accounts[which])
                 }

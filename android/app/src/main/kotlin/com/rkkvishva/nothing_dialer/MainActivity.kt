@@ -611,7 +611,7 @@ class MainActivity : FlutterActivity() {
             return
         }
 
-        val uri = android.net.Uri.parse("tel:$number")
+        val uri = TelUris.fromNumber(number)
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
@@ -651,7 +651,7 @@ class MainActivity : FlutterActivity() {
             return
         }
 
-        val uri = android.net.Uri.parse("tel:$number")
+        val uri = TelUris.fromNumber(number)
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
@@ -683,7 +683,7 @@ class MainActivity : FlutterActivity() {
             return
         }
 
-        val uri = android.net.Uri.parse("tel:$number")
+        val uri = TelUris.fromNumber(number)
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
