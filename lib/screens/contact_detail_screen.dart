@@ -416,6 +416,23 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
     }
   }
 
+  void _copyNumber(String number) {
+    Clipboard.setData(ClipboardData(text: number));
+    HapticFeedback.selectionClick();
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final cs = Theme.of(context).colorScheme;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          l10n.numberCopied,
+          style: TextStyle(color: cs.onSurface),
+        ),
+        backgroundColor: cs.surfaceContainerHighest,
+      ),
+    );
+  }
+
   Future<void> _editContact() async {
     await FlutterContacts.openExternalEdit(_contact.id);
     ContactPhotoCache.invalidate(_contact.id);
@@ -998,71 +1015,92 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
 
   Widget _buildPhoneSection() {
     if (_contact.phones.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
 
     return Column(
       children: _contact.phones
           .map(
-            (phone) => Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+            (phone) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Material(
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.phone_outlined,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                clipBehavior: Clip.antiAlias,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onLongPress: () => _copyNumber(phone.number),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
                       children: [
-                        Text(
-                          phone.number,
-                          style: context.dialerTextStyle(
-                            DialerFontRole.primary,
-                            TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-                              fontSize: 16,
-                            ),
+                        Icon(
+                          Icons.phone_outlined,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurfaceVariant,
+                          size: 24,
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                phone.number,
+                                style: context.dialerTextStyle(
+                                  DialerFontRole.primary,
+                                  TextStyle(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurface,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                phone.label.name.toLowerCase(),
+                                style: context.dialerTextStyle(
+                                  DialerFontRole.secondary,
+                                  TextStyle(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Text(
-                          phone.label.name.toLowerCase(),
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 12,
-                            ),
+                        IconButton(
+                          tooltip: l10n.copyNumber,
+                          icon: Icon(
+                            Icons.copy_rounded,
+                            color: Theme.of(context).colorScheme.onSurface,
+                            size: 22,
                           ),
+                          onPressed: () => _copyNumber(phone.number),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            Icons.call_outlined,
+                            color: Theme.of(context).colorScheme.onSurface,
+                            size: 24,
+                          ),
+                          onPressed: () => _call(phone.number),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            Icons.message_outlined,
+                            color: Theme.of(context).colorScheme.onSurface,
+                            size: 22,
+                          ),
+                          onPressed: () => _message(phone.number),
                         ),
                       ],
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.call_outlined,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      size: 24,
-                    ),
-                    onPressed: () => _call(phone.number),
-                  ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.message_outlined,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      size: 22,
-                    ),
-                    onPressed: () => _message(phone.number),
-                  ),
-                ],
+                ),
               ),
             ),
           )
