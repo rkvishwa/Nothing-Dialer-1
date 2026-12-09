@@ -31,13 +31,13 @@
   "fontNdot": "ఏమీ లేదు (NDot)",
   "fontSerif": "రోబోటో సెరిఫ్",
   "fontNoto": "Noto",
-  "fontNotoInfo": "కొన్ని ఫాంట్‌లు ప్రతి వ్రాత వ్యవస్థను కలిగి ఉండవు. అన్ని భాషలు సరిగ్గా ప్రదర్శించబడేలా ఈ ప్యాక్‌ని డౌన్‌లోడ్ చేయండి.",
-  "fontNotoAlreadyDownloaded": "ఈ ఫాంట్‌లు ఇప్పటికే ఈ పరికరంలో డౌన్‌లోడ్ చేయబడ్డాయి.",
-  "fontNotoDownload": "బహుభాషా ఫాంట్‌లు",
-  "fontNotoDownloading": "డౌన్‌లోడ్ చేస్తోంది...",
-  "fontNotoReady": "డౌన్‌లోడ్ చేయబడింది",
+  "fontNotoInfo": "కొన్ని ఫాంట్లలో అన్ని లిపులు ఉండవు. అన్ని భాషలు సరిగ్గా కనిపించడానికి ఈ ప్యాక్‌ను డౌన్‌లోడ్ చేయండి.",
+  "fontNotoAlreadyDownloaded": "ఈ ఫాంట్లు ఈ పరికరంలో ఇప్పటికే డౌన్‌లోడ్ చేయబడ్డాయి.",
+  "fontNotoDownload": "బహుభాషా ఫాంట్లు",
+  "fontNotoDownloading": "డౌన్‌లోడ్ అవుతోంది…",
+  "fontNotoReady": "డౌన్‌లోడ్ అయింది",
   "fontNotoDownloadFailed": "ఫాంట్ డౌన్‌లోడ్ విఫలమైంది. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
-  "fontNotoUseAfterDownload": "పూర్తి భాషా మద్దతు కోసం బహుభాషా ఫాంట్‌లను డౌన్‌లోడ్ చేయండి",
+  "fontNotoUseAfterDownload": "పూర్తి భాషా మద్దతు కోసం బహుభాషా ఫాంట్లను డౌన్‌లోడ్ చేయండి",
   "fontPickerTitle": "ఫాంట్",
   "fontPreviewSample": "డయలర్ ఏమీ లేదు",
   "fontAppWide": "యాప్ ఫాంట్",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "కాల్ చరిత్ర",
   "fontSurfaceSheets": "షీట్‌లు & పికర్స్",
   "fontSurfaceInCall": "ఇన్-కాల్ స్క్రీన్",
-  "fontSubtitleEntireApp": "{font} — మొత్తం యాప్",
-  "fontSubtitleTitlesOnly": "{font} — శీర్షికలు మాత్రమే",
+  "fontSubtitleEntireApp": "{font} - మొత్తం యాప్",
+  "fontSubtitleTitlesOnly": "{font} - శీర్షికలు మాత్రమే",
   "fontSubtitleCustomize": "ప్రతి స్క్రీన్‌కు అనుకూలం",
   "background": "నేపథ్యం",
   "accent": "ఉచ్ఛారణ",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "పరిచయాలు",
   "contactPhotoPreviewRecents": "ఇటీవలివి",
   "contactPhotoPreviewBothOn": "పరిచయాలు మరియు ఇటీవలి వాటిలో చూపబడిన ఫోటోలు",
-  "contactPhotoPreviewRecentsOff": "పరిచయాలలో మాత్రమే ఫోటోలు — ఇటీవలివి మొదటి అక్షరాలను చూపుతాయి",
+  "contactPhotoPreviewRecentsOff": "పరిచయాలలో మాత్రమే ఫోటోలు - ఇటీవలివి మొదటి అక్షరాలను చూపుతాయి",
   "contactPhotoPickFromGallery": "గ్యాలరీ నుండి ఎంచుకోండి",
   "contactPhotoRemove": "ఫోటోను తీసివేయండి",
   "contactPhotoUpdated": "సంప్రదింపు ఫోటో నవీకరించబడింది",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "సమాధానం లేదా తిరస్కరించు బటన్‌లను నొక్కండి",
   "answerHuawei": "Huawei శైలి",
   "answerHuaweiSubtitle": "సమాధానం ఇవ్వడానికి సర్కిల్‌ను ఆకుపచ్చ ఫోన్‌కి లాగండి",
-  "answerHuaweiTileSubtitle": "Huawei — ఆకుపచ్చ / ఎరుపు రంగులోకి లాగండి",
+  "answerHuaweiTileSubtitle": "Huawei - ఆకుపచ్చ / ఎరుపు రంగులోకి లాగండి",
   "calling": "పిలుస్తోంది",
   "callDisplay": "కాల్ ప్రదర్శన",
   "callDisplaySubtitleDefault": "పేరు మరియు సంఖ్యను చూపించు",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "ఇటీవలి అవతార్ పరిమాణం",
   "recentsAvatarSizeSubtitle": "ఇటీవలి జాబితాలో అవతార్ పరిమాణం",
   "openDialpadOnLaunch": "ప్రారంభంలో డయల్‌ప్యాడ్ తెరవండి",
-  "openDialpadOnLaunchSubtitle": "యాప్ తెరిచినప్పుడు డయల్‌ప్యాడ్ చూపించండి"
+  "openDialpadOnLaunchSubtitle": "యాప్ తెరిచినప్పుడు డయల్‌ప్యాడ్ చూపించండి",
+  "answerWithVolumeKey": "సమాధానం కీ",
+  "answerWithVolumeKeySubtitle": "వాల్యూమ్ కీలు ఇన్‌కమింగ్ కాల్‌కు సమాధానం ఇస్తాయి",
+  "endCallWithPowerKey": "కాల్ ముగించే కీ",
+  "endCallWithPowerKeySubtitle": "పవర్ బటన్ ఇన్‌కమింగ్ కాల్‌ను తిరస్కరిస్తుంది లేదా ప్రస్తుత కాల్‌ను ముగిస్తుంది",
+  "contactPhotoFullscreenPlacementSection": "నేపథ్య స్థానం",
+  "contactPhotoFullscreenPlacementFull": "పూర్తి స్క్రీన్",
+  "contactPhotoFullscreenPlacementFullSubtitle": "కంటెంట్ వెనుక ఫోటో మొత్తం స్క్రీన్‌ను నింపుతుంది",
+  "contactPhotoFullscreenPlacementCenter": "మధ్యలో",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "స్క్రీన్‌పై నిలువుగా మధ్యలో ఫోటో",
+  "contactPhotoFullscreenPlacementTop": "పై భాగం",
+  "contactPhotoFullscreenPlacementTopSubtitle": "పై సగంలో ఫోటో, తక్కువ జూమ్, ముఖం ఎక్కువగా కనిపిస్తుంది",
+  "contactPhotoFullscreenPlacementBottom": "కింది భాగం",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "స్క్రీన్ కింది సగంలో ఫోటో",
+  "dialpadDeleteButton": "తొలగించు బటన్",
+  "dialpadDeleteColorDefault": "థీమ్ రంగు",
+  "dialpadDeleteSize": "పరిమాణం",
+  "customDialpadDeletePicker": "తొలగించు బటన్ రంగు",
+  "incomingUi": "ఇన్‌కమింగ్ కాల్",
+  "incomingUiSubtitleDefault": "లాక్ మరియు అన్‌లాక్ చేసినప్పుడు పూర్తి స్క్రీన్",
+  "incomingUiSheetTitle": "ఇన్‌కమింగ్ కాల్",
+  "incomingUiWhenLocked": "ఫోన్ లాక్‌లో ఉన్నప్పుడు",
+  "incomingUiWhenUnlocked": "హోమ్ స్క్రీన్ లేదా ఇతర యాప్‌లలో",
+  "incomingUiWhenUnlockedSubtitle": "మీరు Nothing Dialer లోపల ఉన్నప్పుడు ఇన్‌కమింగ్ కాల్‌లు యాప్‌లోని కార్డ్‌ను ఉపయోగిస్తాయి. హోమ్ స్క్రీన్ లేదా ఇతర యాప్‌లలో సిస్టమ్ పాప్-అప్ ఉపయోగించబడుతుంది.",
+  "incomingUiStyleFullscreen": "పూర్తి స్క్రీన్",
+  "incomingUiStyleFullscreenSubtitle": "లాక్ స్క్రీన్ లేదా ప్రస్తుత యాప్ పైన సమాధానం ఇవ్వండి",
+  "incomingUiStylePopup": "పాప్-అప్",
+  "incomingUiStylePopupSubtitle": "సమాధానం మరియు తిరస్కరించే బటన్లతో పై కార్డ్",
+  "incomingUiFullScreenPermissionTitle": "లాక్ స్క్రీన్ పూర్తి స్క్రీన్",
+  "incomingUiFullScreenPermissionBody": "Android Nothing Dialer కోసం పూర్తి స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించాలి, లేకపోతే కాల్‌లు లాక్ స్క్రీన్‌ను కవర్ చేయవు.",
+  "incomingUiFullScreenPermissionAction": "సెట్టింగ్‌లలో అనుమతించండి",
+  "launcherNothingBlue": "Nothing నీలం",
+  "launcherNothingGreen": "Nothing ఆకుపచ్చ",
+  "launcherSolidBlue": "ఘన నీలం",
+  "launcherSolidGreen": "ఘన ఆకుపచ్చ",
+  "showMailSyncedContacts": "మెయిల్-సింక్ చేసిన పరిచయాలను చూపు",
+  "showMailSyncedContactsInfoBody": "ఫోన్ నంబర్ లేకుండా ఇమెయిల్ నుండి జోడించిన వ్యక్తులను చేర్చండి.",
+  "defaultDialerTitle": "డిఫాల్ట్‌గా\nసెట్ చేయండి",
+  "defaultDialerBody": "Nothing Dialer ఉపయోగించడానికి, దీనిని మీ డిఫాల్ట్ ఫోన్ యాప్‌గా సెట్ చేయాలి. ఇది కాల్‌లను నిర్వహించడానికి, చరిత్రను చూడటానికి మరియు Glyph యానిమేషన్‌లను ఉపయోగించడానికి మిమ్మల్ని అనుమతిస్తుంది.",
+  "defaultDialerButton": "డిఫాల్ట్‌గా సెట్ చేయండి",
+  "appIconPickerTitle": "యాప్ చిహ్నం",
+  "iconUpdatedApplied": "చిహ్నం నవీకరించబడింది. మీ హోమ్ స్క్రీన్ రిఫ్రెష్ అవ్వడానికి కాస్త సమయం పట్టవచ్చు.",
+  "iconUpdatedSaved": "ఎంపిక సేవ్ చేయబడింది. రిలీజ్ బిల్డ్‌లలో హోమ్ స్క్రీన్ చిహ్నం నవీకరించబడుతుంది.",
+  "contactAvatarStyleNormal": "సాధారణ",
+  "contactAvatarStyleNothing": "Nothing శైలి",
+  "contactsCount": "{count} పరిచయాలు",
+  "callsInSelectedPeriod": "ఎంచుకున్న కాలంలో {count} కాల్‌లు",
+  "notifChannelOngoingCalls": "కొనసాగుతున్న కాల్‌లు",
+  "notifChannelIncomingCalls": "ఇన్‌కమింగ్ కాల్‌లు",
+  "notifChannelMissedCalls": "మిస్డ్ కాల్‌లు",
+  "notifIncomingCallFrom": "{number} నుండి ఇన్‌కమింగ్ కాల్",
+  "notifTapToReturn": "కాల్‌కు తిరిగి వెళ్లడానికి నొక్కండి",
+  "inCallUnmute": "అన్‌మ్యూట్",
+  "inCallEnd": "ముగించు",
+  "missedCallSingle": "మిస్డ్ కాల్",
+  "missedCallCount": "{count} మిస్డ్ కాల్‌లు",
+  "missedCallBack": "తిరిగి కాల్ చేయండి",
+  "nativeGrantPhonePermissionCallback": "తిరిగి కాల్ చేయడానికి ఫోన్ అనుమతి ఇవ్వండి",
+  "nativeCannotPlaceCall": "కాల్ చేయడం సాధ్యం కాలేదు",
+  "nativeCallFailedGeneric": "కాల్ విఫలమైంది",
+  "quickReplyInClass": "క్లాస్‌లో ఉన్నాను",
+  "quickReplyCallBack": "నేను మీకు తిరిగి కాల్ చేస్తాను.",
+  "quickReplyCallLater": "నేను మీకు తర్వాత కాల్ చేస్తాను.",
+  "quickReplyInBus": "బస్సులో ఉన్నాను",
+  "quickReplyWriteOwn": "మీ స్వంతం రాయండి...",
+  "nativeNoSpeechRecognizer": "ఈ పరికరంలో స్పీచ్ రికగ్నైజర్ ఇన్‌స్టాల్ చేయబడలేదు. Google యాప్ ఇన్‌స్టాల్ చేయండి లేదా Device Speech Services ప్రారంభించండి.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

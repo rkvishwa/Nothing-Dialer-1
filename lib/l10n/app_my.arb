@@ -11,7 +11,7 @@
   "callListsSection": "ခေါ်ဆိုမှုစာရင်းများ",
   "contactsAndRecentsSection": "အဆက်အသွယ်များနှင့် လတ်တလောသတင်းများ",
   "glyphCallingSection": "Glyph - ခေါ်ဆိုခြင်း။",
-  "glyphOngoingSection": "Glyph — ခေါ်ဆိုနေစဉ်",
+  "glyphOngoingSection": "Glyph - ခေါ်ဆိုနေစဉ်",
   "torchIncomingGroup": "ဝင်လာ",
   "torchOutgoingGroup": "အထွက်",
   "torchDuringCallGroup": "ခေါ်ဆိုနေစဉ်",
@@ -31,13 +31,13 @@
   "fontNdot": "ဘာမှ (NDot)",
   "fontSerif": "စက်ရုပ် Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "အချို့ဖောင့်များတွင် စာရေးစနစ်တိုင်း မပါဝင်ပါ။ ဘာသာစကားအားလုံး မှန်ကန်စွာပြသနိုင်စေရန် ဤအထုပ်ကို ဒေါင်းလုဒ်လုပ်ပါ။",
-  "fontNotoAlreadyDownloaded": "ဤဖောင့်များကို ဤစက်ပစ္စည်းပေါ်တွင် ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။",
-  "fontNotoDownload": "ဘာသာစကားမျိုးစုံဖောင့်များ",
-  "fontNotoDownloading": "ဒေါင်းလုဒ်လုပ်နေသည်...",
-  "fontNotoReady": "ဒေါင်းလုဒ်လုပ်ထားသည်။",
+  "fontNotoInfo": "အချို့ဖောင့်များတွင် စာရေးစနစ်အားလုံး မပါဝင်ပါ။ ဘာသာစကားအားလုံး မှန်ကန်စွာပြသရန် ဤပက်ကေ့ချ်ကို ဒေါင်းလုဒ်ဆွဲပါ။",
+  "fontNotoAlreadyDownloaded": "ဤဖောင့်များကို ဤစက်တွင် ဒေါင်းလုဒ်ဆွဲပြီးဖြစ်သည်။",
+  "fontNotoDownload": "ဘာသာစကားစုံ ဖောင့်များ",
+  "fontNotoDownloading": "ဒေါင်းလုဒ်ဆွဲနေသည်…",
+  "fontNotoReady": "ဒေါင်းလုဒ်ဆွဲပြီး",
   "fontNotoDownloadFailed": "ဖောင့်ဒေါင်းလုဒ် မအောင်မြင်ပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။",
-  "fontNotoUseAfterDownload": "ဘာသာစကား အပြည့်အစုံ ပံ့ပိုးမှုအတွက် ဘာသာစကားမျိုးစုံဖောင့်များကို ဒေါင်းလုဒ်လုပ်ပါ။",
+  "fontNotoUseAfterDownload": "ဘာသာစကားအပြည့်အဝ ပံ့ပိုးမှုအတွက် ဘာသာစကားစုံ ဖောင့်များကို ဒေါင်းလုဒ်ဆွဲပါ",
   "fontPickerTitle": "ဖောင့်",
   "fontPreviewSample": "Dialer ဘာမှမရှိ။",
   "fontAppWide": "အက်ပ်ဖောင့်",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "ခေါ်ဆိုမှုမှတ်တမ်း",
   "fontSurfaceSheets": "စာရွက်များနှင့် ရွေးချယ်မှုများ",
   "fontSurfaceInCall": "ဖုန်းခေါ်ဆိုမှုမျက်နှာပြင်",
-  "fontSubtitleEntireApp": "{font} — အက်ပ်တစ်ခုလုံး",
-  "fontSubtitleTitlesOnly": "{font} — ခေါင်းစဉ်များသာ",
+  "fontSubtitleEntireApp": "{font} - အက်ပ်တစ်ခုလုံး",
+  "fontSubtitleTitlesOnly": "{font} - ခေါင်းစဉ်များသာ",
   "fontSubtitleCustomize": "မျက်နှာပြင်အလိုက် စိတ်ကြိုက်",
   "background": "နောက်ခံ",
   "accent": "လေယူလေသိမ်း",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "အဆက်အသွယ်များ",
   "contactPhotoPreviewRecents": "မကြာမှီ",
   "contactPhotoPreviewBothOn": "အဆက်အသွယ်များနှင့် လတ်တလောများတွင် ပြသထားသည့် ဓာတ်ပုံများ",
-  "contactPhotoPreviewRecentsOff": "အဆက်အသွယ်များတွင်သာ ဓာတ်ပုံများ — မကြာသေးမီက အတိုကောက်ပြသည်။",
+  "contactPhotoPreviewRecentsOff": "အဆက်အသွယ်များတွင်သာ ဓာတ်ပုံများ - မကြာသေးမီက အတိုကောက်ပြသည်။",
   "contactPhotoPickFromGallery": "ပြခန်းမှရွေးချယ်ပါ။",
   "contactPhotoRemove": "ဓာတ်ပုံကို ဖယ်ရှားပါ။",
   "contactPhotoUpdated": "ဆက်သွယ်ရန်ဓာတ်ပုံကို အပ်ဒိတ်လုပ်ထားသည်။",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "အဖြေ သို့မဟုတ် ငြင်းဆိုရန် ခလုတ်များကို တို့ပါ။",
   "answerHuawei": "Huawei စတိုင်",
   "answerHuaweiSubtitle": "ဖြေဆိုရန် စက်ဝိုင်းကို အစိမ်းရောင်ဖုန်းသို့ ဆွဲယူပါ။",
-  "answerHuaweiTileSubtitle": "Huawei — အစိမ်းရောင်/အနီရောင်သို့ ဆွဲယူပါ။",
+  "answerHuaweiTileSubtitle": "Huawei - အစိမ်းရောင်/အနီရောင်သို့ ဆွဲယူပါ။",
   "calling": "ခေါ်ဆိုခြင်း။",
   "callDisplay": "ခေါ်ဆိုမှုပြသခြင်း။",
   "callDisplaySubtitleDefault": "အမည်နှင့်နံပါတ်ကိုပြပါ။",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "မကြာသေးမီ ပုံ အရွယ်အစား",
   "recentsAvatarSizeSubtitle": "မကြာသေးမီ စာရင်းရှိ ပုံ အရွယ်အစား",
   "openDialpadOnLaunch": "ဖွင့်သည့်အခါ ဖုန်းခလုတ်ဖွင့်ရန်",
-  "openDialpadOnLaunchSubtitle": "အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ"
+  "openDialpadOnLaunchSubtitle": "အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ",
+  "answerWithVolumeKey": "အဖြေခလုတ်",
+  "answerWithVolumeKeySubtitle": "အသံခလုတ်များဖြင့် အဝင်ခေါ်ဆိုမှုကို ဖြေဆိုသည်",
+  "endCallWithPowerKey": "ခေါ်ဆိုမှု ပြီးဆုံးခလုတ်",
+  "endCallWithPowerKeySubtitle": "ပါဝါခလုတ်သည် အဝင်ခေါ်ဆိုမှုကို ငြင်းပယ်သည် သို့မဟုတ် လက်ရှိခေါ်ဆိုမှုကို ပြီးဆုံးစေသည်",
+  "contactPhotoFullscreenPlacementSection": "နောက်ခံတည်နေရာ",
+  "contactPhotoFullscreenPlacementFull": "မျက်နှာပြင်အပြည့်",
+  "contactPhotoFullscreenPlacementFullSubtitle": "ဓာတ်ပုံသည် အကြောင်းအရာနောက်တွင် မျက်နှာပြင်တစ်ခုလုံးကို ပြည့်စေသည်",
+  "contactPhotoFullscreenPlacementCenter": "အလယ်",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "ဓာတ်ပုံကို မျက်နှာပြင်ပေါ်တွင် ဒေါင်လိုက်အလယ်ချထားသည်",
+  "contactPhotoFullscreenPlacementTop": "အပေါ်ပိုင်း",
+  "contactPhotoFullscreenPlacementTopSubtitle": "အပေါ်တစ်ဝက်တွင် ဓာတ်ပုံ၊ ချဲ့မှုနည်းပြီး မျက်နှာပိုမိုမြင်ရသည်",
+  "contactPhotoFullscreenPlacementBottom": "အောက်ပိုင်း",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "မျက်နှာပြင်၏ အောက်တစ်ဝက်တွင် ဓာတ်ပုံ",
+  "dialpadDeleteButton": "ဖျက်ရန်ခလုတ်",
+  "dialpadDeleteColorDefault": "အပြင်အဆင်အရောင်",
+  "dialpadDeleteSize": "အရွယ်အစား",
+  "customDialpadDeletePicker": "ဖျက်ရန်ခလုတ်အရောင်",
+  "incomingUi": "အဝင်ခေါ်ဆိုမှု",
+  "incomingUiSubtitleDefault": "လော့ခ်ချထားချိန်နှင့် ဖွင့်ထားချိန် မျက်နှာပြင်အပြည့်",
+  "incomingUiSheetTitle": "အဝင်ခေါ်ဆိုမှု",
+  "incomingUiWhenLocked": "ဖုန်းလော့ခ်ချထားသည့်အခါ",
+  "incomingUiWhenUnlocked": "ပင်မမျက်နှာပြင် သို့မဟုတ် အခြားအက်ပ်များတွင်",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer အတွင်း၌ ရှိနေစဉ် အဝင်ခေါ်ဆိုမှုများသည် အက်ပ်အတွင်းကတ်ကို အသုံးပြုသည်။ ပင်မမျက်နှာပြင် သို့မဟုတ် အခြားအက်ပ်များတွင် စနစ်ပေါ့ပ်အပ်ကို အသုံးပြုသည်။",
+  "incomingUiStyleFullscreen": "မျက်နှာပြင်အပြည့်",
+  "incomingUiStyleFullscreenSubtitle": "လော့ခ်မျက်နှာပြင် သို့မဟုတ် လက်ရှိအက်ပ်အပေါ်မှ ဖြေဆိုပါ",
+  "incomingUiStylePopup": "ပေါ့ပ်အပ်",
+  "incomingUiStylePopupSubtitle": "ဖြေဆိုနှင့် ငြင်းပယ်ခလုတ်ပါ အပေါ်ကတ်",
+  "incomingUiFullScreenPermissionTitle": "လော့ခ်မျက်နှာပြင် အပြည့်",
+  "incomingUiFullScreenPermissionBody": "Android သည် Nothing Dialer အတွက် မျက်နှာပြင်အပြည့် အသိပေးချက်များကို ခွင့်ပြုရမည်၊ မဟုတ်ပါက ခေါ်ဆိုမှုများသည် လော့ခ်မျက်နှာပြင်ကို ဖုံးအုပ်မည်မဟုတ်ပါ။",
+  "incomingUiFullScreenPermissionAction": "ဆက်တင်များတွင် ခွင့်ပြုရန်",
+  "launcherNothingBlue": "Nothing အပြာ",
+  "launcherNothingGreen": "Nothing အစိမ်း",
+  "launcherSolidBlue": "အပြာရင့်",
+  "launcherSolidGreen": "အစိမ်းရင့်",
+  "showMailSyncedContacts": "မေးလ်နှင့်ချိတ်ဆက်ထားသော အဆက်အသွယ်များပြရန်",
+  "showMailSyncedContactsInfoBody": "ဖုန်းနံပါတ်မပါဘဲ အီးမေးလ်မှ ထည့်ထားသူများကို ထည့်သွင်းပါ။",
+  "defaultDialerTitle": "ပုံသေအဖြစ်\nသတ်မှတ်ရန်",
+  "defaultDialerBody": "Nothing Dialer ကိုအသုံးပြုရန် သင့်ပုံသေဖုန်းအက်ပ်အဖြစ် သတ်မှတ်ရမည်။ ၎င်းသည် ခေါ်ဆိုမှုများ စီမံရန်၊ မှတ်တမ်းကြည့်ရန်နှင့် Glyph လှုပ်ရှားမှုများ အသုံးပြုရန် ခွင့်ပြုသည်။",
+  "defaultDialerButton": "ပုံသေအဖြစ် သတ်မှတ်ရန်",
+  "appIconPickerTitle": "အက်ပ်အိုင်ကွန်",
+  "iconUpdatedApplied": "အိုင်ကွန် အပ်ဒိတ်လုပ်ပြီးပါပြီ။ သင့်ပင်မမျက်နှာပြင် ပြန်လည်စတင်ရန် ခဏကြာနိုင်သည်။",
+  "iconUpdatedSaved": "ရွေးချယ်မှု သိမ်းဆည်းပြီးပါပြီ။ ထုတ်ဝေသည့်ဗားရှင်းများတွင် ပင်မမျက်နှာပြင်အိုင်ကွန် အပ်ဒိတ်ဖြစ်ပါမည်။",
+  "contactAvatarStyleNormal": "ပုံမှန်",
+  "contactAvatarStyleNothing": "Nothing စတိုင်",
+  "contactsCount": "အဆက်အသွယ် {count} ခု",
+  "callsInSelectedPeriod": "ရွေးချယ်ထားသောကာလအတွင်း ခေါ်ဆိုမှု {count} ကြိမ်",
+  "notifChannelOngoingCalls": "လက်ရှိခေါ်ဆိုမှုများ",
+  "notifChannelIncomingCalls": "အဝင်ခေါ်ဆိုမှုများ",
+  "notifChannelMissedCalls": "လွတ်သွားသော ခေါ်ဆိုမှုများ",
+  "notifIncomingCallFrom": "{number} မှ အဝင်ခေါ်ဆိုမှု",
+  "notifTapToReturn": "ခေါ်ဆိုမှုသို့ ပြန်သွားရန် နှိပ်ပါ",
+  "inCallUnmute": "အသံဖွင့်",
+  "inCallEnd": "ပြီးဆုံး",
+  "missedCallSingle": "လွတ်သွားသော ခေါ်ဆိုမှု",
+  "missedCallCount": "လွတ်သွားသော ခေါ်ဆိုမှု {count} ကြိမ်",
+  "missedCallBack": "ပြန်ခေါ်ရန်",
+  "nativeGrantPhonePermissionCallback": "ပြန်ခေါ်ရန် ဖုန်းခွင့်ပြုချက်ပေးပါ",
+  "nativeCannotPlaceCall": "ခေါ်ဆို၍မရပါ",
+  "nativeCallFailedGeneric": "ခေါ်ဆိုမှု မအောင်မြင်ပါ",
+  "quickReplyInClass": "အတန်းထဲမှာ",
+  "quickReplyCallBack": "ပြန်ခေါ်လိုက်ပါမယ်။",
+  "quickReplyCallLater": "နောက်မှ ခေါ်လိုက်ပါမယ်။",
+  "quickReplyInBus": "ဘတ်စ်ကားပေါ်မှာ",
+  "quickReplyWriteOwn": "ကိုယ်တိုင်ရေးရန်...",
+  "nativeNoSpeechRecognizer": "ဤစက်တွင် အသံမှတ်မိစနစ် ထည့်သွင်းထားခြင်းမရှိပါ။ Google အက်ပ်ကို ထည့်သွင်းပါ သို့မဟုတ် Device Speech Services ကို ဖွင့်ပါ။",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

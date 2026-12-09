@@ -12,6 +12,7 @@
     <string name="in_call_answer">Vastaus</string>
     <string name="in_call_message">Viesti</string>
     <string name="in_call_calling">Soitetaan…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Saapuva puhelu</string>
     <string name="in_call_select_sim">Valitse SIM…</string>
     <string name="in_call_switching_sim">Vaihdetaan SIM-korttia…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Puhelu epäonnistui: %1$s</string>
     <string name="native_call_permission_denied">Puhelulupa evätty</string>
     <string name="native_already_default_dialer">Asetettu jo oletusvalitsijaksi</string>
+    <string name="notif_channel_ongoing_calls">Käynnissä olevat puhelut</string>
+    <string name="notif_channel_incoming_calls">Saapuvat puhelut</string>
+    <string name="notif_channel_missed_calls">Vastaamattomat puhelut</string>
+    <string name="notif_incoming_call_from">Saapuva puhelu numerosta %1$s</string>
+    <string name="notif_tap_to_return">Napauta palataksesi puheluun</string>
+    <string name="in_call_unmute">Poista mykistys</string>
+    <string name="in_call_end">Lopeta</string>
+    <string name="missed_call_single">Vastaamaton puhelu</string>
+    <string name="missed_call_count">%1$d vastaamatonta puhelua</string>
+    <string name="missed_call_back">Soita takaisin</string>
+    <string name="native_grant_phone_permission_callback">Myönnä puhelinlupa takaisinsoittoa varten</string>
+    <string name="native_cannot_place_call">Puhelua ei voi soittaa</string>
+    <string name="native_call_failed_generic">Puhelu epäonnistui</string>
+    <string name="quick_reply_in_class">Tunnilla</string>
+    <string name="quick_reply_call_back">Soitan sinulle takaisin.</string>
+    <string name="quick_reply_call_later">Soitan sinulle myöhemmin.</string>
+    <string name="quick_reply_in_bus">Bussissa</string>
+    <string name="quick_reply_write_own">Kirjoita oma...</string>
+    <string name="native_no_speech_recognizer">Tähän laitteeseen ei ole asennettu puheentunnistinta. Asenna Google-sovellus tai ota Device Speech Services käyttöön.</string>
 </resources>

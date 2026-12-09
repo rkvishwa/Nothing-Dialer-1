@@ -11,7 +11,7 @@
   "callListsSection": "Дуудлагын жагсаалт",
   "contactsAndRecentsSection": "Харилцагчид болон сүүлийн үеийн хүмүүс",
   "glyphCallingSection": "Глиф - дуудаж байна",
-  "glyphOngoingSection": "Глиф — дуудлагын үеэр",
+  "glyphOngoingSection": "Глиф - дуудлагын үеэр",
   "torchIncomingGroup": "Ирж байна",
   "torchOutgoingGroup": "Гарч байна",
   "torchDuringCallGroup": "Дуудлагын үеэр",
@@ -31,13 +31,13 @@
   "fontNdot": "Юу ч биш (NDot)",
   "fontSerif": "Робото Сериф",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Зарим фонтууд бичих систем бүрийг агуулдаггүй. Бүх хэлийг зөв харуулахын тулд энэ багцыг татаж аваарай.",
-  "fontNotoAlreadyDownloaded": "Эдгээр фонтууд аль хэдийн энэ төхөөрөмж дээр татагдсан байна.",
-  "fontNotoDownload": "Олон хэлний фонтууд",
-  "fontNotoDownloading": "Татаж авч байна…",
-  "fontNotoReady": "Татаж авсан",
+  "fontNotoInfo": "Зарим фонт бүх бичгийн системийг дэмждэггүй. Бүх хэлийг зөв харуулахын тулд энэ багцыг татаж авна уу.",
+  "fontNotoAlreadyDownloaded": "Эдгээр фонтыг энэ төхөөрөмжид аль хэдийн татсан байна.",
+  "fontNotoDownload": "Олон хэлний фонт",
+  "fontNotoDownloading": "Татаж байна…",
+  "fontNotoReady": "Татсан",
   "fontNotoDownloadFailed": "Фонт татаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.",
-  "fontNotoUseAfterDownload": "Хэлний бүрэн дэмжлэг авахын тулд олон хэлний фонтуудыг татаж аваарай",
+  "fontNotoUseAfterDownload": "Бүрэн хэлний дэмжлэгт олон хэлний фонт татна уу",
   "fontPickerTitle": "Фонт",
   "fontPreviewSample": "Юу ч байхгүй",
   "fontAppWide": "Апп фонт",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Дуудлагын түүх",
   "fontSurfaceSheets": "Хуудас ба сонгогчид",
   "fontSurfaceInCall": "Дуудлагын дэлгэц",
-  "fontSubtitleEntireApp": "{font} — бүх програм",
-  "fontSubtitleTitlesOnly": "{font} — зөвхөн гарчиг",
+  "fontSubtitleEntireApp": "{font} - бүх програм",
+  "fontSubtitleTitlesOnly": "{font} - зөвхөн гарчиг",
   "fontSubtitleCustomize": "Дэлгэц бүрт захиалгат",
   "background": "Суурь",
   "accent": "Өргөлт",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Харилцагчид",
   "contactPhotoPreviewRecents": "Саяхан",
   "contactPhotoPreviewBothOn": "Зургууд нь харилцагчид болон сүүлийн үед харагдаж байна",
-  "contactPhotoPreviewRecentsOff": "Зөвхөн харилцагчид доторх зураг — Сүүлийн үед эхний үсгийг харуулдаг",
+  "contactPhotoPreviewRecentsOff": "Зөвхөн харилцагчид доторх зураг - Сүүлийн үед эхний үсгийг харуулдаг",
   "contactPhotoPickFromGallery": "Галерейгаас сонгоно уу",
   "contactPhotoRemove": "Зургийг устгах",
   "contactPhotoUpdated": "Холбоо барих зургийг шинэчилсэн",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Хариулах эсвэл татгалзах товчийг товшино уу",
   "answerHuawei": "Huawei хэв маяг",
   "answerHuaweiSubtitle": "Хариулахын тулд дугуйг ногоон утас руу чирнэ үү",
-  "answerHuaweiTileSubtitle": "Huawei — ногоон / улаан руу чирнэ үү",
+  "answerHuaweiTileSubtitle": "Huawei - ногоон / улаан руу чирнэ үү",
   "calling": "Дуудаж байна",
   "callDisplay": "Дуудлагын дэлгэц",
   "callDisplaySubtitleDefault": "Нэр, дугаарыг харуулах",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Сүүлийн зурагны хэмжээ",
   "recentsAvatarSizeSubtitle": "Сүүлийн жагсаалтын зурагны хэмжээ",
   "openDialpadOnLaunch": "Эхлэхэд залгах товчлуур нээх",
-  "openDialpadOnLaunchSubtitle": "Аппыг нээхэд залгах товчлуурыг харуулах"
+  "openDialpadOnLaunchSubtitle": "Аппыг нээхэд залгах товчлуурыг харуулах",
+  "answerWithVolumeKey": "Хариулах товч",
+  "answerWithVolumeKeySubtitle": "Дууны товчлуураар ирж буй дуудлагад хариулна",
+  "endCallWithPowerKey": "Дуудлага дуусгах товч",
+  "endCallWithPowerKeySubtitle": "Асаах товч ирж буй дуудлагаас татгалзах эсвэл одоогийн дуудлагыг дуусгана",
+  "contactPhotoFullscreenPlacementSection": "Дэвсгэрийн байрлал",
+  "contactPhotoFullscreenPlacementFull": "Бүтэн дэлгэц",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Зураг агуулгын ард дэлгэцийг бүхэлд нь дүүргэнэ",
+  "contactPhotoFullscreenPlacementCenter": "Голд",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Зураг дэлгэцийн босоо голд байрлана",
+  "contactPhotoFullscreenPlacementTop": "Дээд хэсэг",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Зураг дээд хагаст, бага томруулна, царай илүү харагдана",
+  "contactPhotoFullscreenPlacementBottom": "Доод хэсэг",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Зураг дэлгэцийн доод хагаст",
+  "dialpadDeleteButton": "Устгах товч",
+  "dialpadDeleteColorDefault": "Загварын өнгө",
+  "dialpadDeleteSize": "Хэмжээ",
+  "customDialpadDeletePicker": "Устгах товчны өнгө",
+  "incomingUi": "Ирж буй дуудлага",
+  "incomingUiSubtitleDefault": "Түгжээтэй болон түгжээгүй үед бүтэн дэлгэц",
+  "incomingUiSheetTitle": "Ирж буй дуудлага",
+  "incomingUiWhenLocked": "Утас түгжээтэй үед",
+  "incomingUiWhenUnlocked": "Үндсэн дэлгэц эсвэл бусад апп дээр",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer дотор байх үед ирж буй дуудлага апп доторх картыг ашиглана. Үндсэн дэлгэц эсвэл бусад апп дээр системийн цонхыг ашиглана.",
+  "incomingUiStyleFullscreen": "Бүтэн дэлгэц",
+  "incomingUiStyleFullscreenSubtitle": "Түгжээний дэлгэц эсвэл одоогийн апп дээр хариулах",
+  "incomingUiStylePopup": "Жижиг цонх",
+  "incomingUiStylePopupSubtitle": "Хариулах ба татгалзах товчтой дээд карт",
+  "incomingUiFullScreenPermissionTitle": "Түгжээний дэлгэц бүтэн дэлгэцээр",
+  "incomingUiFullScreenPermissionBody": "Android нь Nothing Dialer-ийн бүтэн дэлгэцийн мэдэгдлийг зөвшөөрөх ёстой, эс бөгөөс дуудлага түгжээний дэлгэцийг бүрхэхгүй.",
+  "incomingUiFullScreenPermissionAction": "Тохиргооноос зөвшөөрөх",
+  "launcherNothingBlue": "Nothing цэнхэр",
+  "launcherNothingGreen": "Nothing ногоон",
+  "launcherSolidBlue": "Цул цэнхэр",
+  "launcherSolidGreen": "Цул ногоон",
+  "showMailSyncedContacts": "Имэйлээр синк хийсэн харилцагчдыг харуулах",
+  "showMailSyncedContactsInfoBody": "Утасны дугааргүй имэйлээс нэмсэн хүмүүсийг оруулах.",
+  "defaultDialerTitle": "ҮНДСЭН БОЛГОЖ\nТОХИРУУЛАХ",
+  "defaultDialerBody": "Nothing Dialer ашиглахын тулд үүнийг үндсэн утасны апп болгон тохируулах шаардлагатай. Ингэснээр дуудлага удирдах, түүх харах, Glyph хөдөлгөөн ашиглах боломжтой болно.",
+  "defaultDialerButton": "ҮНДСЭН БОЛГОЖ ТОХИРУУЛАХ",
+  "appIconPickerTitle": "Аппын дүрс",
+  "iconUpdatedApplied": "Дүрс шинэчлэгдлээ. Үндсэн дэлгэц шинэчлэгдэхэд хэсэг хугацаа шаардагдаж магадгүй.",
+  "iconUpdatedSaved": "Сонголт хадгалагдлаа. Үндсэн дэлгэцийн дүрс эцсийн хувилбарт шинэчлэгдэнэ.",
+  "contactAvatarStyleNormal": "Энгийн",
+  "contactAvatarStyleNothing": "Nothing загвар",
+  "contactsCount": "{count} харилцагч",
+  "callsInSelectedPeriod": "Сонгосон хугацаанд {count} дуудлага",
+  "notifChannelOngoingCalls": "Явагдаж буй дуудлагууд",
+  "notifChannelIncomingCalls": "Ирж буй дуудлагууд",
+  "notifChannelMissedCalls": "Аваагүй дуудлагууд",
+  "notifIncomingCallFrom": "{number}-с ирж буй дуудлага",
+  "notifTapToReturn": "Дуудлага руу буцахын тулд товшино уу",
+  "inCallUnmute": "Дууг нээх",
+  "inCallEnd": "Дуусгах",
+  "missedCallSingle": "Аваагүй дуудлага",
+  "missedCallCount": "{count} аваагүй дуудлага",
+  "missedCallBack": "Буцааж залгах",
+  "nativeGrantPhonePermissionCallback": "Буцааж залгахын тулд утасны зөвшөөрөл олгоно уу",
+  "nativeCannotPlaceCall": "Дуудлага хийх боломжгүй",
+  "nativeCallFailedGeneric": "Дуудлага амжилтгүй боллоо",
+  "quickReplyInClass": "Хичээл дээр байна",
+  "quickReplyCallBack": "Би буцаагаад залгая.",
+  "quickReplyCallLater": "Би дараа залгая.",
+  "quickReplyInBus": "Автобусанд байна",
+  "quickReplyWriteOwn": "Өөрөө бичих...",
+  "nativeNoSpeechRecognizer": "Энэ төхөөрөмжид яриа танигч суулгаагүй байна. Google апп суулгах эсвэл Device Speech Services-г идэвхжүүлнэ үү.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

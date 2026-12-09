@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM ve çağrılar",
   "callListsSection": "Arama listeleri",
   "contactsAndRecentsSection": "Kişiler ve son arananlar",
-  "glyphCallingSection": "Glif — çağırıyor",
-  "glyphOngoingSection": "Glif — çağrı sırasında",
+  "glyphCallingSection": "Glif - çağırıyor",
+  "glyphOngoingSection": "Glif - çağrı sırasında",
   "torchIncomingGroup": "Gelen",
   "torchOutgoingGroup": "Giden",
   "torchDuringCallGroup": "Arama sırasında",
@@ -31,7 +31,7 @@
   "fontNdot": "Hiçbir şey (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Bazı yazı tipleri her yazı sistemini içermez. Tüm dillerin doğru görüntülenmesi için bu paketi indirin.",
+  "fontNotoInfo": "Bazı yazı tipleri tüm yazı sistemlerini içermez. Tüm dillerin doğru görüntülenmesi için bu paketi indirin.",
   "fontNotoAlreadyDownloaded": "Bu yazı tipleri bu cihaza zaten indirilmiş.",
   "fontNotoDownload": "Çok dilli yazı tipleri",
   "fontNotoDownloading": "İndiriliyor…",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Arama geçmişi",
   "fontSurfaceSheets": "E-Tablolar ve toplayıcılar",
   "fontSurfaceInCall": "Görüşme ekranı",
-  "fontSubtitleEntireApp": "{font} — uygulamanın tamamı",
-  "fontSubtitleTitlesOnly": "{font} — yalnızca başlıklar",
+  "fontSubtitleEntireApp": "{font} - uygulamanın tamamı",
+  "fontSubtitleTitlesOnly": "{font} - yalnızca başlıklar",
   "fontSubtitleCustomize": "Ekran başına özel",
   "background": "Arka plan",
   "accent": "Aksan",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kişiler",
   "contactPhotoPreviewRecents": "Son Kullanılanlar",
   "contactPhotoPreviewBothOn": "Kişilerde ve Son Kullanılanlarda gösterilen fotoğraflar",
-  "contactPhotoPreviewRecentsOff": "Yalnızca kişilerdeki fotoğraflar — Son kullanılanlar baş harfleri gösterir",
+  "contactPhotoPreviewRecentsOff": "Yalnızca kişilerdeki fotoğraflar - Son kullanılanlar baş harfleri gösterir",
   "contactPhotoPickFromGallery": "Galeriden seç",
   "contactPhotoRemove": "Fotoğrafı kaldır",
   "contactPhotoUpdated": "İletişim fotoğrafı güncellendi",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Cevapla veya reddet düğmelerine dokunun",
   "answerHuawei": "Huawei tarzı",
   "answerHuaweiSubtitle": "Cevaplamak için daireyi yeşil telefona sürükleyin",
-  "answerHuaweiTileSubtitle": "Huawei — yeşile / kırmızıya sürükleyin",
+  "answerHuaweiTileSubtitle": "Huawei - yeşile / kırmızıya sürükleyin",
   "calling": "Arama",
   "callDisplay": "Arama ekranı",
   "callDisplaySubtitleDefault": "Adı ve numarayı göster",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Son aramalarda avatar boyutu",
   "recentsAvatarSizeSubtitle": "Son aramalar listesindeki avatar boyutu",
   "openDialpadOnLaunch": "Başlangıçta tuş takımını aç",
-  "openDialpadOnLaunchSubtitle": "Uygulamayı açtığında tuş takımını göster"
+  "openDialpadOnLaunchSubtitle": "Uygulamayı açtığında tuş takımını göster",
+  "answerWithVolumeKey": "Yanıtlama tuşu",
+  "answerWithVolumeKeySubtitle": "Ses tuşları gelen aramayı yanıtlar",
+  "endCallWithPowerKey": "Arama sonlandırma tuşu",
+  "endCallWithPowerKeySubtitle": "Güç düğmesi gelen aramayı reddeder veya mevcut aramayı sonlandırır",
+  "contactPhotoFullscreenPlacementSection": "Arka plan konumu",
+  "contactPhotoFullscreenPlacementFull": "Tam ekran",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotoğraf içeriğin arkasında tüm ekranı kaplar",
+  "contactPhotoFullscreenPlacementCenter": "Orta",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotoğraf ekranda dikey olarak ortalanır",
+  "contactPhotoFullscreenPlacementTop": "Üst alan",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fotoğraf üst yarıda, daha az yakınlaştırma, yüz daha fazla görünür",
+  "contactPhotoFullscreenPlacementBottom": "Alt alan",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fotoğraf ekranın alt yarısında",
+  "dialpadDeleteButton": "Silme düğmesi",
+  "dialpadDeleteColorDefault": "Tema rengi",
+  "dialpadDeleteSize": "Boyut",
+  "customDialpadDeletePicker": "Silme düğmesi rengi",
+  "incomingUi": "Gelen arama",
+  "incomingUiSubtitleDefault": "Kilitli ve kilidi açıkken tam ekran",
+  "incomingUiSheetTitle": "Gelen arama",
+  "incomingUiWhenLocked": "Telefon kilitliyken",
+  "incomingUiWhenUnlocked": "Ana ekranda veya diğer uygulamalarda",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer içindeyken gelen aramalar uygulama içi kart kullanır. Ana ekranda veya diğer uygulamalarda sistem açılır penceresi kullanılır.",
+  "incomingUiStyleFullscreen": "Tam ekran",
+  "incomingUiStyleFullscreenSubtitle": "Kilit ekranı veya mevcut uygulama üzerinde yanıtla",
+  "incomingUiStylePopup": "Açılır pencere",
+  "incomingUiStylePopupSubtitle": "Yanıtla ve reddet düğmeli üst kart",
+  "incomingUiFullScreenPermissionTitle": "Kilit ekranında tam ekran",
+  "incomingUiFullScreenPermissionBody": "Android, Nothing Dialer için tam ekran bildirimlere izin vermelidir; aksi halde aramalar kilit ekranını kaplamaz.",
+  "incomingUiFullScreenPermissionAction": "Ayarlarda izin ver",
+  "launcherNothingBlue": "Nothing mavi",
+  "launcherNothingGreen": "Nothing yeşil",
+  "launcherSolidBlue": "Düz mavi",
+  "launcherSolidGreen": "Düz yeşil",
+  "showMailSyncedContacts": "Postayla senkronize kişileri göster",
+  "showMailSyncedContactsInfoBody": "Telefon numarası olmadan e-postadan eklenen kişileri dahil et.",
+  "defaultDialerTitle": "VARSAYILAN\nOLARAK AYARLA",
+  "defaultDialerBody": "Nothing Dialer'ı kullanmak için varsayılan telefon uygulamanız olarak ayarlanmalıdır. Bu sayede aramaları yönetebilir, geçmişi görebilir ve Glyph animasyonlarını kullanabilirsiniz.",
+  "defaultDialerButton": "VARSAYILAN OLARAK AYARLA",
+  "appIconPickerTitle": "Uygulama simgesi",
+  "iconUpdatedApplied": "Simge güncellendi. Ana ekranınızın yenilenmesi bir an sürebilir.",
+  "iconUpdatedSaved": "Seçim kaydedildi. Ana ekran simgesi yayın sürümlerinde güncellenir.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Nothing stili",
+  "contactsCount": "{count} kişi",
+  "callsInSelectedPeriod": "Seçilen dönemde {count} arama",
+  "notifChannelOngoingCalls": "Devam eden aramalar",
+  "notifChannelIncomingCalls": "Gelen aramalar",
+  "notifChannelMissedCalls": "Cevapsız aramalar",
+  "notifIncomingCallFrom": "{number} numarasından gelen arama",
+  "notifTapToReturn": "Aramaya dönmek için dokunun",
+  "inCallUnmute": "Sesi aç",
+  "inCallEnd": "Bitir",
+  "missedCallSingle": "Cevapsız arama",
+  "missedCallCount": "{count} cevapsız arama",
+  "missedCallBack": "Geri ara",
+  "nativeGrantPhonePermissionCallback": "Geri aramak için telefon izni verin",
+  "nativeCannotPlaceCall": "Arama yapılamıyor",
+  "nativeCallFailedGeneric": "Arama başarısız oldu",
+  "quickReplyInClass": "Dersteyim",
+  "quickReplyCallBack": "Sizi geri arayacağım.",
+  "quickReplyCallLater": "Sizi daha sonra arayacağım.",
+  "quickReplyInBus": "Otobüsteyim",
+  "quickReplyWriteOwn": "Kendi mesajınızı yazın...",
+  "nativeNoSpeechRecognizer": "Bu cihazda konuşma tanıyıcı yüklü değil. Google uygulamasını yükleyin veya Device Speech Services'ı etkinleştirin.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -39,7 +39,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get contactsAndRecentsSection => '連絡先と最近のこと';
 
   @override
-  String get glyphCallingSection => 'グリフ — 呼び出し';
+  String get glyphCallingSection => 'グリフ - 呼び出し';
 
   @override
   String get glyphOngoingSection => 'グリフ - 通話中';
@@ -103,10 +103,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      '一部のフォントにはすべての書記体系が含まれていません。このパックをダウンロードすると、すべての言語が正しく表示されます。';
+      '一部のフォントはすべての文字体系に対応していません。すべての言語を正しく表示するにはこのパックをダウンロードしてください。';
 
   @override
-  String get fontNotoAlreadyDownloaded => 'これらのフォントはすでにこのデバイスにダウンロードされています。';
+  String get fontNotoAlreadyDownloaded => 'このフォントはすでにこの端末にダウンロードされています。';
 
   @override
   String get fontNotoDownload => '多言語フォント';
@@ -122,7 +122,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'フォントのダウンロードに失敗しました。接続を確認して、もう一度試してください。';
 
   @override
-  String get fontNotoUseAfterDownload => '多言語フォントをダウンロードして完全な言語をサポート';
+  String get fontNotoUseAfterDownload => 'すべての言語を表示するには多言語フォントをダウンロードしてください';
 
   @override
   String get fontPickerTitle => 'フォント';
@@ -265,12 +265,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — アプリ全体';
+    return '$font - アプリ全体';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — タイトルのみ';
+    return '$font - タイトルのみ';
   }
 
   @override
@@ -350,35 +350,34 @@ class AppLocalizationsJa extends AppLocalizations {
       '詳細画面と通話中画面の背景として連絡先の写真を使用する';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => '背景の位置';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => '全画面';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'コンテンツの背後に画面いっぱいで写真を表示します';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => '上部エリア';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      '上半分に写真を表示し、拡大を抑えて顔が見えやすくなります';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => '中央';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      '画面の縦方向中央に写真を配置します';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => '下部エリア';
 
   @override
-  String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '画面の下半分に写真を配置します';
 
   @override
   String get contactAvatarShape => 'アバターの形状';
@@ -448,16 +447,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => 'アプリを開いたときにダイヤルパッドを表示する';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => '削除ボタン';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'テーマカラー';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'サイズ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => '削除ボタンの色';
 
   @override
   String get contactPhotoPreviewContacts => '連絡先';
@@ -520,21 +519,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get answerHuaweiSubtitle => '応答するには、円を緑色の電話にドラッグします。';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — 緑/赤にドラッグします';
+  String get answerHuaweiTileSubtitle => 'Huawei - 緑/赤にドラッグします';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => '応答キー';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => '音量キーで着信に応答します';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => '通話終了キー';
 
   @override
-  String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+  String get endCallWithPowerKeySubtitle => '電源ボタンで着信を拒否、または現在の通話を終了します';
 
   @override
   String get calling => '電話をかける';
@@ -564,47 +561,45 @@ class AppLocalizationsJa extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => '通話中にSIMを非表示にする';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => '着信';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'ロック時・ロック解除時ともに全画面';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => '着信';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => '端末がロックされているとき';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'ホーム画面または他のアプリ使用時';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer を開いている間の着信はアプリ内カードを表示します。ホーム画面や他のアプリではシステムのポップアップを使用します。';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => '全画面';
 
   @override
-  String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+  String get incomingUiStyleFullscreenSubtitle => 'ロック画面や現在のアプリの上に表示して応答';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ポップアップ';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => '応答と拒否ボタンのある上部カード';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'ロック画面での全画面表示';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android で Nothing Dialer の全画面通知を許可する必要があります。許可しない場合、通話がロック画面を覆いません。';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => '設定で許可';
 
   @override
   String get callDisplaySheetTitle => '通話表示';
@@ -1038,11 +1033,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '[最近] を検索しているときに、通話履歴の結果の下にアドレス帳にある一致するユーザーも表示されます。';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'メール同期の連絡先を表示';
 
   @override
-  String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+  String get showMailSyncedContactsInfoBody => '電話番号なしでメールから追加された連絡先も含めます。';
 
   @override
   String get voiceSearch => '音声検索';
@@ -1205,16 +1199,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get launcherNothingRed => '何も赤くない';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ブルー';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing グリーン';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ソリッドグリーン';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ソリッドブルー';
 
   @override
   String get launcherDarkGrey => 'ダークグレー';
@@ -1795,4 +1789,101 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => '設定がデフォルトにリセットされる';
+
+  @override
+  String get defaultDialerTitle => 'デフォルトに\n設定';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer を使用するには、デフォルトの電話アプリに設定する必要があります。これにより、通話の管理、履歴の表示、Glyph アニメーションの利用が可能になります。';
+
+  @override
+  String get defaultDialerButton => 'デフォルトに設定';
+
+  @override
+  String get appIconPickerTitle => 'アプリアイコン';
+
+  @override
+  String get iconUpdatedApplied => 'アイコンを更新しました。ホーム画面の更新に少し時間がかかる場合があります。';
+
+  @override
+  String get iconUpdatedSaved => '選択を保存しました。リリースビルドでホーム画面のアイコンが更新されます。';
+
+  @override
+  String get contactAvatarStyleNormal => '通常';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing スタイル';
+
+  @override
+  String contactsCount(int count) {
+    return '$count 件の連絡先';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '選択期間の通話 $count 件';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '通話中';
+
+  @override
+  String get notifChannelIncomingCalls => '着信';
+
+  @override
+  String get notifChannelMissedCalls => '不在着信';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number からの着信';
+  }
+
+  @override
+  String get notifTapToReturn => 'タップして通話に戻る';
+
+  @override
+  String get inCallUnmute => 'ミュート解除';
+
+  @override
+  String get inCallEnd => '終了';
+
+  @override
+  String get missedCallSingle => '不在着信';
+
+  @override
+  String missedCallCount(int count) {
+    return '不在着信 $count 件';
+  }
+
+  @override
+  String get missedCallBack => '折り返す';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '折り返すには電話の権限を許可してください';
+
+  @override
+  String get nativeCannotPlaceCall => '発信できません';
+
+  @override
+  String get nativeCallFailedGeneric => '通話に失敗しました';
+
+  @override
+  String get quickReplyInClass => '授業中です';
+
+  @override
+  String get quickReplyCallBack => '折り返しお電話します。';
+
+  @override
+  String get quickReplyCallLater => '後ほどお電話します。';
+
+  @override
+  String get quickReplyInBus => 'バスに乗っています';
+
+  @override
+  String get quickReplyWriteOwn => 'メッセージを入力...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'この端末に音声認識機能がインストールされていません。Google アプリをインストールするか、Device Speech Services を有効にしてください。';
 }

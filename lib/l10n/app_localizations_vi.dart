@@ -103,11 +103,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Một số phông chữ không bao gồm mọi hệ thống chữ viết. Tải xuống gói này để tất cả các ngôn ngữ hiển thị chính xác.';
+      'Một số phông chữ không hỗ trợ mọi hệ chữ viết. Hãy tải xuống gói này để mọi ngôn ngữ hiển thị đúng.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Những phông chữ này đã được tải xuống trên thiết bị này.';
+      'Các phông chữ này đã được tải xuống trên thiết bị này.';
 
   @override
   String get fontNotoDownload => 'Phông chữ đa ngôn ngữ';
@@ -124,7 +124,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Tải xuống phông chữ đa ngôn ngữ để được hỗ trợ ngôn ngữ đầy đủ';
+      'Tải phông chữ đa ngôn ngữ để hỗ trợ đầy đủ ngôn ngữ';
 
   @override
   String get fontPickerTitle => 'Phông chữ';
@@ -276,7 +276,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — chỉ tiêu đề';
+    return '$font - chỉ tiêu đề';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsVi extends AppLocalizations {
       'Sử dụng ảnh liên hệ làm nền trên màn hình chi tiết và trong cuộc gọi';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Vị trí nền';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Toàn màn hình';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Ảnh lấp đầy toàn bộ màn hình phía sau nội dung';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Vùng trên';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Ảnh ở nửa trên, thu phóng ít hơn, thấy rõ khuôn mặt hơn';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Giữa';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Ảnh căn giữa theo chiều dọc trên màn hình';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Vùng dưới';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Ảnh ở nửa dưới màn hình';
 
   @override
   String get contactAvatarShape => 'Hình đại diện';
@@ -462,16 +462,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hiển thị bàn phím quay số khi mở ứng dụng';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Nút xóa';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Màu chủ đề';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Kích thước';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Màu nút xóa';
 
   @override
   String get contactPhotoPreviewContacts => 'Danh bạ';
@@ -485,7 +485,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Chỉ ảnh trong danh bạ — Gần đây hiển thị tên viết tắt';
+      'Chỉ ảnh trong danh bạ - Gần đây hiển thị tên viết tắt';
 
   @override
   String get contactPhotoPickFromGallery => 'Chọn từ thư viện';
@@ -538,21 +538,21 @@ class AppLocalizationsVi extends AppLocalizations {
       'Kéo vòng tròn vào điện thoại xanh để trả lời';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — kéo sang xanh / đỏ';
+  String get answerHuaweiTileSubtitle => 'Huawei - kéo sang xanh / đỏ';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Phím trả lời';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Phím âm lượng trả lời cuộc gọi đến';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Phím kết thúc cuộc gọi';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Nút nguồn từ chối cuộc gọi đến hoặc kết thúc cuộc gọi hiện tại';
 
   @override
   String get calling => 'Đang gọi';
@@ -582,47 +582,48 @@ class AppLocalizationsVi extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM ẩn trong khi gọi';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Cuộc gọi đến';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'Toàn màn hình khi khóa và mở khóa';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Cuộc gọi đến';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Khi điện thoại bị khóa';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Trên màn hình chính hoặc trong ứng dụng khác';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Khi bạn đang ở trong Nothing Dialer, cuộc gọi đến dùng thẻ trong ứng dụng. Cửa sổ bật lên hệ thống được dùng trên màn hình chính hoặc trong ứng dụng khác.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Toàn màn hình';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Trả lời trên màn hình khóa hoặc ứng dụng hiện tại';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Cửa sổ bật lên';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Thẻ phía trên có nút trả lời và từ chối';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Toàn màn hình khi khóa';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android phải cho phép thông báo toàn màn hình cho Nothing Dialer, nếu không cuộc gọi sẽ không che màn hình khóa.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Cho phép trong Cài đặt';
 
   @override
   String get callDisplaySheetTitle => 'Hiển thị cuộc gọi';
@@ -1063,11 +1064,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Trong khi tìm kiếm Gần đây, cũng hiển thị những người phù hợp từ sổ địa chỉ của bạn bên dưới kết quả lịch sử cuộc gọi.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Hiển thị danh bạ đồng bộ từ thư';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Bao gồm những người được thêm từ email không có số điện thoại.';
 
   @override
   String get voiceSearch => 'Tìm kiếm bằng giọng nói';
@@ -1233,16 +1234,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get launcherNothingRed => 'Không có gì màu đỏ';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing xanh dương';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing xanh lá';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Xanh lá đậm';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Xanh dương đậm';
 
   @override
   String get launcherDarkGrey => 'Màu xám đậm';
@@ -1839,4 +1840,104 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Cài đặt lại về mặc định';
+
+  @override
+  String get defaultDialerTitle => 'ĐẶT LÀM\nMẶC ĐỊNH';
+
+  @override
+  String get defaultDialerBody =>
+      'Để sử dụng Nothing Dialer, ứng dụng phải được đặt làm ứng dụng điện thoại mặc định. Điều này cho phép bạn quản lý cuộc gọi, xem lịch sử và dùng hoạt ảnh Glyph.';
+
+  @override
+  String get defaultDialerButton => 'ĐẶT LÀM MẶC ĐỊNH';
+
+  @override
+  String get appIconPickerTitle => 'Biểu tượng ứng dụng';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Đã cập nhật biểu tượng. Màn hình chính của bạn có thể mất một chút thời gian để làm mới.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Đã lưu lựa chọn. Biểu tượng màn hình chính sẽ cập nhật trong bản phát hành.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Bình thường';
+
+  @override
+  String get contactAvatarStyleNothing => 'Kiểu Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count liên hệ';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count cuộc gọi trong khoảng thời gian đã chọn';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Cuộc gọi đang diễn ra';
+
+  @override
+  String get notifChannelIncomingCalls => 'Cuộc gọi đến';
+
+  @override
+  String get notifChannelMissedCalls => 'Cuộc gọi nhỡ';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Cuộc gọi đến từ $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Nhấn để quay lại cuộc gọi';
+
+  @override
+  String get inCallUnmute => 'Bật micrô';
+
+  @override
+  String get inCallEnd => 'Kết thúc';
+
+  @override
+  String get missedCallSingle => 'Cuộc gọi nhỡ';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count cuộc gọi nhỡ';
+  }
+
+  @override
+  String get missedCallBack => 'Gọi lại';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Cấp quyền điện thoại để gọi lại';
+
+  @override
+  String get nativeCannotPlaceCall => 'Không thể thực hiện cuộc gọi';
+
+  @override
+  String get nativeCallFailedGeneric => 'Cuộc gọi thất bại';
+
+  @override
+  String get quickReplyInClass => 'Đang trong lớp';
+
+  @override
+  String get quickReplyCallBack => 'Tôi sẽ gọi lại cho bạn.';
+
+  @override
+  String get quickReplyCallLater => 'Tôi sẽ gọi cho bạn sau.';
+
+  @override
+  String get quickReplyInBus => 'Đang trên xe buýt';
+
+  @override
+  String get quickReplyWriteOwn => 'Tự soạn tin nhắn...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Thiết bị này chưa cài đặt trình nhận dạng giọng nói. Hãy cài đặt ứng dụng Google hoặc bật Device Speech Services.';
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Válasz</string>
     <string name="in_call_message">Üzenet</string>
     <string name="in_call_calling">Hívás…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Bejövő hívás</string>
     <string name="in_call_select_sim">SIM-kártya kiválasztása…</string>
     <string name="in_call_switching_sim">SIM váltás…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Sikertelen hívás: %1$s</string>
     <string name="native_call_permission_denied">Hívási engedély megtagadva</string>
     <string name="native_already_default_dialer">Már be van állítva alapértelmezett tárcsázóként</string>
+    <string name="notif_channel_ongoing_calls">Folyamatban lévő hívások</string>
+    <string name="notif_channel_incoming_calls">Bejövő hívások</string>
+    <string name="notif_channel_missed_calls">Nem fogadott hívások</string>
+    <string name="notif_incoming_call_from">Bejövő hívás innen: %1$s</string>
+    <string name="notif_tap_to_return">Koppintson a híváshoz való visszatéréshez</string>
+    <string name="in_call_unmute">Némítás feloldása</string>
+    <string name="in_call_end">Befejezés</string>
+    <string name="missed_call_single">Nem fogadott hívás</string>
+    <string name="missed_call_count">%1$d nem fogadott hívás</string>
+    <string name="missed_call_back">Visszahívás</string>
+    <string name="native_grant_phone_permission_callback">Adjon telefonengedélyt a visszahíváshoz</string>
+    <string name="native_cannot_place_call">Nem sikerült hívást indítani</string>
+    <string name="native_call_failed_generic">Sikertelen hívás</string>
+    <string name="quick_reply_in_class">Órán vagyok</string>
+    <string name="quick_reply_call_back">Visszahívom.</string>
+    <string name="quick_reply_call_later">Később hívlak.</string>
+    <string name="quick_reply_in_bus">Buszon vagyok</string>
+    <string name="quick_reply_write_own">Saját üzenet írása...</string>
+    <string name="native_no_speech_recognizer">Nincs beszédfelismerő telepítve erre az eszközre. Telepítse a Google alkalmazást, vagy engedélyezze a Device Speech Services szolgáltatást.</string>
 </resources>

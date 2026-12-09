@@ -39,10 +39,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactsAndRecentsSection => 'Contacts & recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - calling';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - during call';
 
   @override
   String get torchIncomingGroup => 'Incoming';
@@ -270,12 +270,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — entire app';
+    return '$font - entire app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — titles only';
+    return '$font - titles only';
   }
 
   @override
@@ -372,7 +372,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Photo in the top half, less zoom, more of the face visible';
 
   @override
   String get contactPhotoFullscreenPlacementCenter => 'Middle';
@@ -483,7 +483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Photos in contacts only, Recents shows initials';
 
   @override
   String get contactPhotoPickFromGallery => 'Choose from gallery';
@@ -536,7 +536,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drag the circle to the green phone to answer';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — drag to green / red';
+  String get answerHuaweiTileSubtitle => 'Huawei - drag to green / red';
 
   @override
   String get answerWithVolumeKey => 'Answer key';
@@ -1834,6 +1834,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get defaultDialerTitle => 'SET AS\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.';
+
+  @override
+  String get defaultDialerButton => 'SET AS DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'App icon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icon updated. Your home screen may take a moment to refresh.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Choice saved. The home screen icon updates in release builds.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing style';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacts';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count calls in selected period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ongoing calls';
+
+  @override
+  String get notifChannelIncomingCalls => 'Incoming calls';
+
+  @override
+  String get notifChannelMissedCalls => 'Missed calls';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Incoming call from $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tap to return to call';
+
+  @override
+  String get inCallUnmute => 'Unmute';
+
+  @override
+  String get inCallEnd => 'End';
+
+  @override
+  String get missedCallSingle => 'Missed call';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missed calls';
+  }
+
+  @override
+  String get missedCallBack => 'Call back';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Grant phone permission to call back';
+
+  @override
+  String get nativeCannotPlaceCall => 'Cannot place call';
+
+  @override
+  String get nativeCallFailedGeneric => 'Call failed';
+
+  @override
+  String get quickReplyInClass => 'In class';
+
+  @override
+  String get quickReplyCallBack => 'I\'ll call you back.';
+
+  @override
+  String get quickReplyCallLater => 'I\'ll call you later.';
+
+  @override
+  String get quickReplyInBus => 'In bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Write your own...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -1871,10 +1971,10 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get contactsAndRecentsSection => 'Contacts & recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - calling';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - during call';
 
   @override
   String get torchIncomingGroup => 'Incoming';
@@ -2102,16 +2202,44 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — entire app';
+    return '$font - entire app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — titles only';
+    return '$font - titles only';
   }
 
   @override
   String get fontSubtitleCustomize => 'Custom per screen';
+
+  @override
+  String get fontTextSizeSection => 'Text size';
+
+  @override
+  String get fontTextSizeTitle => 'Titles';
+
+  @override
+  String get fontTextSizeSubtitle => 'Subtitles';
+
+  @override
+  String get fontTextSizeContent => 'Body text';
+
+  @override
+  String get fontTextSizeHint =>
+      'Current size is in the middle. Nudge smaller or larger as needed.';
+
+  @override
+  String get fontTextSizeDefault => 'Default';
+
+  @override
+  String get fontTextSizeCustom => 'Custom sizes';
+
+  @override
+  String get fontTextSizeReset => 'Reset to default';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Preview';
 
   @override
   String get background => 'Background';
@@ -2160,6 +2288,37 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String get contactPhotoModeFullscreenSubtitle =>
       'Use contact photo as background on detail and in-call screens';
+
+  @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half, less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
 
   @override
   String get contactAvatarShape => 'Avatar shape';
@@ -2233,6 +2392,18 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       'Show the dial pad when you open the app';
 
   @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -2244,7 +2415,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Photos in contacts only, Recents shows initials';
 
   @override
   String get contactPhotoPickFromGallery => 'Choose from gallery';
@@ -2297,7 +2468,21 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       'Drag the circle to the green phone to answer';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — drag to green / red';
+  String get answerHuaweiTileSubtitle => 'Huawei - drag to green / red';
+
+  @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
 
   @override
   String get calling => 'Calling';
@@ -2325,6 +2510,49 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+
+  @override
+  String get incomingUi => 'Incoming call';
+
+  @override
+  String get incomingUiSubtitleDefault =>
+      'Full screen when locked and unlocked';
+
+  @override
+  String get incomingUiSheetTitle => 'Incoming call';
+
+  @override
+  String get incomingUiWhenLocked => 'When phone is locked';
+
+  @override
+  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+
+  @override
+  String get incomingUiStyleFullscreen => 'Full screen';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle =>
+      'Answer over the lock screen or current app';
+
+  @override
+  String get incomingUiStylePopup => 'Popup';
+
+  @override
+  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
 
   @override
   String get callDisplaySheetTitle => 'Call display';
@@ -2768,6 +2996,13 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       'While searching Recents, also show matching people from your address book below call history results.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsInfoBody =>
+      'Include people added from email with no phone number.';
+
+  @override
   String get voiceSearch => 'Voice search';
 
   @override
@@ -2928,6 +3163,18 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get launcherNothingRed => 'Nothing red';
+
+  @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
 
   @override
   String get launcherDarkGrey => 'Dark grey';
@@ -3113,7 +3360,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get frequentlyContactedInfoBody =>
-      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nNumber of records: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
+      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nFrequently contacted: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
 
   @override
   String breathSettingsSpeedSummary(int count, int ms) {
@@ -3161,7 +3408,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       'Always show SIM picker for this contact';
 
   @override
-  String get ringtoneSetForContact => 'Ringtone set globally for this contact';
+  String get ringtoneSetForContact => 'Ringtone set for this contact';
 
   @override
   String get ringtoneClearedForContact => 'Contact ringtone reset to default';
@@ -3221,7 +3468,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get returnToCall => 'Return to call';
 
   @override
-  String get numberOfRecordsTitle => 'Number of records';
+  String get numberOfRecordsTitle => 'Frequently contacted';
 
   @override
   String get recordsPickerSubtitle =>
@@ -3508,7 +3755,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
 
   @override
   String get resetCustomizationConfirmTitle => 'Reset customization?';
@@ -3519,6 +3766,106 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get defaultDialerTitle => 'SET AS\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.';
+
+  @override
+  String get defaultDialerButton => 'SET AS DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'App icon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icon updated. Your home screen may take a moment to refresh.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Choice saved. The home screen icon updates in release builds.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing style';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacts';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count calls in selected period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ongoing calls';
+
+  @override
+  String get notifChannelIncomingCalls => 'Incoming calls';
+
+  @override
+  String get notifChannelMissedCalls => 'Missed calls';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Incoming call from $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tap to return to call';
+
+  @override
+  String get inCallUnmute => 'Unmute';
+
+  @override
+  String get inCallEnd => 'End';
+
+  @override
+  String get missedCallSingle => 'Missed call';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missed calls';
+  }
+
+  @override
+  String get missedCallBack => 'Call back';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Grant phone permission to call back';
+
+  @override
+  String get nativeCannotPlaceCall => 'Cannot place call';
+
+  @override
+  String get nativeCallFailedGeneric => 'Call failed';
+
+  @override
+  String get quickReplyInClass => 'In class';
+
+  @override
+  String get quickReplyCallBack => 'I\'ll call you back.';
+
+  @override
+  String get quickReplyCallLater => 'I\'ll call you later.';
+
+  @override
+  String get quickReplyInBus => 'In bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Write your own...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.';
 }
 
 /// The translations for English, as used in Canada (`en_CA`).
@@ -3556,10 +3903,10 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get contactsAndRecentsSection => 'Contacts & recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - calling';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - during call';
 
   @override
   String get torchIncomingGroup => 'Incoming';
@@ -3787,16 +4134,44 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — entire app';
+    return '$font - entire app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — titles only';
+    return '$font - titles only';
   }
 
   @override
   String get fontSubtitleCustomize => 'Custom per screen';
+
+  @override
+  String get fontTextSizeSection => 'Text size';
+
+  @override
+  String get fontTextSizeTitle => 'Titles';
+
+  @override
+  String get fontTextSizeSubtitle => 'Subtitles';
+
+  @override
+  String get fontTextSizeContent => 'Body text';
+
+  @override
+  String get fontTextSizeHint =>
+      'Current size is in the middle. Nudge smaller or larger as needed.';
+
+  @override
+  String get fontTextSizeDefault => 'Default';
+
+  @override
+  String get fontTextSizeCustom => 'Custom sizes';
+
+  @override
+  String get fontTextSizeReset => 'Reset to default';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Preview';
 
   @override
   String get background => 'Background';
@@ -3845,6 +4220,37 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   @override
   String get contactPhotoModeFullscreenSubtitle =>
       'Use contact photo as background on detail and in-call screens';
+
+  @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half, less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
 
   @override
   String get contactAvatarShape => 'Avatar shape';
@@ -3918,6 +4324,18 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'Show the dial pad when you open the app';
 
   @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -3929,7 +4347,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Photos in contacts only, Recents shows initials';
 
   @override
   String get contactPhotoPickFromGallery => 'Choose from gallery';
@@ -3982,7 +4400,21 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'Drag the circle to the green phone to answer';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — drag to green / red';
+  String get answerHuaweiTileSubtitle => 'Huawei - drag to green / red';
+
+  @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
 
   @override
   String get calling => 'Calling';
@@ -4010,6 +4442,49 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+
+  @override
+  String get incomingUi => 'Incoming call';
+
+  @override
+  String get incomingUiSubtitleDefault =>
+      'Full screen when locked and unlocked';
+
+  @override
+  String get incomingUiSheetTitle => 'Incoming call';
+
+  @override
+  String get incomingUiWhenLocked => 'When phone is locked';
+
+  @override
+  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+
+  @override
+  String get incomingUiStyleFullscreen => 'Full screen';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle =>
+      'Answer over the lock screen or current app';
+
+  @override
+  String get incomingUiStylePopup => 'Popup';
+
+  @override
+  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
 
   @override
   String get callDisplaySheetTitle => 'Call display';
@@ -4453,6 +4928,13 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'While searching Recents, also show matching people from your address book below call history results.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsInfoBody =>
+      'Include people added from email with no phone number.';
+
+  @override
   String get voiceSearch => 'Voice search';
 
   @override
@@ -4613,6 +5095,18 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get launcherNothingRed => 'Nothing red';
+
+  @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
 
   @override
   String get launcherDarkGrey => 'Dark grey';
@@ -4798,7 +5292,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get frequentlyContactedInfoBody =>
-      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nNumber of records: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
+      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nFrequently contacted: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
 
   @override
   String breathSettingsSpeedSummary(int count, int ms) {
@@ -4846,7 +5340,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'Always show SIM picker for this contact';
 
   @override
-  String get ringtoneSetForContact => 'Ringtone set globally for this contact';
+  String get ringtoneSetForContact => 'Ringtone set for this contact';
 
   @override
   String get ringtoneClearedForContact => 'Contact ringtone reset to default';
@@ -4906,7 +5400,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
   String get returnToCall => 'Return to call';
 
   @override
-  String get numberOfRecordsTitle => 'Number of records';
+  String get numberOfRecordsTitle => 'Frequently contacted';
 
   @override
   String get recordsPickerSubtitle =>
@@ -5193,7 +5687,7 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
 
   @override
   String get resetCustomizationConfirmTitle => 'Reset customization?';
@@ -5204,6 +5698,106 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get defaultDialerTitle => 'SET AS\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.';
+
+  @override
+  String get defaultDialerButton => 'SET AS DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'App icon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icon updated. Your home screen may take a moment to refresh.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Choice saved. The home screen icon updates in release builds.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing style';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacts';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count calls in selected period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ongoing calls';
+
+  @override
+  String get notifChannelIncomingCalls => 'Incoming calls';
+
+  @override
+  String get notifChannelMissedCalls => 'Missed calls';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Incoming call from $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tap to return to call';
+
+  @override
+  String get inCallUnmute => 'Unmute';
+
+  @override
+  String get inCallEnd => 'End';
+
+  @override
+  String get missedCallSingle => 'Missed call';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missed calls';
+  }
+
+  @override
+  String get missedCallBack => 'Call back';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Grant phone permission to call back';
+
+  @override
+  String get nativeCannotPlaceCall => 'Cannot place call';
+
+  @override
+  String get nativeCallFailedGeneric => 'Call failed';
+
+  @override
+  String get quickReplyInClass => 'In class';
+
+  @override
+  String get quickReplyCallBack => 'I\'ll call you back.';
+
+  @override
+  String get quickReplyCallLater => 'I\'ll call you later.';
+
+  @override
+  String get quickReplyInBus => 'In bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Write your own...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).
@@ -5241,10 +5835,10 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get contactsAndRecentsSection => 'Contacts & recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - calling';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - during call';
 
   @override
   String get torchIncomingGroup => 'Incoming';
@@ -5472,16 +6066,44 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — entire app';
+    return '$font - entire app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — titles only';
+    return '$font - titles only';
   }
 
   @override
   String get fontSubtitleCustomize => 'Custom per screen';
+
+  @override
+  String get fontTextSizeSection => 'Text size';
+
+  @override
+  String get fontTextSizeTitle => 'Titles';
+
+  @override
+  String get fontTextSizeSubtitle => 'Subtitles';
+
+  @override
+  String get fontTextSizeContent => 'Body text';
+
+  @override
+  String get fontTextSizeHint =>
+      'Current size is in the middle. Nudge smaller or larger as needed.';
+
+  @override
+  String get fontTextSizeDefault => 'Default';
+
+  @override
+  String get fontTextSizeCustom => 'Custom sizes';
+
+  @override
+  String get fontTextSizeReset => 'Reset to default';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Preview';
 
   @override
   String get background => 'Background';
@@ -5530,6 +6152,37 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   @override
   String get contactPhotoModeFullscreenSubtitle =>
       'Use contact photo as background on detail and in-call screens';
+
+  @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half, less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
 
   @override
   String get contactAvatarShape => 'Avatar shape';
@@ -5603,6 +6256,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Show the dial pad when you open the app';
 
   @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -5614,7 +6279,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Photos in contacts only, Recents shows initials';
 
   @override
   String get contactPhotoPickFromGallery => 'Choose from gallery';
@@ -5667,7 +6332,21 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Drag the circle to the green phone to answer';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — drag to green / red';
+  String get answerHuaweiTileSubtitle => 'Huawei - drag to green / red';
+
+  @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
 
   @override
   String get calling => 'Calling';
@@ -5695,6 +6374,49 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+
+  @override
+  String get incomingUi => 'Incoming call';
+
+  @override
+  String get incomingUiSubtitleDefault =>
+      'Full screen when locked and unlocked';
+
+  @override
+  String get incomingUiSheetTitle => 'Incoming call';
+
+  @override
+  String get incomingUiWhenLocked => 'When phone is locked';
+
+  @override
+  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+
+  @override
+  String get incomingUiStyleFullscreen => 'Full screen';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle =>
+      'Answer over the lock screen or current app';
+
+  @override
+  String get incomingUiStylePopup => 'Popup';
+
+  @override
+  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
 
   @override
   String get callDisplaySheetTitle => 'Call display';
@@ -6138,6 +6860,13 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'While searching Recents, also show matching people from your address book below call history results.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsInfoBody =>
+      'Include people added from email with no phone number.';
+
+  @override
   String get voiceSearch => 'Voice search';
 
   @override
@@ -6298,6 +7027,18 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get launcherNothingRed => 'Nothing red';
+
+  @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
 
   @override
   String get launcherDarkGrey => 'Dark grey';
@@ -6483,7 +7224,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get frequentlyContactedInfoBody =>
-      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nNumber of records: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
+      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nFrequently contacted: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
 
   @override
   String breathSettingsSpeedSummary(int count, int ms) {
@@ -6531,7 +7272,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Always show SIM picker for this contact';
 
   @override
-  String get ringtoneSetForContact => 'Ringtone set globally for this contact';
+  String get ringtoneSetForContact => 'Ringtone set for this contact';
 
   @override
   String get ringtoneClearedForContact => 'Contact ringtone reset to default';
@@ -6591,7 +7332,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get returnToCall => 'Return to call';
 
   @override
-  String get numberOfRecordsTitle => 'Number of records';
+  String get numberOfRecordsTitle => 'Frequently contacted';
 
   @override
   String get recordsPickerSubtitle =>
@@ -6878,7 +7619,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
 
   @override
   String get resetCustomizationConfirmTitle => 'Reset customization?';
@@ -6889,6 +7630,106 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get defaultDialerTitle => 'SET AS\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.';
+
+  @override
+  String get defaultDialerButton => 'SET AS DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'App icon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icon updated. Your home screen may take a moment to refresh.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Choice saved. The home screen icon updates in release builds.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing style';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacts';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count calls in selected period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ongoing calls';
+
+  @override
+  String get notifChannelIncomingCalls => 'Incoming calls';
+
+  @override
+  String get notifChannelMissedCalls => 'Missed calls';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Incoming call from $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tap to return to call';
+
+  @override
+  String get inCallUnmute => 'Unmute';
+
+  @override
+  String get inCallEnd => 'End';
+
+  @override
+  String get missedCallSingle => 'Missed call';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missed calls';
+  }
+
+  @override
+  String get missedCallBack => 'Call back';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Grant phone permission to call back';
+
+  @override
+  String get nativeCannotPlaceCall => 'Cannot place call';
+
+  @override
+  String get nativeCallFailedGeneric => 'Call failed';
+
+  @override
+  String get quickReplyInClass => 'In class';
+
+  @override
+  String get quickReplyCallBack => 'I\'ll call you back.';
+
+  @override
+  String get quickReplyCallLater => 'I\'ll call you later.';
+
+  @override
+  String get quickReplyInBus => 'In bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Write your own...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -6926,10 +7767,10 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get contactsAndRecentsSection => 'Contacts & recents';
 
   @override
-  String get glyphCallingSection => 'Glyph — calling';
+  String get glyphCallingSection => 'Glyph - calling';
 
   @override
-  String get glyphOngoingSection => 'Glyph — during call';
+  String get glyphOngoingSection => 'Glyph - during call';
 
   @override
   String get torchIncomingGroup => 'Incoming';
@@ -7157,16 +7998,44 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — entire app';
+    return '$font - entire app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — titles only';
+    return '$font - titles only';
   }
 
   @override
   String get fontSubtitleCustomize => 'Custom per screen';
+
+  @override
+  String get fontTextSizeSection => 'Text size';
+
+  @override
+  String get fontTextSizeTitle => 'Titles';
+
+  @override
+  String get fontTextSizeSubtitle => 'Subtitles';
+
+  @override
+  String get fontTextSizeContent => 'Body text';
+
+  @override
+  String get fontTextSizeHint =>
+      'Current size is in the middle. Nudge smaller or larger as needed.';
+
+  @override
+  String get fontTextSizeDefault => 'Default';
+
+  @override
+  String get fontTextSizeCustom => 'Custom sizes';
+
+  @override
+  String get fontTextSizeReset => 'Reset to default';
+
+  @override
+  String get fontTextSizePreviewLabel => 'Preview';
 
   @override
   String get background => 'Background';
@@ -7215,6 +8084,37 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   @override
   String get contactPhotoModeFullscreenSubtitle =>
       'Use contact photo as background on detail and in-call screens';
+
+  @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half, less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
 
   @override
   String get contactAvatarShape => 'Avatar shape';
@@ -7288,6 +8188,18 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       'Show the dial pad when you open the app';
 
   @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -7299,7 +8211,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Photos in contacts only — Recents shows initials';
+      'Photos in contacts only, Recents shows initials';
 
   @override
   String get contactPhotoPickFromGallery => 'Choose from gallery';
@@ -7352,7 +8264,21 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       'Drag the circle to the green phone to answer';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — drag to green / red';
+  String get answerHuaweiTileSubtitle => 'Huawei - drag to green / red';
+
+  @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
 
   @override
   String get calling => 'Calling';
@@ -7380,6 +8306,49 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM hidden during call';
+
+  @override
+  String get incomingUi => 'Incoming call';
+
+  @override
+  String get incomingUiSubtitleDefault =>
+      'Full screen when locked and unlocked';
+
+  @override
+  String get incomingUiSheetTitle => 'Incoming call';
+
+  @override
+  String get incomingUiWhenLocked => 'When phone is locked';
+
+  @override
+  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+
+  @override
+  String get incomingUiStyleFullscreen => 'Full screen';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle =>
+      'Answer over the lock screen or current app';
+
+  @override
+  String get incomingUiStylePopup => 'Popup';
+
+  @override
+  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
 
   @override
   String get callDisplaySheetTitle => 'Call display';
@@ -7823,6 +8792,13 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       'While searching Recents, also show matching people from your address book below call history results.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsInfoBody =>
+      'Include people added from email with no phone number.';
+
+  @override
   String get voiceSearch => 'Voice search';
 
   @override
@@ -7983,6 +8959,18 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get launcherNothingRed => 'Nothing red';
+
+  @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
 
   @override
   String get launcherDarkGrey => 'Dark grey';
@@ -8168,7 +9156,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get frequentlyContactedInfoBody =>
-      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nNumber of records: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
+      'Shows your most-called phone numbers at the top of the Recents tab, based on how many incoming, outgoing, missed, or rejected calls you had with each number in the time period you choose.\n\nFrequently contacted: set to 0 to turn this off. Use 1–20 to show that many top contacts.\n\nTime period applies only when at least one contact is shown.';
 
   @override
   String breathSettingsSpeedSummary(int count, int ms) {
@@ -8216,7 +9204,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
       'Always show SIM picker for this contact';
 
   @override
-  String get ringtoneSetForContact => 'Ringtone set globally for this contact';
+  String get ringtoneSetForContact => 'Ringtone set for this contact';
 
   @override
   String get ringtoneClearedForContact => 'Contact ringtone reset to default';
@@ -8276,7 +9264,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   String get returnToCall => 'Return to call';
 
   @override
-  String get numberOfRecordsTitle => 'Number of records';
+  String get numberOfRecordsTitle => 'Frequently contacted';
 
   @override
   String get recordsPickerSubtitle =>
@@ -8563,7 +9551,7 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
 
   @override
   String get resetCustomizationConfirmTitle => 'Reset customization?';
@@ -8574,4 +9562,104 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
 
   @override
   String get resetCustomizationDone => 'Settings reset to defaults';
+
+  @override
+  String get defaultDialerTitle => 'SET AS\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.';
+
+  @override
+  String get defaultDialerButton => 'SET AS DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'App icon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icon updated. Your home screen may take a moment to refresh.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Choice saved. The home screen icon updates in release builds.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing style';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacts';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count calls in selected period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ongoing calls';
+
+  @override
+  String get notifChannelIncomingCalls => 'Incoming calls';
+
+  @override
+  String get notifChannelMissedCalls => 'Missed calls';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Incoming call from $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tap to return to call';
+
+  @override
+  String get inCallUnmute => 'Unmute';
+
+  @override
+  String get inCallEnd => 'End';
+
+  @override
+  String get missedCallSingle => 'Missed call';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missed calls';
+  }
+
+  @override
+  String get missedCallBack => 'Call back';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Grant phone permission to call back';
+
+  @override
+  String get nativeCannotPlaceCall => 'Cannot place call';
+
+  @override
+  String get nativeCallFailedGeneric => 'Call failed';
+
+  @override
+  String get quickReplyInClass => 'In class';
+
+  @override
+  String get quickReplyCallBack => 'I\'ll call you back.';
+
+  @override
+  String get quickReplyCallLater => 'I\'ll call you later.';
+
+  @override
+  String get quickReplyInBus => 'In bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Write your own...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.';
 }

@@ -103,7 +103,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Fonti zingine hazijumuishi kila mfumo wa uandishi. Pakua kifurushi hiki ili lugha zote zionyeshwe ipasavyo.';
+      'Baadhi ya fonti hazijumuishi kila mfumo wa uandishi. Pakua kifurushi hiki ili lugha zote zionekane ipasavyo.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get fontNotoDownload => 'Fonti za lugha nyingi';
 
   @override
-  String get fontNotoDownloading => 'Inapakua...';
+  String get fontNotoDownloading => 'Inapakua…';
 
   @override
   String get fontNotoReady => 'Imepakuliwa';
@@ -272,12 +272,12 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — programu nzima';
+    return '$font - programu nzima';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — majina pekee';
+    return '$font - majina pekee';
   }
 
   @override
@@ -360,35 +360,36 @@ class AppLocalizationsSw extends AppLocalizations {
       'Tumia picha ya anwani kama mandharinyuma kwenye skrini za kina na za ndani ya simu';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection =>
+      'Nafasi ya mandharinyuma';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Skrini nzima';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Picha inajaza skrini nzima nyuma ya maudhui';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Eneo la juu';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Picha katika nusu ya juu, kukuza kidogo, uso unaonekana zaidi';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Katikati';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Picha imewekwa katikati wima kwenye skrini';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Eneo la chini';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Picha katika nusu ya chini ya skrini';
 
   @override
   String get contactAvatarShape => 'Muundo wa avatar';
@@ -464,16 +465,16 @@ class AppLocalizationsSw extends AppLocalizations {
       'Onyesha kitufe cha kupiga simu unapofungua programu';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Kitufe cha kufuta';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Rangi ya mandhari';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Ukubwa';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Rangi ya kitufe cha kufuta';
 
   @override
   String get contactPhotoPreviewContacts => 'Anwani';
@@ -544,18 +545,18 @@ class AppLocalizationsSw extends AppLocalizations {
       'Huawei - buruta hadi kijani / nyekundu';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Kitufe cha kujibu';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Vitufe vya sauti hujibu simu inayoingia';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Kitufe cha kukata simu';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Kitufe cha kuwasha hukataa simu inayoingia au hukata simu ya sasa';
 
   @override
   String get calling => 'Kupiga simu';
@@ -589,47 +590,49 @@ class AppLocalizationsSw extends AppLocalizations {
       'SIM imefichwa wakati wa simu';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Simu inayoingia';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Skrini nzima ikiwa imefungwa na kufunguliwa';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Simu inayoingia';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Wakati simu imefungwa';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Kwenye skrini ya kwanza au katika programu zingine';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Ukiwa ndani ya Nothing Dialer, simu zinazoingia hutumia kadi ya ndani ya programu. Dirisha ibukizi la mfumo hutumika kwenye skrini ya kwanza au katika programu zingine.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Skrini nzima';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Jibu juu ya skrini iliyofungwa au programu ya sasa';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Dirisha ibukizi';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'Kadi ya juu yenye jibu na kataa';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Skrini iliyofungwa skrini nzima';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android lazima iruhusu arifa za skrini nzima kwa Nothing Dialer la sivyo simu hazitafunika skrini iliyofungwa.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Ruhusu katika Mipangilio';
 
   @override
   String get callDisplaySheetTitle => 'Onyesho la simu';
@@ -1073,11 +1076,12 @@ class AppLocalizationsSw extends AppLocalizations {
       'Unapotafuta Hivi Majuzi, pia onyesha watu wanaolingana kutoka kwenye kitabu chako cha anwani chini ya matokeo ya rekodi ya simu zilizopigwa.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Onyesha anwani zilizosawazishwa na barua pepe';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Jumuisha watu walioongezwa kutoka barua pepe bila nambari ya simu.';
 
   @override
   String get voiceSearch => 'Tafuta kwa sauti';
@@ -1243,16 +1247,16 @@ class AppLocalizationsSw extends AppLocalizations {
   String get launcherNothingRed => 'Hakuna nyekundu';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing bluu';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing kijani';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Kijani tupu';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Bluu tupu';
 
   @override
   String get launcherDarkGrey => 'Kijivu giza';
@@ -1857,4 +1861,104 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Mipangilio imewekwa upya kwa chaguomsingi';
+
+  @override
+  String get defaultDialerTitle => 'WEKA KUWA\nCHAGUO-MSINGI';
+
+  @override
+  String get defaultDialerBody =>
+      'Ili kutumia Nothing Dialer, lazima iwekwe kuwa programu yako ya simu chaguo-msingi. Hii hukuruhusu kudhibiti simu, kuona historia, na kutumia uhuishaji wa Glyph.';
+
+  @override
+  String get defaultDialerButton => 'WEKA KUWA CHAGUO-MSINGI';
+
+  @override
+  String get appIconPickerTitle => 'Ikoni ya programu';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikoni imesasishwa. Skrini yako ya kwanza inaweza kuchukua muda mfupi kuonyesha upya.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Chaguo limehifadhiwa. Ikoni ya skrini ya kwanza husasishwa katika matoleo ya mwisho.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Kawaida';
+
+  @override
+  String get contactAvatarStyleNothing => 'Mtindo wa Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return 'Anwani $count';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Simu $count katika kipindi kilichochaguliwa';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Simu zinazoendelea';
+
+  @override
+  String get notifChannelIncomingCalls => 'Simu zinazoingia';
+
+  @override
+  String get notifChannelMissedCalls => 'Simu ambazo hazikujibiwa';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Simu inayoingia kutoka $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Gusa ili kurudi kwenye simu';
+
+  @override
+  String get inCallUnmute => 'Washa sauti';
+
+  @override
+  String get inCallEnd => 'Kata';
+
+  @override
+  String get missedCallSingle => 'Simu iliyokosa';
+
+  @override
+  String missedCallCount(int count) {
+    return 'Simu $count ambazo hazikujibiwa';
+  }
+
+  @override
+  String get missedCallBack => 'Piga tena';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Toa ruhusa ya simu ili kupiga tena';
+
+  @override
+  String get nativeCannotPlaceCall => 'Imeshindwa kupiga simu';
+
+  @override
+  String get nativeCallFailedGeneric => 'Simu imeshindwa';
+
+  @override
+  String get quickReplyInClass => 'Niko darasani';
+
+  @override
+  String get quickReplyCallBack => 'Nitakupigia simu tena.';
+
+  @override
+  String get quickReplyCallLater => 'Nitakupigia simu baadaye.';
+
+  @override
+  String get quickReplyInBus => 'Niko kwenye basi';
+
+  @override
+  String get quickReplyWriteOwn => 'Andika yako...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Hakuna kitambua sauti kilichosakinishwa kwenye kifaa hiki. Sakinisha programu ya Google au washa Device Speech Services.';
 }

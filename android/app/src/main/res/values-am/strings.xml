@@ -12,6 +12,7 @@
     <string name="in_call_answer">መልስ</string>
     <string name="in_call_message">መልእክት</string>
     <string name="in_call_calling">በመደወል ላይ…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ገቢ ጥሪ</string>
     <string name="in_call_select_sim">ሲም ይምረጡ…</string>
     <string name="in_call_switching_sim">ሲም በመቀየር ላይ…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ጥሪ አልተሳካም፦ %1$s</string>
     <string name="native_call_permission_denied">የጥሪ ፍቃድ ተከልክሏል።</string>
     <string name="native_already_default_dialer">ቀድሞውንም እንደ ነባሪ መደወያ ተቀናብሯል።</string>
+    <string name="notif_channel_ongoing_calls">በሂደት ላይ ያሉ ጥሪዎች</string>
+    <string name="notif_channel_incoming_calls">ገቢ ጥሪዎች</string>
+    <string name="notif_channel_missed_calls">ያመለጡ ጥሪዎች</string>
+    <string name="notif_incoming_call_from">ገቢ ጥሪ ከ %1$s</string>
+    <string name="notif_tap_to_return">ወደ ጥሪ ለመመለስ መታ ያድርጉ</string>
+    <string name="in_call_unmute">ድምጽ ክፈት</string>
+    <string name="in_call_end">ዝጋ</string>
+    <string name="missed_call_single">ያመለጠ ጥሪ</string>
+    <string name="missed_call_count">%1$d ያመለጡ ጥሪዎች</string>
+    <string name="missed_call_back">መልሰው ይደውሉ</string>
+    <string name="native_grant_phone_permission_callback">መልሶ ለመደወል የስልክ ፈቃድ ይስጡ</string>
+    <string name="native_cannot_place_call">ጥሪ ማድረግ አልተቻለም</string>
+    <string name="native_call_failed_generic">ጥሪ አልተሳካም</string>
+    <string name="quick_reply_in_class">ክፍል ውስጥ ነኝ</string>
+    <string name="quick_reply_call_back">መልሼ እደውልልሃለሁ።</string>
+    <string name="quick_reply_call_later">በኋላ እደውልልሃለሁ።</string>
+    <string name="quick_reply_in_bus">አውቶቡስ ውስጥ ነኝ</string>
+    <string name="quick_reply_write_own">የራስዎን ይጻፉ...</string>
+    <string name="native_no_speech_recognizer">በዚህ መሣሪያ ላይ የንግግር ማወቂያ አልተጫነም። Google መተግበሪያን ይጫኑ ወይም Device Speech Servicesን ያንቁ።</string>
 </resources>

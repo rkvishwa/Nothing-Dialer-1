@@ -39,10 +39,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kişiler ve son arananlar';
 
   @override
-  String get glyphCallingSection => 'Glif — çağırıyor';
+  String get glyphCallingSection => 'Glif - çağırıyor';
 
   @override
-  String get glyphOngoingSection => 'Glif — çağrı sırasında';
+  String get glyphOngoingSection => 'Glif - çağrı sırasında';
 
   @override
   String get torchIncomingGroup => 'Gelen';
@@ -103,7 +103,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Bazı yazı tipleri her yazı sistemini içermez. Tüm dillerin doğru görüntülenmesi için bu paketi indirin.';
+      'Bazı yazı tipleri tüm yazı sistemlerini içermez. Tüm dillerin doğru görüntülenmesi için bu paketi indirin.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -272,12 +272,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — uygulamanın tamamı';
+    return '$font - uygulamanın tamamı';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — yalnızca başlıklar';
+    return '$font - yalnızca başlıklar';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kişi fotoğrafını ayrıntı ve çağrı ekranlarında arka plan olarak kullanın';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Arka plan konumu';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Tam ekran';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotoğraf içeriğin arkasında tüm ekranı kaplar';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Üst alan';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fotoğraf üst yarıda, daha az yakınlaştırma, yüz daha fazla görünür';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Orta';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotoğraf ekranda dikey olarak ortalanır';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Alt alan';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fotoğraf ekranın alt yarısında';
 
   @override
   String get contactAvatarShape => 'Avatar şekli';
@@ -464,16 +464,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Uygulamayı açtığında tuş takımını göster';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Silme düğmesi';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Tema rengi';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Boyut';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Silme düğmesi rengi';
 
   @override
   String get contactPhotoPreviewContacts => 'Kişiler';
@@ -487,7 +487,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Yalnızca kişilerdeki fotoğraflar — Son kullanılanlar baş harfleri gösterir';
+      'Yalnızca kişilerdeki fotoğraflar - Son kullanılanlar baş harfleri gösterir';
 
   @override
   String get contactPhotoPickFromGallery => 'Galeriden seç';
@@ -541,21 +541,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — yeşile / kırmızıya sürükleyin';
+      'Huawei - yeşile / kırmızıya sürükleyin';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Yanıtlama tuşu';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Ses tuşları gelen aramayı yanıtlar';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Arama sonlandırma tuşu';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Güç düğmesi gelen aramayı reddeder veya mevcut aramayı sonlandırır';
 
   @override
   String get calling => 'Arama';
@@ -587,47 +587,47 @@ class AppLocalizationsTr extends AppLocalizations {
       'Arama sırasında SIM gizlendi';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Gelen arama';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'Kilitli ve kilidi açıkken tam ekran';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Gelen arama';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Telefon kilitliyken';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Ana ekranda veya diğer uygulamalarda';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer içindeyken gelen aramalar uygulama içi kart kullanır. Ana ekranda veya diğer uygulamalarda sistem açılır penceresi kullanılır.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Tam ekran';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Kilit ekranı veya mevcut uygulama üzerinde yanıtla';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Açılır pencere';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Yanıtla ve reddet düğmeli üst kart';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Kilit ekranında tam ekran';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android, Nothing Dialer için tam ekran bildirimlere izin vermelidir; aksi halde aramalar kilit ekranını kaplamaz.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Ayarlarda izin ver';
 
   @override
   String get callDisplaySheetTitle => 'Arama ekranı';
@@ -1074,11 +1074,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Son Kullanılanlar\'da arama yaparken, arama geçmişi sonuçlarının altında adres defterinizdeki eşleşen kişileri de gösterin.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Postayla senkronize kişileri göster';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Telefon numarası olmadan e-postadan eklenen kişileri dahil et.';
 
   @override
   String get voiceSearch => 'Sesli arama';
@@ -1243,16 +1243,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get launcherNothingRed => 'Kırmızı bir şey yok';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing mavi';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing yeşil';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Düz yeşil';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Düz mavi';
 
   @override
   String get launcherDarkGrey => 'Koyu gri';
@@ -1850,4 +1850,104 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Ayarlar varsayılanlara sıfırlandı';
+
+  @override
+  String get defaultDialerTitle => 'VARSAYILAN\nOLARAK AYARLA';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer\'ı kullanmak için varsayılan telefon uygulamanız olarak ayarlanmalıdır. Bu sayede aramaları yönetebilir, geçmişi görebilir ve Glyph animasyonlarını kullanabilirsiniz.';
+
+  @override
+  String get defaultDialerButton => 'VARSAYILAN OLARAK AYARLA';
+
+  @override
+  String get appIconPickerTitle => 'Uygulama simgesi';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Simge güncellendi. Ana ekranınızın yenilenmesi bir an sürebilir.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Seçim kaydedildi. Ana ekran simgesi yayın sürümlerinde güncellenir.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing stili';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kişi';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Seçilen dönemde $count arama';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Devam eden aramalar';
+
+  @override
+  String get notifChannelIncomingCalls => 'Gelen aramalar';
+
+  @override
+  String get notifChannelMissedCalls => 'Cevapsız aramalar';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number numarasından gelen arama';
+  }
+
+  @override
+  String get notifTapToReturn => 'Aramaya dönmek için dokunun';
+
+  @override
+  String get inCallUnmute => 'Sesi aç';
+
+  @override
+  String get inCallEnd => 'Bitir';
+
+  @override
+  String get missedCallSingle => 'Cevapsız arama';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count cevapsız arama';
+  }
+
+  @override
+  String get missedCallBack => 'Geri ara';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Geri aramak için telefon izni verin';
+
+  @override
+  String get nativeCannotPlaceCall => 'Arama yapılamıyor';
+
+  @override
+  String get nativeCallFailedGeneric => 'Arama başarısız oldu';
+
+  @override
+  String get quickReplyInClass => 'Dersteyim';
+
+  @override
+  String get quickReplyCallBack => 'Sizi geri arayacağım.';
+
+  @override
+  String get quickReplyCallLater => 'Sizi daha sonra arayacağım.';
+
+  @override
+  String get quickReplyInBus => 'Otobüsteyim';
+
+  @override
+  String get quickReplyWriteOwn => 'Kendi mesajınızı yazın...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Bu cihazda konuşma tanıyıcı yüklü değil. Google uygulamasını yükleyin veya Device Speech Services\'ı etkinleştirin.';
 }

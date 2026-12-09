@@ -12,6 +12,7 @@
     <string name="in_call_answer">Jibu</string>
     <string name="in_call_message">Ujumbe</string>
     <string name="in_call_calling">Inapiga...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Simu inayoingia</string>
     <string name="in_call_select_sim">Chagua SIM...</string>
     <string name="in_call_switching_sim">Inabadilisha SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Simu haikufaulu: %1$s</string>
     <string name="native_call_permission_denied">Ruhusa ya kupiga simu imekataliwa</string>
     <string name="native_already_default_dialer">Tayari imewekwa kama kipiga simu chaguo-msingi</string>
+    <string name="notif_channel_ongoing_calls">Simu zinazoendelea</string>
+    <string name="notif_channel_incoming_calls">Simu zinazoingia</string>
+    <string name="notif_channel_missed_calls">Simu ambazo hazikujibiwa</string>
+    <string name="notif_incoming_call_from">Simu inayoingia kutoka %1$s</string>
+    <string name="notif_tap_to_return">Gusa ili kurudi kwenye simu</string>
+    <string name="in_call_unmute">Washa sauti</string>
+    <string name="in_call_end">Kata</string>
+    <string name="missed_call_single">Simu iliyokosa</string>
+    <string name="missed_call_count">Simu %1$d ambazo hazikujibiwa</string>
+    <string name="missed_call_back">Piga tena</string>
+    <string name="native_grant_phone_permission_callback">Toa ruhusa ya simu ili kupiga tena</string>
+    <string name="native_cannot_place_call">Imeshindwa kupiga simu</string>
+    <string name="native_call_failed_generic">Simu imeshindwa</string>
+    <string name="quick_reply_in_class">Niko darasani</string>
+    <string name="quick_reply_call_back">Nitakupigia simu tena.</string>
+    <string name="quick_reply_call_later">Nitakupigia simu baadaye.</string>
+    <string name="quick_reply_in_bus">Niko kwenye basi</string>
+    <string name="quick_reply_write_own">Andika yako...</string>
+    <string name="native_no_speech_recognizer">Hakuna kitambua sauti kilichosakinishwa kwenye kifaa hiki. Sakinisha programu ya Google au washa Device Speech Services.</string>
 </resources>

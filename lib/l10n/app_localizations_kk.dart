@@ -39,10 +39,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get contactsAndRecentsSection => 'Контактілер және соңғылар';
 
   @override
-  String get glyphCallingSection => 'Глиф — шақыру';
+  String get glyphCallingSection => 'Глиф - шақыру';
 
   @override
-  String get glyphOngoingSection => 'Глиф — қоңырау кезінде';
+  String get glyphOngoingSection => 'Глиф - қоңырау кезінде';
 
   @override
   String get torchIncomingGroup => 'Кіріс';
@@ -103,7 +103,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Кейбір қаріптер әр жазу жүйесін қамтымайды. Барлық тілдер дұрыс көрсетілу үшін осы буманы жүктеп алыңыз.';
+      'Кейбір қаріптер барлық жазу жүйесін қамтымайды. Барлық тілдер дұрыс көрсетілуі үшін осы буманы жүктеп алыңыз.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,10 +113,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get fontNotoDownload => 'Көптілді қаріптер';
 
   @override
-  String get fontNotoDownloading => 'Жүктеп алынуда…';
+  String get fontNotoDownloading => 'Жүктелуде…';
 
   @override
-  String get fontNotoReady => 'Жүктеп алынды';
+  String get fontNotoReady => 'Жүктелді';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Толық тілді қолдау үшін көптілді қаріптерді жүктеп алыңыз';
+      'Толық тілдік қолдау үшін көптілді қаріптерді жүктеп алыңыз';
 
   @override
   String get fontPickerTitle => 'Қаріп';
@@ -271,12 +271,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — бүкіл қолданба';
+    return '$font - бүкіл қолданба';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — тек тақырыптар';
+    return '$font - тек тақырыптар';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsKk extends AppLocalizations {
       'Контакт фотосуретін егжей-тегжейлі және қоңырау экранында фон ретінде пайдаланыңыз';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Фон орны';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Толық экран';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Фото мазмұнның артында бүкіл экранды толтырады';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Жоғарғы аймақ';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Фото жоғарғы жартыда, масштаб азырақ, бет-әлпет көбірек көрінеді';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Ортасы';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Фото экранда тігінен орталанған';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Төменгі аймақ';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Фото экранның төменгі жартысында';
 
   @override
   String get contactAvatarShape => 'Аватар пішіні';
@@ -462,16 +462,16 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қолданбаны ашқан кезде нөмір теру тақтасын көрсету';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Өшіру түймесі';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Тақырып түсі';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Өлшемі';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Өшіру түймесінің түсі';
 
   @override
   String get contactPhotoPreviewContacts => 'Контактілер';
@@ -485,7 +485,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Тек контактілердегі фотосуреттер — Соңғылар бастапқы әріптерді көрсетеді';
+      'Тек контактілердегі фотосуреттер - Соңғылар бастапқы әріптерді көрсетеді';
 
   @override
   String get contactPhotoPickFromGallery => 'Галереядан таңдаңыз';
@@ -539,21 +539,21 @@ class AppLocalizationsKk extends AppLocalizations {
       'Жауап беру үшін шеңберді жасыл телефонға сүйреңіз';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — жасыл / қызылға сүйреңіз';
+  String get answerHuaweiTileSubtitle => 'Huawei - жасыл / қызылға сүйреңіз';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Жауап беру пернесі';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Дыбыс деңгейі пернелері кіріс қоңырауға жауап береді';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Қоңырауды аяқтау пернесі';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Қуат түймесі кіріс қоңырауды қабылдамайды немесе ағымдағы қоңырауды аяқтайды';
 
   @override
   String get calling => 'Қоңырау шалу';
@@ -584,47 +584,51 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қоңырау кезінде SIM жасырылған';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Кіріс қоңырау';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Құлыпталғанда да, ашылғанда да толық экран';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Кіріс қоңырау';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Телефон құлыпталған кезде';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Басты экранда немесе басқа қолданбаларда';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer ішінде болған кезде кіріс қоңыраулар қолданба ішіндегі картаны пайдаланады. Басты экранда немесе басқа қолданбаларда жүйелік қалқымалы терезе қолданылады.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Толық экран';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Құлып экраны немесе ағымдағы қолданба үстінен жауап беру';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Қалқымалы терезе';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Жауап беру және қабылдамау түймелері бар жоғарғы карта';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Құлып экранында толық экран';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android Nothing Dialer үшін толық экран хабарландыруларына рұқсат беруі керек, әйтпесе қоңыраулар құлып экранын жаппайды.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'Параметрлерде рұқсат беру';
 
   @override
   String get callDisplaySheetTitle => 'Қоңырау дисплейі';
@@ -1070,11 +1074,12 @@ class AppLocalizationsKk extends AppLocalizations {
       'Соңғыларды іздеу кезінде қоңыраулар журналы нәтижелерінің астында мекенжай кітабынан сәйкес адамдарды да көрсетіңіз.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Поштамен синхрондалған контактілерді көрсету';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Телефон нөмірінсіз электрондық поштадан қосылған адамдарды қосу.';
 
   @override
   String get voiceSearch => 'Дауыспен іздеу';
@@ -1240,16 +1245,16 @@ class AppLocalizationsKk extends AppLocalizations {
   String get launcherNothingRed => 'Қызыл ештеңе жоқ';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing көк';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing жасыл';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Тұтас жасыл';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Тұтас көк';
 
   @override
   String get launcherDarkGrey => 'Қою сұр';
@@ -1850,4 +1855,104 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Параметрлер әдепкі мәндерге қайтарылады';
+
+  @override
+  String get defaultDialerTitle => 'ӘДЕПКІ ЕТІП\nОРНАТУ';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer пайдалану үшін оны әдепкі телефон қолданбасы ретінде орнату қажет. Бұл қоңырауларды басқаруға, тарихты көруге және Glyph анимацияларын пайдалануға мүмкіндік береді.';
+
+  @override
+  String get defaultDialerButton => 'ӘДЕПКІ ЕТІП ОРНАТУ';
+
+  @override
+  String get appIconPickerTitle => 'Қолданба белгішесі';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Белгіше жаңартылды. Басты экранның жаңаруы бір сәт алуы мүмкін.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Таңдау сақталды. Басты экран белгішесі шығарылым нұсқаларында жаңартылады.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Қалыпты';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing стилі';
+
+  @override
+  String contactsCount(int count) {
+    return '$count контакт';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Таңдалған кезеңде $count қоңырау';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ағымдағы қоңыраулар';
+
+  @override
+  String get notifChannelIncomingCalls => 'Кіріс қоңыраулар';
+
+  @override
+  String get notifChannelMissedCalls => 'Қабылданбаған қоңыраулар';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number нөмірінен кіріс қоңырау';
+  }
+
+  @override
+  String get notifTapToReturn => 'Қоңырауға оралу үшін түртіңіз';
+
+  @override
+  String get inCallUnmute => 'Дыбысты қосу';
+
+  @override
+  String get inCallEnd => 'Аяқтау';
+
+  @override
+  String get missedCallSingle => 'Қабылданбаған қоңырау';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count қабылданбаған қоңырау';
+  }
+
+  @override
+  String get missedCallBack => 'Қайта қоңырау шалу';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Қайта қоңырау шалу үшін телефон рұқсатын беріңіз';
+
+  @override
+  String get nativeCannotPlaceCall => 'Қоңырау шалу мүмкін емес';
+
+  @override
+  String get nativeCallFailedGeneric => 'Қоңырау сәтсіз аяқталды';
+
+  @override
+  String get quickReplyInClass => 'Сабақтамын';
+
+  @override
+  String get quickReplyCallBack => 'Сізге қайта қоңырау шаламын.';
+
+  @override
+  String get quickReplyCallLater => 'Сізге кейінірек қоңырау шаламын.';
+
+  @override
+  String get quickReplyInBus => 'Автобустамын';
+
+  @override
+  String get quickReplyWriteOwn => 'Өзіңіз жазыңыз...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Бұл құрылғыда сөйлеуді тану құралы орнатылмаған. Google қолданбасын орнатыңыз немесе Device Speech Services қосыңыз.';
 }

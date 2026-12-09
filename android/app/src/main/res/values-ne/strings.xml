@@ -12,6 +12,7 @@
     <string name="in_call_answer">जवाफ</string>
     <string name="in_call_message">सन्देश</string>
     <string name="in_call_calling">कल गर्दै...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">आगमन कल</string>
     <string name="in_call_select_sim">सिम चयन गर्नुहोस्...</string>
     <string name="in_call_switching_sim">सिम बदल्दै...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">कल असफल भयो: %1$s</string>
     <string name="native_call_permission_denied">कल अनुमति अस्वीकार गरियो</string>
     <string name="native_already_default_dialer">पहिले नै पूर्वनिर्धारित डायलरको रूपमा सेट गरिएको छ</string>
+    <string name="notif_channel_ongoing_calls">चलिरहेका कलहरू</string>
+    <string name="notif_channel_incoming_calls">आउँदै गरेका कलहरू</string>
+    <string name="notif_channel_missed_calls">छुटेका कलहरू</string>
+    <string name="notif_incoming_call_from">%1$s बाट आउँदै गरेको कल</string>
+    <string name="notif_tap_to_return">कलमा फर्कन ट्याप गर्नुहोस्</string>
+    <string name="in_call_unmute">अनम्युट</string>
+    <string name="in_call_end">अन्त्य</string>
+    <string name="missed_call_single">छुटेको कल</string>
+    <string name="missed_call_count">%1$d छुटेका कलहरू</string>
+    <string name="missed_call_back">फिर्ता कल गर्नुहोस्</string>
+    <string name="native_grant_phone_permission_callback">फिर्ता कल गर्न फोन अनुमति दिनुहोस्</string>
+    <string name="native_cannot_place_call">कल गर्न सकिएन</string>
+    <string name="native_call_failed_generic">कल असफल भयो</string>
+    <string name="quick_reply_in_class">कक्षामा छु</string>
+    <string name="quick_reply_call_back">म तपाईंलाई फिर्ता कल गर्नेछु।</string>
+    <string name="quick_reply_call_later">म तपाईंलाई पछि कल गर्नेछु।</string>
+    <string name="quick_reply_in_bus">बसमा छु</string>
+    <string name="quick_reply_write_own">आफ्नै लेख्नुहोस्...</string>
+    <string name="native_no_speech_recognizer">यस यन्त्रमा वाणी पहिचानकर्ता स्थापना गरिएको छैन। Google एप स्थापना गर्नुहोस् वा Device Speech Services सक्षम गर्नुहोस्।</string>
 </resources>

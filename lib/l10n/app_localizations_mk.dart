@@ -103,7 +103,7 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Некои фонтови не го вклучуваат секој систем за пишување. Преземете го овој пакет за да се прикажат правилно сите јазици.';
+      'Некои фонтови не ги вклучуваат сите писма. Преземете го овој пакет за сите јазици да се прикажуваат правилно.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -271,12 +271,12 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — целата апликација';
+    return '$font - целата апликација';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — само наслови';
+    return '$font - само наслови';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsMk extends AppLocalizations {
       'Користете ја фотографијата за контакт како позадина на екраните за детали и при повик';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Позиција на заднина';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Цел екран';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Фотографијата го исполнува целиот екран зад содржината';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Горен дел';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Фотографија во горната половина, помало зумирање, се гледа повеќе од лицето';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Средина';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Фотографијата е вертикално центрирана на екранот';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Долен дел';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Фотографија во долната половина од екранот';
 
   @override
   String get contactAvatarShape => 'Форма на аватар';
@@ -463,16 +463,16 @@ class AppLocalizationsMk extends AppLocalizations {
       'Прикажи ја тастатурата за бирање кога ја отвораш апликацијата';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Копче за бришење';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Боја на тема';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Големина';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Боја на копчето за бришење';
 
   @override
   String get contactPhotoPreviewContacts => 'Контакти';
@@ -486,7 +486,7 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Фотографии само во контакти — Recents покажува иницијали';
+      'Фотографии само во контакти - Recents покажува иницијали';
 
   @override
   String get contactPhotoPickFromGallery => 'Изберете од галеријата';
@@ -541,21 +541,21 @@ class AppLocalizationsMk extends AppLocalizations {
       'Повлечете го кругот до зелениот телефон за да одговорите';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — повлечете на зелено/црвено';
+  String get answerHuaweiTileSubtitle => 'Huawei - повлечете на зелено/црвено';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Копче за одговор';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Копчињата за јачина на звук одговараат на дојдовен повик';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Копче за завршување повик';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Копчето за вклучување одбива дојдовен повик или го завршува тековниот повик';
 
   @override
   String get calling => 'Повикувајќи се';
@@ -588,47 +588,50 @@ class AppLocalizationsMk extends AppLocalizations {
       'СИМ-картичката е скриена за време на повикот';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Дојдовен повик';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Цел екран кога е заклучен и отклучен';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Дојдовен повик';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Кога телефонот е заклучен';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'На почетниот екран или во други апликации';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Додека сте во Nothing Dialer, дојдовните повици користат картичка во апликацијата. Системскиот скокачки прозорец се користи на почетниот екран или во други апликации.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Цел екран';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Одговорете преку заклучениот екран или тековната апликација';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Скокачки прозорец';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Горна картичка со копчиња за одговор и одбивање';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Цел екран на заклучен екран';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android мора да дозволи известувања на цел екран за Nothing Dialer или повиците нема да го покријат заклучениот екран.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Дозволи во Поставки';
 
   @override
   String get callDisplaySheetTitle => 'Приказ на повици';
@@ -1075,11 +1078,12 @@ class AppLocalizationsMk extends AppLocalizations {
       'Додека пребарувате Неодамнешни, прикажувајте и соодветни луѓе од вашиот адресар под резултатите од историјата на повици.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Прикажи контакти синхронизирани со е-пошта';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Вклучи луѓе додадени од е-пошта без телефонски број.';
 
   @override
   String get voiceSearch => 'Гласовно пребарување';
@@ -1245,16 +1249,16 @@ class AppLocalizationsMk extends AppLocalizations {
   String get launcherNothingRed => 'Ништо црвено';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing сина';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing зелена';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Чиста зелена';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Чиста сина';
 
   @override
   String get launcherDarkGrey => 'Темно сива боја';
@@ -1854,4 +1858,104 @@ class AppLocalizationsMk extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Поставките се ресетираат на стандардни';
+
+  @override
+  String get defaultDialerTitle => 'ПОСТАВИ КАКО\nСТАНДАРДНА';
+
+  @override
+  String get defaultDialerBody =>
+      'За да го користите Nothing Dialer, мора да биде поставен како ваша стандардна апликација за телефон. Ова ви овозможува да управувате со повици, да гледате историја и да користите Glyph анимации.';
+
+  @override
+  String get defaultDialerButton => 'ПОСТАВИ КАКО СТАНДАРДНА';
+
+  @override
+  String get appIconPickerTitle => 'Икона на апликацијата';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Иконата е ажурирана. На почетниот екран може да му треба миг да се освежи.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Изборот е зачуван. Иконата на почетниот екран се ажурира во финалните верзии.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Нормален';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing стил';
+
+  @override
+  String contactsCount(int count) {
+    return '$count контакти';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count повици во избраниот период';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Тековни повици';
+
+  @override
+  String get notifChannelIncomingCalls => 'Дојдовни повици';
+
+  @override
+  String get notifChannelMissedCalls => 'Пропуштени повици';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Дојдовен повик од $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Допрете за да се вратите на повикот';
+
+  @override
+  String get inCallUnmute => 'Вклучи звук';
+
+  @override
+  String get inCallEnd => 'Заврши';
+
+  @override
+  String get missedCallSingle => 'Пропуштен повик';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count пропуштени повици';
+  }
+
+  @override
+  String get missedCallBack => 'Јави се назад';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Доделете дозвола за телефон за да се јавите назад';
+
+  @override
+  String get nativeCannotPlaceCall => 'Не може да се оствари повик';
+
+  @override
+  String get nativeCallFailedGeneric => 'Повикот не успеа';
+
+  @override
+  String get quickReplyInClass => 'На час сум';
+
+  @override
+  String get quickReplyCallBack => 'Ќе ви се јавам назад.';
+
+  @override
+  String get quickReplyCallLater => 'Ќе ви се јавам подоцна.';
+
+  @override
+  String get quickReplyInBus => 'Во автобус сум';
+
+  @override
+  String get quickReplyWriteOwn => 'Напишете сопствена порака...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'На овој уред нема инсталирано препознавање говор. Инсталирајте ја апликацијата Google или овозможете Device Speech Services.';
 }

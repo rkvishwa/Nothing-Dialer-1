@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & κλήσεις",
   "callListsSection": "Λίστες κλήσεων",
   "contactsAndRecentsSection": "Επαφές & πρόσφατα",
-  "glyphCallingSection": "Γλύφος — κλήση",
-  "glyphOngoingSection": "Γλύφος — κατά τη διάρκεια της κλήσης",
+  "glyphCallingSection": "Γλύφος - κλήση",
+  "glyphOngoingSection": "Γλύφος - κατά τη διάρκεια της κλήσης",
   "torchIncomingGroup": "Εισερχόμενα",
   "torchOutgoingGroup": "Εξερχόμενη",
   "torchDuringCallGroup": "Κατά τη διάρκεια της κλήσης",
@@ -32,12 +32,12 @@
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
   "fontNotoInfo": "Ορισμένες γραμματοσειρές δεν περιλαμβάνουν κάθε σύστημα γραφής. Κατεβάστε αυτό το πακέτο ώστε όλες οι γλώσσες να εμφανίζονται σωστά.",
-  "fontNotoAlreadyDownloaded": "Αυτές οι γραμματοσειρές έχουν ήδη ληφθεί σε αυτήν τη συσκευή.",
+  "fontNotoAlreadyDownloaded": "Αυτές οι γραμματοσειρές έχουν ήδη ληφθεί σε αυτή τη συσκευή.",
   "fontNotoDownload": "Πολύγλωσσες γραμματοσειρές",
   "fontNotoDownloading": "Λήψη…",
-  "fontNotoReady": "Λήψη",
+  "fontNotoReady": "Λήφθηκε",
   "fontNotoDownloadFailed": "Η λήψη γραμματοσειράς απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-  "fontNotoUseAfterDownload": "Κατεβάστε πολύγλωσσες γραμματοσειρές για πλήρη γλωσσική υποστήριξη",
+  "fontNotoUseAfterDownload": "Κατεβάστε πολύγλωσσες γραμματοσειρές για πλήρη υποστήριξη γλωσσών",
   "fontPickerTitle": "Γραμματοσειρά",
   "fontPreviewSample": "Τίποτα Dialer",
   "fontAppWide": "Γραμματοσειρά εφαρμογής",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Ιστορικό κλήσεων",
   "fontSurfaceSheets": "Φύλλα & επιλογείς",
   "fontSurfaceInCall": "Οθόνη κατά την κλήση",
-  "fontSubtitleEntireApp": "{font} — ολόκληρη η εφαρμογή",
-  "fontSubtitleTitlesOnly": "{font} — μόνο τίτλοι",
+  "fontSubtitleEntireApp": "{font} - ολόκληρη η εφαρμογή",
+  "fontSubtitleTitlesOnly": "{font} - μόνο τίτλοι",
   "fontSubtitleCustomize": "Προσαρμογή ανά οθόνη",
   "background": "Φόντο",
   "accent": "Προφορά",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Επαφές",
   "contactPhotoPreviewRecents": "Πρόσφατα",
   "contactPhotoPreviewBothOn": "Φωτογραφίες που εμφανίζονται στις επαφές και Πρόσφατες",
-  "contactPhotoPreviewRecentsOff": "Φωτογραφίες μόνο στις επαφές — Το Recents δείχνει τα αρχικά",
+  "contactPhotoPreviewRecentsOff": "Φωτογραφίες μόνο στις επαφές - Το Recents δείχνει τα αρχικά",
   "contactPhotoPickFromGallery": "Επιλέξτε από τη συλλογή",
   "contactPhotoRemove": "Αφαίρεση φωτογραφίας",
   "contactPhotoUpdated": "Η φωτογραφία επαφής ενημερώθηκε",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Πατήστε τα κουμπιά απάντησης ή απόρριψης",
   "answerHuawei": "Στυλ Huawei",
   "answerHuaweiSubtitle": "Σύρετε τον κύκλο στο πράσινο τηλέφωνο για να απαντήσετε",
-  "answerHuaweiTileSubtitle": "Huawei — σύρετε σε πράσινο / κόκκινο",
+  "answerHuaweiTileSubtitle": "Huawei - σύρετε σε πράσινο / κόκκινο",
   "calling": "Κλήση",
   "callDisplay": "Εμφάνιση κλήσης",
   "callDisplaySubtitleDefault": "Εμφάνιση ονόματος και αριθμού",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Μέγεθος άβαταρ στις Πρόσφατες",
   "recentsAvatarSizeSubtitle": "Μέγεθος των άβαταρ στη λίστα «Πρόσφατα»",
   "openDialpadOnLaunch": "Άνοιγμα του πληκτρολογίου κλήσης κατά την εκκίνηση",
-  "openDialpadOnLaunchSubtitle": "Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή"
+  "openDialpadOnLaunchSubtitle": "Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή",
+  "answerWithVolumeKey": "Πλήκτρο απάντησης",
+  "answerWithVolumeKeySubtitle": "Τα πλήκτρα έντασης απαντούν σε εισερχόμενη κλήση",
+  "endCallWithPowerKey": "Πλήκτρο τερματισμού κλήσης",
+  "endCallWithPowerKeySubtitle": "Το κουμπί λειτουργίας απορρίπτει εισερχόμενη κλήση ή τερματίζει την τρέχουσα",
+  "contactPhotoFullscreenPlacementSection": "Θέση φόντου",
+  "contactPhotoFullscreenPlacementFull": "Πλήρης οθόνη",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Η φωτογραφία γεμίζει ολόκληρη την οθόνη πίσω από το περιεχόμενο",
+  "contactPhotoFullscreenPlacementCenter": "Κέντρο",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Φωτογραφία κάθετα κεντραρισμένη στην οθόνη",
+  "contactPhotoFullscreenPlacementTop": "Επάνω περιοχή",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Φωτογραφία στο επάνω μισό, λιγότερο ζουμ, φαίνεται περισσότερο το πρόσωπο",
+  "contactPhotoFullscreenPlacementBottom": "Κάτω περιοχή",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Φωτογραφία στο κάτω μισό της οθόνης",
+  "dialpadDeleteButton": "Κουμπί διαγραφής",
+  "dialpadDeleteColorDefault": "Χρώμα θέματος",
+  "dialpadDeleteSize": "Μέγεθος",
+  "customDialpadDeletePicker": "Χρώμα κουμπιού διαγραφής",
+  "incomingUi": "Εισερχόμενη κλήση",
+  "incomingUiSubtitleDefault": "Πλήρης οθόνη όταν είναι κλειδωμένο και ξεκλείδωτο",
+  "incomingUiSheetTitle": "Εισερχόμενη κλήση",
+  "incomingUiWhenLocked": "Όταν το τηλέφωνο είναι κλειδωμένο",
+  "incomingUiWhenUnlocked": "Στην αρχική οθόνη ή σε άλλες εφαρμογές",
+  "incomingUiWhenUnlockedSubtitle": "Όσο βρίσκεστε στο Nothing Dialer, οι εισερχόμενες κλήσεις χρησιμοποιούν κάρτα εντός εφαρμογής. Το αναδυόμενο παράθυρο συστήματος χρησιμοποιείται στην αρχική οθόνη ή σε άλλες εφαρμογές.",
+  "incomingUiStyleFullscreen": "Πλήρης οθόνη",
+  "incomingUiStyleFullscreenSubtitle": "Απάντηση πάνω από την οθόνη κλειδώματος ή την τρέχουσα εφαρμογή",
+  "incomingUiStylePopup": "Αναδυόμενο",
+  "incomingUiStylePopupSubtitle": "Επάνω κάρτα με απάντηση και απόρριψη",
+  "incomingUiFullScreenPermissionTitle": "Πλήρης οθόνη στην οθόνη κλειδώματος",
+  "incomingUiFullScreenPermissionBody": "Το Android πρέπει να επιτρέπει ειδοποιήσεις πλήρους οθόνης για το Nothing Dialer, αλλιώς οι κλήσεις δεν θα καλύπτουν την οθόνη κλειδώματος.",
+  "incomingUiFullScreenPermissionAction": "Να επιτρέπεται στις Ρυθμίσεις",
+  "launcherNothingBlue": "Nothing μπλε",
+  "launcherNothingGreen": "Nothing πράσινο",
+  "launcherSolidBlue": "Συμπαγές μπλε",
+  "launcherSolidGreen": "Συμπαγές πράσινο",
+  "showMailSyncedContacts": "Εμφάνιση επαφών συγχρονισμένων με email",
+  "showMailSyncedContactsInfoBody": "Συμπερίληψη ατόμων που προστέθηκαν από email χωρίς αριθμό τηλεφώνου.",
+  "defaultDialerTitle": "ΟΡΙΣΜΟΣ ΩΣ\nΠΡΟΕΠΙΛΟΓΗ",
+  "defaultDialerBody": "Για να χρησιμοποιήσετε το Nothing Dialer, πρέπει να οριστεί ως η προεπιλεγμένη εφαρμογή τηλεφώνου. Αυτό σας επιτρέπει να διαχειρίζεστε κλήσεις, να βλέπετε το ιστορικό και να χρησιμοποιείτε κινούμενα σχέδια Glyph.",
+  "defaultDialerButton": "ΟΡΙΣΜΟΣ ΩΣ ΠΡΟΕΠΙΛΟΓΗ",
+  "appIconPickerTitle": "Εικονίδιο εφαρμογής",
+  "iconUpdatedApplied": "Το εικονίδιο ενημερώθηκε. Η αρχική σας οθόνη μπορεί να χρειαστεί μια στιγμή για ανανέωση.",
+  "iconUpdatedSaved": "Η επιλογή αποθηκεύτηκε. Το εικονίδιο αρχικής οθόνης ενημερώνεται στις εκδόσεις κυκλοφορίας.",
+  "contactAvatarStyleNormal": "Κανονικό",
+  "contactAvatarStyleNothing": "Στυλ Nothing",
+  "contactsCount": "{count} επαφές",
+  "callsInSelectedPeriod": "{count} κλήσεις στην επιλεγμένη περίοδο",
+  "notifChannelOngoingCalls": "Τρέχουσες κλήσεις",
+  "notifChannelIncomingCalls": "Εισερχόμενες κλήσεις",
+  "notifChannelMissedCalls": "Αναπάντητες κλήσεις",
+  "notifIncomingCallFrom": "Εισερχόμενη κλήση από {number}",
+  "notifTapToReturn": "Πατήστε για επιστροφή στην κλήση",
+  "inCallUnmute": "Κατάργηση σίγασης",
+  "inCallEnd": "Τερματισμός",
+  "missedCallSingle": "Αναπάντητη κλήση",
+  "missedCallCount": "{count} αναπάντητες κλήσεις",
+  "missedCallBack": "Επανάκληση",
+  "nativeGrantPhonePermissionCallback": "Δώστε άδεια τηλεφώνου για επανάκληση",
+  "nativeCannotPlaceCall": "Αδυναμία πραγματοποίησης κλήσης",
+  "nativeCallFailedGeneric": "Η κλήση απέτυχε",
+  "quickReplyInClass": "Σε μάθημα",
+  "quickReplyCallBack": "Θα σας καλέσω πίσω.",
+  "quickReplyCallLater": "Θα σας καλέσω αργότερα.",
+  "quickReplyInBus": "Στο λεωφορείο",
+  "quickReplyWriteOwn": "Γράψτε το δικό σας...",
+  "nativeNoSpeechRecognizer": "Δεν υπάρχει εγκατεστημένη αναγνώριση ομιλίας σε αυτή τη συσκευή. Εγκαταστήστε την εφαρμογή Google ή ενεργοποιήστε το Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

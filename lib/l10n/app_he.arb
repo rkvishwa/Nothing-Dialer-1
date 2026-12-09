@@ -31,13 +31,13 @@
   "fontNdot": "כלום (NDot)",
   "fontSerif": "רובוטו סריף",
   "fontNoto": "Noto",
-  "fontNotoInfo": "גופנים מסוימים אינם כוללים כל מערכת כתיבה. הורד את החבילה הזו כדי שכל השפות יוצגו כהלכה.",
-  "fontNotoAlreadyDownloaded": "הגופנים האלה כבר הורדו במכשיר הזה.",
-  "fontNotoDownload": "גופנים רב לשוניים",
-  "fontNotoDownloading": "מוריד...",
+  "fontNotoInfo": "חלק מהגופנים אינם כוללים כל מערכת כתב. הורד חבילה זו כדי שכל השפות יוצגו כראוי.",
+  "fontNotoAlreadyDownloaded": "גופנים אלה כבר הורדו במכשיר זה.",
+  "fontNotoDownload": "גופנים רב-לשוניים",
+  "fontNotoDownloading": "מוריד…",
   "fontNotoReady": "הורד",
   "fontNotoDownloadFailed": "הורדת הגופן נכשלה. בדוק את החיבור שלך ונסה שוב.",
-  "fontNotoUseAfterDownload": "הורד גופנים רב לשוניים לתמיכה מלאה בשפה",
+  "fontNotoUseAfterDownload": "הורד גופנים רב-לשוניים לתמיכה מלאה בשפות",
   "fontPickerTitle": "גוֹפָן",
   "fontPreviewSample": "שום דבר חייגן",
   "fontAppWide": "גופן אפליקציה",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "אנשי קשר",
   "contactPhotoPreviewRecents": "אחרונים",
   "contactPhotoPreviewBothOn": "תמונות המוצגות באנשי קשר ובאחרונים",
-  "contactPhotoPreviewRecentsOff": "תמונות באנשי קשר בלבד — 'אחרונים' מציג ראשי תיבות",
+  "contactPhotoPreviewRecentsOff": "תמונות באנשי קשר בלבד - 'אחרונים' מציג ראשי תיבות",
   "contactPhotoPickFromGallery": "בחר מתוך הגלריה",
   "contactPhotoRemove": "הסר תמונה",
   "contactPhotoUpdated": "תמונת איש קשר עודכנה",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "הקש על לחצני תשובה או דחייה",
   "answerHuawei": "סגנון Huawei",
   "answerHuaweiSubtitle": "גרור את העיגול לטלפון הירוק כדי לענות",
-  "answerHuaweiTileSubtitle": "Huawei — גרור לירוק/אדום",
+  "answerHuaweiTileSubtitle": "Huawei - גרור לירוק/אדום",
   "calling": "יִעוּד",
   "callDisplay": "תצוגת שיחות",
   "callDisplaySubtitleDefault": "הצג שם ומספר",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "גודל האווטארים ב'פריטים אחרונים'",
   "recentsAvatarSizeSubtitle": "גודל האווטרים ברשימת 'האחרונים'",
   "openDialpadOnLaunch": "פתיחת לוח החיוג בעת ההפעלה",
-  "openDialpadOnLaunchSubtitle": "הצגת לוח החיוג בעת פתיחת האפליקציה"
+  "openDialpadOnLaunchSubtitle": "הצגת לוח החיוג בעת פתיחת האפליקציה",
+  "answerWithVolumeKey": "מקש מענה",
+  "answerWithVolumeKeySubtitle": "מקשי עוצמת השמע עונים לשיחה נכנסת",
+  "endCallWithPowerKey": "מקש סיום שיחה",
+  "endCallWithPowerKeySubtitle": "כפתור ההפעלה דוחה שיחה נכנסת או מסיים את השיחה הנוכחית",
+  "contactPhotoFullscreenPlacementSection": "מיקום הרקע",
+  "contactPhotoFullscreenPlacementFull": "מסך מלא",
+  "contactPhotoFullscreenPlacementFullSubtitle": "התמונה ממלאת את כל המסך מאחורי התוכן",
+  "contactPhotoFullscreenPlacementCenter": "מרכז",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "התמונה ממורכזת אנכית במסך",
+  "contactPhotoFullscreenPlacementTop": "אזור עליון",
+  "contactPhotoFullscreenPlacementTopSubtitle": "תמונה בחצי העליון, פחות תקריב, יותר מהפנים גלויים",
+  "contactPhotoFullscreenPlacementBottom": "אזור תחתון",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "תמונה בחצי התחתון של המסך",
+  "dialpadDeleteButton": "כפתור מחיקה",
+  "dialpadDeleteColorDefault": "צבע ערכת הנושא",
+  "dialpadDeleteSize": "גודל",
+  "customDialpadDeletePicker": "צבע כפתור המחיקה",
+  "incomingUi": "שיחה נכנסת",
+  "incomingUiSubtitleDefault": "מסך מלא כשהטלפון נעול ופתוח",
+  "incomingUiSheetTitle": "שיחה נכנסת",
+  "incomingUiWhenLocked": "כשהטלפון נעול",
+  "incomingUiWhenUnlocked": "במסך הבית או באפליקציות אחרות",
+  "incomingUiWhenUnlockedSubtitle": "כשאתה בתוך Nothing Dialer, שיחות נכנסות משתמשות בכרטיס בתוך האפליקציה. החלון הקופץ של המערכת משמש במסך הבית או באפליקציות אחרות.",
+  "incomingUiStyleFullscreen": "מסך מלא",
+  "incomingUiStyleFullscreenSubtitle": "ענה מעל מסך הנעילה או האפליקציה הנוכחית",
+  "incomingUiStylePopup": "חלון קופץ",
+  "incomingUiStylePopupSubtitle": "כרטיס עליון עם מענה ודחייה",
+  "incomingUiFullScreenPermissionTitle": "מסך מלא במסך הנעילה",
+  "incomingUiFullScreenPermissionBody": "Android חייב לאפשר התראות מסך מלא עבור Nothing Dialer אחרת שיחות לא יכסו את מסך הנעילה.",
+  "incomingUiFullScreenPermissionAction": "אפשר בהגדרות",
+  "launcherNothingBlue": "Nothing כחול",
+  "launcherNothingGreen": "Nothing ירוק",
+  "launcherSolidBlue": "כחול מלא",
+  "launcherSolidGreen": "ירוק מלא",
+  "showMailSyncedContacts": "הצג אנשי קשר מסונכרני דואר",
+  "showMailSyncedContactsInfoBody": "כלול אנשים שנוספו מהאימייל ללא מספר טלפון.",
+  "defaultDialerTitle": "הגדר\nכברירת מחדל",
+  "defaultDialerBody": "כדי להשתמש ב-Nothing Dialer, יש להגדיר אותו כאפליקציית הטלפון כברירת מחדל. זה מאפשר לך לנהל שיחות, לצפות בהיסטוריה ולהשתמש בהנפשות Glyph.",
+  "defaultDialerButton": "הגדר כברירת מחדל",
+  "appIconPickerTitle": "סמל אפליקציה",
+  "iconUpdatedApplied": "הסמל עודכן. ייתכן שייקח רגע למסך הבית להתרענן.",
+  "iconUpdatedSaved": "הבחירה נשמרה. סמל מסך הבית מתעדכן בגרסאות שחרור.",
+  "contactAvatarStyleNormal": "רגיל",
+  "contactAvatarStyleNothing": "סגנון Nothing",
+  "contactsCount": "{count} אנשי קשר",
+  "callsInSelectedPeriod": "{count} שיחות בתקופה שנבחרה",
+  "notifChannelOngoingCalls": "שיחות פעילות",
+  "notifChannelIncomingCalls": "שיחות נכנסות",
+  "notifChannelMissedCalls": "שיחות שלא נענו",
+  "notifIncomingCallFrom": "שיחה נכנסת מ-{number}",
+  "notifTapToReturn": "הקש כדי לחזור לשיחה",
+  "inCallUnmute": "בטל השתקה",
+  "inCallEnd": "סיום",
+  "missedCallSingle": "שיחה שלא נענתה",
+  "missedCallCount": "{count} שיחות שלא נענו",
+  "missedCallBack": "חזור לשיחה",
+  "nativeGrantPhonePermissionCallback": "הענק הרשאת טלפון כדי לחזור לשיחה",
+  "nativeCannotPlaceCall": "לא ניתן לבצע שיחה",
+  "nativeCallFailedGeneric": "השיחה נכשלה",
+  "quickReplyInClass": "בשיעור",
+  "quickReplyCallBack": "אחזור אליך.",
+  "quickReplyCallLater": "אתקשר אליך מאוחר יותר.",
+  "quickReplyInBus": "באוטובוס",
+  "quickReplyWriteOwn": "כתוב הודעה משלך...",
+  "nativeNoSpeechRecognizer": "לא מותקן מזהה דיבור במכשיר זה. התקן את אפליקציית Google או הפעל את Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

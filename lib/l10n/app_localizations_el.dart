@@ -39,10 +39,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get contactsAndRecentsSection => 'Επαφές & πρόσφατα';
 
   @override
-  String get glyphCallingSection => 'Γλύφος — κλήση';
+  String get glyphCallingSection => 'Γλύφος - κλήση';
 
   @override
-  String get glyphOngoingSection => 'Γλύφος — κατά τη διάρκεια της κλήσης';
+  String get glyphOngoingSection => 'Γλύφος - κατά τη διάρκεια της κλήσης';
 
   @override
   String get torchIncomingGroup => 'Εισερχόμενα';
@@ -107,7 +107,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Αυτές οι γραμματοσειρές έχουν ήδη ληφθεί σε αυτήν τη συσκευή.';
+      'Αυτές οι γραμματοσειρές έχουν ήδη ληφθεί σε αυτή τη συσκευή.';
 
   @override
   String get fontNotoDownload => 'Πολύγλωσσες γραμματοσειρές';
@@ -116,7 +116,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get fontNotoDownloading => 'Λήψη…';
 
   @override
-  String get fontNotoReady => 'Λήψη';
+  String get fontNotoReady => 'Λήφθηκε';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Κατεβάστε πολύγλωσσες γραμματοσειρές για πλήρη γλωσσική υποστήριξη';
+      'Κατεβάστε πολύγλωσσες γραμματοσειρές για πλήρη υποστήριξη γλωσσών';
 
   @override
   String get fontPickerTitle => 'Γραμματοσειρά';
@@ -271,12 +271,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — ολόκληρη η εφαρμογή';
+    return '$font - ολόκληρη η εφαρμογή';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — μόνο τίτλοι';
+    return '$font - μόνο τίτλοι';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsEl extends AppLocalizations {
       'Χρησιμοποιήστε τη φωτογραφία επαφής ως φόντο στις οθόνες λεπτομερειών και κατά την κλήση';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Θέση φόντου';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Πλήρης οθόνη';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Η φωτογραφία γεμίζει ολόκληρη την οθόνη πίσω από το περιεχόμενο';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Επάνω περιοχή';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Φωτογραφία στο επάνω μισό, λιγότερο ζουμ, φαίνεται περισσότερο το πρόσωπο';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Κέντρο';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Φωτογραφία κάθετα κεντραρισμένη στην οθόνη';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Κάτω περιοχή';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Φωτογραφία στο κάτω μισό της οθόνης';
 
   @override
   String get contactAvatarShape => 'Σχήμα avatar';
@@ -463,16 +463,16 @@ class AppLocalizationsEl extends AppLocalizations {
       'Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Κουμπί διαγραφής';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Χρώμα θέματος';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Μέγεθος';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Χρώμα κουμπιού διαγραφής';
 
   @override
   String get contactPhotoPreviewContacts => 'Επαφές';
@@ -486,7 +486,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Φωτογραφίες μόνο στις επαφές — Το Recents δείχνει τα αρχικά';
+      'Φωτογραφίες μόνο στις επαφές - Το Recents δείχνει τα αρχικά';
 
   @override
   String get contactPhotoPickFromGallery => 'Επιλέξτε από τη συλλογή';
@@ -540,21 +540,21 @@ class AppLocalizationsEl extends AppLocalizations {
       'Σύρετε τον κύκλο στο πράσινο τηλέφωνο για να απαντήσετε';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — σύρετε σε πράσινο / κόκκινο';
+  String get answerHuaweiTileSubtitle => 'Huawei - σύρετε σε πράσινο / κόκκινο';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Πλήκτρο απάντησης';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Τα πλήκτρα έντασης απαντούν σε εισερχόμενη κλήση';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Πλήκτρο τερματισμού κλήσης';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Το κουμπί λειτουργίας απορρίπτει εισερχόμενη κλήση ή τερματίζει την τρέχουσα';
 
   @override
   String get calling => 'Κλήση';
@@ -589,47 +589,50 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η κάρτα SIM είναι κρυμμένη κατά τη διάρκεια της κλήσης';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Εισερχόμενη κλήση';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Πλήρης οθόνη όταν είναι κλειδωμένο και ξεκλείδωτο';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Εισερχόμενη κλήση';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Όταν το τηλέφωνο είναι κλειδωμένο';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Στην αρχική οθόνη ή σε άλλες εφαρμογές';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Όσο βρίσκεστε στο Nothing Dialer, οι εισερχόμενες κλήσεις χρησιμοποιούν κάρτα εντός εφαρμογής. Το αναδυόμενο παράθυρο συστήματος χρησιμοποιείται στην αρχική οθόνη ή σε άλλες εφαρμογές.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Πλήρης οθόνη';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Απάντηση πάνω από την οθόνη κλειδώματος ή την τρέχουσα εφαρμογή';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Αναδυόμενο';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Επάνω κάρτα με απάντηση και απόρριψη';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Πλήρης οθόνη στην οθόνη κλειδώματος';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Το Android πρέπει να επιτρέπει ειδοποιήσεις πλήρους οθόνης για το Nothing Dialer, αλλιώς οι κλήσεις δεν θα καλύπτουν την οθόνη κλειδώματος.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'Να επιτρέπεται στις Ρυθμίσεις';
 
   @override
   String get callDisplaySheetTitle => 'Εμφάνιση κλήσης';
@@ -1080,11 +1083,12 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κατά την αναζήτηση στα Πρόσφατα, εμφανίστε επίσης άτομα που ταιριάζουν από το βιβλίο διευθύνσεών σας κάτω από τα αποτελέσματα του ιστορικού κλήσεων.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Εμφάνιση επαφών συγχρονισμένων με email';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Συμπερίληψη ατόμων που προστέθηκαν από email χωρίς αριθμό τηλεφώνου.';
 
   @override
   String get voiceSearch => 'Φωνητική αναζήτηση';
@@ -1252,16 +1256,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get launcherNothingRed => 'Τίποτα κόκκινο';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing μπλε';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing πράσινο';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Συμπαγές πράσινο';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Συμπαγές μπλε';
 
   @override
   String get launcherDarkGrey => 'Σκούρο γκρι';
@@ -1867,4 +1871,104 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Οι ρυθμίσεις επαναφέρονται στις προεπιλογές';
+
+  @override
+  String get defaultDialerTitle => 'ΟΡΙΣΜΟΣ ΩΣ\nΠΡΟΕΠΙΛΟΓΗ';
+
+  @override
+  String get defaultDialerBody =>
+      'Για να χρησιμοποιήσετε το Nothing Dialer, πρέπει να οριστεί ως η προεπιλεγμένη εφαρμογή τηλεφώνου. Αυτό σας επιτρέπει να διαχειρίζεστε κλήσεις, να βλέπετε το ιστορικό και να χρησιμοποιείτε κινούμενα σχέδια Glyph.';
+
+  @override
+  String get defaultDialerButton => 'ΟΡΙΣΜΟΣ ΩΣ ΠΡΟΕΠΙΛΟΓΗ';
+
+  @override
+  String get appIconPickerTitle => 'Εικονίδιο εφαρμογής';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Το εικονίδιο ενημερώθηκε. Η αρχική σας οθόνη μπορεί να χρειαστεί μια στιγμή για ανανέωση.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Η επιλογή αποθηκεύτηκε. Το εικονίδιο αρχικής οθόνης ενημερώνεται στις εκδόσεις κυκλοφορίας.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Κανονικό';
+
+  @override
+  String get contactAvatarStyleNothing => 'Στυλ Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count επαφές';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count κλήσεις στην επιλεγμένη περίοδο';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Τρέχουσες κλήσεις';
+
+  @override
+  String get notifChannelIncomingCalls => 'Εισερχόμενες κλήσεις';
+
+  @override
+  String get notifChannelMissedCalls => 'Αναπάντητες κλήσεις';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Εισερχόμενη κλήση από $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Πατήστε για επιστροφή στην κλήση';
+
+  @override
+  String get inCallUnmute => 'Κατάργηση σίγασης';
+
+  @override
+  String get inCallEnd => 'Τερματισμός';
+
+  @override
+  String get missedCallSingle => 'Αναπάντητη κλήση';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count αναπάντητες κλήσεις';
+  }
+
+  @override
+  String get missedCallBack => 'Επανάκληση';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Δώστε άδεια τηλεφώνου για επανάκληση';
+
+  @override
+  String get nativeCannotPlaceCall => 'Αδυναμία πραγματοποίησης κλήσης';
+
+  @override
+  String get nativeCallFailedGeneric => 'Η κλήση απέτυχε';
+
+  @override
+  String get quickReplyInClass => 'Σε μάθημα';
+
+  @override
+  String get quickReplyCallBack => 'Θα σας καλέσω πίσω.';
+
+  @override
+  String get quickReplyCallLater => 'Θα σας καλέσω αργότερα.';
+
+  @override
+  String get quickReplyInBus => 'Στο λεωφορείο';
+
+  @override
+  String get quickReplyWriteOwn => 'Γράψτε το δικό σας...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Δεν υπάρχει εγκατεστημένη αναγνώριση ομιλίας σε αυτή τη συσκευή. Εγκαταστήστε την εφαρμογή Google ή ενεργοποιήστε το Device Speech Services.';
 }

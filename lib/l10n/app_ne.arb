@@ -31,13 +31,13 @@
   "fontNdot": "केहि छैन (NDot)",
   "fontSerif": "रोबोट सेरिफ",
   "fontNoto": "Noto",
-  "fontNotoInfo": "केही फन्टहरूले हरेक लेखन प्रणाली समावेश गर्दैनन्। यो प्याक डाउनलोड गर्नुहोस् ताकि सबै भाषाहरू सही रूपमा प्रदर्शन गर्नुहोस्।",
-  "fontNotoAlreadyDownloaded": "यी फन्टहरू पहिले नै यस यन्त्रमा डाउनलोड गरिएका छन्।",
+  "fontNotoInfo": "केही फन्टहरूमा सबै लिपिहरू हुँदैनन्। सबै भाषाहरू सही देखिन यो प्याक डाउनलोड गर्नुहोस्।",
+  "fontNotoAlreadyDownloaded": "यी फन्टहरू यस यन्त्रमा पहिले नै डाउनलोड भइसकेका छन्।",
   "fontNotoDownload": "बहुभाषिक फन्टहरू",
-  "fontNotoDownloading": "डाउनलोड गर्दै...",
-  "fontNotoReady": "डाउनलोड गरियो",
+  "fontNotoDownloading": "डाउनलोड हुँदैछ…",
+  "fontNotoReady": "डाउनलोड भयो",
   "fontNotoDownloadFailed": "फन्ट डाउनलोड असफल भयो। आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
-  "fontNotoUseAfterDownload": "पूर्ण भाषा समर्थनको लागि बहुभाषी फन्टहरू डाउनलोड गर्नुहोस्",
+  "fontNotoUseAfterDownload": "पूर्ण भाषा समर्थनको लागि बहुभाषिक फन्टहरू डाउनलोड गर्नुहोस्",
   "fontPickerTitle": "फन्ट",
   "fontPreviewSample": "केहि छैन डायलर",
   "fontAppWide": "एप फन्ट",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "कल इतिहास",
   "fontSurfaceSheets": "पाना र पिकरहरू",
   "fontSurfaceInCall": "इन-कल स्क्रिन",
-  "fontSubtitleEntireApp": "{font} — सम्पूर्ण एप",
-  "fontSubtitleTitlesOnly": "{font} — शीर्षकहरू मात्र",
+  "fontSubtitleEntireApp": "{font} - सम्पूर्ण एप",
+  "fontSubtitleTitlesOnly": "{font} - शीर्षकहरू मात्र",
   "fontSubtitleCustomize": "प्रति स्क्रिन अनुकूलन",
   "background": "पृष्ठभूमि",
   "accent": "उच्चारण",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "सम्पर्कहरू",
   "contactPhotoPreviewRecents": "हालको",
   "contactPhotoPreviewBothOn": "सम्पर्क र भर्खरका फोटोहरूमा देखाइएको छ",
-  "contactPhotoPreviewRecentsOff": "सम्पर्कमा भएका तस्बिरहरू मात्र — हालसालैले प्रारम्भिक अक्षरहरू देखाउँछ",
+  "contactPhotoPreviewRecentsOff": "सम्पर्कमा भएका तस्बिरहरू मात्र - हालसालैले प्रारम्भिक अक्षरहरू देखाउँछ",
   "contactPhotoPickFromGallery": "ग्यालरीबाट छान्नुहोस्",
   "contactPhotoRemove": "फोटो हटाउनुहोस्",
   "contactPhotoUpdated": "सम्पर्क फोटो ले अाफ्नो प्रोफाइल तस्वीर अपडेट गर्नुभयो",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "जवाफ वा अस्वीकार बटनहरू ट्याप गर्नुहोस्",
   "answerHuawei": "Huawei शैली",
   "answerHuaweiSubtitle": "जवाफ दिन हरियो फोनमा सर्कल तान्नुहोस्",
-  "answerHuaweiTileSubtitle": "Huawei — हरियो/रातोमा तान्नुहोस्",
+  "answerHuaweiTileSubtitle": "Huawei - हरियो/रातोमा तान्नुहोस्",
   "calling": "कल गर्दै",
   "callDisplay": "कल प्रदर्शन",
   "callDisplaySubtitleDefault": "नाम र नम्बर देखाउनुहोस्",
@@ -207,7 +207,7 @@
   "torchOffOngoingSubtitle": "सक्रिय कलको समयमा कुनै टर्च छैन",
   "torchFixedInterval": "निश्चित अन्तराल",
   "torchFixedIntervalSubtitle": "एक सेट गति मा पलक",
-  "torchIntervalSeconds": "{seconds} सेकेन्ड",
+  "torchIntervalSeconds": "⟦०⟧ सेकेन्ड",
   "torchIntervalBlink": "{seconds} झिम्काइ",
   "flashlightUnavailable": "यस यन्त्रमा टर्चलाइट उपलब्ध छैन",
   "glyphLights": "ग्लिफ लाइटहरू",
@@ -363,7 +363,7 @@
   "glyphAnimationStyle": "ग्लिफ एनिमेसन",
   "inCallGlyphAnimationStyle": "इन-कल Glyph एनिमेसन",
   "recordsOff": "बन्द",
-  "recordsCount": "{count}",
+  "recordsCount": "⟦०⟧",
   "pickDefaultSim": "पूर्वनिर्धारित सिम",
   "nothingPhoneOnly": "फोन मात्र केही छैन",
   "nothingPhoneOnlySubtitle": "Glyph सुविधाहरूलाई नथिङ फोन चाहिन्छ",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "भर्खरका अवतारको आकार",
   "recentsAvatarSizeSubtitle": "भर्खरको सूचीमा अवतारको आकार",
   "openDialpadOnLaunch": "सुरु गर्दा डायलप्याड खोल्नुहोस्",
-  "openDialpadOnLaunchSubtitle": "एप खोल्दा डायलप्याड देखाउनुहोस्"
+  "openDialpadOnLaunchSubtitle": "एप खोल्दा डायलप्याड देखाउनुहोस्",
+  "answerWithVolumeKey": "उत्तर कुञ्जी",
+  "answerWithVolumeKeySubtitle": "भोल्युम कुञ्जीले आउँदै गरेको कल उठाउँछन्",
+  "endCallWithPowerKey": "कल अन्त्य कुञ्जी",
+  "endCallWithPowerKeySubtitle": "पावर बटनले आउँदै गरेको कल अस्वीकार गर्छ वा हालको कल अन्त्य गर्छ",
+  "contactPhotoFullscreenPlacementSection": "पृष्ठभूमि स्थान",
+  "contactPhotoFullscreenPlacementFull": "पूर्ण स्क्रिन",
+  "contactPhotoFullscreenPlacementFullSubtitle": "सामग्रीको पछाडि फोटोले पूरै स्क्रिन भर्छ",
+  "contactPhotoFullscreenPlacementCenter": "बीचमा",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "स्क्रिनमा फोटो ठाडो रूपमा बीचमा",
+  "contactPhotoFullscreenPlacementTop": "माथिल्लो क्षेत्र",
+  "contactPhotoFullscreenPlacementTopSubtitle": "माथिल्लो आधा भागमा फोटो, कम जुम, अनुहार धेरै देखिन्छ",
+  "contactPhotoFullscreenPlacementBottom": "तल्लो क्षेत्र",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "स्क्रिनको तल्लो आधा भागमा फोटो",
+  "dialpadDeleteButton": "मेटाउने बटन",
+  "dialpadDeleteColorDefault": "थिम रङ",
+  "dialpadDeleteSize": "आकार",
+  "customDialpadDeletePicker": "मेटाउने बटनको रङ",
+  "incomingUi": "आउँदै गरेको कल",
+  "incomingUiSubtitleDefault": "लक र अनलक हुँदा पूर्ण स्क्रिन",
+  "incomingUiSheetTitle": "आउँदै गरेको कल",
+  "incomingUiWhenLocked": "फोन लक हुँदा",
+  "incomingUiWhenUnlocked": "होम स्क्रिन वा अन्य एपहरूमा",
+  "incomingUiWhenUnlockedSubtitle": "तपाईं Nothing Dialer भित्र हुँदा आउँदै गरेका कलहरूले इन-एप कार्ड प्रयोग गर्छन्। होम स्क्रिन वा अन्य एपहरूमा प्रणाली पपअप प्रयोग हुन्छ।",
+  "incomingUiStyleFullscreen": "पूर्ण स्क्रिन",
+  "incomingUiStyleFullscreenSubtitle": "लक स्क्रिन वा हालको एपमाथि जवाफ दिनुहोस्",
+  "incomingUiStylePopup": "पपअप",
+  "incomingUiStylePopupSubtitle": "जवाफ र अस्वीकार बटनसहितको माथिल्लो कार्ड",
+  "incomingUiFullScreenPermissionTitle": "लक स्क्रिन पूर्ण स्क्रिन",
+  "incomingUiFullScreenPermissionBody": "Android ले Nothing Dialer का लागि पूर्ण स्क्रिन सूचनाहरू अनुमति दिनुपर्छ, नत्र कलहरूले लक स्क्रिन ढाक्ने छैनन्।",
+  "incomingUiFullScreenPermissionAction": "सेटिङमा अनुमति दिनुहोस्",
+  "launcherNothingBlue": "Nothing नीलो",
+  "launcherNothingGreen": "Nothing हरियो",
+  "launcherSolidBlue": "गाढा नीलो",
+  "launcherSolidGreen": "गाढा हरियो",
+  "showMailSyncedContacts": "मेल-सिंक गरिएका सम्पर्कहरू देखाउनुहोस्",
+  "showMailSyncedContactsInfoBody": "फोन नम्बर बिना इमेलबाट थपिएका व्यक्तिहरू समावेश गर्नुहोस्।",
+  "defaultDialerTitle": "पूर्वनिर्धारितको रूपमा\nसेट गर्नुहोस्",
+  "defaultDialerBody": "Nothing Dialer प्रयोग गर्न, यसलाई तपाईंको पूर्वनिर्धारित फोन एपको रूपमा सेट गर्नुपर्छ। यसले तपाईंलाई कल व्यवस्थापन गर्न, इतिहास हेर्न र Glyph एनिमेसन प्रयोग गर्न दिन्छ।",
+  "defaultDialerButton": "पूर्वनिर्धारितको रूपमा सेट गर्नुहोस्",
+  "appIconPickerTitle": "एप आइकन",
+  "iconUpdatedApplied": "आइकन अद्यावधिक भयो। तपाईंको होम स्क्रिन ताजा हुन एक क्षण लाग्न सक्छ।",
+  "iconUpdatedSaved": "छनोट सुरक्षित गरियो। होम स्क्रिन आइकन रिलिज बिल्डमा अद्यावधिक हुन्छ।",
+  "contactAvatarStyleNormal": "सामान्य",
+  "contactAvatarStyleNothing": "Nothing शैली",
+  "contactsCount": "{count} सम्पर्कहरू",
+  "callsInSelectedPeriod": "छानिएको अवधिमा {count} कलहरू",
+  "notifChannelOngoingCalls": "चलिरहेका कलहरू",
+  "notifChannelIncomingCalls": "आउँदै गरेका कलहरू",
+  "notifChannelMissedCalls": "छुटेका कलहरू",
+  "notifIncomingCallFrom": "{number} बाट आउँदै गरेको कल",
+  "notifTapToReturn": "कलमा फर्कन ट्याप गर्नुहोस्",
+  "inCallUnmute": "अनम्युट",
+  "inCallEnd": "अन्त्य",
+  "missedCallSingle": "छुटेको कल",
+  "missedCallCount": "{count} छुटेका कलहरू",
+  "missedCallBack": "फिर्ता कल गर्नुहोस्",
+  "nativeGrantPhonePermissionCallback": "फिर्ता कल गर्न फोन अनुमति दिनुहोस्",
+  "nativeCannotPlaceCall": "कल गर्न सकिएन",
+  "nativeCallFailedGeneric": "कल असफल भयो",
+  "quickReplyInClass": "कक्षामा छु",
+  "quickReplyCallBack": "म तपाईंलाई फिर्ता कल गर्नेछु।",
+  "quickReplyCallLater": "म तपाईंलाई पछि कल गर्नेछु।",
+  "quickReplyInBus": "बसमा छु",
+  "quickReplyWriteOwn": "आफ्नै लेख्नुहोस्...",
+  "nativeNoSpeechRecognizer": "यस यन्त्रमा वाणी पहिचानकर्ता स्थापना गरिएको छैन। Google एप स्थापना गर्नुहोस् वा Device Speech Services सक्षम गर्नुहोस्।",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

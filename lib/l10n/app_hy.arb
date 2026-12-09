@@ -10,7 +10,7 @@
   "simAndCallsSection": "SIM և զանգեր",
   "callListsSection": "Զանգերի ցուցակներ",
   "contactsAndRecentsSection": "Կոնտակտներ և վերջին տվյալները",
-  "glyphCallingSection": "Գլիֆ — կանչող",
+  "glyphCallingSection": "Գլիֆ - կանչող",
   "glyphOngoingSection": "Գլիֆ - զանգի ժամանակ",
   "torchIncomingGroup": "Մուտքային",
   "torchOutgoingGroup": "Արտագնա",
@@ -31,13 +31,13 @@
   "fontNdot": "Ոչինչ (ՈՉ)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Որոշ տառատեսակներ չեն ներառում գրելու յուրաքանչյուր համակարգ: Ներբեռնեք այս փաթեթը, որպեսզի բոլոր լեզուները ճիշտ ցուցադրվեն:",
-  "fontNotoAlreadyDownloaded": "Այս տառատեսակներն արդեն ներբեռնված են այս սարքում:",
+  "fontNotoInfo": "Որոշ տառատեսակներ չեն ներառում բոլոր գրային համակարգերը։ Ներբեռնեք այս փաթեթը, որպեսզի բոլոր լեզուները ճիշտ ցուցադրվեն։",
+  "fontNotoAlreadyDownloaded": "Այս տառատեսակներն արդեն ներբեռնված են այս սարքում։",
   "fontNotoDownload": "Բազմալեզու տառատեսակներ",
   "fontNotoDownloading": "Ներբեռնվում է…",
-  "fontNotoReady": "Ներբեռնված",
+  "fontNotoReady": "Ներբեռնված է",
   "fontNotoDownloadFailed": "Տառատեսակի ներբեռնումը ձախողվեց: Ստուգեք ձեր կապը և նորից փորձեք:",
-  "fontNotoUseAfterDownload": "Ներբեռնեք բազմալեզու տառատեսակներ՝ ամբողջական լեզվական աջակցության համար",
+  "fontNotoUseAfterDownload": "Ներբեռնեք բազմալեզու տառատեսակները՝ լեզուների ամբողջական աջակցման համար",
   "fontPickerTitle": "Տառատեսակ",
   "fontPreviewSample": "Ոչինչ Dialer",
   "fontAppWide": "Հավելվածի տառատեսակ",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Զանգերի պատմություն",
   "fontSurfaceSheets": "Թերթեր և ընտրողներ",
   "fontSurfaceInCall": "Զանգի էկրան",
-  "fontSubtitleEntireApp": "{font} — ամբողջ հավելվածը",
-  "fontSubtitleTitlesOnly": "{font} — միայն վերնագրեր",
+  "fontSubtitleEntireApp": "{font} - ամբողջ հավելվածը",
+  "fontSubtitleTitlesOnly": "{font} - միայն վերնագրեր",
   "fontSubtitleCustomize": "Պատվերով մեկ էկրանին",
   "background": "Նախապատմություն",
   "accent": "Առոգանություն",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Կոնտակտներ",
   "contactPhotoPreviewRecents": "Վերջերս",
   "contactPhotoPreviewBothOn": "Լուսանկարները ցուցադրված են կոնտակտներում և վերջին",
-  "contactPhotoPreviewRecentsOff": "Լուսանկարները միայն կոնտակտներում — Վերջինները ցույց են տալիս սկզբնատառերը",
+  "contactPhotoPreviewRecentsOff": "Լուսանկարները միայն կոնտակտներում - Վերջինները ցույց են տալիս սկզբնատառերը",
   "contactPhotoPickFromGallery": "Ընտրեք պատկերասրահից",
   "contactPhotoRemove": "Հեռացնել լուսանկարը",
   "contactPhotoUpdated": "Կոնտակտային լուսանկարը թարմացվել է",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Հպեք պատասխանի կամ մերժման կոճակներին",
   "answerHuawei": "Huawei ոճը",
   "answerHuaweiSubtitle": "Քաշեք շրջանակը դեպի կանաչ հեռախոս՝ պատասխանելու համար",
-  "answerHuaweiTileSubtitle": "Huawei — քաշել կանաչ / կարմիր",
+  "answerHuaweiTileSubtitle": "Huawei - քաշել կանաչ / կարմիր",
   "calling": "Զանգահարելով",
   "callDisplay": "Զանգի ցուցադրում",
   "callDisplaySubtitleDefault": "Ցույց տալ անունը և համարը",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Վերջինների ավատարի չափը",
   "recentsAvatarSizeSubtitle": "Ավատարների չափը «Վերջինները» ցանկում",
   "openDialpadOnLaunch": "Բացել հավաքման վահանակը գործարկման ժամանակ",
-  "openDialpadOnLaunchSubtitle": "Ցույց տալ հավաքման ստեղնախումբը հավելվածը բացելիս"
+  "openDialpadOnLaunchSubtitle": "Ցույց տալ հավաքման ստեղնախումբը հավելվածը բացելիս",
+  "answerWithVolumeKey": "Պատասխանելու կոճակ",
+  "answerWithVolumeKeySubtitle": "Ձայնի կոճակները պատասխանում են մուտքային զանգին",
+  "endCallWithPowerKey": "Զանգն ավարտելու կոճակ",
+  "endCallWithPowerKeySubtitle": "Սնուցման կոճակը մերժում է մուտքային զանգը կամ ավարտում ընթացիկ զանգը",
+  "contactPhotoFullscreenPlacementSection": "Ֆոնի դիրք",
+  "contactPhotoFullscreenPlacementFull": "Ամբողջ էկրան",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Լուսանկարը լրացնում է ամբողջ էկրանը բովանդակության հետևում",
+  "contactPhotoFullscreenPlacementCenter": "Կենտրոն",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Լուսանկարը ուղղահայաց կենտրոնացված է էկրանին",
+  "contactPhotoFullscreenPlacementTop": "Վերին հատված",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Լուսանկարը վերին կեսում, ավելի քիչ խոշորացում, դեմքը ավելի տեսանելի է",
+  "contactPhotoFullscreenPlacementBottom": "Ստորին հատված",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Լուսանկարը էկրանի ստորին կեսում",
+  "dialpadDeleteButton": "Ջնջելու կոճակ",
+  "dialpadDeleteColorDefault": "Թեմայի գույն",
+  "dialpadDeleteSize": "Չափ",
+  "customDialpadDeletePicker": "Ջնջելու կոճակի գույն",
+  "incomingUi": "Մուտքային զանգ",
+  "incomingUiSubtitleDefault": "Ամբողջ էկրանով կողպված և ապակողպված վիճակում",
+  "incomingUiSheetTitle": "Մուտքային զանգ",
+  "incomingUiWhenLocked": "Երբ հեռախոսը կողպված է",
+  "incomingUiWhenUnlocked": "Գլխավոր էկրանին կամ այլ հավելվածներում",
+  "incomingUiWhenUnlockedSubtitle": "Մինչ դուք Nothing Dialer-ի ներսում եք, մուտքային զանգերն օգտագործում են ներհավելվածային քարտ։ Համակարգային ելնող պատուհանը օգտագործվում է գլխավոր էկրանին կամ այլ հավելվածներում։",
+  "incomingUiStyleFullscreen": "Ամբողջ էկրան",
+  "incomingUiStyleFullscreenSubtitle": "Պատասխանել կողպէկրանի կամ ընթացիկ հավելվածի վրա",
+  "incomingUiStylePopup": "Ելնող պատուհան",
+  "incomingUiStylePopupSubtitle": "Վերին քարտ՝ պատասխանելու և մերժելու կոճակներով",
+  "incomingUiFullScreenPermissionTitle": "Կողպէկրանը՝ ամբողջ էկրանով",
+  "incomingUiFullScreenPermissionBody": "Android-ը պետք է թույլատրի ամբողջ էկրանով ծանուցումները Nothing Dialer-ի համար, հակառակ դեպքում զանգերը չեն ծածկի կողպէկրանը։",
+  "incomingUiFullScreenPermissionAction": "Թույլատրել Կարգավորումներում",
+  "launcherNothingBlue": "Nothing կապույտ",
+  "launcherNothingGreen": "Nothing կանաչ",
+  "launcherSolidBlue": "Հոծ կապույտ",
+  "launcherSolidGreen": "Հոծ կանաչ",
+  "showMailSyncedContacts": "Ցուցադրել փոստով համաժամեցված կոնտակտները",
+  "showMailSyncedContactsInfoBody": "Ներառել առանց հեռախոսահամարի էլ. փոստից ավելացված մարդկանց։",
+  "defaultDialerTitle": "ՍԱՀՄԱՆԵԼ\nՈՐՊԵՍ ՀԻՄՆԱԿԱՆ",
+  "defaultDialerBody": "Nothing Dialer-ն օգտագործելու համար այն պետք է սահմանվի որպես ձեր հիմնական հեռախոսային հավելված։ Սա թույլ է տալիս կառավարել զանգերը, դիտել պատմությունը և օգտագործել Glyph անիմացիաները։",
+  "defaultDialerButton": "ՍԱՀՄԱՆԵԼ ՈՐՊԵՍ ՀԻՄՆԱԿԱՆ",
+  "appIconPickerTitle": "Հավելվածի պատկերակ",
+  "iconUpdatedApplied": "Պատկերակը թարմացվել է։ Գլխավոր էկրանը կարող է մի պահ պահանջել թարմացման համար։",
+  "iconUpdatedSaved": "Ընտրությունը պահպանվել է։ Գլխավոր էկրանի պատկերակը թարմացվում է թողարկման տարբերակներում։",
+  "contactAvatarStyleNormal": "Սովորական",
+  "contactAvatarStyleNothing": "Nothing ոճ",
+  "contactsCount": "{count} կոնտակտ",
+  "callsInSelectedPeriod": "{count} զանգ ընտրված ժամանակահատվածում",
+  "notifChannelOngoingCalls": "Ընթացիկ զանգեր",
+  "notifChannelIncomingCalls": "Մուտքային զանգեր",
+  "notifChannelMissedCalls": "Բաց թողնված զանգեր",
+  "notifIncomingCallFrom": "Մուտքային զանգ {number}-ից",
+  "notifTapToReturn": "Հպեք՝ զանգին վերադառնալու համար",
+  "inCallUnmute": "Միացնել ձայնը",
+  "inCallEnd": "Ավարտել",
+  "missedCallSingle": "Բաց թողնված զանգ",
+  "missedCallCount": "{count} բաց թողնված զանգ",
+  "missedCallBack": "Հետ զանգել",
+  "nativeGrantPhonePermissionCallback": "Տրամադրեք հեռախոսի թույլտվություն՝ հետ զանգելու համար",
+  "nativeCannotPlaceCall": "Հնարավոր չէ զանգ կատարել",
+  "nativeCallFailedGeneric": "Զանգը ձախողվեց",
+  "quickReplyInClass": "Դասի եմ",
+  "quickReplyCallBack": "Ես ձեզ հետ կզանգեմ։",
+  "quickReplyCallLater": "Ես ձեզ ավելի ուշ կզանգեմ։",
+  "quickReplyInBus": "Ավտոբուսում եմ",
+  "quickReplyWriteOwn": "Գրեք ձեր սեփականը...",
+  "nativeNoSpeechRecognizer": "Այս սարքում խոսքի ճանաչիչ տեղադրված չէ։ Տեղադրեք Google հավելվածը կամ միացրեք Device Speech Services-ը։",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

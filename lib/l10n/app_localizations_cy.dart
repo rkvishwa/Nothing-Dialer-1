@@ -39,10 +39,10 @@ class AppLocalizationsCy extends AppLocalizations {
   String get contactsAndRecentsSection => 'Cysylltiadau a diweddar';
 
   @override
-  String get glyphCallingSection => 'Glyph—galw';
+  String get glyphCallingSection => 'Glyph-galw';
 
   @override
-  String get glyphOngoingSection => 'Glyph—yn ystod galwad';
+  String get glyphOngoingSection => 'Glyph-yn ystod galwad';
 
   @override
   String get torchIncomingGroup => 'Yn dod i mewn';
@@ -103,17 +103,17 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Nid yw rhai ffontiau yn cynnwys pob system ysgrifennu. Lawrlwythwch y pecyn hwn fel bod pob iaith yn cael ei harddangos yn gywir.';
+      'Nid yw rhai ffontiau\'n cynnwys pob system ysgrifennu. Lawrlwythwch y pecyn hwn fel bod pob iaith yn dangos yn gywir.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Mae\'r ffontiau hyn eisoes wedi\'u llwytho i lawr ar y ddyfais hon.';
+      'Mae\'r ffontiau hyn eisoes wedi\'u lawrlwytho ar y ddyfais hon.';
 
   @override
   String get fontNotoDownload => 'Ffontiau amlieithog';
 
   @override
-  String get fontNotoDownloading => 'Wrthi\'n llwytho i lawr…';
+  String get fontNotoDownloading => 'Yn lawrlwytho…';
 
   @override
   String get fontNotoReady => 'Wedi\'i lawrlwytho';
@@ -124,7 +124,7 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Dadlwythwch ffontiau amlieithog i gael cefnogaeth iaith lawn';
+      'Lawrlwythwch ffontiau amlieithog am gefnogaeth iaith lawn';
 
   @override
   String get fontPickerTitle => 'Ffont';
@@ -271,12 +271,12 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — ap cyfan';
+    return '$font - ap cyfan';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — teitlau yn unig';
+    return '$font - teitlau yn unig';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsCy extends AppLocalizations {
       'Defnyddiwch y llun cyswllt fel cefndir ar fanylion a sgriniau mewn galwad';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Safle\'r cefndir';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Sgrin lawn';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Mae\'r llun yn llenwi\'r sgrin gyfan y tu ôl i\'r cynnwys';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Ardal uchaf';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Llun yn yr hanner uchaf, llai o chwyddo, mwy o\'r wyneb i\'w weld';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Canol';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Llun wedi\'i ganoli\'n fertigol ar y sgrin';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Ardal isaf';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Llun yn hanner isaf y sgrin';
 
   @override
   String get contactAvatarShape => 'Siâp avatar';
@@ -461,16 +461,16 @@ class AppLocalizationsCy extends AppLocalizations {
       'Dangos y pad deialu pan fyddwch yn agor yr ap';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Botwm dileu';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Lliw thema';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Maint';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Lliw botwm dileu';
 
   @override
   String get contactPhotoPreviewContacts => 'Cysylltiadau';
@@ -484,7 +484,7 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Lluniau mewn cysylltiadau yn unig — Mae diweddar yn dangos llythrennau blaen';
+      'Lluniau mewn cysylltiadau yn unig - Mae diweddar yn dangos llythrennau blaen';
 
   @override
   String get contactPhotoPickFromGallery => 'Dewiswch o\'r oriel';
@@ -539,18 +539,18 @@ class AppLocalizationsCy extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei - llusgwch i wyrdd / coch';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Allwedd ateb';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Mae bysellau sain yn ateb galwad sy\'n dod i mewn';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Allwedd gorffen galwad';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Mae\'r botwm pŵer yn gwrthod galwad sy\'n dod i mewn neu\'n gorffen yr alwad gyfredol';
 
   @override
   String get calling => 'Yn galw';
@@ -585,47 +585,49 @@ class AppLocalizationsCy extends AppLocalizations {
       'SIM wedi\'i guddio yn ystod galwad';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Galwad i mewn';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Sgrin lawn pan fydd wedi\'i gloi a\'i ddatgloi';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Galwad i mewn';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Pan fydd y ffôn wedi\'i gloi';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Ar y sgrin gartref neu mewn apiau eraill';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Tra byddwch y tu mewn i Nothing Dialer, mae galwadau sy\'n dod i mewn yn defnyddio cerdyn yn yr ap. Defnyddir naidlen y system ar y sgrin gartref neu mewn apiau eraill.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Sgrin lawn';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Ateb dros y sgrin gloi neu\'r ap presennol';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Naidlen';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Cerdyn uchaf gydag ateb a gwrthod';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Sgrin gloi sgrin lawn';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Rhaid i Android ganiatáu hysbysiadau sgrin lawn ar gyfer Nothing Dialer neu ni fydd galwadau\'n gorchuddio\'r sgrin gloi.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Caniatáu yn y Gosodiadau';
 
   @override
   String get callDisplaySheetTitle => 'Arddangosfa galwadau';
@@ -1071,11 +1073,12 @@ class AppLocalizationsCy extends AppLocalizations {
       'Wrth chwilio Diweddar, hefyd dangoswch baru pobl o\'ch llyfr cyfeiriadau isod canlyniadau hanes galwadau.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Dangos cysylltiadau wedi\'u cysoni â phost';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Cynnwys pobl a ychwanegwyd o e-bost heb rif ffôn.';
 
   @override
   String get voiceSearch => 'Chwiliad llais';
@@ -1241,16 +1244,16 @@ class AppLocalizationsCy extends AppLocalizations {
   String get launcherNothingRed => 'Dim byd coch';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing glas';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing gwyrdd';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Gwyrdd solet';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Glas solet';
 
   @override
   String get launcherDarkGrey => 'Llwyd tywyll';
@@ -1846,4 +1849,104 @@ class AppLocalizationsCy extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Gosodiadau ailosod i rhagosodiadau';
+
+  @override
+  String get defaultDialerTitle => 'GOSOD FEL\nDIOGED';
+
+  @override
+  String get defaultDialerBody =>
+      'I ddefnyddio Nothing Dialer, rhaid ei osod fel eich ap ffôn diofyn. Mae hyn yn caniatáu ichi reoli galwadau, gweld hanes, a defnyddio animeiddiadau Glyph.';
+
+  @override
+  String get defaultDialerButton => 'GOSOD FEL DIOFYN';
+
+  @override
+  String get appIconPickerTitle => 'Eicon yr ap';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Eicon wedi\'i ddiweddaru. Gall gymryd eiliad i\'ch sgrin gartref adnewyddu.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Dewis wedi\'i gadw. Mae eicon y sgrin gartref yn diweddaru mewn fersiynau rhyddhau.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Arferol';
+
+  @override
+  String get contactAvatarStyleNothing => 'Arddull Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count cyswllt';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count galwad yn y cyfnod a ddewiswyd';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Galwadau parhaus';
+
+  @override
+  String get notifChannelIncomingCalls => 'Galwadau i mewn';
+
+  @override
+  String get notifChannelMissedCalls => 'Galwadau a gollwyd';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Galwad i mewn gan $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tapiwch i ddychwelyd i\'r alwad';
+
+  @override
+  String get inCallUnmute => 'Dad-dewi';
+
+  @override
+  String get inCallEnd => 'Gorffen';
+
+  @override
+  String get missedCallSingle => 'Galwad a gollwyd';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count galwad a gollwyd';
+  }
+
+  @override
+  String get missedCallBack => 'Galw yn ôl';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Rhowch ganiatâd ffôn i alw yn ôl';
+
+  @override
+  String get nativeCannotPlaceCall => 'Methu gosod galwad';
+
+  @override
+  String get nativeCallFailedGeneric => 'Methodd yr alwad';
+
+  @override
+  String get quickReplyInClass => 'Mewn dosbarth';
+
+  @override
+  String get quickReplyCallBack => 'Fe alwaf yn ôl atoch.';
+
+  @override
+  String get quickReplyCallLater => 'Fe alwaf atoch yn nes ymlaen.';
+
+  @override
+  String get quickReplyInBus => 'Ar y bws';
+
+  @override
+  String get quickReplyWriteOwn => 'Ysgrifennwch eich un eich hun...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Dim adnabod llais wedi\'i osod ar y ddyfais hon. Gosodwch ap Google neu galluogwch Device Speech Services.';
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">תְשׁוּבָה</string>
     <string name="in_call_message">הוֹדָעָה</string>
     <string name="in_call_calling">יִעוּד…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">שיחה נכנסת</string>
     <string name="in_call_select_sim">בחר SIM...</string>
     <string name="in_call_switching_sim">מחליף SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">השיחה נכשלה: %1$s</string>
     <string name="native_call_permission_denied">הרשאת השיחה נדחתה</string>
     <string name="native_already_default_dialer">כבר מוגדר כחייגן ברירת מחדל</string>
+    <string name="notif_channel_ongoing_calls">שיחות פעילות</string>
+    <string name="notif_channel_incoming_calls">שיחות נכנסות</string>
+    <string name="notif_channel_missed_calls">שיחות שלא נענו</string>
+    <string name="notif_incoming_call_from">שיחה נכנסת מ-%1$s</string>
+    <string name="notif_tap_to_return">הקש כדי לחזור לשיחה</string>
+    <string name="in_call_unmute">בטל השתקה</string>
+    <string name="in_call_end">סיום</string>
+    <string name="missed_call_single">שיחה שלא נענתה</string>
+    <string name="missed_call_count">%1$d שיחות שלא נענו</string>
+    <string name="missed_call_back">חזור לשיחה</string>
+    <string name="native_grant_phone_permission_callback">הענק הרשאת טלפון כדי לחזור לשיחה</string>
+    <string name="native_cannot_place_call">לא ניתן לבצע שיחה</string>
+    <string name="native_call_failed_generic">השיחה נכשלה</string>
+    <string name="quick_reply_in_class">בשיעור</string>
+    <string name="quick_reply_call_back">אחזור אליך.</string>
+    <string name="quick_reply_call_later">אתקשר אליך מאוחר יותר.</string>
+    <string name="quick_reply_in_bus">באוטובוס</string>
+    <string name="quick_reply_write_own">כתוב הודעה משלך...</string>
+    <string name="native_no_speech_recognizer">לא מותקן מזהה דיבור במכשיר זה. התקן את אפליקציית Google או הפעל את Device Speech Services.</string>
 </resources>

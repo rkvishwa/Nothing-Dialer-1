@@ -31,13 +31,13 @@
   "fontNdot": "არაფერი (არა)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "ზოგიერთი შრიფტი არ შეიცავს ყველა წერილობით სისტემას. ჩამოტვირთეთ ეს პაკეტი, რათა ყველა ენა სწორად გამოჩნდეს.",
+  "fontNotoInfo": "ზოგი შრიფტი არ მოიცავს ყველა დამწერლობას. ჩამოტვირთეთ ეს პაკეტი, რათა ყველა ენა სწორად გამოჩნდეს.",
   "fontNotoAlreadyDownloaded": "ეს შრიფტები უკვე ჩამოტვირთულია ამ მოწყობილობაზე.",
   "fontNotoDownload": "მრავალენოვანი შრიფტები",
-  "fontNotoDownloading": "მიმდინარეობს ჩამოტვირთვა…",
+  "fontNotoDownloading": "იტვირთება…",
   "fontNotoReady": "ჩამოტვირთულია",
   "fontNotoDownloadFailed": "შრიფტის ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.",
-  "fontNotoUseAfterDownload": "ჩამოტვირთეთ მრავალენოვანი შრიფტები სრული ენის მხარდაჭერისთვის",
+  "fontNotoUseAfterDownload": "ჩამოტვირთეთ მრავალენოვანი შრიფტები ენების სრული მხარდაჭერისთვის",
   "fontPickerTitle": "შრიფტი",
   "fontPreviewSample": "არაფერი Dialer",
   "fontAppWide": "აპლიკაციის შრიფტი",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "ზარის ისტორია",
   "fontSurfaceSheets": "ფურცლები და ამომრჩევები",
   "fontSurfaceInCall": "ზარის ეკრანი",
-  "fontSubtitleEntireApp": "{font} — მთელი აპლიკაცია",
-  "fontSubtitleTitlesOnly": "{font} — მხოლოდ სათაურები",
+  "fontSubtitleEntireApp": "{font} - მთელი აპლიკაცია",
+  "fontSubtitleTitlesOnly": "{font} - მხოლოდ სათაურები",
   "fontSubtitleCustomize": "მორგებულია თითო ეკრანზე",
   "background": "ფონი",
   "accent": "აქცენტი",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "კონტაქტები",
   "contactPhotoPreviewRecents": "ბოლო დროს",
   "contactPhotoPreviewBothOn": "ფოტოები ნაჩვენებია კონტაქტებში და ბოლო დროს",
-  "contactPhotoPreviewRecentsOff": "ფოტოები მხოლოდ კონტაქტებში — Recents აჩვენებს ინიციალებს",
+  "contactPhotoPreviewRecentsOff": "ფოტოები მხოლოდ კონტაქტებში - Recents აჩვენებს ინიციალებს",
   "contactPhotoPickFromGallery": "აირჩიეთ გალერეიდან",
   "contactPhotoRemove": "ფოტოს წაშლა",
   "contactPhotoUpdated": "საკონტაქტო ფოტო განახლებულია",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "შეეხეთ პასუხის ან უარყოფის ღილაკებს",
   "answerHuawei": "Huawei სტილი",
   "answerHuaweiSubtitle": "გადაიტანეთ წრე მწვანე ტელეფონზე პასუხის გასაცემად",
-  "answerHuaweiTileSubtitle": "Huawei — გადაათრიეთ მწვანე/წითელზე",
+  "answerHuaweiTileSubtitle": "Huawei - გადაათრიეთ მწვანე/წითელზე",
   "calling": "რეკავს",
   "callDisplay": "ზარის ჩვენება",
   "callDisplaySubtitleDefault": "აჩვენე სახელი და ნომერი",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "ბოლო გამოყენებულთა ავატარის ზომა",
   "recentsAvatarSizeSubtitle": "ავატარების ზომა „ბოლო“ სიაში",
   "openDialpadOnLaunch": "გაშვებისას ნომრის აკრეფის პანელის გახსნა",
-  "openDialpadOnLaunchSubtitle": "აპის გახსნისას ნომრის აკრეფის პანელის ჩვენება"
+  "openDialpadOnLaunchSubtitle": "აპის გახსნისას ნომრის აკრეფის პანელის ჩვენება",
+  "answerWithVolumeKey": "პასუხის ღილაკი",
+  "answerWithVolumeKeySubtitle": "ხმის ღილაკები პასუხობს შემომავალ ზარს",
+  "endCallWithPowerKey": "ზარის დასრულების ღილაკი",
+  "endCallWithPowerKeySubtitle": "ჩართვის ღილაკი უარყოფს შემომავალ ზარს ან ასრულებს მიმდინარე ზარს",
+  "contactPhotoFullscreenPlacementSection": "ფონის პოზიცია",
+  "contactPhotoFullscreenPlacementFull": "სრული ეკრანი",
+  "contactPhotoFullscreenPlacementFullSubtitle": "ფოტო ავსებს მთელ ეკრანს შიგთავსის უკან",
+  "contactPhotoFullscreenPlacementCenter": "ცენტრი",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "ფოტო ვერტიკალურად ცენტრირებულია ეკრანზე",
+  "contactPhotoFullscreenPlacementTop": "ზედა არე",
+  "contactPhotoFullscreenPlacementTopSubtitle": "ფოტო ზედა ნახევარში, ნაკლები მასშტაბირება, სახე უკეთ ჩანს",
+  "contactPhotoFullscreenPlacementBottom": "ქვედა არე",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "ფოტო ეკრანის ქვედა ნახევარში",
+  "dialpadDeleteButton": "წაშლის ღილაკი",
+  "dialpadDeleteColorDefault": "თემის ფერი",
+  "dialpadDeleteSize": "ზომა",
+  "customDialpadDeletePicker": "წაშლის ღილაკის ფერი",
+  "incomingUi": "შემომავალი ზარი",
+  "incomingUiSubtitleDefault": "სრული ეკრანი დაბლოკილზე და განბლოკილზე",
+  "incomingUiSheetTitle": "შემომავალი ზარი",
+  "incomingUiWhenLocked": "როცა ტელეფონი დაბლოკილია",
+  "incomingUiWhenUnlocked": "მთავარ ეკრანზე ან სხვა აპებში",
+  "incomingUiWhenUnlockedSubtitle": "როცა Nothing Dialer-ში ხართ, შემომავალი ზარები იყენებს აპშიდა ბარათს. მთავარ ეკრანზე ან სხვა აპებში გამოიყენება სისტემური ამომხტარი ფანჯარა.",
+  "incomingUiStyleFullscreen": "სრული ეკრანი",
+  "incomingUiStyleFullscreenSubtitle": "უპასუხეთ დაბლოკვის ეკრანზე ან მიმდინარე აპზე",
+  "incomingUiStylePopup": "ამომხტარი ფანჯარა",
+  "incomingUiStylePopupSubtitle": "ზედა ბარათი პასუხისა და უარყოფის ღილაკებით",
+  "incomingUiFullScreenPermissionTitle": "დაბლოკვის ეკრანი სრულ ეკრანზე",
+  "incomingUiFullScreenPermissionBody": "Android-მა უნდა დაუშვას სრულეკრანიანი შეტყობინებები Nothing Dialer-ისთვის, წინააღმდეგ შემთხვევაში ზარები არ დაფარავს დაბლოკვის ეკრანს.",
+  "incomingUiFullScreenPermissionAction": "დაშვება პარამეტრებში",
+  "launcherNothingBlue": "Nothing ლურჯი",
+  "launcherNothingGreen": "Nothing მწვანე",
+  "launcherSolidBlue": "ერთგვაროვანი ლურჯი",
+  "launcherSolidGreen": "ერთგვაროვანი მწვანე",
+  "showMailSyncedContacts": "ფოსტით სინქრონიზებული კონტაქტების ჩვენება",
+  "showMailSyncedContactsInfoBody": "ჩართეთ ელფოსტიდან ტელეფონის ნომრის გარეშე დამატებული ადამიანები.",
+  "defaultDialerTitle": "ნაგულისხმევად\nდაყენება",
+  "defaultDialerBody": "Nothing Dialer-ის გამოსაყენებლად ის უნდა დააყენოთ თქვენს ნაგულისხმევ სატელეფონო აპად. ეს საშუალებას გაძლევთ მართოთ ზარები, ნახოთ ისტორია და გამოიყენოთ Glyph ანიმაციები.",
+  "defaultDialerButton": "ნაგულისხმევად დაყენება",
+  "appIconPickerTitle": "აპის ხატულა",
+  "iconUpdatedApplied": "ხატულა განახლდა. მთავარ ეკრანს შეიძლება წამი დასჭირდეს განახლებისთვის.",
+  "iconUpdatedSaved": "არჩევანი შენახულია. მთავარი ეკრანის ხატულა განახლდება გამოშვების ვერსიებში.",
+  "contactAvatarStyleNormal": "ჩვეულებრივი",
+  "contactAvatarStyleNothing": "Nothing სტილი",
+  "contactsCount": "{count} კონტაქტი",
+  "callsInSelectedPeriod": "{count} ზარი არჩეულ პერიოდში",
+  "notifChannelOngoingCalls": "მიმდინარე ზარები",
+  "notifChannelIncomingCalls": "შემომავალი ზარები",
+  "notifChannelMissedCalls": "გამოტოვებული ზარები",
+  "notifIncomingCallFrom": "შემომავალი ზარი {number}-დან",
+  "notifTapToReturn": "შეეხეთ ზარზე დასაბრუნებლად",
+  "inCallUnmute": "ხმის ჩართვა",
+  "inCallEnd": "დასრულება",
+  "missedCallSingle": "გამოტოვებული ზარი",
+  "missedCallCount": "{count} გამოტოვებული ზარი",
+  "missedCallBack": "უკან დარეკვა",
+  "nativeGrantPhonePermissionCallback": "უკან დასარეკად მიეცით ტელეფონის ნებართვა",
+  "nativeCannotPlaceCall": "ზარის განხორციელება ვერ მოხერხდა",
+  "nativeCallFailedGeneric": "ზარი ვერ შედგა",
+  "quickReplyInClass": "ლექციაზე ვარ",
+  "quickReplyCallBack": "გადმოგირეკავთ.",
+  "quickReplyCallLater": "მოგვიანებით დაგირეკავთ.",
+  "quickReplyInBus": "ავტობუსში ვარ",
+  "quickReplyWriteOwn": "დაწერეთ თქვენი...",
+  "nativeNoSpeechRecognizer": "ამ მოწყობილობაზე მეტყველების ამომცნობი არ არის დაყენებული. დააყენეთ Google აპი ან ჩართეთ Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

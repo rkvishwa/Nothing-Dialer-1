@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & samtal",
   "callListsSection": "Samtalslistor",
   "contactsAndRecentsSection": "Kontakter och senaste",
-  "glyphCallingSection": "Glyf — ringer",
-  "glyphOngoingSection": "Glyf — under samtal",
+  "glyphCallingSection": "Glyf - ringer",
+  "glyphOngoingSection": "Glyf - under samtal",
   "torchIncomingGroup": "Inkommande",
   "torchOutgoingGroup": "Utgående",
   "torchDuringCallGroup": "Under samtal",
@@ -26,19 +26,19 @@
   "languageDeviceDefault": "Enhetens standard",
   "languagePickerTitle": "Språk",
   "languageSearchHint": "Sök efter språk",
-  "font": "Teckensnitt",
+  "font": "Font",
   "fontSystem": "Systemstandard",
   "fontNdot": "Ingenting (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Vissa teckensnitt inkluderar inte alla skrivsystem. Ladda ner det här paketet så att alla språk visas korrekt.",
+  "fontNotoInfo": "Vissa teckensnitt stöder inte alla skriftsystem. Ladda ner detta paket så att alla språk visas korrekt.",
   "fontNotoAlreadyDownloaded": "Dessa teckensnitt är redan nedladdade på den här enheten.",
-  "fontNotoDownload": "Flerspråkiga typsnitt",
-  "fontNotoDownloading": "Laddar ned...",
-  "fontNotoReady": "Nedladdat",
+  "fontNotoDownload": "Flerspråkiga teckensnitt",
+  "fontNotoDownloading": "Laddar ner…",
+  "fontNotoReady": "Nedladdad",
   "fontNotoDownloadFailed": "Nedladdning av teckensnitt misslyckades. Kontrollera din anslutning och försök igen.",
-  "fontNotoUseAfterDownload": "Ladda ner flerspråkiga typsnitt för fullständigt språkstöd",
-  "fontPickerTitle": "Teckensnitt",
+  "fontNotoUseAfterDownload": "Ladda ner flerspråkiga teckensnitt för fullt språkstöd",
+  "fontPickerTitle": "Font",
   "fontPreviewSample": "Ingenting Dialer",
   "fontAppWide": "App-typsnitt",
   "fontApplyTo": "Ansök till",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Samtalshistorik",
   "fontSurfaceSheets": "Lakan & plockare",
   "fontSurfaceInCall": "Under samtalsskärm",
-  "fontSubtitleEntireApp": "{font} — hela appen",
-  "fontSubtitleTitlesOnly": "{font} — endast titlar",
+  "fontSubtitleEntireApp": "{font} - hela appen",
+  "fontSubtitleTitlesOnly": "{font} - endast titlar",
   "fontSubtitleCustomize": "Anpassad per skärm",
   "background": "Bakgrund",
   "accent": "Accent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontakter",
   "contactPhotoPreviewRecents": "Senaste",
   "contactPhotoPreviewBothOn": "Foton visas i kontakter och senaste",
-  "contactPhotoPreviewRecentsOff": "Foton endast i kontakter — Senaste visar initialer",
+  "contactPhotoPreviewRecentsOff": "Foton endast i kontakter - Senaste visar initialer",
   "contactPhotoPickFromGallery": "Välj från galleri",
   "contactPhotoRemove": "Ta bort foto",
   "contactPhotoUpdated": "Kontaktbild uppdaterad",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Tryck på svara eller avvisa knapparna",
   "answerHuawei": "Huawei stil",
   "answerHuaweiSubtitle": "Dra cirkeln till den gröna telefonen för att svara",
-  "answerHuaweiTileSubtitle": "Huawei — dra till grönt/rött",
+  "answerHuaweiTileSubtitle": "Huawei - dra till grönt/rött",
   "calling": "Kallelse",
   "callDisplay": "Samtalsdisplay",
   "callDisplaySubtitleDefault": "Visa namn och nummer",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Storlek på avatar i Senaste",
   "recentsAvatarSizeSubtitle": "Storlek på avatarer i listan Senaste",
   "openDialpadOnLaunch": "Öppna knappsats vid start",
-  "openDialpadOnLaunchSubtitle": "Visa knappsatsen när du öppnar appen"
+  "openDialpadOnLaunchSubtitle": "Visa knappsatsen när du öppnar appen",
+  "answerWithVolumeKey": "Svarsknapp",
+  "answerWithVolumeKeySubtitle": "Volymknapparna svarar på ett inkommande samtal",
+  "endCallWithPowerKey": "Avsluta samtal-knapp",
+  "endCallWithPowerKeySubtitle": "Strömknappen avvisar ett inkommande samtal eller avslutar det aktuella samtalet",
+  "contactPhotoFullscreenPlacementSection": "Bakgrundsposition",
+  "contactPhotoFullscreenPlacementFull": "Helskärm",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotot fyller hela skärmen bakom innehållet",
+  "contactPhotoFullscreenPlacementCenter": "Mitten",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotot centrerat vertikalt på skärmen",
+  "contactPhotoFullscreenPlacementTop": "Övre område",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto i övre halvan, mindre zoom, mer av ansiktet synligt",
+  "contactPhotoFullscreenPlacementBottom": "Nedre område",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto i nedre halvan av skärmen",
+  "dialpadDeleteButton": "Raderingsknapp",
+  "dialpadDeleteColorDefault": "Temafärg",
+  "dialpadDeleteSize": "Storlek",
+  "customDialpadDeletePicker": "Färg på raderingsknapp",
+  "incomingUi": "Inkommande samtal",
+  "incomingUiSubtitleDefault": "Helskärm när låst och upplåst",
+  "incomingUiSheetTitle": "Inkommande samtal",
+  "incomingUiWhenLocked": "När telefonen är låst",
+  "incomingUiWhenUnlocked": "På startskärmen eller i andra appar",
+  "incomingUiWhenUnlockedSubtitle": "När du är i Nothing Dialer använder inkommande samtal ett kort i appen. Systemets popup används på startskärmen eller i andra appar.",
+  "incomingUiStyleFullscreen": "Helskärm",
+  "incomingUiStyleFullscreenSubtitle": "Svara över låsskärmen eller den aktuella appen",
+  "incomingUiStylePopup": "Popup",
+  "incomingUiStylePopupSubtitle": "Övre kort med svara och avvisa",
+  "incomingUiFullScreenPermissionTitle": "Låsskärm i helskärm",
+  "incomingUiFullScreenPermissionBody": "Android måste tillåta helskärmsaviseringar för Nothing Dialer, annars täcker samtal inte låsskärmen.",
+  "incomingUiFullScreenPermissionAction": "Tillåt i Inställningar",
+  "launcherNothingBlue": "Nothing blå",
+  "launcherNothingGreen": "Nothing grön",
+  "launcherSolidBlue": "Enfärgad blå",
+  "launcherSolidGreen": "Enfärgad grön",
+  "showMailSyncedContacts": "Visa e-postsynkroniserade kontakter",
+  "showMailSyncedContactsInfoBody": "Inkludera personer som lagts till från e-post utan telefonnummer.",
+  "defaultDialerTitle": "ANGE SOM\nSTANDARD",
+  "defaultDialerBody": "För att använda Nothing Dialer måste den anges som din standardtelefonapp. Detta låter dig hantera samtal, se historik och använda Glyph-animationer.",
+  "defaultDialerButton": "ANGE SOM STANDARD",
+  "appIconPickerTitle": "Appikon",
+  "iconUpdatedApplied": "Ikonen uppdaterades. Startskärmen kan ta en stund att uppdateras.",
+  "iconUpdatedSaved": "Valet har sparats. Startskärmsikonen uppdateras i utgivningsversioner.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Nothing-stil",
+  "contactsCount": "{count} kontakter",
+  "callsInSelectedPeriod": "{count} samtal under vald period",
+  "notifChannelOngoingCalls": "Pågående samtal",
+  "notifChannelIncomingCalls": "Inkommande samtal",
+  "notifChannelMissedCalls": "Missade samtal",
+  "notifIncomingCallFrom": "Inkommande samtal från {number}",
+  "notifTapToReturn": "Tryck för att återgå till samtalet",
+  "inCallUnmute": "Slå på ljudet",
+  "inCallEnd": "Avsluta",
+  "missedCallSingle": "Missat samtal",
+  "missedCallCount": "{count} missade samtal",
+  "missedCallBack": "Ring tillbaka",
+  "nativeGrantPhonePermissionCallback": "Ge telefonbehörighet för att ringa tillbaka",
+  "nativeCannotPlaceCall": "Kan inte ringa samtal",
+  "nativeCallFailedGeneric": "Samtalet misslyckades",
+  "quickReplyInClass": "På lektion",
+  "quickReplyCallBack": "Jag ringer tillbaka.",
+  "quickReplyCallLater": "Jag ringer dig senare.",
+  "quickReplyInBus": "På bussen",
+  "quickReplyWriteOwn": "Skriv eget...",
+  "nativeNoSpeechRecognizer": "Ingen taligenkänning är installerad på den här enheten. Installera Google-appen eller aktivera Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Svaraðu</string>
     <string name="in_call_message">Skilaboð</string>
     <string name="in_call_calling">Hringir…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Móttekið símtal</string>
     <string name="in_call_select_sim">Veldu SIM...</string>
     <string name="in_call_switching_sim">Skiptir um SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Símtal mistókst: %1$s</string>
     <string name="native_call_permission_denied">Símtalsleyfi hafnað</string>
     <string name="native_already_default_dialer">Nú þegar stillt sem sjálfgefið hringikerfi</string>
+    <string name="notif_channel_ongoing_calls">Yfirstandandi símtöl</string>
+    <string name="notif_channel_incoming_calls">Innhringingar</string>
+    <string name="notif_channel_missed_calls">Ósvöruð símtöl</string>
+    <string name="notif_incoming_call_from">Innhringing frá %1$s</string>
+    <string name="notif_tap_to_return">Pikkaðu til að fara aftur í símtalið</string>
+    <string name="in_call_unmute">Afþagga</string>
+    <string name="in_call_end">Slíta</string>
+    <string name="missed_call_single">Ósvarað símtal</string>
+    <string name="missed_call_count">%1$d ósvöruð símtöl</string>
+    <string name="missed_call_back">Hringja til baka</string>
+    <string name="native_grant_phone_permission_callback">Veittu símaheimild til að hringja til baka</string>
+    <string name="native_cannot_place_call">Ekki tókst að hringja</string>
+    <string name="native_call_failed_generic">Símtal mistókst</string>
+    <string name="quick_reply_in_class">Í tíma</string>
+    <string name="quick_reply_call_back">Ég hringi aftur í þig.</string>
+    <string name="quick_reply_call_later">Ég hringi í þig seinna.</string>
+    <string name="quick_reply_in_bus">Í strætó</string>
+    <string name="quick_reply_write_own">Skrifaðu þitt eigið...</string>
+    <string name="native_no_speech_recognizer">Enginn talgreinir uppsettur á þessu tæki. Settu upp Google-forritið eða virkjaðu Device Speech Services.</string>
 </resources>

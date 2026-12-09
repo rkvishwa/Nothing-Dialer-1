@@ -12,6 +12,7 @@
     <string name="in_call_answer">ဖြေ</string>
     <string name="in_call_message">မက်ဆေ့ချ်</string>
     <string name="in_call_calling">ခေါ်နေသည်...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">အဝင်ခေါ်ဆိုမှု</string>
     <string name="in_call_select_sim">SIM ကို ရွေးပါ...</string>
     <string name="in_call_switching_sim">SIM ပြောင်းနေသည်…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ခေါ်ဆိုမှု မအောင်မြင်ပါ- %1$s</string>
     <string name="native_call_permission_denied">ခေါ်ဆိုခွင့်ကို ငြင်းဆိုထားသည်။</string>
     <string name="native_already_default_dialer">မူရင်းဖုန်းခေါ်ဆိုသူအဖြစ် သတ်မှတ်ပြီးဖြစ်သည်။</string>
+    <string name="notif_channel_ongoing_calls">လက်ရှိခေါ်ဆိုမှုများ</string>
+    <string name="notif_channel_incoming_calls">အဝင်ခေါ်ဆိုမှုများ</string>
+    <string name="notif_channel_missed_calls">လွတ်သွားသော ခေါ်ဆိုမှုများ</string>
+    <string name="notif_incoming_call_from">%1$s မှ အဝင်ခေါ်ဆိုမှု</string>
+    <string name="notif_tap_to_return">ခေါ်ဆိုမှုသို့ ပြန်သွားရန် နှိပ်ပါ</string>
+    <string name="in_call_unmute">အသံဖွင့်</string>
+    <string name="in_call_end">ပြီးဆုံး</string>
+    <string name="missed_call_single">လွတ်သွားသော ခေါ်ဆိုမှု</string>
+    <string name="missed_call_count">လွတ်သွားသော ခေါ်ဆိုမှု %1$d ကြိမ်</string>
+    <string name="missed_call_back">ပြန်ခေါ်ရန်</string>
+    <string name="native_grant_phone_permission_callback">ပြန်ခေါ်ရန် ဖုန်းခွင့်ပြုချက်ပေးပါ</string>
+    <string name="native_cannot_place_call">ခေါ်ဆို၍မရပါ</string>
+    <string name="native_call_failed_generic">ခေါ်ဆိုမှု မအောင်မြင်ပါ</string>
+    <string name="quick_reply_in_class">အတန်းထဲမှာ</string>
+    <string name="quick_reply_call_back">ပြန်ခေါ်လိုက်ပါမယ်။</string>
+    <string name="quick_reply_call_later">နောက်မှ ခေါ်လိုက်ပါမယ်။</string>
+    <string name="quick_reply_in_bus">ဘတ်စ်ကားပေါ်မှာ</string>
+    <string name="quick_reply_write_own">ကိုယ်တိုင်ရေးရန်...</string>
+    <string name="native_no_speech_recognizer">ဤစက်တွင် အသံမှတ်မိစနစ် ထည့်သွင်းထားခြင်းမရှိပါ။ Google အက်ပ်ကို ထည့်သွင်းပါ သို့မဟုတ် Device Speech Services ကို ဖွင့်ပါ။</string>
 </resources>

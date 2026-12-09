@@ -12,6 +12,7 @@
     <string name="in_call_answer">Erantzun</string>
     <string name="in_call_message">Mezua</string>
     <string name="in_call_calling">Deitzen…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Sarrerako deia</string>
     <string name="in_call_select_sim">Hautatu SIM…</string>
     <string name="in_call_switching_sim">SIM aldatzen…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Deiak huts egin du: %1$s</string>
     <string name="native_call_permission_denied">Deiaren baimena ukatu da</string>
     <string name="native_already_default_dialer">Dagoeneko markatzaile lehenetsi gisa ezarri duzu</string>
+    <string name="notif_channel_ongoing_calls">Abian dauden deiak</string>
+    <string name="notif_channel_incoming_calls">Sarrerako deiak</string>
+    <string name="notif_channel_missed_calls">Galdutako deiak</string>
+    <string name="notif_incoming_call_from">%1$s zenbakiaren sarrerako deia</string>
+    <string name="notif_tap_to_return">Sakatu deira itzultzeko</string>
+    <string name="in_call_unmute">Aktibatu soinua</string>
+    <string name="in_call_end">Amaitu</string>
+    <string name="missed_call_single">Galdutako deia</string>
+    <string name="missed_call_count">%1$d galdutako dei</string>
+    <string name="missed_call_back">Deitu atzera</string>
+    <string name="native_grant_phone_permission_callback">Eman telefono-baimena atzera deitzeko</string>
+    <string name="native_cannot_place_call">Ezin da deia egin</string>
+    <string name="native_call_failed_generic">Deiak huts egin du</string>
+    <string name="quick_reply_in_class">Klasean</string>
+    <string name="quick_reply_call_back">Atzera deituko dizut.</string>
+    <string name="quick_reply_call_later">Geroago deituko dizut.</string>
+    <string name="quick_reply_in_bus">Autobusean</string>
+    <string name="quick_reply_write_own">Idatzi zurea...</string>
+    <string name="native_no_speech_recognizer">Ez dago ahots-ezagutzailerik instalatuta gailu honetan. Instalatu Google aplikazioa edo gaitu Device Speech Services.</string>
 </resources>

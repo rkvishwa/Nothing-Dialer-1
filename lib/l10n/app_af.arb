@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & oproepe",
   "callListsSection": "Oproeplyste",
   "contactsAndRecentsSection": "Kontakte en onlangse",
-  "glyphCallingSection": "Glyph — roep",
-  "glyphOngoingSection": "Glyph — tydens oproep",
+  "glyphCallingSection": "Glyph - roep",
+  "glyphOngoingSection": "Glyph - tydens oproep",
   "torchIncomingGroup": "Inkomende",
   "torchOutgoingGroup": "Uitgaande",
   "torchDuringCallGroup": "Tydens oproep",
@@ -34,10 +34,10 @@
   "fontNotoInfo": "Sommige lettertipes sluit nie elke skryfstelsel in nie. Laai hierdie pakket af sodat alle tale korrek vertoon.",
   "fontNotoAlreadyDownloaded": "Hierdie lettertipes is reeds op hierdie toestel afgelaai.",
   "fontNotoDownload": "Veeltalige lettertipes",
-  "fontNotoDownloading": "Laai tans af …",
+  "fontNotoDownloading": "Laai tans af…",
   "fontNotoReady": "Afgelaai",
   "fontNotoDownloadFailed": "Kon nie lettertipe aflaai nie. Gaan jou verbinding na en probeer weer.",
-  "fontNotoUseAfterDownload": "Laai meertalige lettertipes af vir volledige taalondersteuning",
+  "fontNotoUseAfterDownload": "Laai veeltalige lettertipes af vir volle taalondersteuning",
   "fontPickerTitle": "Lettertipe",
   "fontPreviewSample": "Niks Dialer",
   "fontAppWide": "App font",
@@ -73,7 +73,7 @@
   "fontSurfaceRecents": "Onlangse",
   "fontSurfaceContacts": "Kontakte",
   "fontSurfaceSettings": "Instellings",
-  "fontSurfaceDialpad": "Toetsblok",
+  "fontSurfaceDialpad": "Dialpad",
   "fontSurfaceShell": "Navigasie",
   "fontSurfaceDefaultDialer": "Verstek oproeper-opdrag",
   "fontSurfaceFavourites": "Gunstelinge",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Oproepgeskiedenis",
   "fontSurfaceSheets": "Blaaie en plukkers",
   "fontSurfaceInCall": "In-oproep skerm",
-  "fontSubtitleEntireApp": "{font} — hele toepassing",
-  "fontSubtitleTitlesOnly": "{font} — slegs titels",
+  "fontSubtitleEntireApp": "{font} - hele toepassing",
+  "fontSubtitleTitlesOnly": "{font} - slegs titels",
   "fontSubtitleCustomize": "Pasgemaak per skerm",
   "background": "Agtergrond",
   "accent": "Aksent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontakte",
   "contactPhotoPreviewRecents": "Onlangse",
   "contactPhotoPreviewBothOn": "Foto's gewys in kontakte en onlangse",
-  "contactPhotoPreviewRecentsOff": "Foto's slegs in kontakte — Recents wys voorletters",
+  "contactPhotoPreviewRecentsOff": "Foto's slegs in kontakte - Recents wys voorletters",
   "contactPhotoPickFromGallery": "Kies uit gallery",
   "contactPhotoRemove": "Verwyder foto",
   "contactPhotoUpdated": "Kontakfoto opgedateer",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Tik op antwoord of weier-knoppies",
   "answerHuawei": "Huawei-styl",
   "answerHuaweiSubtitle": "Sleep die sirkel na die groen foon om te antwoord",
-  "answerHuaweiTileSubtitle": "Huawei — sleep na groen / rooi",
+  "answerHuaweiTileSubtitle": "Huawei - sleep na groen / rooi",
   "calling": "Roep",
   "callDisplay": "Oproep vertoon",
   "callDisplaySubtitleDefault": "Wys naam en nommer",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Grootte van avatare in \"Onlangs\"",
   "recentsAvatarSizeSubtitle": "Grootte van avatars in die Onlangse-lys",
   "openDialpadOnLaunch": "Maak die nommerbord oop wanneer jy begin",
-  "openDialpadOnLaunchSubtitle": "Wys die nommerblok wanneer jy die toepassing oopmaak"
+  "openDialpadOnLaunchSubtitle": "Wys die nommerblok wanneer jy die toepassing oopmaak",
+  "answerWithVolumeKey": "Antwoordsleutel",
+  "answerWithVolumeKeySubtitle": "Volumesleutels antwoord 'n inkomende oproep",
+  "endCallWithPowerKey": "Beëindig oproep-sleutel",
+  "endCallWithPowerKeySubtitle": "Aan/af-knoppie weier 'n inkomende oproep of beëindig die huidige oproep",
+  "contactPhotoFullscreenPlacementSection": "Agtergrondposisie",
+  "contactPhotoFullscreenPlacementFull": "Volskerm",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Foto vul die hele skerm agter inhoud",
+  "contactPhotoFullscreenPlacementCenter": "Middel",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto vertikaal gesentreer op die skerm",
+  "contactPhotoFullscreenPlacementTop": "Boonste area",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto in die boonste helfte, minder zoem, meer van die gesig sigbaar",
+  "contactPhotoFullscreenPlacementBottom": "Onderste area",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto in die onderste helfte van die skerm",
+  "dialpadDeleteButton": "Skrap-knoppie",
+  "dialpadDeleteColorDefault": "Temakleur",
+  "dialpadDeleteSize": "Grootte",
+  "customDialpadDeletePicker": "Skrap-knoppiekleur",
+  "incomingUi": "Inkomende oproep",
+  "incomingUiSubtitleDefault": "Volskerm wanneer gesluit en ontsluit",
+  "incomingUiSheetTitle": "Inkomende oproep",
+  "incomingUiWhenLocked": "Wanneer foon gesluit is",
+  "incomingUiWhenUnlocked": "Op tuisskerm of in ander toepassings",
+  "incomingUiWhenUnlockedSubtitle": "Terwyl jy in Nothing Dialer is, gebruik inkomende oproepe 'n in-toep-kaart. Die stelsel-opspringvenster word op die tuisskerm of in ander toepassings gebruik.",
+  "incomingUiStyleFullscreen": "Volskerm",
+  "incomingUiStyleFullscreenSubtitle": "Antwoord oor die sluitskerm of huidige toepassing",
+  "incomingUiStylePopup": "Opspringvenster",
+  "incomingUiStylePopupSubtitle": "Boonste kaart met antwoord en weier",
+  "incomingUiFullScreenPermissionTitle": "Sluitskerm volskerm",
+  "incomingUiFullScreenPermissionBody": "Android moet volskermkennisgewings vir Nothing Dialer toelaat, anders dek oproepe nie die sluitskerm nie.",
+  "incomingUiFullScreenPermissionAction": "Laat toe in Instellings",
+  "launcherNothingBlue": "Nothing blou",
+  "launcherNothingGreen": "Nothing groen",
+  "launcherSolidBlue": "Soliede blou",
+  "launcherSolidGreen": "Soliede groen",
+  "showMailSyncedContacts": "Wys e-pos-gesinkroniseerde kontakte",
+  "showMailSyncedContactsInfoBody": "Sluit mense in wat vanaf e-pos sonder 'n foonnommer bygevoeg is.",
+  "defaultDialerTitle": "STEL AS\nVERSTEK",
+  "defaultDialerBody": "Om Nothing Dialer te gebruik, moet dit as jou verstek foontoepassing gestel word. Dit laat jou toe om oproepe te bestuur, geskiedenis te bekyk en Glyph-animasies te gebruik.",
+  "defaultDialerButton": "STEL AS VERSTEK",
+  "appIconPickerTitle": "Toepassing-ikoon",
+  "iconUpdatedApplied": "Ikoon opgedateer. Jou tuisskerm kan 'n oomblik neem om te verfris.",
+  "iconUpdatedSaved": "Keuse gestoor. Die tuisskerm-ikoon word in vrystelling-boue opgedateer.",
+  "contactAvatarStyleNormal": "Normaal",
+  "contactAvatarStyleNothing": "Nothing-styl",
+  "contactsCount": "{count} kontakte",
+  "callsInSelectedPeriod": "{count} oproepe in gekose tydperk",
+  "notifChannelOngoingCalls": "Deurlopende oproepe",
+  "notifChannelIncomingCalls": "Inkomende oproepe",
+  "notifChannelMissedCalls": "Gemiste oproepe",
+  "notifIncomingCallFrom": "Inkomende oproep vanaf {number}",
+  "notifTapToReturn": "Tik om terug te keer na oproep",
+  "inCallUnmute": "Ontdemp",
+  "inCallEnd": "Beëindig",
+  "missedCallSingle": "Gemiste oproep",
+  "missedCallCount": "{count} gemiste oproepe",
+  "missedCallBack": "Bel terug",
+  "nativeGrantPhonePermissionCallback": "Gee foontoestemming om terug te bel",
+  "nativeCannotPlaceCall": "Kan nie oproep plaas nie",
+  "nativeCallFailedGeneric": "Oproep het misluk",
+  "quickReplyInClass": "In die klas",
+  "quickReplyCallBack": "Ek bel jou terug.",
+  "quickReplyCallLater": "Ek bel jou later.",
+  "quickReplyInBus": "Op die bus",
+  "quickReplyWriteOwn": "Skryf jou eie...",
+  "nativeNoSpeechRecognizer": "Geen spraakherkenner op hierdie toestel geïnstalleer nie. Installeer Google-toepassing of aktiveer Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

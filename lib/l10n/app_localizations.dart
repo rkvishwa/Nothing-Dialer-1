@@ -318,13 +318,13 @@ abstract class AppLocalizations {
   /// No description provided for @glyphCallingSection.
   ///
   /// In en, this message translates to:
-  /// **'Glyph — calling'**
+  /// **'Glyph - calling'**
   String get glyphCallingSection;
 
   /// No description provided for @glyphOngoingSection.
   ///
   /// In en, this message translates to:
-  /// **'Glyph — during call'**
+  /// **'Glyph - during call'**
   String get glyphOngoingSection;
 
   /// No description provided for @torchIncomingGroup.
@@ -750,13 +750,13 @@ abstract class AppLocalizations {
   /// No description provided for @fontSubtitleEntireApp.
   ///
   /// In en, this message translates to:
-  /// **'{font} — entire app'**
+  /// **'{font} - entire app'**
   String fontSubtitleEntireApp(String font);
 
   /// No description provided for @fontSubtitleTitlesOnly.
   ///
   /// In en, this message translates to:
-  /// **'{font} — titles only'**
+  /// **'{font} - titles only'**
   String fontSubtitleTitlesOnly(String font);
 
   /// No description provided for @fontSubtitleCustomize.
@@ -936,7 +936,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactPhotoFullscreenPlacementTopSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Photo in the top half — less zoom, more of the face visible'**
+  /// **'Photo in the top half, less zoom, more of the face visible'**
   String get contactPhotoFullscreenPlacementTopSubtitle;
 
   /// No description provided for @contactPhotoFullscreenPlacementCenter.
@@ -1140,7 +1140,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactPhotoPreviewRecentsOff.
   ///
   /// In en, this message translates to:
-  /// **'Photos in contacts only — Recents shows initials'**
+  /// **'Photos in contacts only, Recents shows initials'**
   String get contactPhotoPreviewRecentsOff;
 
   /// No description provided for @contactPhotoPickFromGallery.
@@ -1242,7 +1242,7 @@ abstract class AppLocalizations {
   /// No description provided for @answerHuaweiTileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Huawei — drag to green / red'**
+  /// **'Huawei - drag to green / red'**
   String get answerHuaweiTileSubtitle;
 
   /// No description provided for @answerWithVolumeKey.
@@ -3602,6 +3602,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings reset to defaults'**
   String get resetCustomizationDone;
+
+  /// No description provided for @defaultDialerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SET AS\nDEFAULT'**
+  String get defaultDialerTitle;
+
+  /// No description provided for @defaultDialerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.'**
+  String get defaultDialerBody;
+
+  /// No description provided for @defaultDialerButton.
+  ///
+  /// In en, this message translates to:
+  /// **'SET AS DEFAULT'**
+  String get defaultDialerButton;
+
+  /// No description provided for @appIconPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get appIconPickerTitle;
+
+  /// No description provided for @iconUpdatedApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon updated. Your home screen may take a moment to refresh.'**
+  String get iconUpdatedApplied;
+
+  /// No description provided for @iconUpdatedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice saved. The home screen icon updates in release builds.'**
+  String get iconUpdatedSaved;
+
+  /// No description provided for @contactAvatarStyleNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get contactAvatarStyleNormal;
+
+  /// No description provided for @contactAvatarStyleNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing style'**
+  String get contactAvatarStyleNothing;
+
+  /// No description provided for @contactsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} contacts'**
+  String contactsCount(int count);
+
+  /// No description provided for @callsInSelectedPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} calls in selected period'**
+  String callsInSelectedPeriod(int count);
+
+  /// No description provided for @notifChannelOngoingCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing calls'**
+  String get notifChannelOngoingCalls;
+
+  /// No description provided for @notifChannelIncomingCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming calls'**
+  String get notifChannelIncomingCalls;
+
+  /// No description provided for @notifChannelMissedCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed calls'**
+  String get notifChannelMissedCalls;
+
+  /// No description provided for @notifIncomingCallFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call from {number}'**
+  String notifIncomingCallFrom(String number);
+
+  /// No description provided for @notifTapToReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to return to call'**
+  String get notifTapToReturn;
+
+  /// No description provided for @inCallUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get inCallUnmute;
+
+  /// No description provided for @inCallEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get inCallEnd;
+
+  /// No description provided for @missedCallSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed call'**
+  String get missedCallSingle;
+
+  /// No description provided for @missedCallCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} missed calls'**
+  String missedCallCount(int count);
+
+  /// No description provided for @missedCallBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Call back'**
+  String get missedCallBack;
+
+  /// No description provided for @nativeGrantPhonePermissionCallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant phone permission to call back'**
+  String get nativeGrantPhonePermissionCallback;
+
+  /// No description provided for @nativeCannotPlaceCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot place call'**
+  String get nativeCannotPlaceCall;
+
+  /// No description provided for @nativeCallFailedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Call failed'**
+  String get nativeCallFailedGeneric;
+
+  /// No description provided for @quickReplyInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'In class'**
+  String get quickReplyInClass;
+
+  /// No description provided for @quickReplyCallBack.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll call you back.'**
+  String get quickReplyCallBack;
+
+  /// No description provided for @quickReplyCallLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll call you later.'**
+  String get quickReplyCallLater;
+
+  /// No description provided for @quickReplyInBus.
+  ///
+  /// In en, this message translates to:
+  /// **'In bus'**
+  String get quickReplyInBus;
+
+  /// No description provided for @quickReplyWriteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your own...'**
+  String get quickReplyWriteOwn;
+
+  /// No description provided for @nativeNoSpeechRecognizer.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.'**
+  String get nativeNoSpeechRecognizer;
 }
 
 class _AppLocalizationsDelegate

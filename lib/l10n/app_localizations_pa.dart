@@ -39,7 +39,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get contactsAndRecentsSection => 'ਸੰਪਰਕ ਅਤੇ ਹਾਲੀਆ';
 
   @override
-  String get glyphCallingSection => 'ਗਲਾਈਫ — ਕਾਲ ਕਰਨਾ';
+  String get glyphCallingSection => 'ਗਲਾਈਫ - ਕਾਲ ਕਰਨਾ';
 
   @override
   String get glyphOngoingSection => 'ਗਲਾਈਫ - ਕਾਲ ਦੇ ਦੌਰਾਨ';
@@ -103,20 +103,20 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'ਕੁਝ ਫੌਂਟਾਂ ਵਿੱਚ ਹਰੇਕ ਲਿਖਣ ਪ੍ਰਣਾਲੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ ਹੈ। ਇਸ ਪੈਕ ਨੂੰ ਡਾਉਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਸਹੀ ਢੰਗ ਨਾਲ ਪ੍ਰਦਰਸ਼ਿਤ ਹੋਣ।';
+      'ਕੁਝ ਫੌਂਟਾਂ ਵਿੱਚ ਹਰ ਲਿਪੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ। ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਸਹੀ ਦਿਖਣ ਲਈ ਇਹ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰੋ।';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'ਇਹ ਫੌਂਟ ਪਹਿਲਾਂ ਹੀ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਡਾਊਨਲੋਡ ਕੀਤੇ ਗਏ ਹਨ।';
+      'ਇਹ ਫੌਂਟ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਪਹਿਲਾਂ ਹੀ ਡਾਊਨਲੋਡ ਹਨ।';
 
   @override
-  String get fontNotoDownload => 'ਬਹੁਭਾਸ਼ਾਈ ਫੌਂਟ';
+  String get fontNotoDownload => 'ਬਹੁ-ਭਾਸ਼ਾਈ ਫੌਂਟ';
 
   @override
-  String get fontNotoDownloading => 'ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...';
+  String get fontNotoDownloading => 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…';
 
   @override
-  String get fontNotoReady => 'ਡਾਊਨਲੋਡ ਕੀਤਾ';
+  String get fontNotoReady => 'ਡਾਊਨਲੋਡ ਹੋਇਆ';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -269,12 +269,12 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — ਪੂਰੀ ਐਪ';
+    return '$font - ਪੂਰੀ ਐਪ';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — ਸਿਰਫ਼ ਸਿਰਲੇਖ';
+    return '$font - ਸਿਰਫ਼ ਸਿਰਲੇਖ';
   }
 
   @override
@@ -357,35 +357,35 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਵੇਰਵੇ ਅਤੇ ਇਨ-ਕਾਲ ਸਕ੍ਰੀਨਾਂ \'ਤੇ ਬੈਕਗ੍ਰਾਉਂਡ ਵਜੋਂ ਸੰਪਰਕ ਫੋਟੋ ਦੀ ਵਰਤੋਂ ਕਰੋ';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'ਪਿਛੋਕੜ ਸਥਿਤੀ';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'ਪੂਰੀ ਸਕ੍ਰੀਨ';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'ਸਮੱਗਰੀ ਦੇ ਪਿੱਛੇ ਫੋਟੋ ਪੂਰੀ ਸਕ੍ਰੀਨ ਭਰਦੀ ਹੈ';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'ਉੱਪਰਲਾ ਹਿੱਸਾ';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'ਉੱਪਰਲੇ ਅੱਧ ਵਿੱਚ ਫੋਟੋ, ਘੱਟ ਜ਼ੂਮ, ਚਿਹਰਾ ਵੱਧ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'ਵਿਚਕਾਰ';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'ਫੋਟੋ ਸਕ੍ਰੀਨ \'ਤੇ ਲੰਬਕਾਰੀ ਤੌਰ \'ਤੇ ਵਿਚਕਾਰ';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'ਹੇਠਲਾ ਹਿੱਸਾ';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'ਸਕ੍ਰੀਨ ਦੇ ਹੇਠਲੇ ਅੱਧ ਵਿੱਚ ਫੋਟੋ';
 
   @override
   String get contactAvatarShape => 'ਅਵਤਾਰ ਦੀ ਸ਼ਕਲ';
@@ -458,16 +458,16 @@ class AppLocalizationsPa extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => 'ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਡਾਇਲਪੈਡ ਦਿਖਾਓ';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'ਮਿਟਾਉਣ ਵਾਲਾ ਬਟਨ';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'ਥੀਮ ਰੰਗ';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'ਆਕਾਰ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'ਮਿਟਾਉਣ ਵਾਲੇ ਬਟਨ ਦਾ ਰੰਗ';
 
   @override
   String get contactPhotoPreviewContacts => 'ਸੰਪਰਕ';
@@ -481,7 +481,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਵਿੱਚ ਫ਼ੋਟੋਆਂ — ਹਾਲੀਆ ਅੱਖਰ ਦਿਖਾਉਂਦਾ ਹੈ';
+      'ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਵਿੱਚ ਫ਼ੋਟੋਆਂ - ਹਾਲੀਆ ਅੱਖਰ ਦਿਖਾਉਂਦਾ ਹੈ';
 
   @override
   String get contactPhotoPickFromGallery => 'ਗੈਲਰੀ ਵਿੱਚੋਂ ਚੁਣੋ';
@@ -533,21 +533,21 @@ class AppLocalizationsPa extends AppLocalizations {
   String get answerHuaweiSubtitle => 'ਜਵਾਬ ਦੇਣ ਲਈ ਚੱਕਰ ਨੂੰ ਹਰੇ ਫ਼ੋਨ \'ਤੇ ਘਸੀਟੋ';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — ਹਰੇ/ਲਾਲ ਵੱਲ ਖਿੱਚੋ';
+  String get answerHuaweiTileSubtitle => 'Huawei - ਹਰੇ/ਲਾਲ ਵੱਲ ਖਿੱਚੋ';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'ਜਵਾਬ ਕੁੰਜੀ';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'ਵਾਲੀਅਮ ਬਟਨ ਆਉਣ ਵਾਲੀ ਕਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦੇ ਹਨ';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'ਕਾਲ ਸਮਾਪਤ ਕੁੰਜੀ';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'ਪਾਵਰ ਬਟਨ ਆਉਣ ਵਾਲੀ ਕਾਲ ਨੂੰ ਅਸਵੀਕਾਰ ਕਰਦਾ ਹੈ ਜਾਂ ਮੌਜੂਦਾ ਕਾਲ ਨੂੰ ਸਮਾਪਤ ਕਰਦਾ ਹੈ';
 
   @override
   String get calling => 'ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ';
@@ -579,47 +579,47 @@ class AppLocalizationsPa extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'ਕਾਲ ਦੌਰਾਨ ਸਿਮ ਲੁਕਾਇਆ ਗਿਆ';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'ਆਉਣ ਵਾਲੀ ਕਾਲ';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'ਲਾਕ ਅਤੇ ਅਨਲਾਕ ਹੋਣ \'ਤੇ ਪੂਰੀ ਸਕ੍ਰੀਨ';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'ਆਉਣ ਵਾਲੀ ਕਾਲ';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'ਜਦੋਂ ਫ਼ੋਨ ਲਾਕ ਹੋਵੇ';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'ਹੋਮ ਸਕ੍ਰੀਨ ਜਾਂ ਹੋਰ ਐਪਾਂ ਵਿੱਚ';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'ਜਦੋਂ ਤੁਸੀਂ Nothing Dialer ਦੇ ਅੰਦਰ ਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਇਨ-ਐਪ ਕਾਰਡ ਵਰਤਦੀਆਂ ਹਨ। ਹੋਮ ਸਕ੍ਰੀਨ ਜਾਂ ਹੋਰ ਐਪਾਂ ਵਿੱਚ ਸਿਸਟਮ ਪੌਪ-ਅੱਪ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'ਪੂਰੀ ਸਕ੍ਰੀਨ';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'ਲਾਕ ਸਕ੍ਰੀਨ ਜਾਂ ਮੌਜੂਦਾ ਐਪ ਦੇ ਉੱਪਰ ਜਵਾਬ ਦਿਓ';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ਪੌਪ-ਅੱਪ';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'ਜਵਾਬ ਅਤੇ ਅਸਵੀਕਾਰ ਬਟਨਾਂ ਵਾਲਾ ਉੱਪਰਲਾ ਕਾਰਡ';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'ਲਾਕ ਸਕ੍ਰੀਨ ਪੂਰੀ ਸਕ੍ਰੀਨ';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ਨੂੰ Nothing Dialer ਲਈ ਪੂਰੀ ਸਕ੍ਰੀਨ ਸੂਚਨਾਵਾਂ ਦੀ ਆਗਿਆ ਦੇਣੀ ਚਾਹੀਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਕਾਲਾਂ ਲਾਕ ਸਕ੍ਰੀਨ ਨੂੰ ਨਹੀਂ ਢੱਕਣਗੀਆਂ।';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ';
 
   @override
   String get callDisplaySheetTitle => 'ਡਿਸਪਲੇ ਨੂੰ ਕਾਲ ਕਰੋ';
@@ -1061,11 +1061,11 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਹਾਲੀਆ ਖੋਜ ਕਰਦੇ ਸਮੇਂ, ਕਾਲ ਇਤਿਹਾਸ ਦੇ ਨਤੀਜਿਆਂ ਦੇ ਹੇਠਾਂ ਤੁਹਾਡੀ ਐਡਰੈੱਸ ਬੁੱਕ ਤੋਂ ਮੇਲ ਖਾਂਦੇ ਲੋਕਾਂ ਨੂੰ ਵੀ ਦਿਖਾਓ।';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'ਮੇਲ-ਸਿੰਕ ਕੀਤੇ ਸੰਪਰਕ ਦਿਖਾਓ';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'ਬਿਨਾਂ ਫ਼ੋਨ ਨੰਬਰ ਤੋਂ ਈਮੇਲ ਰਾਹੀਂ ਸ਼ਾਮਲ ਕੀਤੇ ਲੋਕਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰੋ।';
 
   @override
   String get voiceSearch => 'ਵੌਇਸ ਖੋਜ';
@@ -1230,16 +1230,16 @@ class AppLocalizationsPa extends AppLocalizations {
   String get launcherNothingRed => 'ਕੁਝ ਵੀ ਲਾਲ ਨਹੀਂ';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ਨੀਲਾ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing ਹਰਾ';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ਗੂੜ੍ਹਾ ਹਰਾ';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ਗੂੜ੍ਹਾ ਨੀਲਾ';
 
   @override
   String get launcherDarkGrey => 'ਗੂੜਾ ਸਲੇਟੀ';
@@ -1838,4 +1838,104 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'ਸੈਟਿੰਗਾਂ ਨੂੰ ਪੂਰਵ-ਨਿਰਧਾਰਤ \'ਤੇ ਰੀਸੈਟ ਕਰੋ';
+
+  @override
+  String get defaultDialerTitle => 'ਡਿਫੌਲਟ ਵਜੋਂ\nਸੈੱਟ ਕਰੋ';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer ਵਰਤਣ ਲਈ, ਇਸਨੂੰ ਤੁਹਾਡੀ ਡਿਫੌਲਟ ਫ਼ੋਨ ਐਪ ਵਜੋਂ ਸੈੱਟ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ। ਇਹ ਤੁਹਾਨੂੰ ਕਾਲਾਂ ਪ੍ਰਬੰਧਿਤ ਕਰਨ, ਇਤਿਹਾਸ ਦੇਖਣ ਅਤੇ Glyph ਐਨੀਮੇਸ਼ਨਾਂ ਵਰਤਣ ਦਿੰਦਾ ਹੈ।';
+
+  @override
+  String get defaultDialerButton => 'ਡਿਫੌਲਟ ਵਜੋਂ ਸੈੱਟ ਕਰੋ';
+
+  @override
+  String get appIconPickerTitle => 'ਐਪ ਆਈਕਨ';
+
+  @override
+  String get iconUpdatedApplied =>
+      'ਆਈਕਨ ਅੱਪਡੇਟ ਹੋ ਗਿਆ। ਤੁਹਾਡੀ ਹੋਮ ਸਕ੍ਰੀਨ ਨੂੰ ਤਾਜ਼ਾ ਹੋਣ ਵਿੱਚ ਥੋੜ੍ਹਾ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।';
+
+  @override
+  String get iconUpdatedSaved =>
+      'ਚੋਣ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ। ਰਿਲੀਜ਼ ਬਿਲਡ ਵਿੱਚ ਹੋਮ ਸਕ੍ਰੀਨ ਆਈਕਨ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ।';
+
+  @override
+  String get contactAvatarStyleNormal => 'ਆਮ';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing ਸ਼ੈਲੀ';
+
+  @override
+  String contactsCount(int count) {
+    return '$count ਸੰਪਰਕ';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'ਚੁਣੀ ਮਿਆਦ ਵਿੱਚ $count ਕਾਲਾਂ';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'ਚੱਲ ਰਹੀਆਂ ਕਾਲਾਂ';
+
+  @override
+  String get notifChannelIncomingCalls => 'ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ';
+
+  @override
+  String get notifChannelMissedCalls => 'ਮਿਸਡ ਕਾਲਾਂ';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number ਤੋਂ ਆਉਣ ਵਾਲੀ ਕਾਲ';
+  }
+
+  @override
+  String get notifTapToReturn => 'ਕਾਲ \'ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਟੈਪ ਕਰੋ';
+
+  @override
+  String get inCallUnmute => 'ਅਨਮਿਊਟ';
+
+  @override
+  String get inCallEnd => 'ਸਮਾਪਤ';
+
+  @override
+  String get missedCallSingle => 'ਮਿਸਡ ਕਾਲ';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count ਮਿਸਡ ਕਾਲਾਂ';
+  }
+
+  @override
+  String get missedCallBack => 'ਵਾਪਸ ਕਾਲ ਕਰੋ';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'ਵਾਪਸ ਕਾਲ ਕਰਨ ਲਈ ਫ਼ੋਨ ਇਜਾਜ਼ਤ ਦਿਓ';
+
+  @override
+  String get nativeCannotPlaceCall => 'ਕਾਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ';
+
+  @override
+  String get nativeCallFailedGeneric => 'ਕਾਲ ਅਸਫਲ ਰਹੀ';
+
+  @override
+  String get quickReplyInClass => 'ਕਲਾਸ ਵਿੱਚ ਹਾਂ';
+
+  @override
+  String get quickReplyCallBack => 'ਮੈਂ ਤੁਹਾਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰਾਂਗਾ।';
+
+  @override
+  String get quickReplyCallLater => 'ਮੈਂ ਤੁਹਾਨੂੰ ਬਾਅਦ ਵਿੱਚ ਕਾਲ ਕਰਾਂਗਾ।';
+
+  @override
+  String get quickReplyInBus => 'ਬੱਸ ਵਿੱਚ ਹਾਂ';
+
+  @override
+  String get quickReplyWriteOwn => 'ਆਪਣਾ ਲਿਖੋ...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕੋਈ ਸਪੀਚ ਰਿਕੋਗਨਾਈਜ਼ਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। Google ਐਪ ਇੰਸਟਾਲ ਕਰੋ ਜਾਂ Device Speech Services ਚਾਲੂ ਕਰੋ।';
 }

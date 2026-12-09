@@ -31,13 +31,13 @@
   "fontNdot": "Nieko (NDot)",
   "fontSerif": "Roboto Serifas",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Kai kurie šriftai neapima visų rašymo sistemų. Atsisiųskite šį paketą, kad visos kalbos būtų rodomos teisingai.",
-  "fontNotoAlreadyDownloaded": "Šie šriftai jau atsisiųsti į šį įrenginį.",
+  "fontNotoInfo": "Kai kurie šriftai neapima visų rašto sistemų. Atsisiųskite šį paketą, kad visos kalbos būtų rodomos teisingai.",
+  "fontNotoAlreadyDownloaded": "Šie šriftai jau atsisiųsti šiame įrenginyje.",
   "fontNotoDownload": "Daugiakalbiai šriftai",
   "fontNotoDownloading": "Atsisiunčiama…",
   "fontNotoReady": "Atsisiųsta",
   "fontNotoDownloadFailed": "Nepavyko atsisiųsti šrifto. Patikrinkite ryšį ir bandykite dar kartą.",
-  "fontNotoUseAfterDownload": "Atsisiųskite daugiakalbius šriftus, kad galėtumėte visiškai palaikyti kalbą",
+  "fontNotoUseAfterDownload": "Atsisiųskite daugiakalbius šriftus visiškam kalbų palaikymui",
   "fontPickerTitle": "Šriftas",
   "fontPreviewSample": "Nieko Dialer",
   "fontAppWide": "Programėlės šriftas",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontaktai",
   "contactPhotoPreviewRecents": "Neseniai",
   "contactPhotoPreviewBothOn": "Nuotraukos rodomos kontaktuose ir Naujausiose",
-  "contactPhotoPreviewRecentsOff": "Nuotraukos tik adresatuose — Naujausi rodo inicialus",
+  "contactPhotoPreviewRecentsOff": "Nuotraukos tik adresatuose - Naujausi rodo inicialus",
   "contactPhotoPickFromGallery": "Pasirinkite iš galerijos",
   "contactPhotoRemove": "Pašalinti nuotrauką",
   "contactPhotoUpdated": "Kontakto nuotrauka atnaujinta",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Paskutiniųjų avatarų dydis",
   "recentsAvatarSizeSubtitle": "Avatarų dydis sąraše „Naujausi“",
   "openDialpadOnLaunch": "Paleidžiant atidaryti numerio rinkimo klaviatūrą",
-  "openDialpadOnLaunchSubtitle": "Atidarius programėlę rodyti numerio rinkimo klaviatūrą"
+  "openDialpadOnLaunchSubtitle": "Atidarius programėlę rodyti numerio rinkimo klaviatūrą",
+  "answerWithVolumeKey": "Atsiliepimo mygtukas",
+  "answerWithVolumeKeySubtitle": "Garsumo mygtukai atsiliepia į įeinantį skambutį",
+  "endCallWithPowerKey": "Skambučio baigimo mygtukas",
+  "endCallWithPowerKeySubtitle": "Maitinimo mygtukas atmeta įeinantį skambutį arba baigia esamą skambutį",
+  "contactPhotoFullscreenPlacementSection": "Fono padėtis",
+  "contactPhotoFullscreenPlacementFull": "Visas ekranas",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Nuotrauka užpildo visą ekraną už turinio",
+  "contactPhotoFullscreenPlacementCenter": "Vidurys",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Nuotrauka vertikaliai centruota ekrane",
+  "contactPhotoFullscreenPlacementTop": "Viršutinė sritis",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Nuotrauka viršutinėje pusėje, mažiau priartinimo, matosi daugiau veido",
+  "contactPhotoFullscreenPlacementBottom": "Apatinė sritis",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Nuotrauka apatinėje ekrano pusėje",
+  "dialpadDeleteButton": "Trynimo mygtukas",
+  "dialpadDeleteColorDefault": "Temos spalva",
+  "dialpadDeleteSize": "Dydis",
+  "customDialpadDeletePicker": "Trynimo mygtuko spalva",
+  "incomingUi": "Įeinantis skambutis",
+  "incomingUiSubtitleDefault": "Visas ekranas užrakinus ir atrakinus",
+  "incomingUiSheetTitle": "Įeinantis skambutis",
+  "incomingUiWhenLocked": "Kai telefonas užrakintas",
+  "incomingUiWhenUnlocked": "Pradiniame ekrane arba kitose programose",
+  "incomingUiWhenUnlockedSubtitle": "Kai esate programoje Nothing Dialer, įeinantys skambučiai rodomi kortelėje programoje. Sistemos iššokantis langas naudojamas pradiniame ekrane arba kitose programose.",
+  "incomingUiStyleFullscreen": "Visas ekranas",
+  "incomingUiStyleFullscreenSubtitle": "Atsiliepti virš užrakto ekrano arba dabartinės programos",
+  "incomingUiStylePopup": "Iššokantis langas",
+  "incomingUiStylePopupSubtitle": "Viršutinė kortelė su atsiliepimo ir atmetimo mygtukais",
+  "incomingUiFullScreenPermissionTitle": "Visas ekranas užrakto ekrane",
+  "incomingUiFullScreenPermissionBody": "Android turi leisti viso ekrano pranešimus programai Nothing Dialer, kitaip skambučiai neuždengs užrakto ekrano.",
+  "incomingUiFullScreenPermissionAction": "Leisti nustatymuose",
+  "launcherNothingBlue": "Nothing mėlyna",
+  "launcherNothingGreen": "Nothing žalia",
+  "launcherSolidBlue": "Vientisa mėlyna",
+  "launcherSolidGreen": "Vientisa žalia",
+  "showMailSyncedContacts": "Rodyti su paštu sinchronizuotus adresatus",
+  "showMailSyncedContactsInfoBody": "Įtraukti žmones, pridėtus iš el. pašto be telefono numerio.",
+  "defaultDialerTitle": "NUSTATYTI KAIP\nNUMATYTĄJĄ",
+  "defaultDialerBody": "Norint naudoti Nothing Dialer, ją reikia nustatyti kaip numatytąją telefono programą. Tai leidžia valdyti skambučius, peržiūrėti istoriją ir naudoti Glyph animacijas.",
+  "defaultDialerButton": "NUSTATYTI KAIP NUMATYTĄJĄ",
+  "appIconPickerTitle": "Programos piktograma",
+  "iconUpdatedApplied": "Piktograma atnaujinta. Pradinis ekranas gali atsinaujinti po akimirkos.",
+  "iconUpdatedSaved": "Pasirinkimas išsaugotas. Pradinio ekrano piktograma atnaujinama išleidimo versijose.",
+  "contactAvatarStyleNormal": "Įprastas",
+  "contactAvatarStyleNothing": "Nothing stilius",
+  "contactsCount": "{count} adresatai",
+  "callsInSelectedPeriod": "{count} skambučiai per pasirinktą laikotarpį",
+  "notifChannelOngoingCalls": "Vykstantys skambučiai",
+  "notifChannelIncomingCalls": "Įeinantys skambučiai",
+  "notifChannelMissedCalls": "Praleisti skambučiai",
+  "notifIncomingCallFrom": "Įeinantis skambutis iš {number}",
+  "notifTapToReturn": "Bakstelėkite, kad grįžtumėte į skambutį",
+  "inCallUnmute": "Įjungti garsą",
+  "inCallEnd": "Baigti",
+  "missedCallSingle": "Praleistas skambutis",
+  "missedCallCount": "{count} praleisti skambučiai",
+  "missedCallBack": "Perskambinti",
+  "nativeGrantPhonePermissionCallback": "Suteikite telefono leidimą, kad galėtumėte perskambinti",
+  "nativeCannotPlaceCall": "Nepavyko paskambinti",
+  "nativeCallFailedGeneric": "Skambutis nepavyko",
+  "quickReplyInClass": "Paskaitoje",
+  "quickReplyCallBack": "Perskambinsiu jums.",
+  "quickReplyCallLater": "Paskambinsiu jums vėliau.",
+  "quickReplyInBus": "Autobuse",
+  "quickReplyWriteOwn": "Įrašyti savo...",
+  "nativeNoSpeechRecognizer": "Šiame įrenginyje neįdiegtas kalbos atpažinimas. Įdiekite Google programą arba įjunkite Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

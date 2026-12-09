@@ -31,13 +31,13 @@
   "fontNdot": "لا شيء (ندوت)",
   "fontSerif": "روبوتو شريف",
   "fontNoto": "Noto",
-  "fontNotoInfo": "بعض الخطوط لا تشمل كل نظام الكتابة. قم بتنزيل هذه الحزمة حتى يتم عرض كافة اللغات بشكل صحيح.",
-  "fontNotoAlreadyDownloaded": "تم تنزيل هذه الخطوط بالفعل على هذا الجهاز.",
-  "fontNotoDownload": "الخطوط متعددة اللغات",
+  "fontNotoInfo": "بعض الخطوط لا تدعم كل أنظمة الكتابة. نزّل هذه الحزمة لعرض جميع اللغات بشكل صحيح.",
+  "fontNotoAlreadyDownloaded": "هذه الخطوط منزّلة بالفعل على هذا الجهاز.",
+  "fontNotoDownload": "خطوط متعددة اللغات",
   "fontNotoDownloading": "جارٍ التنزيل…",
   "fontNotoReady": "تم التنزيل",
   "fontNotoDownloadFailed": "فشل تنزيل الخط. تحقق من اتصالك وحاول مرة أخرى.",
-  "fontNotoUseAfterDownload": "قم بتنزيل الخطوط متعددة اللغات للحصول على دعم كامل للغة",
+  "fontNotoUseAfterDownload": "نزّل الخطوط متعددة اللغات لدعم كامل للغة",
   "fontPickerTitle": "الخط",
   "fontPreviewSample": "لا شيء المسجل",
   "fontAppWide": "خط التطبيق",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "سجل المكالمات",
   "fontSurfaceSheets": "صفائح ومنتقيات",
   "fontSurfaceInCall": "شاشة المكالمات",
-  "fontSubtitleEntireApp": "{font} — التطبيق بأكمله",
-  "fontSubtitleTitlesOnly": "{font} — العناوين فقط",
+  "fontSubtitleEntireApp": "{font} - التطبيق بأكمله",
+  "fontSubtitleTitlesOnly": "{font} - العناوين فقط",
   "fontSubtitleCustomize": "مخصص لكل شاشة",
   "background": "خلفية",
   "accent": "لهجة",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "اتصالات",
   "contactPhotoPreviewRecents": "الأخيرة",
   "contactPhotoPreviewBothOn": "الصور المعروضة في جهات الاتصال والحديثة",
-  "contactPhotoPreviewRecentsOff": "الصور الموجودة في جهات الاتصال فقط — تعرض الصور الأخيرة الأحرف الأولى",
+  "contactPhotoPreviewRecentsOff": "الصور الموجودة في جهات الاتصال فقط - تعرض الصور الأخيرة الأحرف الأولى",
   "contactPhotoPickFromGallery": "اختر من المعرض",
   "contactPhotoRemove": "إزالة الصورة",
   "contactPhotoUpdated": "تم تحديث صورة جهة الاتصال",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "حجم الصورة الرمزية للمكالمات الأخيرة",
   "recentsAvatarSizeSubtitle": "حجم الصور الرمزية في قائمة \"الأحدث\"",
   "openDialpadOnLaunch": "فتح لوحة الاتصال عند التشغيل",
-  "openDialpadOnLaunchSubtitle": "إظهار لوحة الاتصال عند فتح التطبيق"
+  "openDialpadOnLaunchSubtitle": "إظهار لوحة الاتصال عند فتح التطبيق",
+  "answerWithVolumeKey": "مفتاح الرد",
+  "answerWithVolumeKeySubtitle": "أزرار مستوى الصوت ترد على المكالمة الواردة",
+  "endCallWithPowerKey": "مفتاح إنهاء المكالمة",
+  "endCallWithPowerKeySubtitle": "زر التشغيل يرفض المكالمة الواردة أو ينهي المكالمة الحالية",
+  "contactPhotoFullscreenPlacementSection": "موضع الخلفية",
+  "contactPhotoFullscreenPlacementFull": "ملء الشاشة",
+  "contactPhotoFullscreenPlacementFullSubtitle": "تملأ الصورة الشاشة بالكامل خلف المحتوى",
+  "contactPhotoFullscreenPlacementCenter": "المنتصف",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "الصورة في المنتصف عمودياً على الشاشة",
+  "contactPhotoFullscreenPlacementTop": "المنطقة العلوية",
+  "contactPhotoFullscreenPlacementTopSubtitle": "الصورة في النصف العلوي، تقريب أقل، يظهر المزيد من الوجه",
+  "contactPhotoFullscreenPlacementBottom": "المنطقة السفلية",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "الصورة في النصف السفلي من الشاشة",
+  "dialpadDeleteButton": "زر الحذف",
+  "dialpadDeleteColorDefault": "لون السمة",
+  "dialpadDeleteSize": "الحجم",
+  "customDialpadDeletePicker": "لون زر الحذف",
+  "incomingUi": "مكالمة واردة",
+  "incomingUiSubtitleDefault": "ملء الشاشة عند القفل وإلغاء القفل",
+  "incomingUiSheetTitle": "مكالمة واردة",
+  "incomingUiWhenLocked": "عندما يكون الهاتف مقفلاً",
+  "incomingUiWhenUnlocked": "على الشاشة الرئيسية أو في تطبيقات أخرى",
+  "incomingUiWhenUnlockedSubtitle": "أثناء وجودك داخل Nothing Dialer، تستخدم المكالمات الواردة بطاقة داخل التطبيق. تُستخدم نافذة النظام المنبثقة على الشاشة الرئيسية أو في التطبيقات الأخرى.",
+  "incomingUiStyleFullscreen": "ملء الشاشة",
+  "incomingUiStyleFullscreenSubtitle": "الرد فوق شاشة القفل أو التطبيق الحالي",
+  "incomingUiStylePopup": "نافذة منبثقة",
+  "incomingUiStylePopupSubtitle": "بطاقة علوية مع خياري الرد والرفض",
+  "incomingUiFullScreenPermissionTitle": "ملء شاشة القفل",
+  "incomingUiFullScreenPermissionBody": "يجب أن يسمح Android بإشعارات ملء الشاشة لـ Nothing Dialer وإلا فلن تغطي المكالمات شاشة القفل.",
+  "incomingUiFullScreenPermissionAction": "السماح في الإعدادات",
+  "launcherNothingBlue": "Nothing أزرق",
+  "launcherNothingGreen": "Nothing أخضر",
+  "launcherSolidBlue": "أزرق ثابت",
+  "launcherSolidGreen": "أخضر ثابت",
+  "showMailSyncedContacts": "إظهار جهات الاتصال المتزامنة مع البريد",
+  "showMailSyncedContactsInfoBody": "تضمين الأشخاص المضافين من البريد الإلكتروني بدون رقم هاتف.",
+  "defaultDialerTitle": "تعيين\nكافتراضي",
+  "defaultDialerBody": "لاستخدام Nothing Dialer، يجب تعيينه كتطبيق الهاتف الافتراضي. يتيح لك هذا إدارة المكالمات وعرض السجل واستخدام تأثيرات Glyph.",
+  "defaultDialerButton": "تعيين كافتراضي",
+  "appIconPickerTitle": "أيقونة التطبيق",
+  "iconUpdatedApplied": "تم تحديث الأيقونة. قد تستغرق الشاشة الرئيسية لحظة للتحديث.",
+  "iconUpdatedSaved": "تم حفظ الاختيار. يتم تحديث أيقونة الشاشة الرئيسية في إصدارات النشر.",
+  "contactAvatarStyleNormal": "عادي",
+  "contactAvatarStyleNothing": "نمط Nothing",
+  "contactsCount": "{count} جهة اتصال",
+  "callsInSelectedPeriod": "{count} مكالمات في الفترة المحددة",
+  "notifChannelOngoingCalls": "المكالمات الجارية",
+  "notifChannelIncomingCalls": "المكالمات الواردة",
+  "notifChannelMissedCalls": "المكالمات الفائتة",
+  "notifIncomingCallFrom": "مكالمة واردة من {number}",
+  "notifTapToReturn": "انقر للعودة إلى المكالمة",
+  "inCallUnmute": "إلغاء الكتم",
+  "inCallEnd": "إنهاء",
+  "missedCallSingle": "مكالمة فائتة",
+  "missedCallCount": "{count} مكالمات فائتة",
+  "missedCallBack": "معاودة الاتصال",
+  "nativeGrantPhonePermissionCallback": "امنح إذن الهاتف لمعاودة الاتصال",
+  "nativeCannotPlaceCall": "تعذر إجراء المكالمة",
+  "nativeCallFailedGeneric": "فشلت المكالمة",
+  "quickReplyInClass": "في الصف",
+  "quickReplyCallBack": "سأعاود الاتصال بك.",
+  "quickReplyCallLater": "سأتصل بك لاحقاً.",
+  "quickReplyInBus": "في الحافلة",
+  "quickReplyWriteOwn": "اكتب رسالتك...",
+  "nativeNoSpeechRecognizer": "لا يوجد متعرف على الكلام مثبت على هذا الجهاز. ثبّت تطبيق Google أو فعّل Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

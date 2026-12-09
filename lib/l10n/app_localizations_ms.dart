@@ -39,10 +39,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kenalan & terkini';
 
   @override
-  String get glyphCallingSection => 'Glyph — memanggil';
+  String get glyphCallingSection => 'Glyph - memanggil';
 
   @override
-  String get glyphOngoingSection => 'Glyph — semasa panggilan';
+  String get glyphOngoingSection => 'Glyph - semasa panggilan';
 
   @override
   String get torchIncomingGroup => 'masuk';
@@ -103,11 +103,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Sesetengah fon tidak termasuk setiap sistem penulisan. Muat turun pek ini supaya semua bahasa dipaparkan dengan betul.';
+      'Sesetengah fon tidak menyertakan setiap sistem tulisan. Muat turun pek ini supaya semua bahasa dipaparkan dengan betul.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Fon ini telah dimuat turun pada peranti ini.';
+      'Fon ini sudah dimuat turun pada peranti ini.';
 
   @override
   String get fontNotoDownload => 'Fon berbilang bahasa';
@@ -271,12 +271,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — keseluruhan apl';
+    return '$font - keseluruhan apl';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — tajuk sahaja';
+    return '$font - tajuk sahaja';
   }
 
   @override
@@ -359,35 +359,36 @@ class AppLocalizationsMs extends AppLocalizations {
       'Gunakan foto kenalan sebagai latar belakang pada skrin perincian dan dalam panggilan';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection =>
+      'Kedudukan latar belakang';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Skrin penuh';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Foto memenuhi keseluruhan skrin di belakang kandungan';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Bahagian atas';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Foto di separuh atas, kurang zum, lebih banyak wajah kelihatan';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Tengah';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Foto dipusatkan secara menegak pada skrin';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Bahagian bawah';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Foto di separuh bawah skrin';
 
   @override
   String get contactAvatarShape => 'Bentuk avatar';
@@ -461,16 +462,16 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tunjukkan pad dail apabila anda membuka aplikasi';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Butang padam';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Warna tema';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Saiz';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Warna butang padam';
 
   @override
   String get contactPhotoPreviewContacts => 'Kenalan';
@@ -484,7 +485,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Foto dalam kenalan sahaja — Terbaru menunjukkan parap';
+      'Foto dalam kenalan sahaja - Terbaru menunjukkan parap';
 
   @override
   String get contactPhotoPickFromGallery => 'Pilih daripada galeri';
@@ -537,21 +538,21 @@ class AppLocalizationsMs extends AppLocalizations {
       'Seret bulatan ke telefon hijau untuk menjawab';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — seret ke hijau / merah';
+  String get answerHuaweiTileSubtitle => 'Huawei - seret ke hijau / merah';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Kekunci jawab';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Kekunci kelantangan menjawab panggilan masuk';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Kekunci tamatkan panggilan';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Butang kuasa menolak panggilan masuk atau menamatkan panggilan semasa';
 
   @override
   String get calling => 'Memanggil';
@@ -584,47 +585,49 @@ class AppLocalizationsMs extends AppLocalizations {
       'SIM disembunyikan semasa panggilan';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Panggilan masuk';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Skrin penuh semasa dikunci dan dibuka kunci';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Panggilan masuk';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Apabila telefon dikunci';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Pada skrin utama atau dalam aplikasi lain';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Semasa anda berada di dalam Nothing Dialer, panggilan masuk menggunakan kad dalam aplikasi. Pop timbul sistem digunakan pada skrin utama atau dalam aplikasi lain.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Skrin penuh';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Jawab di atas skrin kunci atau aplikasi semasa';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Pop timbul';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Kad atas dengan pilihan jawab dan tolak';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Skrin kunci skrin penuh';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android mesti membenarkan pemberitahuan skrin penuh untuk Nothing Dialer atau panggilan tidak akan menutup skrin kunci.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Benarkan dalam Tetapan';
 
   @override
   String get callDisplaySheetTitle => 'Paparan panggilan';
@@ -1071,11 +1074,11 @@ class AppLocalizationsMs extends AppLocalizations {
       'Semasa mencari Terbaharu, tunjukkan juga orang yang sepadan daripada buku alamat anda di bawah hasil sejarah panggilan.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Tunjukkan kenalan disegerakkan mel';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Sertakan orang yang ditambahkan daripada e-mel tanpa nombor telefon.';
 
   @override
   String get voiceSearch => 'Carian suara';
@@ -1241,16 +1244,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get launcherNothingRed => 'Tiada yang merah';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing biru';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing hijau';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Hijau padu';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Biru padu';
 
   @override
   String get launcherDarkGrey => 'Kelabu gelap';
@@ -1847,4 +1850,104 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Tetapan ditetapkan semula kepada lalai';
+
+  @override
+  String get defaultDialerTitle => 'TETAPKAN SEBAGAI\nLALAI';
+
+  @override
+  String get defaultDialerBody =>
+      'Untuk menggunakan Nothing Dialer, ia mesti ditetapkan sebagai aplikasi telefon lalai anda. Ini membolehkan anda mengurus panggilan, melihat sejarah dan menggunakan animasi Glyph.';
+
+  @override
+  String get defaultDialerButton => 'TETAPKAN SEBAGAI LALAI';
+
+  @override
+  String get appIconPickerTitle => 'Ikon aplikasi';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikon dikemas kini. Skrin utama anda mungkin mengambil sedikit masa untuk disegarkan semula.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Pilihan disimpan. Ikon skrin utama dikemas kini dalam binaan keluaran.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Biasa';
+
+  @override
+  String get contactAvatarStyleNothing => 'Gaya Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kenalan';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count panggilan dalam tempoh dipilih';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Panggilan sedang berlangsung';
+
+  @override
+  String get notifChannelIncomingCalls => 'Panggilan masuk';
+
+  @override
+  String get notifChannelMissedCalls => 'Panggilan terlepas';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Panggilan masuk daripada $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Ketik untuk kembali ke panggilan';
+
+  @override
+  String get inCallUnmute => 'Nyahsenyap';
+
+  @override
+  String get inCallEnd => 'Tamatkan';
+
+  @override
+  String get missedCallSingle => 'Panggilan terlepas';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count panggilan terlepas';
+  }
+
+  @override
+  String get missedCallBack => 'Panggil semula';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Berikan kebenaran telefon untuk memanggil semula';
+
+  @override
+  String get nativeCannotPlaceCall => 'Tidak dapat membuat panggilan';
+
+  @override
+  String get nativeCallFailedGeneric => 'Panggilan gagal';
+
+  @override
+  String get quickReplyInClass => 'Dalam kelas';
+
+  @override
+  String get quickReplyCallBack => 'Saya akan hubungi anda semula.';
+
+  @override
+  String get quickReplyCallLater => 'Saya akan hubungi anda nanti.';
+
+  @override
+  String get quickReplyInBus => 'Dalam bas';
+
+  @override
+  String get quickReplyWriteOwn => 'Tulis sendiri...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Tiada pengecam pertuturan dipasang pada peranti ini. Pasang aplikasi Google atau dayakan Device Speech Services.';
 }

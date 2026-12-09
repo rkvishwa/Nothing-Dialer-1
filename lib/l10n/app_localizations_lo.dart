@@ -39,10 +39,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get contactsAndRecentsSection => 'ລາຍຊື່ຕິດຕໍ່ & ຫຼ້າສຸດ';
 
   @override
-  String get glyphCallingSection => 'Glyph — ການ​ໂທ​ຫາ​';
+  String get glyphCallingSection => 'Glyph - ການ​ໂທ​ຫາ​';
 
   @override
-  String get glyphOngoingSection => 'Glyph — ໃນ​ລະ​ຫວ່າງ​ການ​ໂທ​';
+  String get glyphOngoingSection => 'Glyph - ໃນ​ລະ​ຫວ່າງ​ການ​ໂທ​';
 
   @override
   String get torchIncomingGroup => 'ຂາເຂົ້າ';
@@ -103,17 +103,17 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'ບາງຕົວອັກສອນບໍ່ລວມທຸກລະບົບການຂຽນ. ດາວໂຫລດຊຸດນີ້ເພື່ອໃຫ້ທຸກພາສາສະແດງຢ່າງຖືກຕ້ອງ.';
+      'ຟອນບາງຕົວບໍ່ຮອງຮັບທຸກລະບົບການຂຽນ. ດາວໂຫຼດຊຸດນີ້ເພື່ອໃຫ້ທຸກພາສາສະແດງຢ່າງຖືກຕ້ອງ.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'ຟອນເຫຼົ່ານີ້ຖືກດາວໂຫຼດຢູ່ໃນອຸປະກອນນີ້ແລ້ວ.';
+      'ຟອນເຫຼົ່ານີ້ຖືກດາວໂຫຼດແລ້ວໃນອຸປະກອນນີ້.';
 
   @override
   String get fontNotoDownload => 'ຟອນຫຼາຍພາສາ';
 
   @override
-  String get fontNotoDownloading => 'ກຳລັງດາວໂຫຼດ...';
+  String get fontNotoDownloading => 'ກຳລັງດາວໂຫຼດ…';
 
   @override
   String get fontNotoReady => 'ດາວໂຫຼດແລ້ວ';
@@ -124,7 +124,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'ດາວໂຫລດຟອນຫຼາຍພາສາເພື່ອຮອງຮັບພາສາເຕັມ';
+      'ດາວໂຫຼດຟອນຫຼາຍພາສາເພື່ອຮອງຮັບພາສາຢ່າງເຕັມຮູບແບບ';
 
   @override
   String get fontPickerTitle => 'ຟອນ';
@@ -359,35 +359,35 @@ class AppLocalizationsLo extends AppLocalizations {
       'ໃຊ້ຮູບຕິດຕໍ່ເປັນພື້ນຫຼັງໃນລາຍລະອຽດ ແລະໜ້າຈໍໃນການໂທ';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'ຕຳແໜ່ງພື້ນຫຼັງ';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'ເຕັມໜ້າຈໍ';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'ຮູບພາບເຕັມໜ້າຈໍຢູ່ທາງຫຼັງເນື້ອຫາ';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'ສ່ວນເທິງ';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'ຮູບພາບຢູ່ເຄິ່ງເທິງ, ຊູມໜ້ອຍລົງ, ເຫັນໃບໜ້າຫຼາຍຂຶ້ນ';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'ກາງ';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'ຮູບພາບຢູ່ກາງໜ້າຈໍຕາມແນວຕັ້ງ';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'ສ່ວນລຸ່ມ';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'ຮູບພາບຢູ່ເຄິ່ງລຸ່ມຂອງໜ້າຈໍ';
 
   @override
   String get contactAvatarShape => 'ຮູບແທນຕົວ';
@@ -460,16 +460,16 @@ class AppLocalizationsLo extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => 'ສະແດງແປ້ນກົດເມື່ອເປີດແອັບ';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'ປຸ່ມລຶບ';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'ສີຮູບແບບ';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'ຂະໜາດ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'ສີປຸ່ມລຶບ';
 
   @override
   String get contactPhotoPreviewContacts => 'ຕິດຕໍ່ພົວພັນ';
@@ -534,21 +534,20 @@ class AppLocalizationsLo extends AppLocalizations {
   String get answerHuaweiSubtitle => 'ລາກວົງມົນໄປຫາໂທລະສັບສີຂຽວເພື່ອຕອບ';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — ລາກເປັນສີຂຽວ/ສີແດງ';
+  String get answerHuaweiTileSubtitle => 'Huawei - ລາກເປັນສີຂຽວ/ສີແດງ';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'ປຸ່ມຮັບສາຍ';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => 'ປຸ່ມລະດັບສຽງໃຊ້ຮັບສາຍໂທເຂົ້າ';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'ປຸ່ມວາງສາຍ';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'ປຸ່ມເປີດປິດປະຕິເສດສາຍໂທເຂົ້າ ຫຼື ວາງສາຍປັດຈຸບັນ';
 
   @override
   String get calling => 'ໂທ';
@@ -578,47 +577,47 @@ class AppLocalizationsLo extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'ເຊື່ອງ SIM ໃນລະຫວ່າງການໂທ';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'ສາຍໂທເຂົ້າ';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'ເຕັມໜ້າຈໍເມື່ອລັອກ ແລະ ປົດລັອກ';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'ສາຍໂທເຂົ້າ';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'ເມື່ອໂທລະສັບຖືກລັອກ';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'ໃນໜ້າຈໍຫຼັກ ຫຼື ແອັບອື່ນໆ';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'ເມື່ອທ່ານຢູ່ໃນ Nothing Dialer ສາຍໂທເຂົ້າຈະໃຊ້ບັດພາຍໃນແອັບ. ປັອບອັບລະບົບຈະຖືກໃຊ້ໃນໜ້າຈໍຫຼັກ ຫຼື ແອັບອື່ນໆ.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'ເຕັມໜ້າຈໍ';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'ຮັບສາຍເທິງໜ້າຈໍລັອກ ຫຼື ແອັບປັດຈຸບັນ';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ປັອບອັບ';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'ບັດດ້ານເທິງພ້ອມປຸ່ມຮັບ ແລະ ປະຕິເສດ';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'ໜ້າຈໍລັອກເຕັມໜ້າຈໍ';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ຕ້ອງອະນຸຍາດການແຈ້ງເຕືອນເຕັມໜ້າຈໍສຳລັບ Nothing Dialer ບໍ່ດັ່ງນັ້ນສາຍໂທຈະບໍ່ປົກຄຸມໜ້າຈໍລັອກ.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'ອະນຸຍາດໃນການຕັ້ງຄ່າ';
 
   @override
   String get callDisplaySheetTitle => 'ການສະແດງການໂທ';
@@ -1059,11 +1058,11 @@ class AppLocalizationsLo extends AppLocalizations {
       'ໃນຂະນະທີ່ຊອກຫາຫຼ້າສຸດ, ໃຫ້ສະແດງຄົນທີ່ກົງກັນຈາກປຶ້ມທີ່ຢູ່ຂອງທ່ານຢູ່ລຸ່ມຜົນການຊອກຫາປະຫວັດການໂທ.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'ສະແດງລາຍຊື່ທີ່ຊິ້ງກັບອີເມວ';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'ລວມເອົາບຸກຄົນທີ່ເພີ່ມຈາກອີເມວໂດຍບໍ່ມີເບີໂທ.';
 
   @override
   String get voiceSearch => 'ຄົ້ນຫາດ້ວຍສຽງ';
@@ -1228,16 +1227,16 @@ class AppLocalizationsLo extends AppLocalizations {
   String get launcherNothingRed => 'ບໍ່ມີຫຍັງສີແດງ';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ສີຟ້າ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing ສີຂຽວ';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ສີຂຽວທຶບ';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ສີຟ້າທຶບ';
 
   @override
   String get launcherDarkGrey => 'ສີຂີ້ເຖົ່າເຂັ້ມ';
@@ -1829,4 +1828,104 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'ຕັ້ງຄ່າຄືນໃໝ່ເປັນຄ່າເລີ່ມຕົ້ນ';
+
+  @override
+  String get defaultDialerTitle => 'ຕັ້ງເປັນ\nຄ່າເລີ່ມຕົ້ນ';
+
+  @override
+  String get defaultDialerBody =>
+      'ເພື່ອໃຊ້ Nothing Dialer, ຕ້ອງຕັ້ງມັນເປັນແອັບໂທລະສັບເລີ່ມຕົ້ນຂອງທ່ານ. ນີ້ຊ່ວຍໃຫ້ທ່ານຈັດການສາຍ, ເບິ່ງປະຫວັດ ແລະ ໃຊ້ອະນິເມຊັນ Glyph.';
+
+  @override
+  String get defaultDialerButton => 'ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ';
+
+  @override
+  String get appIconPickerTitle => 'ໄອຄອນແອັບ';
+
+  @override
+  String get iconUpdatedApplied =>
+      'ອັບເດດໄອຄອນແລ້ວ. ໜ້າຈໍຫຼັກຂອງທ່ານອາດໃຊ້ເວລາຄາວໜຶ່ງເພື່ອໂຫຼດໃໝ່.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'ບັນທຶກຕົວເລືອກແລ້ວ. ໄອຄອນໜ້າຈໍຫຼັກຈະອັບເດດໃນເວີຊັນປ່ອຍຈິງ.';
+
+  @override
+  String get contactAvatarStyleNormal => 'ປົກກະຕິ';
+
+  @override
+  String get contactAvatarStyleNothing => 'ສະໄຕລ໌ Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count ລາຍຊື່';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count ສາຍໃນຊ່ວງເວລາທີ່ເລືອກ';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'ສາຍທີ່ກຳລັງດຳເນີນ';
+
+  @override
+  String get notifChannelIncomingCalls => 'ສາຍໂທເຂົ້າ';
+
+  @override
+  String get notifChannelMissedCalls => 'ສາຍທີ່ບໍ່ໄດ້ຮັບ';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'ສາຍໂທເຂົ້າຈາກ $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'ແຕະເພື່ອກັບຄືນໄປຫາສາຍ';
+
+  @override
+  String get inCallUnmute => 'ເປີດໄມ';
+
+  @override
+  String get inCallEnd => 'ວາງສາຍ';
+
+  @override
+  String get missedCallSingle => 'ສາຍທີ່ບໍ່ໄດ້ຮັບ';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count ສາຍທີ່ບໍ່ໄດ້ຮັບ';
+  }
+
+  @override
+  String get missedCallBack => 'ໂທກັບ';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'ອະນຸຍາດສິດໂທລະສັບເພື່ອໂທກັບ';
+
+  @override
+  String get nativeCannotPlaceCall => 'ບໍ່ສາມາດໂທອອກໄດ້';
+
+  @override
+  String get nativeCallFailedGeneric => 'ການໂທລົ້ມເຫຼວ';
+
+  @override
+  String get quickReplyInClass => 'ຢູ່ໃນຫ້ອງຮຽນ';
+
+  @override
+  String get quickReplyCallBack => 'ຂ້ອຍຈະໂທກັບຫາທ່ານ.';
+
+  @override
+  String get quickReplyCallLater => 'ຂ້ອຍຈະໂທຫາທ່ານພາຍຫຼັງ.';
+
+  @override
+  String get quickReplyInBus => 'ຢູ່ເທິງລົດເມ';
+
+  @override
+  String get quickReplyWriteOwn => 'ຂຽນຂໍ້ຄວາມຂອງທ່ານ...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'ບໍ່ມີຕົວຮູ້ຈຳສຽງຕິດຕັ້ງໃນອຸປະກອນນີ້. ຕິດຕັ້ງແອັບ Google ຫຼື ເປີດໃຊ້ Device Speech Services.';
 }

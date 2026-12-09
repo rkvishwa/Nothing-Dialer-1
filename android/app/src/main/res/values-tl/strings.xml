@@ -12,6 +12,7 @@
     <string name="in_call_answer">Sagot</string>
     <string name="in_call_message">Mensahe</string>
     <string name="in_call_calling">Tumatawag…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Papasok na tawag</string>
     <string name="in_call_select_sim">Piliin ang SIM…</string>
     <string name="in_call_switching_sim">Nagpapalit ng SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Nabigo ang tawag: %1$s</string>
     <string name="native_call_permission_denied">Tinanggihan ang pahintulot sa pagtawag</string>
     <string name="native_already_default_dialer">Nakatakda na bilang default na dialer</string>
+    <string name="notif_channel_ongoing_calls">Mga kasalukuyang tawag</string>
+    <string name="notif_channel_incoming_calls">Mga papasok na tawag</string>
+    <string name="notif_channel_missed_calls">Mga hindi nasagot na tawag</string>
+    <string name="notif_incoming_call_from">Papasok na tawag mula sa %1$s</string>
+    <string name="notif_tap_to_return">I-tap upang bumalik sa tawag</string>
+    <string name="in_call_unmute">I-unmute</string>
+    <string name="in_call_end">Tapusin</string>
+    <string name="missed_call_single">Hindi nasagot na tawag</string>
+    <string name="missed_call_count">%1$d hindi nasagot na tawag</string>
+    <string name="missed_call_back">Tawagan pabalik</string>
+    <string name="native_grant_phone_permission_callback">Magbigay ng pahintulot sa telepono upang tumawag pabalik</string>
+    <string name="native_cannot_place_call">Hindi makatawag</string>
+    <string name="native_call_failed_generic">Nabigo ang tawag</string>
+    <string name="quick_reply_in_class">Nasa klase</string>
+    <string name="quick_reply_call_back">Tatawagan kita pabalik.</string>
+    <string name="quick_reply_call_later">Tatawagan kita mamaya.</string>
+    <string name="quick_reply_in_bus">Nasa bus</string>
+    <string name="quick_reply_write_own">Sumulat ng sarili...</string>
+    <string name="native_no_speech_recognizer">Walang naka-install na speech recognizer sa device na ito. I-install ang Google app o paganahin ang Device Speech Services.</string>
 </resources>

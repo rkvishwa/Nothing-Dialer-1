@@ -31,13 +31,13 @@
   "fontNdot": "Semmi (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Egyes betűtípusok nem tartalmaznak minden írási rendszert. Töltse le ezt a csomagot, hogy minden nyelv megfelelően jelenjen meg.",
-  "fontNotoAlreadyDownloaded": "Ezek a betűtípusok már letöltve vannak erre az eszközre.",
+  "fontNotoInfo": "Egyes betűtípusok nem tartalmaznak minden írásrendszert. Töltse le ezt a csomagot, hogy minden nyelv megfelelően jelenjen meg.",
+  "fontNotoAlreadyDownloaded": "Ezek a betűtípusok már le vannak töltve erre az eszközre.",
   "fontNotoDownload": "Többnyelvű betűtípusok",
   "fontNotoDownloading": "Letöltés…",
   "fontNotoReady": "Letöltve",
   "fontNotoDownloadFailed": "A betűtípus letöltése nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.",
-  "fontNotoUseAfterDownload": "Töltse le a többnyelvű betűtípusokat a teljes nyelvi támogatáshoz",
+  "fontNotoUseAfterDownload": "Töltsön le többnyelvű betűtípusokat a teljes nyelvi támogatáshoz",
   "fontPickerTitle": "Betűtípus",
   "fontPreviewSample": "Semmi Tárcsázó",
   "fontAppWide": "Alkalmazás betűtípusa",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kapcsolatok",
   "contactPhotoPreviewRecents": "Legutóbbiak",
   "contactPhotoPreviewBothOn": "A kapcsolatok és a Legutóbbi mappában látható fotók",
-  "contactPhotoPreviewRecentsOff": "Fényképek csak a névjegyekben — A Legutóbbiak kezdőbetűket jelenítenek meg",
+  "contactPhotoPreviewRecentsOff": "Fényképek csak a névjegyekben - A Legutóbbiak kezdőbetűket jelenítenek meg",
   "contactPhotoPickFromGallery": "Válassz a galériából",
   "contactPhotoRemove": "Fotó eltávolítása",
   "contactPhotoUpdated": "A kapcsolatfelvétel fotója frissítve",
@@ -352,7 +352,7 @@
   "unblockContact": "Kapcsolat feloldása",
   "deleteContact": "Névjegy törlése",
   "phone": "Telefon",
-  "email": "E-mail",
+  "email": "Email",
   "ringtone": "Csengőhang",
   "defaultRingtone": "Alapértelmezett",
   "simForContact": "SIM-kártya ehhez a névjegyhez",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Legutóbbiak avatárának mérete",
   "recentsAvatarSizeSubtitle": "Az avatarok mérete a Legutóbbiak listában",
   "openDialpadOnLaunch": "Tárcsázóbillentyűzet megnyitása indításkor",
-  "openDialpadOnLaunchSubtitle": "A számbillentyűzet megjelenítése az alkalmazás megnyitásakor"
+  "openDialpadOnLaunchSubtitle": "A számbillentyűzet megjelenítése az alkalmazás megnyitásakor",
+  "answerWithVolumeKey": "Hívásfogadó gomb",
+  "answerWithVolumeKeySubtitle": "A hangerőgombok fogadják a bejövő hívást",
+  "endCallWithPowerKey": "Hívásbefejező gomb",
+  "endCallWithPowerKeySubtitle": "A bekapcsológomb elutasítja a bejövő hívást vagy befejezi az aktuális hívást",
+  "contactPhotoFullscreenPlacementSection": "Háttér pozíciója",
+  "contactPhotoFullscreenPlacementFull": "Teljes képernyő",
+  "contactPhotoFullscreenPlacementFullSubtitle": "A fénykép kitölti a teljes képernyőt a tartalom mögött",
+  "contactPhotoFullscreenPlacementCenter": "Középen",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fénykép függőlegesen középre igazítva a képernyőn",
+  "contactPhotoFullscreenPlacementTop": "Felső terület",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fénykép a felső félben, kisebb nagyítás, több látszik az arcból",
+  "contactPhotoFullscreenPlacementBottom": "Alsó terület",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fénykép a képernyő alsó felében",
+  "dialpadDeleteButton": "Törlés gomb",
+  "dialpadDeleteColorDefault": "Téma színe",
+  "dialpadDeleteSize": "Méret",
+  "customDialpadDeletePicker": "Törlés gomb színe",
+  "incomingUi": "Bejövő hívás",
+  "incomingUiSubtitleDefault": "Teljes képernyő zárolva és feloldva is",
+  "incomingUiSheetTitle": "Bejövő hívás",
+  "incomingUiWhenLocked": "Amikor a telefon zárolva van",
+  "incomingUiWhenUnlocked": "A kezdőképernyőn vagy más alkalmazásokban",
+  "incomingUiWhenUnlockedSubtitle": "Amikor a Nothing Dialer alkalmazásban van, a bejövő hívások alkalmazáson belüli kártyát használnak. A kezdőképernyőn vagy más alkalmazásokban a rendszer felugró ablaka jelenik meg.",
+  "incomingUiStyleFullscreen": "Teljes képernyő",
+  "incomingUiStyleFullscreenSubtitle": "Válasz a zárolási képernyő vagy az aktuális alkalmazás felett",
+  "incomingUiStylePopup": "Felugró ablak",
+  "incomingUiStylePopupSubtitle": "Felső kártya fogadás és elutasítás gombokkal",
+  "incomingUiFullScreenPermissionTitle": "Zárolási képernyő teljes képernyőn",
+  "incomingUiFullScreenPermissionBody": "Az Androidnak engedélyeznie kell a teljes képernyős értesítéseket a Nothing Dialer számára, különben a hívások nem fedik le a zárolási képernyőt.",
+  "incomingUiFullScreenPermissionAction": "Engedélyezés a Beállításokban",
+  "launcherNothingBlue": "Nothing kék",
+  "launcherNothingGreen": "Nothing zöld",
+  "launcherSolidBlue": "Egyszínű kék",
+  "launcherSolidGreen": "Egyszínű zöld",
+  "showMailSyncedContacts": "E-maillel szinkronizált névjegyek megjelenítése",
+  "showMailSyncedContactsInfoBody": "Tartalmazza a telefonszám nélkül e-mailből hozzáadott személyeket is.",
+  "defaultDialerTitle": "BEÁLLÍTÁS\nALAPÉRTELMEZETTKÉNT",
+  "defaultDialerBody": "A Nothing Dialer használatához be kell állítania alapértelmezett telefonalkalmazásként. Ez lehetővé teszi a hívások kezelését, az előzmények megtekintését és a Glyph animációk használatát.",
+  "defaultDialerButton": "BEÁLLÍTÁS ALAPÉRTELMEZETTKÉNT",
+  "appIconPickerTitle": "Alkalmazásikon",
+  "iconUpdatedApplied": "Ikon frissítve. A kezdőképernyő frissülése eltarthat egy pillanatig.",
+  "iconUpdatedSaved": "Választás mentve. A kezdőképernyő ikonja a kiadási buildekben frissül.",
+  "contactAvatarStyleNormal": "Normál",
+  "contactAvatarStyleNothing": "Nothing stílus",
+  "contactsCount": "{count} névjegy",
+  "callsInSelectedPeriod": "{count} hívás a kiválasztott időszakban",
+  "notifChannelOngoingCalls": "Folyamatban lévő hívások",
+  "notifChannelIncomingCalls": "Bejövő hívások",
+  "notifChannelMissedCalls": "Nem fogadott hívások",
+  "notifIncomingCallFrom": "Bejövő hívás innen: {number}",
+  "notifTapToReturn": "Koppintson a híváshoz való visszatéréshez",
+  "inCallUnmute": "Némítás feloldása",
+  "inCallEnd": "Befejezés",
+  "missedCallSingle": "Nem fogadott hívás",
+  "missedCallCount": "{count} nem fogadott hívás",
+  "missedCallBack": "Visszahívás",
+  "nativeGrantPhonePermissionCallback": "Adjon telefonengedélyt a visszahíváshoz",
+  "nativeCannotPlaceCall": "Nem sikerült hívást indítani",
+  "nativeCallFailedGeneric": "Sikertelen hívás",
+  "quickReplyInClass": "Órán vagyok",
+  "quickReplyCallBack": "Visszahívom.",
+  "quickReplyCallLater": "Később hívlak.",
+  "quickReplyInBus": "Buszon vagyok",
+  "quickReplyWriteOwn": "Saját üzenet írása...",
+  "nativeNoSpeechRecognizer": "Nincs beszédfelismerő telepítve erre az eszközre. Telepítse a Google alkalmazást, vagy engedélyezze a Device Speech Services szolgáltatást.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

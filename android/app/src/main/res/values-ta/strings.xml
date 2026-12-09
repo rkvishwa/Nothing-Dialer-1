@@ -12,6 +12,7 @@
     <string name="in_call_answer">பதிலளி</string>
     <string name="in_call_message">செய்தி</string>
     <string name="in_call_calling">அழைக்கிறது…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">உள்வரும் அழைப்பு</string>
     <string name="in_call_select_sim">SIM தேர்ந்தெடு…</string>
     <string name="in_call_switching_sim">SIM மாற்றுகிறது…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">அழைப்பு தோல்வி: %1$s</string>
     <string name="native_call_permission_denied">அழைப்பு அனுமதி மறுக்கப்பட்டது</string>
     <string name="native_already_default_dialer">ஏற்கனவே இயல்புநிலை டயலராக உள்ளது</string>
+    <string name="notif_channel_ongoing_calls">நடப்பு அழைப்புகள்</string>
+    <string name="notif_channel_incoming_calls">உள்வரும் அழைப்புகள்</string>
+    <string name="notif_channel_missed_calls">தவறிய அழைப்புகள்</string>
+    <string name="notif_incoming_call_from">%1$s இலிருந்து உள்வரும் அழைப்பு</string>
+    <string name="notif_tap_to_return">அழைப்புக்குத் திரும்பத் தட்டவும்</string>
+    <string name="in_call_unmute">ஒலியை இயக்கு</string>
+    <string name="in_call_end">முடி</string>
+    <string name="missed_call_single">தவறிய அழைப்பு</string>
+    <string name="missed_call_count">%1$d தவறிய அழைப்புகள்</string>
+    <string name="missed_call_back">திரும்ப அழை</string>
+    <string name="native_grant_phone_permission_callback">திரும்ப அழைக்க தொலைபேசி அனுமதியை வழங்கவும்</string>
+    <string name="native_cannot_place_call">அழைப்பைச் செய்ய முடியவில்லை</string>
+    <string name="native_call_failed_generic">அழைப்பு தோல்வியடைந்தது</string>
+    <string name="quick_reply_in_class">வகுப்பில் இருக்கிறேன்</string>
+    <string name="quick_reply_call_back">நான் உங்களுக்குத் திரும்ப அழைக்கிறேன்.</string>
+    <string name="quick_reply_call_later">நான் உங்களைப் பின்னர் அழைக்கிறேன்.</string>
+    <string name="quick_reply_in_bus">பேருந்தில் இருக்கிறேன்</string>
+    <string name="quick_reply_write_own">உங்கள் சொந்தத்தை எழுதுங்கள்...</string>
+    <string name="native_no_speech_recognizer">இந்தச் சாதனத்தில் பேச்சு அங்கீகரிப்பு நிறுவப்படவில்லை. Google செயலியை நிறுவவும் அல்லது Device Speech Services-ஐ இயக்கவும்.</string>
 </resources>

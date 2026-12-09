@@ -42,7 +42,7 @@ class AppLocalizationsEu extends AppLocalizations {
   String get glyphCallingSection => 'Glifoa - deitzea';
 
   @override
-  String get glyphOngoingSection => 'Glifoa — deian zehar';
+  String get glyphOngoingSection => 'Glifoa - deian zehar';
 
   @override
   String get torchIncomingGroup => 'Sarrera';
@@ -103,14 +103,14 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Letra-tipo batzuek ez dute idazketa-sistema guztiak sartzen. Deskargatu pakete hau hizkuntza guztiak behar bezala bistaratzeko.';
+      'Letra-tipo batzuek ez dituzte idazkera-sistema guztiak barne hartzen. Deskargatu pakete hau hizkuntza guztiak behar bezala bistaratzeko.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
       'Letra-tipo hauek dagoeneko deskargatuta daude gailu honetan.';
 
   @override
-  String get fontNotoDownload => 'Letra-tipo eleaniztunak';
+  String get fontNotoDownload => 'Hizkuntza anitzeko letra-tipoak';
 
   @override
   String get fontNotoDownloading => 'Deskargatzen…';
@@ -124,7 +124,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Deskargatu letra-tipo eleaniztunak hizkuntza osoko laguntza lortzeko';
+      'Deskargatu hizkuntza anitzeko letra-tipoak hizkuntza-laguntza osoa izateko';
 
   @override
   String get fontPickerTitle => 'Letra-tipoa';
@@ -277,7 +277,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — izenburuak soilik';
+    return '$font - izenburuak soilik';
   }
 
   @override
@@ -360,35 +360,36 @@ class AppLocalizationsEu extends AppLocalizations {
       'Erabili kontaktuaren argazkia atzeko plano gisa xehetasun eta deien pantailetan';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection =>
+      'Atzeko planoaren kokapena';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Pantaila osoa';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Argazkiak pantaila osoa betetzen du edukiaren atzean';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Goiko eremua';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Argazkia goiko erdian, zoom gutxiago, aurpegi gehiago ikusgai';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Erdian';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Argazkia bertikalki zentratuta pantailan';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Beheko eremua';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Argazkia pantailaren beheko erdian';
 
   @override
   String get contactAvatarShape => 'Avatar forma';
@@ -463,16 +464,16 @@ class AppLocalizationsEu extends AppLocalizations {
       'Erakutsi teklatua aplikazioa irekitzean';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Ezabatzeko botoia';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Gaiaren kolorea';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Tamaina';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Ezabatzeko botoiaren kolorea';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontaktuak';
@@ -486,7 +487,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Argazkiak kontaktuetan soilik — Azkenak hasierakoak erakusten ditu';
+      'Argazkiak kontaktuetan soilik - Azkenak hasierakoak erakusten ditu';
 
   @override
   String get contactPhotoPickFromGallery => 'Aukeratu galeriatik';
@@ -540,21 +541,21 @@ class AppLocalizationsEu extends AppLocalizations {
       'Arrastatu zirkulua telefono berdera erantzuteko';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — arrastatu berde/gorrira';
+  String get answerHuaweiTileSubtitle => 'Huawei - arrastatu berde/gorrira';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Erantzuteko tekla';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Bolumen-teklek sarrerako dei bati erantzuten diote';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Deia amaitzeko tekla';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Pizteko botoiak sarrerako deia baztertzen du edo uneko deia amaitzen du';
 
   @override
   String get calling => 'Deitzen';
@@ -587,47 +588,50 @@ class AppLocalizationsEu extends AppLocalizations {
       'SIM ezkutatuta dago deian zehar';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Sarrerako deia';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Pantaila osoa blokeatuta eta desblokeatuta dagoenean';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Sarrerako deia';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Telefonoa blokeatuta dagoenean';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Hasierako pantailan edo beste aplikazioetan';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer barruan zauden bitartean, sarrerako deiek aplikazio barruko txartela erabiltzen dute. Hasierako pantailan edo beste aplikazioetan sistemaren laster-leihoa erabiltzen da.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Pantaila osoa';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Erantzun blokeo-pantailaren edo uneko aplikazioaren gainean';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Laster-leihoa';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Goiko txartela erantzun eta baztertzeko botoiekin';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Blokeo-pantaila pantaila osoan';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android-ek pantaila osoko jakinarazpenak baimendu behar ditu Nothing Dialer-erako, bestela deiek ez dute blokeo-pantaila estaliko.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Baimendu Ezarpenetan';
 
   @override
   String get callDisplaySheetTitle => 'Deiak bistaratzea';
@@ -1075,11 +1079,12 @@ class AppLocalizationsEu extends AppLocalizations {
       'Azkenak bilatzen ari zaren bitartean, deien historiako emaitzen azpian zure helbide-liburuko bat datozen pertsonak ere erakutsi.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Erakutsi postarekin sinkronizatutako kontaktuak';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Sartu telefono-zenbakirik gabe posta elektronikotik gehitutako pertsonak.';
 
   @override
   String get voiceSearch => 'Ahots bilaketa';
@@ -1245,16 +1250,16 @@ class AppLocalizationsEu extends AppLocalizations {
   String get launcherNothingRed => 'Ezer gorririk';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing urdina';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing berdea';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Berde solidoa';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Urdin solidoa';
 
   @override
   String get launcherDarkGrey => 'Gris iluna';
@@ -1854,4 +1859,104 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Ezarpenak lehenespenetara berrezarri';
+
+  @override
+  String get defaultDialerTitle => 'EZARRI\nLEHENETSI GISA';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer erabiltzeko, telefono-aplikazio lehenetsi gisa ezarri behar da. Horrek deiak kudeatzeko, historia ikusteko eta Glyph animazioak erabiltzeko aukera ematen dizu.';
+
+  @override
+  String get defaultDialerButton => 'EZARRI LEHENETSI GISA';
+
+  @override
+  String get appIconPickerTitle => 'Aplikazioaren ikonoa';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikonoa eguneratu da. Hasierako pantailak une bat behar izan dezake freskatzeko.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Aukera gordeta. Hasierako pantailako ikonoa argitaratze-bertsioetan eguneratzen da.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normala';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing estiloa';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontaktu';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count dei hautatutako aldian';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Abian dauden deiak';
+
+  @override
+  String get notifChannelIncomingCalls => 'Sarrerako deiak';
+
+  @override
+  String get notifChannelMissedCalls => 'Galdutako deiak';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number zenbakiaren sarrerako deia';
+  }
+
+  @override
+  String get notifTapToReturn => 'Sakatu deira itzultzeko';
+
+  @override
+  String get inCallUnmute => 'Aktibatu soinua';
+
+  @override
+  String get inCallEnd => 'Amaitu';
+
+  @override
+  String get missedCallSingle => 'Galdutako deia';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count galdutako dei';
+  }
+
+  @override
+  String get missedCallBack => 'Deitu atzera';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Eman telefono-baimena atzera deitzeko';
+
+  @override
+  String get nativeCannotPlaceCall => 'Ezin da deia egin';
+
+  @override
+  String get nativeCallFailedGeneric => 'Deiak huts egin du';
+
+  @override
+  String get quickReplyInClass => 'Klasean';
+
+  @override
+  String get quickReplyCallBack => 'Atzera deituko dizut.';
+
+  @override
+  String get quickReplyCallLater => 'Geroago deituko dizut.';
+
+  @override
+  String get quickReplyInBus => 'Autobusean';
+
+  @override
+  String get quickReplyWriteOwn => 'Idatzi zurea...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Ez dago ahots-ezagutzailerik instalatuta gailu honetan. Instalatu Google aplikazioa edo gaitu Device Speech Services.';
 }

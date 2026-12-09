@@ -103,11 +103,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Egyes betűtípusok nem tartalmaznak minden írási rendszert. Töltse le ezt a csomagot, hogy minden nyelv megfelelően jelenjen meg.';
+      'Egyes betűtípusok nem tartalmaznak minden írásrendszert. Töltse le ezt a csomagot, hogy minden nyelv megfelelően jelenjen meg.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Ezek a betűtípusok már letöltve vannak erre az eszközre.';
+      'Ezek a betűtípusok már le vannak töltve erre az eszközre.';
 
   @override
   String get fontNotoDownload => 'Többnyelvű betűtípusok';
@@ -124,7 +124,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Töltse le a többnyelvű betűtípusokat a teljes nyelvi támogatáshoz';
+      'Töltsön le többnyelvű betűtípusokat a teljes nyelvi támogatáshoz';
 
   @override
   String get fontPickerTitle => 'Betűtípus';
@@ -360,35 +360,35 @@ class AppLocalizationsHu extends AppLocalizations {
       'Használja a névjegy fényképét háttérként a részleteken és a hívás közbeni képernyőkön';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Háttér pozíciója';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Teljes képernyő';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'A fénykép kitölti a teljes képernyőt a tartalom mögött';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Felső terület';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fénykép a felső félben, kisebb nagyítás, több látszik az arcból';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Középen';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fénykép függőlegesen középre igazítva a képernyőn';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Alsó terület';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fénykép a képernyő alsó felében';
 
   @override
   String get contactAvatarShape => 'Avatar forma';
@@ -465,16 +465,16 @@ class AppLocalizationsHu extends AppLocalizations {
       'A számbillentyűzet megjelenítése az alkalmazás megnyitásakor';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Törlés gomb';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Téma színe';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Méret';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Törlés gomb színe';
 
   @override
   String get contactPhotoPreviewContacts => 'Kapcsolatok';
@@ -488,7 +488,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fényképek csak a névjegyekben — A Legutóbbiak kezdőbetűket jelenítenek meg';
+      'Fényképek csak a névjegyekben - A Legutóbbiak kezdőbetűket jelenítenek meg';
 
   @override
   String get contactPhotoPickFromGallery => 'Válassz a galériából';
@@ -546,18 +546,18 @@ class AppLocalizationsHu extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei – húzza zöldre/pirosra';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Hívásfogadó gomb';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'A hangerőgombok fogadják a bejövő hívást';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Hívásbefejező gomb';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'A bekapcsológomb elutasítja a bejövő hívást vagy befejezi az aktuális hívást';
 
   @override
   String get calling => 'Hívás';
@@ -589,47 +589,51 @@ class AppLocalizationsHu extends AppLocalizations {
       'A SIM hívás közben elrejtve';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Bejövő hívás';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Teljes képernyő zárolva és feloldva is';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Bejövő hívás';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Amikor a telefon zárolva van';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'A kezdőképernyőn vagy más alkalmazásokban';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Amikor a Nothing Dialer alkalmazásban van, a bejövő hívások alkalmazáson belüli kártyát használnak. A kezdőképernyőn vagy más alkalmazásokban a rendszer felugró ablaka jelenik meg.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Teljes képernyő';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Válasz a zárolási képernyő vagy az aktuális alkalmazás felett';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Felugró ablak';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Felső kártya fogadás és elutasítás gombokkal';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Zárolási képernyő teljes képernyőn';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Az Androidnak engedélyeznie kell a teljes képernyős értesítéseket a Nothing Dialer számára, különben a hívások nem fedik le a zárolási képernyőt.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'Engedélyezés a Beállításokban';
 
   @override
   String get callDisplaySheetTitle => 'Hívás kijelző';
@@ -1078,11 +1082,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'A Legutóbbiak keresése közben a híváslista eredményei alatt is jelenítse meg a megfelelő személyeket a címjegyzékéből.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'E-maillel szinkronizált névjegyek megjelenítése';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Tartalmazza a telefonszám nélkül e-mailből hozzáadott személyeket is.';
 
   @override
   String get voiceSearch => 'Hangalapú keresés';
@@ -1248,16 +1253,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get launcherNothingRed => 'Semmi piros';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing kék';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing zöld';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Egyszínű zöld';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Egyszínű kék';
 
   @override
   String get launcherDarkGrey => 'Sötétszürke';
@@ -1331,7 +1336,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get phone => 'Telefon';
 
   @override
-  String get email => 'E-mail';
+  String get email => 'Email';
 
   @override
   String get ringtone => 'Csengőhang';
@@ -1855,4 +1860,104 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'A beállítások visszaállnak az alapértelmezett értékekre';
+
+  @override
+  String get defaultDialerTitle => 'BEÁLLÍTÁS\nALAPÉRTELMEZETTKÉNT';
+
+  @override
+  String get defaultDialerBody =>
+      'A Nothing Dialer használatához be kell állítania alapértelmezett telefonalkalmazásként. Ez lehetővé teszi a hívások kezelését, az előzmények megtekintését és a Glyph animációk használatát.';
+
+  @override
+  String get defaultDialerButton => 'BEÁLLÍTÁS ALAPÉRTELMEZETTKÉNT';
+
+  @override
+  String get appIconPickerTitle => 'Alkalmazásikon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikon frissítve. A kezdőképernyő frissülése eltarthat egy pillanatig.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Választás mentve. A kezdőképernyő ikonja a kiadási buildekben frissül.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normál';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing stílus';
+
+  @override
+  String contactsCount(int count) {
+    return '$count névjegy';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count hívás a kiválasztott időszakban';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Folyamatban lévő hívások';
+
+  @override
+  String get notifChannelIncomingCalls => 'Bejövő hívások';
+
+  @override
+  String get notifChannelMissedCalls => 'Nem fogadott hívások';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Bejövő hívás innen: $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Koppintson a híváshoz való visszatéréshez';
+
+  @override
+  String get inCallUnmute => 'Némítás feloldása';
+
+  @override
+  String get inCallEnd => 'Befejezés';
+
+  @override
+  String get missedCallSingle => 'Nem fogadott hívás';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count nem fogadott hívás';
+  }
+
+  @override
+  String get missedCallBack => 'Visszahívás';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Adjon telefonengedélyt a visszahíváshoz';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nem sikerült hívást indítani';
+
+  @override
+  String get nativeCallFailedGeneric => 'Sikertelen hívás';
+
+  @override
+  String get quickReplyInClass => 'Órán vagyok';
+
+  @override
+  String get quickReplyCallBack => 'Visszahívom.';
+
+  @override
+  String get quickReplyCallLater => 'Később hívlak.';
+
+  @override
+  String get quickReplyInBus => 'Buszon vagyok';
+
+  @override
+  String get quickReplyWriteOwn => 'Saját üzenet írása...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Nincs beszédfelismerő telepítve erre az eszközre. Telepítse a Google alkalmazást, vagy engedélyezze a Device Speech Services szolgáltatást.';
 }

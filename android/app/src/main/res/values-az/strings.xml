@@ -12,6 +12,7 @@
     <string name="in_call_answer">Cavab verin</string>
     <string name="in_call_message">Mesaj</string>
     <string name="in_call_calling">Zəng edilir...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Gələn zəng</string>
     <string name="in_call_select_sim">SIM seçin...</string>
     <string name="in_call_switching_sim">SIM dəyişdirilir...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Zəng alınmadı: %1$s</string>
     <string name="native_call_permission_denied">Zəng icazəsi rədd edildi</string>
     <string name="native_already_default_dialer">Artıq defolt zəng edən kimi təyin edilib</string>
+    <string name="notif_channel_ongoing_calls">Davam edən zənglər</string>
+    <string name="notif_channel_incoming_calls">Gələn zənglər</string>
+    <string name="notif_channel_missed_calls">Buraxılmış zənglər</string>
+    <string name="notif_incoming_call_from">%1$s nömrəsindən gələn zəng</string>
+    <string name="notif_tap_to_return">Zəngə qayıtmaq üçün toxunun</string>
+    <string name="in_call_unmute">Səsi aç</string>
+    <string name="in_call_end">Bitir</string>
+    <string name="missed_call_single">Buraxılmış zəng</string>
+    <string name="missed_call_count">%1$d buraxılmış zəng</string>
+    <string name="missed_call_back">Geri zəng et</string>
+    <string name="native_grant_phone_permission_callback">Geri zəng etmək üçün telefon icazəsi verin</string>
+    <string name="native_cannot_place_call">Zəng etmək mümkün olmadı</string>
+    <string name="native_call_failed_generic">Zəng uğursuz oldu</string>
+    <string name="quick_reply_in_class">Dərsdəyəm</string>
+    <string name="quick_reply_call_back">Sizə geri zəng edəcəyəm.</string>
+    <string name="quick_reply_call_later">Sizə sonra zəng edəcəyəm.</string>
+    <string name="quick_reply_in_bus">Avtobusdayam</string>
+    <string name="quick_reply_write_own">Özünüz yazın...</string>
+    <string name="native_no_speech_recognizer">Bu cihazda nitq tanıyıcı quraşdırılmayıb. Google tətbiqini quraşdırın və ya Device Speech Services-i aktiv edin.</string>
 </resources>

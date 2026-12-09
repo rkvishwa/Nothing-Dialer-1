@@ -9,7 +9,7 @@ class AppLocalizationsTa extends AppLocalizations {
   AppLocalizationsTa([String locale = 'ta']) : super(locale);
 
   @override
-  String get appTitle => 'டயலர் எதுவும் இல்லை';
+  String get appTitle => 'Nothing Dialer';
 
   @override
   String get settings => 'அமைப்புகள்';
@@ -93,7 +93,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get fontSystem => 'கணினி இயல்புநிலை';
 
   @override
-  String get fontNdot => 'எதுவும் இல்லை (NDot)';
+  String get fontNdot => 'Nothing (NDot)';
 
   @override
   String get fontSerif => 'Roboto Serif';
@@ -103,11 +103,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'சில எழுத்துருக்கள் ஒவ்வொரு எழுத்து முறையையும் சேர்க்காது. எல்லா மொழிகளும் சரியாகக் காண்பிக்க இந்த பேக்கைப் பதிவிறக்கவும்.';
+      'சில எழுத்துருக்களில் அனைத்து எழுத்து முறைகளும் இருக்காது. எல்லா மொழிகளும் சரியாகத் தெரிய இந்தத் தொகுப்பைப் பதிவிறக்கவும்.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'இந்த எழுத்துருக்கள் ஏற்கனவே இந்தச் சாதனத்தில் பதிவிறக்கம் செய்யப்பட்டுள்ளன.';
+      'இந்த எழுத்துருக்கள் ஏற்கனவே இந்தச் சாதனத்தில் பதிவிறக்கப்பட்டுள்ளன.';
 
   @override
   String get fontNotoDownload => 'பன்மொழி எழுத்துருக்கள்';
@@ -116,7 +116,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get fontNotoDownloading => 'பதிவிறக்குகிறது…';
 
   @override
-  String get fontNotoReady => 'பதிவிறக்கம் செய்யப்பட்டது';
+  String get fontNotoReady => 'பதிவிறக்கப்பட்டது';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,13 +124,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'முழு மொழி ஆதரவுக்காக பன்மொழி எழுத்துருக்களைப் பதிவிறக்கவும்';
+      'முழு மொழி ஆதரவிற்கு பன்மொழி எழுத்துருக்களைப் பதிவிறக்கவும்';
 
   @override
   String get fontPickerTitle => 'எழுத்துரு';
 
   @override
-  String get fontPreviewSample => 'டயலர் எதுவும் இல்லை';
+  String get fontPreviewSample => 'Nothing Dialer';
 
   @override
   String get fontAppWide => 'ஆப் எழுத்துரு';
@@ -272,12 +272,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — முழு ஆப்';
+    return '$font - முழு ஆப்';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — தலைப்புகள் மட்டும்';
+    return '$font - தலைப்புகள் மட்டும்';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsTa extends AppLocalizations {
       'விவரங்கள் மற்றும் அழைப்பு திரைகளில் பின்னணியாக தொடர்பு புகைப்படத்தைப் பயன்படுத்தவும்';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'பின்னணி நிலை';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'முழுத்திரை';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'உள்ளடக்கத்தின் பின்னால் புகைப்படம் முழுத் திரையையும் நிரப்பும்';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'மேல் பகுதி';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'மேல் பாதியில் புகைப்படம், குறைந்த ஜூம், முகம் அதிகம் தெரியும்';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'நடுவில்';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'திரையில் செங்குத்தாக நடுவில் புகைப்படம்';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'கீழ் பகுதி';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'திரையின் கீழ் பாதியில் புகைப்படம்';
 
   @override
   String get contactAvatarShape => 'அவதார் வடிவம்';
@@ -463,16 +463,16 @@ class AppLocalizationsTa extends AppLocalizations {
       'பயன்பாட்டைத் திறக்கும்போது டயல்பேடைக் காட்டு';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'அழிக்கும் பொத்தான்';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'தீம் நிறம்';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'அளவு';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'அழிக்கும் பொத்தான் நிறம்';
 
   @override
   String get contactPhotoPreviewContacts => 'தொடர்புகள்';
@@ -525,7 +525,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get answerSlideSubtitle =>
-      'பாரில் இடம்/வலம் ஸ்வைப் — Google Phone போல';
+      'பாரில் இடம்/வலம் ஸ்வைப் - Google Phone போல';
 
   @override
   String get answerButton => 'பொத்தான் தட்டுதல்';
@@ -543,21 +543,21 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — பச்சை / சிவப்புக்கு இழுக்கவும்';
+      'Huawei - பச்சை / சிவப்புக்கு இழுக்கவும்';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'பதில் விசை';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'ஒலி அளவு விசைகள் உள்வரும் அழைப்புக்கு பதிலளிக்கும்';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'அழைப்பை முடிக்கும் விசை';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'பவர் பொத்தான் உள்வரும் அழைப்பை நிராகரிக்கும் அல்லது தற்போதைய அழைப்பை முடிக்கும்';
 
   @override
   String get calling => 'அழைக்கிறது';
@@ -593,47 +593,49 @@ class AppLocalizationsTa extends AppLocalizations {
       'அழைப்பின் போது சிம் மறைக்கப்பட்டுள்ளது';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'உள்வரும் அழைப்பு';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'பூட்டியபோதும் திறந்தபோதும் முழுத்திரை';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'உள்வரும் அழைப்பு';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'தொலைபேசி பூட்டியிருக்கும்போது';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'முகப்புத் திரையில் அல்லது பிற செயலிகளில்';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'நீங்கள் Nothing Dialer உள்ளே இருக்கும்போது, உள்வரும் அழைப்புகள் செயலிக்குள் அட்டையைப் பயன்படுத்தும். முகப்புத் திரையில் அல்லது பிற செயலிகளில் கணினி பாப்-அப் பயன்படுத்தப்படும்.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'முழுத்திரை';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'பூட்டுத் திரை அல்லது தற்போதைய செயலியின் மேல் பதிலளிக்கவும்';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'பாப்-அப்';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'பதில் மற்றும் நிராகரி பொத்தான்களுடன் மேல் அட்டை';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'பூட்டுத் திரை முழுத்திரை';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Nothing Dialer-க்கு முழுத்திரை அறிவிப்புகளை Android அனுமதிக்க வேண்டும், இல்லையெனில் அழைப்புகள் பூட்டுத் திரையை மூடாது.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'அமைப்புகளில் அனுமதி';
 
   @override
   String get callDisplaySheetTitle => 'அழைப்பு காட்சி';
@@ -862,33 +864,33 @@ class AppLocalizationsTa extends AppLocalizations {
   String get glyphNoneInCallSubtitle => 'செயலில் உள்ள அழைப்பில் Glyph அணை';
 
   @override
-  String get glyphBreathProgress => 'மூச்சு & முன்னேற்றம்';
+  String get glyphBreathProgress => 'Breath & Progress';
 
   @override
   String get glyphBreathProgressSubtitle =>
       '65 வினாடிகளில் கோடு நிரம்பும்போது விளக்குகள் சுவாசிக்கும்';
 
   @override
-  String get glyphAccumulate => 'குவியுங்கள்';
+  String get glyphAccumulate => 'Accumulate';
 
   @override
   String get glyphAccumulateSubtitle =>
       'C1–C4 விளக்குகளில் குவிக்கும் அனிமேஷன்';
 
   @override
-  String get glyphSingle => 'ஒற்றை';
+  String get glyphSingle => 'Single';
 
   @override
   String get glyphSingleSubtitle => 'C1–C4 முழுவதும் ஒரே விளக்கு நகரும்';
 
   @override
-  String get glyphBreath => 'மூச்சு';
+  String get glyphBreath => 'Breath';
 
   @override
   String get glyphBreathSubtitle => 'விளக்குகளையும் வேகத்தையும் தேர்ந்தெடு';
 
   @override
-  String get glyphSteady => 'நிலையானது';
+  String get glyphSteady => 'Steady';
 
   @override
   String get glyphSteadySubtitle => 'தேர்ந்த விளக்குகள் எரிந்து நிற்கும்';
@@ -962,7 +964,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get setAsDefaultButton => 'இயல்புநிலையாக அமை';
 
   @override
-  String get nothingDialerBrand => 'எதுவும் இல்லை டயலர் 1';
+  String get nothingDialerBrand => 'NOTHING DIALER 1';
 
   @override
   String get favourites => 'பிடித்தவை';
@@ -1078,11 +1080,11 @@ class AppLocalizationsTa extends AppLocalizations {
       'சமீபத்தியவற்றைத் தேடும் போது, ​​உங்கள் முகவரிப் புத்தகத்திலிருந்து பொருந்தும் நபர்களை, அழைப்பு வரலாற்று முடிவுகளுக்குக் கீழே காட்டவும்.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'மெயில் ஒத்திசைத்த தொடர்புகளைக் காட்டு';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'தொலைபேசி எண் இல்லாமல் மின்னஞ்சலில் இருந்து சேர்க்கப்பட்டவர்களையும் சேர்க்கவும்.';
 
   @override
   String get voiceSearch => 'குரல் தேடல்';
@@ -1248,16 +1250,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get launcherNothingRed => 'Nothing சிவப்பு';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing நீலம்';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing பச்சை';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'திட பச்சை';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'திட நீலம்';
 
   @override
   String get launcherDarkGrey => 'அடர் சாம்பல்';
@@ -1855,4 +1857,104 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'அமைப்புகள் இயல்புநிலைக்கு மீட்டமைக்கப்படுகின்றன';
+
+  @override
+  String get defaultDialerTitle => 'இயல்புநிலையாக\nஅமை';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer-ஐப் பயன்படுத்த, அதை உங்கள் இயல்புநிலைத் தொலைபேசி செயலியாக அமைக்க வேண்டும். இது அழைப்புகளை நிர்வகிக்கவும், வரலாற்றைப் பார்க்கவும், Glyph அனிமேஷன்களைப் பயன்படுத்தவும் உதவுகிறது.';
+
+  @override
+  String get defaultDialerButton => 'இயல்புநிலையாக அமை';
+
+  @override
+  String get appIconPickerTitle => 'செயலி ஐகான்';
+
+  @override
+  String get iconUpdatedApplied =>
+      'ஐகான் புதுப்பிக்கப்பட்டது. உங்கள் முகப்புத் திரை புதுப்பிக்க ஒரு கணம் ஆகலாம்.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'தேர்வு சேமிக்கப்பட்டது. வெளியீட்டு பதிப்புகளில் முகப்புத் திரை ஐகான் புதுப்பிக்கப்படும்.';
+
+  @override
+  String get contactAvatarStyleNormal => 'சாதாரணம்';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing பாணி';
+
+  @override
+  String contactsCount(int count) {
+    return '$count தொடர்புகள்';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'தேர்ந்தெடுத்த காலத்தில் $count அழைப்புகள்';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'நடப்பு அழைப்புகள்';
+
+  @override
+  String get notifChannelIncomingCalls => 'உள்வரும் அழைப்புகள்';
+
+  @override
+  String get notifChannelMissedCalls => 'தவறிய அழைப்புகள்';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number இலிருந்து உள்வரும் அழைப்பு';
+  }
+
+  @override
+  String get notifTapToReturn => 'அழைப்புக்குத் திரும்பத் தட்டவும்';
+
+  @override
+  String get inCallUnmute => 'ஒலியை இயக்கு';
+
+  @override
+  String get inCallEnd => 'முடி';
+
+  @override
+  String get missedCallSingle => 'தவறிய அழைப்பு';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count தவறிய அழைப்புகள்';
+  }
+
+  @override
+  String get missedCallBack => 'திரும்ப அழை';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'திரும்ப அழைக்க தொலைபேசி அனுமதியை வழங்கவும்';
+
+  @override
+  String get nativeCannotPlaceCall => 'அழைப்பைச் செய்ய முடியவில்லை';
+
+  @override
+  String get nativeCallFailedGeneric => 'அழைப்பு தோல்வியடைந்தது';
+
+  @override
+  String get quickReplyInClass => 'வகுப்பில் இருக்கிறேன்';
+
+  @override
+  String get quickReplyCallBack => 'நான் உங்களுக்குத் திரும்ப அழைக்கிறேன்.';
+
+  @override
+  String get quickReplyCallLater => 'நான் உங்களைப் பின்னர் அழைக்கிறேன்.';
+
+  @override
+  String get quickReplyInBus => 'பேருந்தில் இருக்கிறேன்';
+
+  @override
+  String get quickReplyWriteOwn => 'உங்கள் சொந்தத்தை எழுதுங்கள்...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'இந்தச் சாதனத்தில் பேச்சு அங்கீகரிப்பு நிறுவப்படவில்லை. Google செயலியை நிறுவவும் அல்லது Device Speech Services-ஐ இயக்கவும்.';
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">უპასუხე</string>
     <string name="in_call_message">შეტყობინება</string>
     <string name="in_call_calling">ირეკება…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">შემომავალი ზარი</string>
     <string name="in_call_select_sim">აირჩიეთ SIM…</string>
     <string name="in_call_switching_sim">SIM ბარათის გადართვა…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ზარი ჩაიშალა: %1$s</string>
     <string name="native_call_permission_denied">ზარის ნებართვა უარყოფილია</string>
     <string name="native_already_default_dialer">უკვე დაყენებულია ნაგულისხმევ აკრიფეთ</string>
+    <string name="notif_channel_ongoing_calls">მიმდინარე ზარები</string>
+    <string name="notif_channel_incoming_calls">შემომავალი ზარები</string>
+    <string name="notif_channel_missed_calls">გამოტოვებული ზარები</string>
+    <string name="notif_incoming_call_from">შემომავალი ზარი %1$s-დან</string>
+    <string name="notif_tap_to_return">შეეხეთ ზარზე დასაბრუნებლად</string>
+    <string name="in_call_unmute">ხმის ჩართვა</string>
+    <string name="in_call_end">დასრულება</string>
+    <string name="missed_call_single">გამოტოვებული ზარი</string>
+    <string name="missed_call_count">%1$d გამოტოვებული ზარი</string>
+    <string name="missed_call_back">უკან დარეკვა</string>
+    <string name="native_grant_phone_permission_callback">უკან დასარეკად მიეცით ტელეფონის ნებართვა</string>
+    <string name="native_cannot_place_call">ზარის განხორციელება ვერ მოხერხდა</string>
+    <string name="native_call_failed_generic">ზარი ვერ შედგა</string>
+    <string name="quick_reply_in_class">ლექციაზე ვარ</string>
+    <string name="quick_reply_call_back">გადმოგირეკავთ.</string>
+    <string name="quick_reply_call_later">მოგვიანებით დაგირეკავთ.</string>
+    <string name="quick_reply_in_bus">ავტობუსში ვარ</string>
+    <string name="quick_reply_write_own">დაწერეთ თქვენი...</string>
+    <string name="native_no_speech_recognizer">ამ მოწყობილობაზე მეტყველების ამომცნობი არ არის დაყენებული. დააყენეთ Google აპი ან ჩართეთ Device Speech Services.</string>
 </resources>

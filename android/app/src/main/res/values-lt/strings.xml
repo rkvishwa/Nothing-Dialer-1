@@ -12,6 +12,7 @@
     <string name="in_call_answer">Atsakymas</string>
     <string name="in_call_message">Pranešimas</string>
     <string name="in_call_calling">Skambina…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Įeinantis skambutis</string>
     <string name="in_call_select_sim">Pasirinkite SIM…</string>
     <string name="in_call_switching_sim">Keičiama SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Skambinti nepavyko: %1$s</string>
     <string name="native_call_permission_denied">Skambinimo leidimas atmestas</string>
     <string name="native_already_default_dialer">Jau nustatytas kaip numatytasis rinkiklis</string>
+    <string name="notif_channel_ongoing_calls">Vykstantys skambučiai</string>
+    <string name="notif_channel_incoming_calls">Įeinantys skambučiai</string>
+    <string name="notif_channel_missed_calls">Praleisti skambučiai</string>
+    <string name="notif_incoming_call_from">Įeinantis skambutis iš %1$s</string>
+    <string name="notif_tap_to_return">Bakstelėkite, kad grįžtumėte į skambutį</string>
+    <string name="in_call_unmute">Įjungti garsą</string>
+    <string name="in_call_end">Baigti</string>
+    <string name="missed_call_single">Praleistas skambutis</string>
+    <string name="missed_call_count">%1$d praleisti skambučiai</string>
+    <string name="missed_call_back">Perskambinti</string>
+    <string name="native_grant_phone_permission_callback">Suteikite telefono leidimą, kad galėtumėte perskambinti</string>
+    <string name="native_cannot_place_call">Nepavyko paskambinti</string>
+    <string name="native_call_failed_generic">Skambutis nepavyko</string>
+    <string name="quick_reply_in_class">Paskaitoje</string>
+    <string name="quick_reply_call_back">Perskambinsiu jums.</string>
+    <string name="quick_reply_call_later">Paskambinsiu jums vėliau.</string>
+    <string name="quick_reply_in_bus">Autobuse</string>
+    <string name="quick_reply_write_own">Įrašyti savo...</string>
+    <string name="native_no_speech_recognizer">Šiame įrenginyje neįdiegtas kalbos atpažinimas. Įdiekite Google programą arba įjunkite Device Speech Services.</string>
 </resources>

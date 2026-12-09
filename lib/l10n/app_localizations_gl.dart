@@ -107,10 +107,10 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Estes tipos de letra xa están descargados neste dispositivo.';
+      'Estas fontes xa están descargadas neste dispositivo.';
 
   @override
-  String get fontNotoDownload => 'Tipos de letra multilingües';
+  String get fontNotoDownload => 'Fontes multilingües';
 
   @override
   String get fontNotoDownloading => 'Descargando…';
@@ -124,7 +124,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Descarga fontes multilingües para obter compatibilidade completa con idiomas';
+      'Descarga fontes multilingües para compatibilidade total de idiomas';
 
   @override
   String get fontPickerTitle => 'Fonte';
@@ -272,12 +272,12 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — toda a aplicación';
+    return '$font - toda a aplicación';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — só títulos';
+    return '$font - só títulos';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsGl extends AppLocalizations {
       'Usa a foto do contacto como fondo nas pantallas de detalles e de chamadas';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Posición do fondo';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Pantalla completa';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'A foto enche toda a pantalla detrás do contido';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Zona superior';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Foto na metade superior, menos zoom, vese máis a cara';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Centro';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Foto centrada verticalmente na pantalla';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Zona inferior';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Foto na metade inferior da pantalla';
 
   @override
   String get contactAvatarShape => 'Forma de avatar';
@@ -463,16 +463,16 @@ class AppLocalizationsGl extends AppLocalizations {
       'Mostrar o teclado numérico ao abrir a aplicación';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Botón de borrar';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Cor do tema';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Tamaño';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Cor do botón de borrar';
 
   @override
   String get contactPhotoPreviewContacts => 'Contactos';
@@ -486,7 +486,7 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotos só nos contactos — Recentes mostra as iniciais';
+      'Fotos só nos contactos - Recentes mostra as iniciais';
 
   @override
   String get contactPhotoPickFromGallery => 'Escolle na galería';
@@ -544,18 +544,18 @@ class AppLocalizationsGl extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei: arrastra a verde/vermello';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Tecla para responder';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'As teclas de volume responden unha chamada entrante';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Tecla para finalizar a chamada';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'O botón de acendido rexeita unha chamada entrante ou finaliza a chamada actual';
 
   @override
   String get calling => 'Chamando';
@@ -586,47 +586,50 @@ class AppLocalizationsGl extends AppLocalizations {
       'SIM oculta durante a chamada';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Chamada entrante';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Pantalla completa bloqueado e desbloqueado';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Chamada entrante';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Cando o teléfono está bloqueado';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Na pantalla de inicio ou noutras aplicacións';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Mentres esteas dentro de Nothing Dialer, as chamadas entrantes usan unha tarxeta na aplicación. A xanela emerxente do sistema úsase na pantalla de inicio ou noutras aplicacións.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Pantalla completa';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Responder sobre a pantalla de bloqueo ou a aplicación actual';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Xanela emerxente';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Tarxeta superior con responder e rexeitar';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Pantalla completa na pantalla de bloqueo';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android debe permitir notificacións a pantalla completa para Nothing Dialer ou as chamadas non cubrirán a pantalla de bloqueo.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Permitir en Axustes';
 
   @override
   String get callDisplaySheetTitle => 'Pantalla de chamada';
@@ -1075,11 +1078,12 @@ class AppLocalizationsGl extends AppLocalizations {
       'Mentres buscas Recentes, amosa tamén as persoas coincidentes da túa axenda de enderezos debaixo dos resultados do historial de chamadas.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Mostrar contactos sincronizados co correo';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Incluír persoas engadidas desde o correo electrónico sen número de teléfono.';
 
   @override
   String get voiceSearch => 'Busca por voz';
@@ -1245,16 +1249,16 @@ class AppLocalizationsGl extends AppLocalizations {
   String get launcherNothingRed => 'Nada vermello';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing azul';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing verde';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Verde sólido';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Azul sólido';
 
   @override
   String get launcherDarkGrey => 'Gris escuro';
@@ -1859,4 +1863,104 @@ class AppLocalizationsGl extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Restablece a configuración aos valores predeterminados';
+
+  @override
+  String get defaultDialerTitle => 'ESTABLECER\nPOR DEFECTO';
+
+  @override
+  String get defaultDialerBody =>
+      'Para usar Nothing Dialer, debe establecerse como a túa aplicación de teléfono predeterminada. Isto permíteche xestionar chamadas, ver o historial e usar animacións Glyph.';
+
+  @override
+  String get defaultDialerButton => 'ESTABLECER POR DEFECTO';
+
+  @override
+  String get appIconPickerTitle => 'Icona da aplicación';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icona actualizada. A túa pantalla de inicio pode tardar un momento en actualizarse.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Elección gardada. A icona da pantalla de inicio actualízase nas versións finais.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Estilo Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contactos';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count chamadas no período seleccionado';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Chamadas en curso';
+
+  @override
+  String get notifChannelIncomingCalls => 'Chamadas entrantes';
+
+  @override
+  String get notifChannelMissedCalls => 'Chamadas perdidas';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Chamada entrante de $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Toca para volver á chamada';
+
+  @override
+  String get inCallUnmute => 'Reactivar son';
+
+  @override
+  String get inCallEnd => 'Finalizar';
+
+  @override
+  String get missedCallSingle => 'Chamada perdida';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count chamadas perdidas';
+  }
+
+  @override
+  String get missedCallBack => 'Devolver chamada';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Concede permiso de teléfono para devolver a chamada';
+
+  @override
+  String get nativeCannotPlaceCall => 'Non se pode realizar a chamada';
+
+  @override
+  String get nativeCallFailedGeneric => 'Erro na chamada';
+
+  @override
+  String get quickReplyInClass => 'Na clase';
+
+  @override
+  String get quickReplyCallBack => 'Devólvoche a chamada.';
+
+  @override
+  String get quickReplyCallLater => 'Chámote máis tarde.';
+
+  @override
+  String get quickReplyInBus => 'No autobús';
+
+  @override
+  String get quickReplyWriteOwn => 'Escribe o teu...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Non hai ningún recoñecedor de voz instalado neste dispositivo. Instala a aplicación Google ou activa Device Speech Services.';
 }

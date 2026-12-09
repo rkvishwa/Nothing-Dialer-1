@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & ໂທ",
   "callListsSection": "ລາຍຊື່ການໂທ",
   "contactsAndRecentsSection": "ລາຍຊື່ຕິດຕໍ່ & ຫຼ້າສຸດ",
-  "glyphCallingSection": "Glyph — ການ​ໂທ​ຫາ​",
-  "glyphOngoingSection": "Glyph — ໃນ​ລະ​ຫວ່າງ​ການ​ໂທ​",
+  "glyphCallingSection": "Glyph - ການ​ໂທ​ຫາ​",
+  "glyphOngoingSection": "Glyph - ໃນ​ລະ​ຫວ່າງ​ການ​ໂທ​",
   "torchIncomingGroup": "ຂາເຂົ້າ",
   "torchOutgoingGroup": "ຂາອອກ",
   "torchDuringCallGroup": "ໃນລະຫວ່າງການໂທ",
@@ -31,13 +31,13 @@
   "fontNdot": "ບໍ່ມີຫຍັງ (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "ບາງຕົວອັກສອນບໍ່ລວມທຸກລະບົບການຂຽນ. ດາວໂຫລດຊຸດນີ້ເພື່ອໃຫ້ທຸກພາສາສະແດງຢ່າງຖືກຕ້ອງ.",
-  "fontNotoAlreadyDownloaded": "ຟອນເຫຼົ່ານີ້ຖືກດາວໂຫຼດຢູ່ໃນອຸປະກອນນີ້ແລ້ວ.",
+  "fontNotoInfo": "ຟອນບາງຕົວບໍ່ຮອງຮັບທຸກລະບົບການຂຽນ. ດາວໂຫຼດຊຸດນີ້ເພື່ອໃຫ້ທຸກພາສາສະແດງຢ່າງຖືກຕ້ອງ.",
+  "fontNotoAlreadyDownloaded": "ຟອນເຫຼົ່ານີ້ຖືກດາວໂຫຼດແລ້ວໃນອຸປະກອນນີ້.",
   "fontNotoDownload": "ຟອນຫຼາຍພາສາ",
-  "fontNotoDownloading": "ກຳລັງດາວໂຫຼດ...",
+  "fontNotoDownloading": "ກຳລັງດາວໂຫຼດ…",
   "fontNotoReady": "ດາວໂຫຼດແລ້ວ",
   "fontNotoDownloadFailed": "ດາວໂຫຼດຟອນບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
-  "fontNotoUseAfterDownload": "ດາວໂຫລດຟອນຫຼາຍພາສາເພື່ອຮອງຮັບພາສາເຕັມ",
+  "fontNotoUseAfterDownload": "ດາວໂຫຼດຟອນຫຼາຍພາສາເພື່ອຮອງຮັບພາສາຢ່າງເຕັມຮູບແບບ",
   "fontPickerTitle": "ຟອນ",
   "fontPreviewSample": "ບໍ່ມີຫຍັງ Dialer",
   "fontAppWide": "ຟອນແອັບ",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "ແຕະໃສ່ຄຳຕອບ ຫຼືປຸ່ມປະຕິເສດ",
   "answerHuawei": "ແບບ Huawei",
   "answerHuaweiSubtitle": "ລາກວົງມົນໄປຫາໂທລະສັບສີຂຽວເພື່ອຕອບ",
-  "answerHuaweiTileSubtitle": "Huawei — ລາກເປັນສີຂຽວ/ສີແດງ",
+  "answerHuaweiTileSubtitle": "Huawei - ລາກເປັນສີຂຽວ/ສີແດງ",
   "calling": "ໂທ",
   "callDisplay": "ການສະແດງການໂທ",
   "callDisplaySubtitleDefault": "ສະແດງຊື່ ແລະຕົວເລກ",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ",
   "recentsAvatarSizeSubtitle": "ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ",
   "openDialpadOnLaunch": "ເປີດແປ້ນກົດເມື່ອເປີດແອັບ",
-  "openDialpadOnLaunchSubtitle": "ສະແດງແປ້ນກົດເມື່ອເປີດແອັບ"
+  "openDialpadOnLaunchSubtitle": "ສະແດງແປ້ນກົດເມື່ອເປີດແອັບ",
+  "answerWithVolumeKey": "ປຸ່ມຮັບສາຍ",
+  "answerWithVolumeKeySubtitle": "ປຸ່ມລະດັບສຽງໃຊ້ຮັບສາຍໂທເຂົ້າ",
+  "endCallWithPowerKey": "ປຸ່ມວາງສາຍ",
+  "endCallWithPowerKeySubtitle": "ປຸ່ມເປີດປິດປະຕິເສດສາຍໂທເຂົ້າ ຫຼື ວາງສາຍປັດຈຸບັນ",
+  "contactPhotoFullscreenPlacementSection": "ຕຳແໜ່ງພື້ນຫຼັງ",
+  "contactPhotoFullscreenPlacementFull": "ເຕັມໜ້າຈໍ",
+  "contactPhotoFullscreenPlacementFullSubtitle": "ຮູບພາບເຕັມໜ້າຈໍຢູ່ທາງຫຼັງເນື້ອຫາ",
+  "contactPhotoFullscreenPlacementCenter": "ກາງ",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "ຮູບພາບຢູ່ກາງໜ້າຈໍຕາມແນວຕັ້ງ",
+  "contactPhotoFullscreenPlacementTop": "ສ່ວນເທິງ",
+  "contactPhotoFullscreenPlacementTopSubtitle": "ຮູບພາບຢູ່ເຄິ່ງເທິງ, ຊູມໜ້ອຍລົງ, ເຫັນໃບໜ້າຫຼາຍຂຶ້ນ",
+  "contactPhotoFullscreenPlacementBottom": "ສ່ວນລຸ່ມ",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "ຮູບພາບຢູ່ເຄິ່ງລຸ່ມຂອງໜ້າຈໍ",
+  "dialpadDeleteButton": "ປຸ່ມລຶບ",
+  "dialpadDeleteColorDefault": "ສີຮູບແບບ",
+  "dialpadDeleteSize": "ຂະໜາດ",
+  "customDialpadDeletePicker": "ສີປຸ່ມລຶບ",
+  "incomingUi": "ສາຍໂທເຂົ້າ",
+  "incomingUiSubtitleDefault": "ເຕັມໜ້າຈໍເມື່ອລັອກ ແລະ ປົດລັອກ",
+  "incomingUiSheetTitle": "ສາຍໂທເຂົ້າ",
+  "incomingUiWhenLocked": "ເມື່ອໂທລະສັບຖືກລັອກ",
+  "incomingUiWhenUnlocked": "ໃນໜ້າຈໍຫຼັກ ຫຼື ແອັບອື່ນໆ",
+  "incomingUiWhenUnlockedSubtitle": "ເມື່ອທ່ານຢູ່ໃນ Nothing Dialer ສາຍໂທເຂົ້າຈະໃຊ້ບັດພາຍໃນແອັບ. ປັອບອັບລະບົບຈະຖືກໃຊ້ໃນໜ້າຈໍຫຼັກ ຫຼື ແອັບອື່ນໆ.",
+  "incomingUiStyleFullscreen": "ເຕັມໜ້າຈໍ",
+  "incomingUiStyleFullscreenSubtitle": "ຮັບສາຍເທິງໜ້າຈໍລັອກ ຫຼື ແອັບປັດຈຸບັນ",
+  "incomingUiStylePopup": "ປັອບອັບ",
+  "incomingUiStylePopupSubtitle": "ບັດດ້ານເທິງພ້ອມປຸ່ມຮັບ ແລະ ປະຕິເສດ",
+  "incomingUiFullScreenPermissionTitle": "ໜ້າຈໍລັອກເຕັມໜ້າຈໍ",
+  "incomingUiFullScreenPermissionBody": "Android ຕ້ອງອະນຸຍາດການແຈ້ງເຕືອນເຕັມໜ້າຈໍສຳລັບ Nothing Dialer ບໍ່ດັ່ງນັ້ນສາຍໂທຈະບໍ່ປົກຄຸມໜ້າຈໍລັອກ.",
+  "incomingUiFullScreenPermissionAction": "ອະນຸຍາດໃນການຕັ້ງຄ່າ",
+  "launcherNothingBlue": "Nothing ສີຟ້າ",
+  "launcherNothingGreen": "Nothing ສີຂຽວ",
+  "launcherSolidBlue": "ສີຟ້າທຶບ",
+  "launcherSolidGreen": "ສີຂຽວທຶບ",
+  "showMailSyncedContacts": "ສະແດງລາຍຊື່ທີ່ຊິ້ງກັບອີເມວ",
+  "showMailSyncedContactsInfoBody": "ລວມເອົາບຸກຄົນທີ່ເພີ່ມຈາກອີເມວໂດຍບໍ່ມີເບີໂທ.",
+  "defaultDialerTitle": "ຕັ້ງເປັນ\nຄ່າເລີ່ມຕົ້ນ",
+  "defaultDialerBody": "ເພື່ອໃຊ້ Nothing Dialer, ຕ້ອງຕັ້ງມັນເປັນແອັບໂທລະສັບເລີ່ມຕົ້ນຂອງທ່ານ. ນີ້ຊ່ວຍໃຫ້ທ່ານຈັດການສາຍ, ເບິ່ງປະຫວັດ ແລະ ໃຊ້ອະນິເມຊັນ Glyph.",
+  "defaultDialerButton": "ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ",
+  "appIconPickerTitle": "ໄອຄອນແອັບ",
+  "iconUpdatedApplied": "ອັບເດດໄອຄອນແລ້ວ. ໜ້າຈໍຫຼັກຂອງທ່ານອາດໃຊ້ເວລາຄາວໜຶ່ງເພື່ອໂຫຼດໃໝ່.",
+  "iconUpdatedSaved": "ບັນທຶກຕົວເລືອກແລ້ວ. ໄອຄອນໜ້າຈໍຫຼັກຈະອັບເດດໃນເວີຊັນປ່ອຍຈິງ.",
+  "contactAvatarStyleNormal": "ປົກກະຕິ",
+  "contactAvatarStyleNothing": "ສະໄຕລ໌ Nothing",
+  "contactsCount": "{count} ລາຍຊື່",
+  "callsInSelectedPeriod": "{count} ສາຍໃນຊ່ວງເວລາທີ່ເລືອກ",
+  "notifChannelOngoingCalls": "ສາຍທີ່ກຳລັງດຳເນີນ",
+  "notifChannelIncomingCalls": "ສາຍໂທເຂົ້າ",
+  "notifChannelMissedCalls": "ສາຍທີ່ບໍ່ໄດ້ຮັບ",
+  "notifIncomingCallFrom": "ສາຍໂທເຂົ້າຈາກ {number}",
+  "notifTapToReturn": "ແຕະເພື່ອກັບຄືນໄປຫາສາຍ",
+  "inCallUnmute": "ເປີດໄມ",
+  "inCallEnd": "ວາງສາຍ",
+  "missedCallSingle": "ສາຍທີ່ບໍ່ໄດ້ຮັບ",
+  "missedCallCount": "{count} ສາຍທີ່ບໍ່ໄດ້ຮັບ",
+  "missedCallBack": "ໂທກັບ",
+  "nativeGrantPhonePermissionCallback": "ອະນຸຍາດສິດໂທລະສັບເພື່ອໂທກັບ",
+  "nativeCannotPlaceCall": "ບໍ່ສາມາດໂທອອກໄດ້",
+  "nativeCallFailedGeneric": "ການໂທລົ້ມເຫຼວ",
+  "quickReplyInClass": "ຢູ່ໃນຫ້ອງຮຽນ",
+  "quickReplyCallBack": "ຂ້ອຍຈະໂທກັບຫາທ່ານ.",
+  "quickReplyCallLater": "ຂ້ອຍຈະໂທຫາທ່ານພາຍຫຼັງ.",
+  "quickReplyInBus": "ຢູ່ເທິງລົດເມ",
+  "quickReplyWriteOwn": "ຂຽນຂໍ້ຄວາມຂອງທ່ານ...",
+  "nativeNoSpeechRecognizer": "ບໍ່ມີຕົວຮູ້ຈຳສຽງຕິດຕັ້ງໃນອຸປະກອນນີ້. ຕິດຕັ້ງແອັບ Google ຫຼື ເປີດໃຊ້ Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

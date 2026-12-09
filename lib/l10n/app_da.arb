@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & opkald",
   "callListsSection": "Opkaldslister",
   "contactsAndRecentsSection": "Kontakter og seneste",
-  "glyphCallingSection": "Glyph — ringer",
-  "glyphOngoingSection": "Glyf — under opkald",
+  "glyphCallingSection": "Glyph - ringer",
+  "glyphOngoingSection": "Glyf - under opkald",
   "torchIncomingGroup": "Indkommende",
   "torchOutgoingGroup": "Udgående",
   "torchDuringCallGroup": "Under opkald",
@@ -31,10 +31,10 @@
   "fontNdot": "Intet (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Nogle skrifttyper inkluderer ikke alle skrivesystemer. Download denne pakke, så alle sprog vises korrekt.",
+  "fontNotoInfo": "Nogle skrifttyper indeholder ikke alle skriftsystemer. Download denne pakke, så alle sprog vises korrekt.",
   "fontNotoAlreadyDownloaded": "Disse skrifttyper er allerede downloadet på denne enhed.",
   "fontNotoDownload": "Flersprogede skrifttyper",
-  "fontNotoDownloading": "Downloader...",
+  "fontNotoDownloading": "Downloader…",
   "fontNotoReady": "Downloadet",
   "fontNotoDownloadFailed": "Skrifttypeoverførsel mislykkedes. Tjek din forbindelse, og prøv igen.",
   "fontNotoUseAfterDownload": "Download flersprogede skrifttyper for fuld sprogunderstøttelse",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Opkaldshistorik",
   "fontSurfaceSheets": "Ark & plukkere",
   "fontSurfaceInCall": "Opkaldsskærm",
-  "fontSubtitleEntireApp": "{font} — hele appen",
-  "fontSubtitleTitlesOnly": "{font} — kun titler",
+  "fontSubtitleEntireApp": "{font} - hele appen",
+  "fontSubtitleTitlesOnly": "{font} - kun titler",
   "fontSubtitleCustomize": "Brugerdefineret pr. skærm",
   "background": "Baggrund",
   "accent": "Accent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontaktpersoner",
   "contactPhotoPreviewRecents": "Seneste",
   "contactPhotoPreviewBothOn": "Billeder vist i Kontakter og Seneste",
-  "contactPhotoPreviewRecentsOff": "Kun billeder i kontakter — Seneste viser initialer",
+  "contactPhotoPreviewRecentsOff": "Kun billeder i kontakter - Seneste viser initialer",
   "contactPhotoPickFromGallery": "Vælg fra galleri",
   "contactPhotoRemove": "Fjern foto",
   "contactPhotoUpdated": "Kontaktbillede opdateret",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Tryk på knapperne svar eller afvis",
   "answerHuawei": "Huawei stil",
   "answerHuaweiSubtitle": "Træk cirklen til den grønne telefon for at svare",
-  "answerHuaweiTileSubtitle": "Huawei — træk til grøn/rød",
+  "answerHuaweiTileSubtitle": "Huawei - træk til grøn/rød",
   "calling": "Ringer",
   "callDisplay": "Opkaldsdisplay",
   "callDisplaySubtitleDefault": "Vis navn og nummer",
@@ -208,7 +208,7 @@
   "torchFixedInterval": "Fast interval",
   "torchFixedIntervalSubtitle": "Blink ved en indstillet hastighed",
   "torchIntervalSeconds": "{seconds} s",
-  "torchIntervalBlink": "{seconds} blinker",
+  "torchIntervalBlink": "{seconds} blink",
   "flashlightUnavailable": "Lommelygte er ikke tilgængelig på denne enhed",
   "glyphLights": "Glyph lys",
   "glyphCallingAnimation": "Glyph kaldende animation",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Størrelse på avatarer under Seneste",
   "recentsAvatarSizeSubtitle": "Størrelsen på avatarer på listen Seneste",
   "openDialpadOnLaunch": "Åbn tastaturet ved opstart",
-  "openDialpadOnLaunchSubtitle": "Vis tastaturet, når du åbner appen"
+  "openDialpadOnLaunchSubtitle": "Vis tastaturet, når du åbner appen",
+  "answerWithVolumeKey": "Svartast",
+  "answerWithVolumeKeySubtitle": "Lydstyrketaster besvarer et indgående opkald",
+  "endCallWithPowerKey": "Afslut opkald-tast",
+  "endCallWithPowerKeySubtitle": "Tænd/sluk-knappen afviser et indgående opkald eller afslutter det aktuelle opkald",
+  "contactPhotoFullscreenPlacementSection": "Baggrundsposition",
+  "contactPhotoFullscreenPlacementFull": "Fuld skærm",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Billedet fylder hele skærmen bag indholdet",
+  "contactPhotoFullscreenPlacementCenter": "Midte",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Billedet centreret lodret på skærmen",
+  "contactPhotoFullscreenPlacementTop": "Øverste område",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Billedet i øverste halvdel, mindre zoom, mere af ansigtet synligt",
+  "contactPhotoFullscreenPlacementBottom": "Nederste område",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Billedet i nederste halvdel af skærmen",
+  "dialpadDeleteButton": "Slet-knap",
+  "dialpadDeleteColorDefault": "Temafarve",
+  "dialpadDeleteSize": "Størrelse",
+  "customDialpadDeletePicker": "Farve på slet-knap",
+  "incomingUi": "Indgående opkald",
+  "incomingUiSubtitleDefault": "Fuld skærm når låst og låst op",
+  "incomingUiSheetTitle": "Indgående opkald",
+  "incomingUiWhenLocked": "Når telefonen er låst",
+  "incomingUiWhenUnlocked": "På startskærmen eller i andre apps",
+  "incomingUiWhenUnlockedSubtitle": "Mens du er i Nothing Dialer, bruger indgående opkald et kort i appen. Systemets pop-up bruges på startskærmen eller i andre apps.",
+  "incomingUiStyleFullscreen": "Fuld skærm",
+  "incomingUiStyleFullscreenSubtitle": "Besvar over låseskærmen eller den aktuelle app",
+  "incomingUiStylePopup": "Pop-up",
+  "incomingUiStylePopupSubtitle": "Øverste kort med svar og afvis",
+  "incomingUiFullScreenPermissionTitle": "Låseskærm fuld skærm",
+  "incomingUiFullScreenPermissionBody": "Android skal tillade fuldskærmsnotifikationer for Nothing Dialer, ellers dækker opkald ikke låseskærmen.",
+  "incomingUiFullScreenPermissionAction": "Tillad i Indstillinger",
+  "launcherNothingBlue": "Nothing blå",
+  "launcherNothingGreen": "Nothing grøn",
+  "launcherSolidBlue": "Ensfarvet blå",
+  "launcherSolidGreen": "Ensfarvet grøn",
+  "showMailSyncedContacts": "Vis mail-synkroniserede kontakter",
+  "showMailSyncedContactsInfoBody": "Inkluder personer tilføjet fra e-mail uden telefonnummer.",
+  "defaultDialerTitle": "ANGIV SOM\nSTANDARD",
+  "defaultDialerBody": "For at bruge Nothing Dialer skal den angives som din standardtelefonapp. Dette giver dig mulighed for at administrere opkald, se historik og bruge Glyph-animationer.",
+  "defaultDialerButton": "ANGIV SOM STANDARD",
+  "appIconPickerTitle": "Appikon",
+  "iconUpdatedApplied": "Ikon opdateret. Din startskærm kan tage et øjeblik om at opdatere.",
+  "iconUpdatedSaved": "Valg gemt. Startskærmikonet opdateres i udgivelsesbuilds.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Nothing-stil",
+  "contactsCount": "{count} kontakter",
+  "callsInSelectedPeriod": "{count} opkald i den valgte periode",
+  "notifChannelOngoingCalls": "Igangværende opkald",
+  "notifChannelIncomingCalls": "Indgående opkald",
+  "notifChannelMissedCalls": "Ubesvarede opkald",
+  "notifIncomingCallFrom": "Indgående opkald fra {number}",
+  "notifTapToReturn": "Tryk for at vende tilbage til opkaldet",
+  "inCallUnmute": "Slå lyd til",
+  "inCallEnd": "Afslut",
+  "missedCallSingle": "Ubesvaret opkald",
+  "missedCallCount": "{count} ubesvarede opkald",
+  "missedCallBack": "Ring tilbage",
+  "nativeGrantPhonePermissionCallback": "Giv telefontilladelse for at ringe tilbage",
+  "nativeCannotPlaceCall": "Kan ikke foretage opkald",
+  "nativeCallFailedGeneric": "Opkald mislykkedes",
+  "quickReplyInClass": "I timen",
+  "quickReplyCallBack": "Jeg ringer tilbage til dig.",
+  "quickReplyCallLater": "Jeg ringer til dig senere.",
+  "quickReplyInBus": "I bussen",
+  "quickReplyWriteOwn": "Skriv din egen...",
+  "nativeNoSpeechRecognizer": "Ingen talegenkendelse installeret på denne enhed. Installer Google-appen eller aktiver Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

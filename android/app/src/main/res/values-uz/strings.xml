@@ -12,6 +12,7 @@
     <string name="in_call_answer">Javob</string>
     <string name="in_call_message">Xabar</string>
     <string name="in_call_calling">Qo‘ng‘iroq qilinmoqda…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Kiruvchi qo\'ng\'iroq</string>
     <string name="in_call_select_sim">SIM-kartani tanlang…</string>
     <string name="in_call_switching_sim">SIM karta almashtirilmoqda…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Qo‘ng‘iroq amalga oshmadi: %1$s</string>
     <string name="native_call_permission_denied">Qo‘ng‘iroq qilish ruxsati rad etildi</string>
     <string name="native_already_default_dialer">Allaqachon standart terish sifatida o‘rnatilgan</string>
+    <string name="notif_channel_ongoing_calls">Davom etayotgan qo\'ng\'iroqlar</string>
+    <string name="notif_channel_incoming_calls">Kiruvchi qo\'ng\'iroqlar</string>
+    <string name="notif_channel_missed_calls">O\'tkazib yuborilgan qo\'ng\'iroqlar</string>
+    <string name="notif_incoming_call_from">%1$s dan kiruvchi qo\'ng\'iroq</string>
+    <string name="notif_tap_to_return">Qo\'ng\'iroqqa qaytish uchun bosing</string>
+    <string name="in_call_unmute">Ovozni yoqish</string>
+    <string name="in_call_end">Tugatish</string>
+    <string name="missed_call_single">O\'tkazib yuborilgan qo\'ng\'iroq</string>
+    <string name="missed_call_count">%1$d o\'tkazib yuborilgan qo\'ng\'iroq</string>
+    <string name="missed_call_back">Qayta qo\'ng\'iroq qilish</string>
+    <string name="native_grant_phone_permission_callback">Qayta qo\'ng\'iroq qilish uchun telefon ruxsatini bering</string>
+    <string name="native_cannot_place_call">Qo\'ng\'iroq qilib bo\'lmadi</string>
+    <string name="native_call_failed_generic">Qo\'ng\'iroq amalga oshmadi</string>
+    <string name="quick_reply_in_class">Darsdaman</string>
+    <string name="quick_reply_call_back">Sizga qayta qo\'ng\'iroq qilaman.</string>
+    <string name="quick_reply_call_later">Sizga keyinroq qo\'ng\'iroq qilaman.</string>
+    <string name="quick_reply_in_bus">Avtobusdaman</string>
+    <string name="quick_reply_write_own">O\'zingiznikini yozing...</string>
+    <string name="native_no_speech_recognizer">Bu qurilmada nutqni aniqlash o\'rnatilmagan. Google ilovasini o\'rnating yoki Device Speech Services ni yoqing.</string>
 </resources>

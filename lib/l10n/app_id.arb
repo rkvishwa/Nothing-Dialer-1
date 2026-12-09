@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & panggilan",
   "callListsSection": "Daftar panggilan",
   "contactsAndRecentsSection": "Kontak & terkini",
-  "glyphCallingSection": "Mesin terbang — memanggil",
-  "glyphOngoingSection": "Mesin terbang — selama panggilan",
+  "glyphCallingSection": "Mesin terbang - memanggil",
+  "glyphOngoingSection": "Mesin terbang - selama panggilan",
   "torchIncomingGroup": "Masuk",
   "torchOutgoingGroup": "Keluar",
   "torchDuringCallGroup": "Selama panggilan",
@@ -31,7 +31,7 @@
   "fontNdot": "Tidak ada (NDot)",
   "fontSerif": "Robot Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Beberapa font tidak menyertakan semua sistem penulisan. Unduh paket ini sehingga semua bahasa ditampilkan dengan benar.",
+  "fontNotoInfo": "Beberapa font tidak menyertakan semua sistem penulisan. Unduh paket ini agar semua bahasa tampil dengan benar.",
   "fontNotoAlreadyDownloaded": "Font ini sudah diunduh di perangkat ini.",
   "fontNotoDownload": "Font multibahasa",
   "fontNotoDownloading": "Mengunduh…",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Riwayat panggilan",
   "fontSurfaceSheets": "Seprai & pemetik",
   "fontSurfaceInCall": "Layar dalam panggilan",
-  "fontSubtitleEntireApp": "{font} — seluruh aplikasi",
-  "fontSubtitleTitlesOnly": "{font} — hanya judul",
+  "fontSubtitleEntireApp": "{font} - seluruh aplikasi",
+  "fontSubtitleTitlesOnly": "{font} - hanya judul",
   "fontSubtitleCustomize": "Kustom per layar",
   "background": "Latar belakang",
   "accent": "Aksen",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontak",
   "contactPhotoPreviewRecents": "Terbaru",
   "contactPhotoPreviewBothOn": "Foto ditampilkan di kontak dan Terbaru",
-  "contactPhotoPreviewRecentsOff": "Hanya foto di kontak — Terbaru menampilkan inisial",
+  "contactPhotoPreviewRecentsOff": "Hanya foto di kontak - Terbaru menampilkan inisial",
   "contactPhotoPickFromGallery": "Pilih dari galeri",
   "contactPhotoRemove": "Hapus foto",
   "contactPhotoUpdated": "Foto kontak diperbarui",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Ketuk tombol jawab atau tolak",
   "answerHuawei": "gaya Huawei",
   "answerHuaweiSubtitle": "Seret lingkaran ke telepon hijau untuk menjawab",
-  "answerHuaweiTileSubtitle": "Huawei — seret ke hijau / merah",
+  "answerHuaweiTileSubtitle": "Huawei - seret ke hijau / merah",
   "calling": "Panggilan",
   "callDisplay": "Tampilan panggilan",
   "callDisplaySubtitleDefault": "Tampilkan nama dan nomor",
@@ -250,7 +250,7 @@
   "favourites": "Favorit",
   "addFavourite": "Tambahkan favorit",
   "favouritesDrawerHint": "Gunakan menu untuk menambahkan kontak. Ketuk di luar laci atau geser hingga tertutup. Bintangi kontak dari detailnya, atau tekan lama panggilan di Terbaru.",
-  "menu": "Tidak bisa",
+  "menu": "Menu",
   "noFavouritesYet": "Belum ada favorit.\nBuka menu untuk menambahkan kontak, atau bintangi kontak.",
   "contactsPermissionNeeded": "Izin kontak diperlukan",
   "chooseContact": "Pilih kontak",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Ukuran avatar di bagian Terbaru",
   "recentsAvatarSizeSubtitle": "Ukuran avatar di daftar Terbaru",
   "openDialpadOnLaunch": "Buka keypad panggilan saat aplikasi dibuka",
-  "openDialpadOnLaunchSubtitle": "Tampilkan keypad panggilan saat Anda membuka aplikasi"
+  "openDialpadOnLaunchSubtitle": "Tampilkan keypad panggilan saat Anda membuka aplikasi",
+  "answerWithVolumeKey": "Tombol jawab",
+  "answerWithVolumeKeySubtitle": "Tombol volume menjawab panggilan masuk",
+  "endCallWithPowerKey": "Tombol akhiri panggilan",
+  "endCallWithPowerKeySubtitle": "Tombol daya menolak panggilan masuk atau mengakhiri panggilan saat ini",
+  "contactPhotoFullscreenPlacementSection": "Posisi latar belakang",
+  "contactPhotoFullscreenPlacementFull": "Layar penuh",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Foto memenuhi seluruh layar di belakang konten",
+  "contactPhotoFullscreenPlacementCenter": "Tengah",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto dipusatkan secara vertikal di layar",
+  "contactPhotoFullscreenPlacementTop": "Area atas",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto di setengah atas, zoom lebih sedikit, wajah lebih terlihat",
+  "contactPhotoFullscreenPlacementBottom": "Area bawah",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto di setengah bawah layar",
+  "dialpadDeleteButton": "Tombol hapus",
+  "dialpadDeleteColorDefault": "Warna tema",
+  "dialpadDeleteSize": "Ukuran",
+  "customDialpadDeletePicker": "Warna tombol hapus",
+  "incomingUi": "Panggilan masuk",
+  "incomingUiSubtitleDefault": "Layar penuh saat terkunci dan tidak terkunci",
+  "incomingUiSheetTitle": "Panggilan masuk",
+  "incomingUiWhenLocked": "Saat ponsel terkunci",
+  "incomingUiWhenUnlocked": "Di layar utama atau di aplikasi lain",
+  "incomingUiWhenUnlockedSubtitle": "Saat Anda berada di dalam Nothing Dialer, panggilan masuk menggunakan kartu dalam aplikasi. Pop-up sistem digunakan di layar utama atau di aplikasi lain.",
+  "incomingUiStyleFullscreen": "Layar penuh",
+  "incomingUiStyleFullscreenSubtitle": "Jawab di atas layar kunci atau aplikasi saat ini",
+  "incomingUiStylePopup": "Pop-up",
+  "incomingUiStylePopupSubtitle": "Kartu atas dengan jawab dan tolak",
+  "incomingUiFullScreenPermissionTitle": "Layar kunci layar penuh",
+  "incomingUiFullScreenPermissionBody": "Android harus mengizinkan notifikasi layar penuh untuk Nothing Dialer atau panggilan tidak akan menutupi layar kunci.",
+  "incomingUiFullScreenPermissionAction": "Izinkan di Pengaturan",
+  "launcherNothingBlue": "Nothing biru",
+  "launcherNothingGreen": "Nothing hijau",
+  "launcherSolidBlue": "Biru solid",
+  "launcherSolidGreen": "Hijau solid",
+  "showMailSyncedContacts": "Tampilkan kontak yang disinkronkan dengan email",
+  "showMailSyncedContactsInfoBody": "Sertakan orang yang ditambahkan dari email tanpa nomor telepon.",
+  "defaultDialerTitle": "JADIKAN\nDEFAULT",
+  "defaultDialerBody": "Untuk menggunakan Nothing Dialer, aplikasi ini harus dijadikan aplikasi telepon default Anda. Ini memungkinkan Anda mengelola panggilan, melihat riwayat, dan menggunakan animasi Glyph.",
+  "defaultDialerButton": "JADIKAN DEFAULT",
+  "appIconPickerTitle": "Ikon aplikasi",
+  "iconUpdatedApplied": "Ikon diperbarui. Layar utama Anda mungkin memerlukan waktu sejenak untuk menyegarkan.",
+  "iconUpdatedSaved": "Pilihan disimpan. Ikon layar utama diperbarui pada versi rilis.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Gaya Nothing",
+  "contactsCount": "{count} kontak",
+  "callsInSelectedPeriod": "{count} panggilan pada periode yang dipilih",
+  "notifChannelOngoingCalls": "Panggilan berlangsung",
+  "notifChannelIncomingCalls": "Panggilan masuk",
+  "notifChannelMissedCalls": "Panggilan tak terjawab",
+  "notifIncomingCallFrom": "Panggilan masuk dari {number}",
+  "notifTapToReturn": "Ketuk untuk kembali ke panggilan",
+  "inCallUnmute": "Bunyikan",
+  "inCallEnd": "Akhiri",
+  "missedCallSingle": "Panggilan tak terjawab",
+  "missedCallCount": "{count} panggilan tak terjawab",
+  "missedCallBack": "Telepon balik",
+  "nativeGrantPhonePermissionCallback": "Berikan izin telepon untuk menelepon balik",
+  "nativeCannotPlaceCall": "Tidak dapat melakukan panggilan",
+  "nativeCallFailedGeneric": "Panggilan gagal",
+  "quickReplyInClass": "Sedang di kelas",
+  "quickReplyCallBack": "Saya akan menelepon balik.",
+  "quickReplyCallLater": "Saya akan menelepon nanti.",
+  "quickReplyInBus": "Di dalam bus",
+  "quickReplyWriteOwn": "Tulis sendiri...",
+  "nativeNoSpeechRecognizer": "Tidak ada pengenal ucapan yang terpasang di perangkat ini. Pasang aplikasi Google atau aktifkan Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Պատասխանել</string>
     <string name="in_call_message">Հաղորդագրություն</string>
     <string name="in_call_calling">Զանգում…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Մուտքային զանգ</string>
     <string name="in_call_select_sim">Ընտրեք SIM…</string>
     <string name="in_call_switching_sim">SIM-ի փոխարկում…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Զանգը ձախողվեց. %1$s</string>
     <string name="native_call_permission_denied">Զանգի թույլտվությունը մերժվել է</string>
     <string name="native_already_default_dialer">Արդեն սահմանված է որպես լռելյայն հավաքող</string>
+    <string name="notif_channel_ongoing_calls">Ընթացիկ զանգեր</string>
+    <string name="notif_channel_incoming_calls">Մուտքային զանգեր</string>
+    <string name="notif_channel_missed_calls">Բաց թողնված զանգեր</string>
+    <string name="notif_incoming_call_from">Մուտքային զանգ %1$s-ից</string>
+    <string name="notif_tap_to_return">Հպեք՝ զանգին վերադառնալու համար</string>
+    <string name="in_call_unmute">Միացնել ձայնը</string>
+    <string name="in_call_end">Ավարտել</string>
+    <string name="missed_call_single">Բաց թողնված զանգ</string>
+    <string name="missed_call_count">%1$d բաց թողնված զանգ</string>
+    <string name="missed_call_back">Հետ զանգել</string>
+    <string name="native_grant_phone_permission_callback">Տրամադրեք հեռախոսի թույլտվություն՝ հետ զանգելու համար</string>
+    <string name="native_cannot_place_call">Հնարավոր չէ զանգ կատարել</string>
+    <string name="native_call_failed_generic">Զանգը ձախողվեց</string>
+    <string name="quick_reply_in_class">Դասի եմ</string>
+    <string name="quick_reply_call_back">Ես ձեզ հետ կզանգեմ։</string>
+    <string name="quick_reply_call_later">Ես ձեզ ավելի ուշ կզանգեմ։</string>
+    <string name="quick_reply_in_bus">Ավտոբուսում եմ</string>
+    <string name="quick_reply_write_own">Գրեք ձեր սեփականը...</string>
+    <string name="native_no_speech_recognizer">Այս սարքում խոսքի ճանաչիչ տեղադրված չէ։ Տեղադրեք Google հավելվածը կամ միացրեք Device Speech Services-ը։</string>
 </resources>

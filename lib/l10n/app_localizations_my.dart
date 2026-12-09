@@ -42,7 +42,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get glyphCallingSection => 'Glyph - ခေါ်ဆိုခြင်း။';
 
   @override
-  String get glyphOngoingSection => 'Glyph — ခေါ်ဆိုနေစဉ်';
+  String get glyphOngoingSection => 'Glyph - ခေါ်ဆိုနေစဉ်';
 
   @override
   String get torchIncomingGroup => 'ဝင်လာ';
@@ -103,20 +103,20 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'အချို့ဖောင့်များတွင် စာရေးစနစ်တိုင်း မပါဝင်ပါ။ ဘာသာစကားအားလုံး မှန်ကန်စွာပြသနိုင်စေရန် ဤအထုပ်ကို ဒေါင်းလုဒ်လုပ်ပါ။';
+      'အချို့ဖောင့်များတွင် စာရေးစနစ်အားလုံး မပါဝင်ပါ။ ဘာသာစကားအားလုံး မှန်ကန်စွာပြသရန် ဤပက်ကေ့ချ်ကို ဒေါင်းလုဒ်ဆွဲပါ။';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'ဤဖောင့်များကို ဤစက်ပစ္စည်းပေါ်တွင် ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။';
+      'ဤဖောင့်များကို ဤစက်တွင် ဒေါင်းလုဒ်ဆွဲပြီးဖြစ်သည်။';
 
   @override
-  String get fontNotoDownload => 'ဘာသာစကားမျိုးစုံဖောင့်များ';
+  String get fontNotoDownload => 'ဘာသာစကားစုံ ဖောင့်များ';
 
   @override
-  String get fontNotoDownloading => 'ဒေါင်းလုဒ်လုပ်နေသည်...';
+  String get fontNotoDownloading => 'ဒေါင်းလုဒ်ဆွဲနေသည်…';
 
   @override
-  String get fontNotoReady => 'ဒေါင်းလုဒ်လုပ်ထားသည်။';
+  String get fontNotoReady => 'ဒေါင်းလုဒ်ဆွဲပြီး';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'ဘာသာစကား အပြည့်အစုံ ပံ့ပိုးမှုအတွက် ဘာသာစကားမျိုးစုံဖောင့်များကို ဒေါင်းလုဒ်လုပ်ပါ။';
+      'ဘာသာစကားအပြည့်အဝ ပံ့ပိုးမှုအတွက် ဘာသာစကားစုံ ဖောင့်များကို ဒေါင်းလုဒ်ဆွဲပါ';
 
   @override
   String get fontPickerTitle => 'ဖောင့်';
@@ -272,12 +272,12 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — အက်ပ်တစ်ခုလုံး';
+    return '$font - အက်ပ်တစ်ခုလုံး';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — ခေါင်းစဉ်များသာ';
+    return '$font - ခေါင်းစဉ်များသာ';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsMy extends AppLocalizations {
       'အသေးစိတ်နှင့် ခေါ်ဆိုမှုစခရင်များတွင် အဆက်အသွယ်ဓာတ်ပုံကို နောက်ခံအဖြစ် အသုံးပြုပါ။';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'နောက်ခံတည်နေရာ';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'မျက်နှာပြင်အပြည့်';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'ဓာတ်ပုံသည် အကြောင်းအရာနောက်တွင် မျက်နှာပြင်တစ်ခုလုံးကို ပြည့်စေသည်';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'အပေါ်ပိုင်း';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'အပေါ်တစ်ဝက်တွင် ဓာတ်ပုံ၊ ချဲ့မှုနည်းပြီး မျက်နှာပိုမိုမြင်ရသည်';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'အလယ်';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'ဓာတ်ပုံကို မျက်နှာပြင်ပေါ်တွင် ဒေါင်လိုက်အလယ်ချထားသည်';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'အောက်ပိုင်း';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'မျက်နှာပြင်၏ အောက်တစ်ဝက်တွင် ဓာတ်ပုံ';
 
   @override
   String get contactAvatarShape => 'ကိုယ်ပွားပုံသဏ္ဍာန်';
@@ -462,16 +462,16 @@ class AppLocalizationsMy extends AppLocalizations {
       'အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'ဖျက်ရန်ခလုတ်';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'အပြင်အဆင်အရောင်';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'အရွယ်အစား';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'ဖျက်ရန်ခလုတ်အရောင်';
 
   @override
   String get contactPhotoPreviewContacts => 'အဆက်အသွယ်များ';
@@ -485,7 +485,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'အဆက်အသွယ်များတွင်သာ ဓာတ်ပုံများ — မကြာသေးမီက အတိုကောက်ပြသည်။';
+      'အဆက်အသွယ်များတွင်သာ ဓာတ်ပုံများ - မကြာသေးမီက အတိုကောက်ပြသည်။';
 
   @override
   String get contactPhotoPickFromGallery => 'ပြခန်းမှရွေးချယ်ပါ။';
@@ -540,21 +540,21 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — အစိမ်းရောင်/အနီရောင်သို့ ဆွဲယူပါ။';
+      'Huawei - အစိမ်းရောင်/အနီရောင်သို့ ဆွဲယူပါ။';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'အဖြေခလုတ်';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'အသံခလုတ်များဖြင့် အဝင်ခေါ်ဆိုမှုကို ဖြေဆိုသည်';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'ခေါ်ဆိုမှု ပြီးဆုံးခလုတ်';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'ပါဝါခလုတ်သည် အဝင်ခေါ်ဆိုမှုကို ငြင်းပယ်သည် သို့မဟုတ် လက်ရှိခေါ်ဆိုမှုကို ပြီးဆုံးစေသည်';
 
   @override
   String get calling => 'ခေါ်ဆိုခြင်း။';
@@ -586,47 +586,50 @@ class AppLocalizationsMy extends AppLocalizations {
       'ခေါ်ဆိုနေစဉ်အတွင်း SIM ဝှက်ထားသည်။';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'အဝင်ခေါ်ဆိုမှု';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'လော့ခ်ချထားချိန်နှင့် ဖွင့်ထားချိန် မျက်နှာပြင်အပြည့်';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'အဝင်ခေါ်ဆိုမှု';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'ဖုန်းလော့ခ်ချထားသည့်အခါ';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'ပင်မမျက်နှာပြင် သို့မဟုတ် အခြားအက်ပ်များတွင်';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer အတွင်း၌ ရှိနေစဉ် အဝင်ခေါ်ဆိုမှုများသည် အက်ပ်အတွင်းကတ်ကို အသုံးပြုသည်။ ပင်မမျက်နှာပြင် သို့မဟုတ် အခြားအက်ပ်များတွင် စနစ်ပေါ့ပ်အပ်ကို အသုံးပြုသည်။';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'မျက်နှာပြင်အပြည့်';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'လော့ခ်မျက်နှာပြင် သို့မဟုတ် လက်ရှိအက်ပ်အပေါ်မှ ဖြေဆိုပါ';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ပေါ့ပ်အပ်';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'ဖြေဆိုနှင့် ငြင်းပယ်ခလုတ်ပါ အပေါ်ကတ်';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'လော့ခ်မျက်နှာပြင် အပြည့်';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android သည် Nothing Dialer အတွက် မျက်နှာပြင်အပြည့် အသိပေးချက်များကို ခွင့်ပြုရမည်၊ မဟုတ်ပါက ခေါ်ဆိုမှုများသည် လော့ခ်မျက်နှာပြင်ကို ဖုံးအုပ်မည်မဟုတ်ပါ။';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'ဆက်တင်များတွင် ခွင့်ပြုရန်';
 
   @override
   String get callDisplaySheetTitle => 'ခေါ်ဆိုမှုပြသခြင်း။';
@@ -1081,11 +1084,12 @@ class AppLocalizationsMy extends AppLocalizations {
       'မကြာသေးမီက ရှာဖွေနေစဉ် ခေါ်ဆိုမှုမှတ်တမ်းရလဒ်များအောက်ရှိ သင့်လိပ်စာစာအုပ်မှ ကိုက်ညီသောလူများကိုလည်း ပြသပါ။';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'မေးလ်နှင့်ချိတ်ဆက်ထားသော အဆက်အသွယ်များပြရန်';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'ဖုန်းနံပါတ်မပါဘဲ အီးမေးလ်မှ ထည့်ထားသူများကို ထည့်သွင်းပါ။';
 
   @override
   String get voiceSearch => 'အသံရှာဖွေမှု';
@@ -1251,16 +1255,16 @@ class AppLocalizationsMy extends AppLocalizations {
   String get launcherNothingRed => 'ဘာအနီမှမရှိ။';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing အပြာ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing အစိမ်း';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'အစိမ်းရင့်';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'အပြာရင့်';
 
   @override
   String get launcherDarkGrey => 'မီးခိုးရောင်';
@@ -1862,4 +1866,104 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'ဆက်တင်များကို မူရင်းအတိုင်း ပြန်လည်သတ်မှတ်သည်။';
+
+  @override
+  String get defaultDialerTitle => 'ပုံသေအဖြစ်\nသတ်မှတ်ရန်';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer ကိုအသုံးပြုရန် သင့်ပုံသေဖုန်းအက်ပ်အဖြစ် သတ်မှတ်ရမည်။ ၎င်းသည် ခေါ်ဆိုမှုများ စီမံရန်၊ မှတ်တမ်းကြည့်ရန်နှင့် Glyph လှုပ်ရှားမှုများ အသုံးပြုရန် ခွင့်ပြုသည်။';
+
+  @override
+  String get defaultDialerButton => 'ပုံသေအဖြစ် သတ်မှတ်ရန်';
+
+  @override
+  String get appIconPickerTitle => 'အက်ပ်အိုင်ကွန်';
+
+  @override
+  String get iconUpdatedApplied =>
+      'အိုင်ကွန် အပ်ဒိတ်လုပ်ပြီးပါပြီ။ သင့်ပင်မမျက်နှာပြင် ပြန်လည်စတင်ရန် ခဏကြာနိုင်သည်။';
+
+  @override
+  String get iconUpdatedSaved =>
+      'ရွေးချယ်မှု သိမ်းဆည်းပြီးပါပြီ။ ထုတ်ဝေသည့်ဗားရှင်းများတွင် ပင်မမျက်နှာပြင်အိုင်ကွန် အပ်ဒိတ်ဖြစ်ပါမည်။';
+
+  @override
+  String get contactAvatarStyleNormal => 'ပုံမှန်';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing စတိုင်';
+
+  @override
+  String contactsCount(int count) {
+    return 'အဆက်အသွယ် $count ခု';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'ရွေးချယ်ထားသောကာလအတွင်း ခေါ်ဆိုမှု $count ကြိမ်';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'လက်ရှိခေါ်ဆိုမှုများ';
+
+  @override
+  String get notifChannelIncomingCalls => 'အဝင်ခေါ်ဆိုမှုများ';
+
+  @override
+  String get notifChannelMissedCalls => 'လွတ်သွားသော ခေါ်ဆိုမှုများ';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number မှ အဝင်ခေါ်ဆိုမှု';
+  }
+
+  @override
+  String get notifTapToReturn => 'ခေါ်ဆိုမှုသို့ ပြန်သွားရန် နှိပ်ပါ';
+
+  @override
+  String get inCallUnmute => 'အသံဖွင့်';
+
+  @override
+  String get inCallEnd => 'ပြီးဆုံး';
+
+  @override
+  String get missedCallSingle => 'လွတ်သွားသော ခေါ်ဆိုမှု';
+
+  @override
+  String missedCallCount(int count) {
+    return 'လွတ်သွားသော ခေါ်ဆိုမှု $count ကြိမ်';
+  }
+
+  @override
+  String get missedCallBack => 'ပြန်ခေါ်ရန်';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'ပြန်ခေါ်ရန် ဖုန်းခွင့်ပြုချက်ပေးပါ';
+
+  @override
+  String get nativeCannotPlaceCall => 'ခေါ်ဆို၍မရပါ';
+
+  @override
+  String get nativeCallFailedGeneric => 'ခေါ်ဆိုမှု မအောင်မြင်ပါ';
+
+  @override
+  String get quickReplyInClass => 'အတန်းထဲမှာ';
+
+  @override
+  String get quickReplyCallBack => 'ပြန်ခေါ်လိုက်ပါမယ်။';
+
+  @override
+  String get quickReplyCallLater => 'နောက်မှ ခေါ်လိုက်ပါမယ်။';
+
+  @override
+  String get quickReplyInBus => 'ဘတ်စ်ကားပေါ်မှာ';
+
+  @override
+  String get quickReplyWriteOwn => 'ကိုယ်တိုင်ရေးရန်...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'ဤစက်တွင် အသံမှတ်မိစနစ် ထည့်သွင်းထားခြင်းမရှိပါ။ Google အက်ပ်ကို ထည့်သွင်းပါ သို့မဟုတ် Device Speech Services ကို ဖွင့်ပါ။';
 }

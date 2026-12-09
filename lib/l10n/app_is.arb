@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & símtöl",
   "callListsSection": "Símtalalistar",
   "contactsAndRecentsSection": "Tengiliðir og nýlegar",
-  "glyphCallingSection": "Glyph — kallar",
-  "glyphOngoingSection": "Glyph — meðan á símtali stendur",
+  "glyphCallingSection": "Glyph - kallar",
+  "glyphOngoingSection": "Glyph - meðan á símtali stendur",
   "torchIncomingGroup": "Komandi",
   "torchOutgoingGroup": "Sendandi",
   "torchDuringCallGroup": "Meðan á símtali stendur",
@@ -31,13 +31,13 @@
   "fontNdot": "Ekkert (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Sumar leturgerðir innihalda ekki öll ritkerfi. Sæktu þennan pakka svo öll tungumál birtast rétt.",
-  "fontNotoAlreadyDownloaded": "Þessum leturgerðum er þegar hlaðið niður á þetta tæki.",
-  "fontNotoDownload": "Fjöltyng leturgerð",
-  "fontNotoDownloading": "Sækir…",
-  "fontNotoReady": "Hlaðið niður",
+  "fontNotoInfo": "Sumar leturgerðir styðja ekki öll ritkerfi. Sæktu þennan pakka svo öll tungumál birtist rétt.",
+  "fontNotoAlreadyDownloaded": "Þessar leturgerðir eru þegar sóttar á þetta tæki.",
+  "fontNotoDownload": "Fjöltyngdar leturgerðir",
+  "fontNotoDownloading": "Sæki…",
+  "fontNotoReady": "Sótt",
   "fontNotoDownloadFailed": "Niðurhal leturs mistókst. Athugaðu tenginguna þína og reyndu aftur.",
-  "fontNotoUseAfterDownload": "Sæktu fjöltyngt leturgerð fyrir fullan tungumálastuðning",
+  "fontNotoUseAfterDownload": "Sæktu fjöltyngdar leturgerðir fyrir fullan tungumálastuðning",
   "fontPickerTitle": "Leturgerð",
   "fontPreviewSample": "Ekkert hringjandi",
   "fontAppWide": "App leturgerð",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Símtalaferill",
   "fontSurfaceSheets": "Lök & plokkarar",
   "fontSurfaceInCall": "Innhringingarskjár",
-  "fontSubtitleEntireApp": "{font} — allt appið",
-  "fontSubtitleTitlesOnly": "{font} — aðeins titlar",
+  "fontSubtitleEntireApp": "{font} - allt appið",
+  "fontSubtitleTitlesOnly": "{font} - aðeins titlar",
   "fontSubtitleCustomize": "Sérsniðin fyrir hvern skjá",
   "background": "Bakgrunnur",
   "accent": "Hreimur",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Tengiliðir",
   "contactPhotoPreviewRecents": "Nýlega",
   "contactPhotoPreviewBothOn": "Myndir sýndar í tengiliðum og Nýlegum",
-  "contactPhotoPreviewRecentsOff": "Myndir eingöngu í tengiliðum — Nýlegar sýnir upphafsstafi",
+  "contactPhotoPreviewRecentsOff": "Myndir eingöngu í tengiliðum - Nýlegar sýnir upphafsstafi",
   "contactPhotoPickFromGallery": "Veldu úr myndasafni",
   "contactPhotoRemove": "Fjarlægja mynd",
   "contactPhotoUpdated": "Tengiliðsmynd uppfærð",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Bankaðu á svara eða hafna hnappa",
   "answerHuawei": "Huawei stíll",
   "answerHuaweiSubtitle": "Dragðu hringinn að græna símanum til að svara",
-  "answerHuaweiTileSubtitle": "Huawei — dragðu í grænt / rautt",
+  "answerHuaweiTileSubtitle": "Huawei - dragðu í grænt / rautt",
   "calling": "Hringir",
   "callDisplay": "Hringjaskjár",
   "callDisplaySubtitleDefault": "Sýnið nafn og númer",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Stærð notandamynda undir „Nýleg“",
   "recentsAvatarSizeSubtitle": "Stærð notandamynda á listanum yfir nýlegu",
   "openDialpadOnLaunch": "Opna númeratöflu við ræsingu",
-  "openDialpadOnLaunchSubtitle": "Sýna númeratöfluna þegar þú opnar appið"
+  "openDialpadOnLaunchSubtitle": "Sýna númeratöfluna þegar þú opnar appið",
+  "answerWithVolumeKey": "Svarhnappur",
+  "answerWithVolumeKeySubtitle": "Hljóðstyrkstakkar svara innhringingu",
+  "endCallWithPowerKey": "Slíta símtali takki",
+  "endCallWithPowerKeySubtitle": "Aflhnappur hafnar innhringingu eða slítur núverandi símtali",
+  "contactPhotoFullscreenPlacementSection": "Staðsetning bakgrunns",
+  "contactPhotoFullscreenPlacementFull": "Fullur skjár",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Mynd fyllir allan skjáinn á bak við efni",
+  "contactPhotoFullscreenPlacementCenter": "Miðja",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Mynd miðjuð lóðrétt á skjánum",
+  "contactPhotoFullscreenPlacementTop": "Efri hluti",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Mynd í efri helmingi, minni aðdráttur, meira af andlitinu sést",
+  "contactPhotoFullscreenPlacementBottom": "Neðri hluti",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Mynd í neðri helmingi skjásins",
+  "dialpadDeleteButton": "Eyðingarhnappur",
+  "dialpadDeleteColorDefault": "Þemulitur",
+  "dialpadDeleteSize": "Stærð",
+  "customDialpadDeletePicker": "Litur eyðingarhnapps",
+  "incomingUi": "Innhringing",
+  "incomingUiSubtitleDefault": "Fullur skjár þegar læst og ólæst",
+  "incomingUiSheetTitle": "Innhringing",
+  "incomingUiWhenLocked": "Þegar síminn er læstur",
+  "incomingUiWhenUnlocked": "Á heimaskjá eða í öðrum forritum",
+  "incomingUiWhenUnlockedSubtitle": "Þegar þú ert inni í Nothing Dialer nota innhringingar kort í forritinu. Kerfissprettigluggi er notaður á heimaskjá eða í öðrum forritum.",
+  "incomingUiStyleFullscreen": "Fullur skjár",
+  "incomingUiStyleFullscreenSubtitle": "Svara yfir lásskjá eða núverandi forrit",
+  "incomingUiStylePopup": "Sprettigluggi",
+  "incomingUiStylePopupSubtitle": "Efsta kort með svara og hafna",
+  "incomingUiFullScreenPermissionTitle": "Lásskjár á fullum skjá",
+  "incomingUiFullScreenPermissionBody": "Android verður að leyfa tilkynningar á fullum skjá fyrir Nothing Dialer annars ná símtöl ekki yfir lásskjáinn.",
+  "incomingUiFullScreenPermissionAction": "Leyfa í Stillingum",
+  "launcherNothingBlue": "Nothing blár",
+  "launcherNothingGreen": "Nothing grænn",
+  "launcherSolidBlue": "Heilblár",
+  "launcherSolidGreen": "Heilgrænn",
+  "showMailSyncedContacts": "Sýna tengiliði samstillta við póst",
+  "showMailSyncedContactsInfoBody": "Taka með fólk sem bætt var við úr tölvupósti án símanúmers.",
+  "defaultDialerTitle": "STILLA SEM\nSJÁLFGEFIÐ",
+  "defaultDialerBody": "Til að nota Nothing Dialer þarf að stilla það sem sjálfgefið símaforrit. Það gerir þér kleift að stjórna símtölum, skoða feril og nota Glyph-hreyfimyndir.",
+  "defaultDialerButton": "STILLA SEM SJÁLFGEFIÐ",
+  "appIconPickerTitle": "Forritstákn",
+  "iconUpdatedApplied": "Tákn uppfært. Heimaskjárinn gæti tekið augnablik að endurnýjast.",
+  "iconUpdatedSaved": "Val vistað. Tákn heimaskjás uppfærist í útgáfum.",
+  "contactAvatarStyleNormal": "Venjulegt",
+  "contactAvatarStyleNothing": "Nothing-stíll",
+  "contactsCount": "{count} tengiliðir",
+  "callsInSelectedPeriod": "{count} símtöl á völdu tímabili",
+  "notifChannelOngoingCalls": "Yfirstandandi símtöl",
+  "notifChannelIncomingCalls": "Innhringingar",
+  "notifChannelMissedCalls": "Ósvöruð símtöl",
+  "notifIncomingCallFrom": "Innhringing frá {number}",
+  "notifTapToReturn": "Pikkaðu til að fara aftur í símtalið",
+  "inCallUnmute": "Afþagga",
+  "inCallEnd": "Slíta",
+  "missedCallSingle": "Ósvarað símtal",
+  "missedCallCount": "{count} ósvöruð símtöl",
+  "missedCallBack": "Hringja til baka",
+  "nativeGrantPhonePermissionCallback": "Veittu símaheimild til að hringja til baka",
+  "nativeCannotPlaceCall": "Ekki tókst að hringja",
+  "nativeCallFailedGeneric": "Símtal mistókst",
+  "quickReplyInClass": "Í tíma",
+  "quickReplyCallBack": "Ég hringi aftur í þig.",
+  "quickReplyCallLater": "Ég hringi í þig seinna.",
+  "quickReplyInBus": "Í strætó",
+  "quickReplyWriteOwn": "Skrifaðu þitt eigið...",
+  "nativeNoSpeechRecognizer": "Enginn talgreinir uppsettur á þessu tæki. Settu upp Google-forritið eða virkjaðu Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

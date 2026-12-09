@@ -12,6 +12,7 @@
     <string name="in_call_answer">Atender</string>
     <string name="in_call_message">Mensagem</string>
     <string name="in_call_calling">Chamando…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Chamada recebida</string>
     <string name="in_call_select_sim">Selecionar SIM…</string>
     <string name="in_call_switching_sim">Trocando SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Falha na chamada: %1$s</string>
     <string name="native_call_permission_denied">Permissão de chamada negada</string>
     <string name="native_already_default_dialer">Já é o discador padrão</string>
+    <string name="notif_channel_ongoing_calls">Chamadas em andamento</string>
+    <string name="notif_channel_incoming_calls">Chamadas recebidas</string>
+    <string name="notif_channel_missed_calls">Chamadas perdidas</string>
+    <string name="notif_incoming_call_from">Chamada recebida de %1$s</string>
+    <string name="notif_tap_to_return">Toque para voltar à chamada</string>
+    <string name="in_call_unmute">Ativar som</string>
+    <string name="in_call_end">Encerrar</string>
+    <string name="missed_call_single">Chamada perdida</string>
+    <string name="missed_call_count">%1$d chamadas perdidas</string>
+    <string name="missed_call_back">Ligar de volta</string>
+    <string name="native_grant_phone_permission_callback">Conceda permissão de telefone para ligar de volta</string>
+    <string name="native_cannot_place_call">Não foi possível fazer a chamada</string>
+    <string name="native_call_failed_generic">A chamada falhou</string>
+    <string name="quick_reply_in_class">Em aula</string>
+    <string name="quick_reply_call_back">Eu ligo de volta.</string>
+    <string name="quick_reply_call_later">Eu ligo mais tarde.</string>
+    <string name="quick_reply_in_bus">No ônibus</string>
+    <string name="quick_reply_write_own">Escrever sua própria...</string>
+    <string name="native_no_speech_recognizer">Nenhum reconhecedor de voz instalado neste dispositivo. Instale o app Google ou ative o Device Speech Services.</string>
 </resources>

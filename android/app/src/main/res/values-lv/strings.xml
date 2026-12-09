@@ -12,6 +12,7 @@
     <string name="in_call_answer">Atbilde</string>
     <string name="in_call_message">Ziņa</string>
     <string name="in_call_calling">Zvana…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Ienākošais zvans</string>
     <string name="in_call_select_sim">Atlasiet SIM karti…</string>
     <string name="in_call_switching_sim">Notiek SIM kartes maiņa…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Zvans neizdevās: %1$s</string>
     <string name="native_call_permission_denied">Zvana atļauja liegta</string>
     <string name="native_already_default_dialer">Jau iestatīts kā noklusējuma numura sastādītājs</string>
+    <string name="notif_channel_ongoing_calls">Pašreizējie zvani</string>
+    <string name="notif_channel_incoming_calls">Ienākošie zvani</string>
+    <string name="notif_channel_missed_calls">Neatbildētie zvani</string>
+    <string name="notif_incoming_call_from">Ienākošais zvans no %1$s</string>
+    <string name="notif_tap_to_return">Pieskarieties, lai atgrieztos pie zvana</string>
+    <string name="in_call_unmute">Ieslēgt skaņu</string>
+    <string name="in_call_end">Beigt</string>
+    <string name="missed_call_single">Neatbildēts zvans</string>
+    <string name="missed_call_count">%1$d neatbildēti zvani</string>
+    <string name="missed_call_back">Atzvanīt</string>
+    <string name="native_grant_phone_permission_callback">Piešķiriet tālruņa atļauju, lai atzvanītu</string>
+    <string name="native_cannot_place_call">Nevar veikt zvanu</string>
+    <string name="native_call_failed_generic">Zvans neizdevās</string>
+    <string name="quick_reply_in_class">Nodarbībā</string>
+    <string name="quick_reply_call_back">Es jums atzvanīšu.</string>
+    <string name="quick_reply_call_later">Es jums piezvanīšu vēlāk.</string>
+    <string name="quick_reply_in_bus">Autobusā</string>
+    <string name="quick_reply_write_own">Uzrakstīt savu...</string>
+    <string name="native_no_speech_recognizer">Šajā ierīcē nav instalēts runas atpazīšanas rīks. Instalējiet lietotni Google vai iespējojiet Device Speech Services.</string>
 </resources>

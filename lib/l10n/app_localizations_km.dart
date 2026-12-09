@@ -103,7 +103,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'ពុម្ពអក្សរខ្លះមិនរួមបញ្ចូលគ្រប់ប្រព័ន្ធសរសេរទេ។ ទាញយកកញ្ចប់នេះ ដើម្បីឱ្យភាសាទាំងអស់បង្ហាញត្រឹមត្រូវ។';
+      'ពុម្ពអក្សរខ្លះមិនរួមបញ្ចូលគ្រប់ប្រព័ន្ធអក្សរទេ។ ទាញយកកញ្ចប់នេះដើម្បីឱ្យភាសាទាំងអស់បង្ហាញបានត្រឹមត្រូវ។';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get fontNotoDownload => 'ពុម្ពអក្សរពហុភាសា';
 
   @override
-  String get fontNotoDownloading => 'កំពុងទាញយក...';
+  String get fontNotoDownloading => 'កំពុងទាញយក…';
 
   @override
   String get fontNotoReady => 'បានទាញយក';
@@ -359,35 +359,35 @@ class AppLocalizationsKm extends AppLocalizations {
       'ប្រើរូបថតទំនាក់ទំនងជាផ្ទៃខាងក្រោយនៅលើអេក្រង់លម្អិត និងនៅក្នុងការហៅទូរសព្ទ';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'ទីតាំងផ្ទៃខាងក្រោយ';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'ពេញអេក្រង់';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'រូបថតពេញអេក្រង់នៅពីក្រោយមាតិកា';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'ផ្នែកខាងលើ';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'រូបថតនៅពាក់កណ្តាលខាងលើ ពង្រីកតិច ឃើញមុខច្រើន';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'កណ្តាល';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'រូបថតស្ថិតនៅកណ្តាលបញ្ឈរលើអេក្រង់';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'ផ្នែកខាងក្រោម';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'រូបថតនៅពាក់កណ្តាលខាងក្រោមនៃអេក្រង់';
 
   @override
   String get contactAvatarShape => 'រូបតំណាង';
@@ -461,16 +461,16 @@ class AppLocalizationsKm extends AppLocalizations {
       'បង្ហាញផ្ទាំងចុចលេខទូរសព្ទ នៅពេលអ្នកបើកកម្មវិធី';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'ប៊ូតុងលុប';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'ពណ៌ស្បែក';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'ទំហំ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'ពណ៌ប៊ូតុងលុប';
 
   @override
   String get contactPhotoPreviewContacts => 'ទំនាក់ទំនង';
@@ -536,21 +536,20 @@ class AppLocalizationsKm extends AppLocalizations {
   String get answerHuaweiSubtitle => 'អូសរង្វង់ទៅទូរស័ព្ទពណ៌បៃតងដើម្បីឆ្លើយ';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — អូស​ទៅ​បៃតង/ក្រហម';
+  String get answerHuaweiTileSubtitle => 'Huawei - អូស​ទៅ​បៃតង/ក្រហម';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'គ្រាប់ចុចទទួល';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => 'គ្រាប់ចុចកម្រិតសំឡេងទទួលការហៅចូល';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'គ្រាប់ចុចបញ្ចប់ការហៅ';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'ប៊ូតុងថាមពលបដិសេធការហៅចូល ឬបញ្ចប់ការហៅបច្ចុប្បន្ន';
 
   @override
   String get calling => 'ការហៅទូរសព្ទ';
@@ -581,47 +580,46 @@ class AppLocalizationsKm extends AppLocalizations {
       'ស៊ីមបានលាក់កំឡុងពេលហៅទូរសព្ទ';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'ការហៅចូល';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'ពេញអេក្រង់ពេលចាក់សោ និងដោះសោ';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'ការហៅចូល';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'ពេលទូរសព្ទត្រូវបានចាក់សោ';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'នៅលើអេក្រង់ដើម ឬក្នុងកម្មវិធីផ្សេង';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'ខណៈពេលអ្នកនៅក្នុង Nothing Dialer ការហៅចូលប្រើកាតក្នុងកម្មវិធី។ ផ្ទាំងលេចឡើងរបស់ប្រព័ន្ធត្រូវបានប្រើនៅលើអេក្រង់ដើម ឬក្នុងកម្មវិធីផ្សេង។';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'ពេញអេក្រង់';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'ឆ្លើយតបលើអេក្រង់ចាក់សោ ឬកម្មវិធីបច្ចុប្បន្ន';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ផ្ទាំងលេចឡើង';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'កាតខាងលើមានប៊ូតុងទទួល និងបដិសេធ';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'ពេញអេក្រង់លើអេក្រង់ចាក់សោ';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ត្រូវតែអនុញ្ញាតការជូនដំណឹងពេញអេក្រង់សម្រាប់ Nothing Dialer បើមិនដូច្នោះទេ ការហៅនឹងមិនគ្របដណ្តប់អេក្រង់ចាក់សោឡើយ។';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'អនុញ្ញាតក្នុងការកំណត់';
 
   @override
   String get callDisplaySheetTitle => 'ការបង្ហាញការហៅ';
@@ -1062,11 +1060,11 @@ class AppLocalizationsKm extends AppLocalizations {
       'ពេលកំពុងស្វែងរកថ្មីៗ បង្ហាញអ្នកដែលត្រូវគ្នាពីសៀវភៅអាសយដ្ឋានរបស់អ្នកខាងក្រោមលទ្ធផលប្រវត្តិការហៅទូរសព្ទ។';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'បង្ហាញទំនាក់ទំនងធ្វើសមកាលកម្មអ៊ីមែល';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'រួមបញ្ចូលមនុស្សដែលបានបន្ថែមពីអ៊ីមែលដោយគ្មានលេខទូរសព្ទ។';
 
   @override
   String get voiceSearch => 'ការស្វែងរកសំឡេង';
@@ -1232,16 +1230,16 @@ class AppLocalizationsKm extends AppLocalizations {
   String get launcherNothingRed => 'គ្មានអ្វីក្រហមទេ។';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ខៀវ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing បៃតង';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'បៃតងសុទ្ធ';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ខៀវសុទ្ធ';
 
   @override
   String get launcherDarkGrey => 'ពណ៌ប្រផេះងងឹត';
@@ -1837,4 +1835,104 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'ការកំណត់កំណត់ឡើងវិញទៅលំនាំដើម';
+
+  @override
+  String get defaultDialerTitle => 'កំណត់ជា\nលំនាំដើម';
+
+  @override
+  String get defaultDialerBody =>
+      'ដើម្បីប្រើ Nothing Dialer វាត្រូវតែកំណត់ជាកម្មវិធីទូរសព្ទលំនាំដើមរបស់អ្នក។ នេះអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រងការហៅ មើលប្រវត្តិ និងប្រើចលនា Glyph។';
+
+  @override
+  String get defaultDialerButton => 'កំណត់ជាលំនាំដើម';
+
+  @override
+  String get appIconPickerTitle => 'រូបតំណាងកម្មវិធី';
+
+  @override
+  String get iconUpdatedApplied =>
+      'បានធ្វើបច្ចុប្បន្នភាពរូបតំណាង។ អេក្រង់ដើមរបស់អ្នកអាចចំណាយពេលបន្តិចដើម្បីផ្ទុកឡើងវិញ។';
+
+  @override
+  String get iconUpdatedSaved =>
+      'បានរក្សាទុកជម្រើស។ រូបតំណាងអេក្រង់ដើមធ្វើបច្ចុប្បន្នភាពក្នុងកំណែចេញផ្សាយ។';
+
+  @override
+  String get contactAvatarStyleNormal => 'ធម្មតា';
+
+  @override
+  String get contactAvatarStyleNothing => 'រចនាប័ទ្ម Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return 'ទំនាក់ទំនង $count';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'ការហៅ $count ក្នុងរយៈពេលដែលបានជ្រើស';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'ការហៅកំពុងដំណើរការ';
+
+  @override
+  String get notifChannelIncomingCalls => 'ការហៅចូល';
+
+  @override
+  String get notifChannelMissedCalls => 'ការហៅខកខាន';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'ការហៅចូលពី $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'ប៉ះដើម្បីត្រឡប់ទៅការហៅ';
+
+  @override
+  String get inCallUnmute => 'បើកសំឡេង';
+
+  @override
+  String get inCallEnd => 'បញ្ចប់';
+
+  @override
+  String get missedCallSingle => 'ការហៅខកខាន';
+
+  @override
+  String missedCallCount(int count) {
+    return 'ការហៅខកខាន $count';
+  }
+
+  @override
+  String get missedCallBack => 'ហៅត្រឡប់';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'ផ្តល់សិទ្ធិទូរសព្ទដើម្បីហៅត្រឡប់';
+
+  @override
+  String get nativeCannotPlaceCall => 'មិនអាចហៅចេញបានទេ';
+
+  @override
+  String get nativeCallFailedGeneric => 'ការហៅបរាជ័យ';
+
+  @override
+  String get quickReplyInClass => 'កំពុងរៀន';
+
+  @override
+  String get quickReplyCallBack => 'ខ្ញុំនឹងហៅត្រឡប់ទៅអ្នកវិញ។';
+
+  @override
+  String get quickReplyCallLater => 'ខ្ញុំនឹងហៅទៅអ្នកពេលក្រោយ។';
+
+  @override
+  String get quickReplyInBus => 'នៅលើឡានក្រុង';
+
+  @override
+  String get quickReplyWriteOwn => 'សរសេរផ្ទាល់ខ្លួន...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'គ្មានកម្មវិធីស្គាល់សំឡេងត្រូវបានដំឡើងលើឧបករណ៍នេះទេ។ សូមដំឡើងកម្មវិធី Google ឬបើក Device Speech Services។';
 }

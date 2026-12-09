@@ -19,7 +19,7 @@ object MissedCallNotifier {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val ch = NotificationChannel(
             CHANNEL_ID,
-            "Missed calls",
+            context.getString(R.string.notif_channel_missed_calls),
             NotificationManager.IMPORTANCE_DEFAULT,
         )
         ch.enableVibration(true)
@@ -33,9 +33,9 @@ object MissedCallNotifier {
 
         val title = name?.takeIf { it.isNotBlank() } ?: number
         val text = if (count > 1) {
-            "$count missed calls"
+            app.getString(R.string.missed_call_count, count)
         } else {
-            "Missed call"
+            app.getString(R.string.missed_call_single)
         }
 
         val contentIntent = PendingIntent.getActivity(
@@ -87,12 +87,12 @@ object MissedCallNotifier {
             .setOnlyAlertOnce(true)
             .addAction(
                 android.R.drawable.sym_action_call,
-                "Call back",
+                app.getString(R.string.missed_call_back),
                 callBackIntent,
             )
             .addAction(
                 android.R.drawable.ic_dialog_email,
-                "Message",
+                app.getString(R.string.in_call_message),
                 messageIntent,
             )
 

@@ -12,6 +12,7 @@
     <string name="in_call_answer">رد</string>
     <string name="in_call_message">رسالة</string>
     <string name="in_call_calling">جارٍ الاتصال…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">مكالمة واردة</string>
     <string name="in_call_select_sim">اختر الشريحة…</string>
     <string name="in_call_switching_sim">جارٍ تبديل الشريحة…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">فشلت المكالمة: %1$s</string>
     <string name="native_call_permission_denied">تم رفض إذن المكالمة</string>
     <string name="native_already_default_dialer">مُعيَّن بالفعل كتطبيق الهاتف الافتراضي</string>
+    <string name="notif_channel_ongoing_calls">المكالمات الجارية</string>
+    <string name="notif_channel_incoming_calls">المكالمات الواردة</string>
+    <string name="notif_channel_missed_calls">المكالمات الفائتة</string>
+    <string name="notif_incoming_call_from">مكالمة واردة من %1$s</string>
+    <string name="notif_tap_to_return">انقر للعودة إلى المكالمة</string>
+    <string name="in_call_unmute">إلغاء الكتم</string>
+    <string name="in_call_end">إنهاء</string>
+    <string name="missed_call_single">مكالمة فائتة</string>
+    <string name="missed_call_count">%1$d مكالمات فائتة</string>
+    <string name="missed_call_back">معاودة الاتصال</string>
+    <string name="native_grant_phone_permission_callback">امنح إذن الهاتف لمعاودة الاتصال</string>
+    <string name="native_cannot_place_call">تعذر إجراء المكالمة</string>
+    <string name="native_call_failed_generic">فشلت المكالمة</string>
+    <string name="quick_reply_in_class">في الصف</string>
+    <string name="quick_reply_call_back">سأعاود الاتصال بك.</string>
+    <string name="quick_reply_call_later">سأتصل بك لاحقاً.</string>
+    <string name="quick_reply_in_bus">في الحافلة</string>
+    <string name="quick_reply_write_own">اكتب رسالتك...</string>
+    <string name="native_no_speech_recognizer">لا يوجد متعرف على الكلام مثبت على هذا الجهاز. ثبّت تطبيق Google أو فعّل Device Speech Services.</string>
 </resources>

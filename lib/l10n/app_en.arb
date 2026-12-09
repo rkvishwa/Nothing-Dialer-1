@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM & calls",
   "callListsSection": "Call lists",
   "contactsAndRecentsSection": "Contacts & recents",
-  "glyphCallingSection": "Glyph — calling",
-  "glyphOngoingSection": "Glyph — during call",
+  "glyphCallingSection": "Glyph - calling",
+  "glyphOngoingSection": "Glyph - during call",
   "torchIncomingGroup": "Incoming",
   "torchOutgoingGroup": "Outgoing",
   "torchDuringCallGroup": "During call",
@@ -97,13 +97,13 @@
   "fontSurfaceCallHistory": "Call history",
   "fontSurfaceSheets": "Sheets & pickers",
   "fontSurfaceInCall": "In-call screen",
-  "fontSubtitleEntireApp": "{font} — entire app",
+  "fontSubtitleEntireApp": "{font} - entire app",
   "@fontSubtitleEntireApp": {
     "placeholders": {
       "font": {"type": "String"}
     }
   },
-  "fontSubtitleTitlesOnly": "{font} — titles only",
+  "fontSubtitleTitlesOnly": "{font} - titles only",
   "@fontSubtitleTitlesOnly": {
     "placeholders": {
       "font": {"type": "String"}
@@ -138,7 +138,7 @@
   "contactPhotoFullscreenPlacementFull": "Full screen",
   "contactPhotoFullscreenPlacementFullSubtitle": "Photo fills the entire screen behind content",
   "contactPhotoFullscreenPlacementTop": "Upper area",
-  "contactPhotoFullscreenPlacementTopSubtitle": "Photo in the top half — less zoom, more of the face visible",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Photo in the top half, less zoom, more of the face visible",
   "contactPhotoFullscreenPlacementCenter": "Middle",
   "contactPhotoFullscreenPlacementCenterSubtitle": "Photo centered vertically on the screen",
   "contactPhotoFullscreenPlacementBottom": "Lower area",
@@ -172,7 +172,7 @@
   "contactPhotoPreviewContacts": "Contacts",
   "contactPhotoPreviewRecents": "Recents",
   "contactPhotoPreviewBothOn": "Photos shown in contacts and Recents",
-  "contactPhotoPreviewRecentsOff": "Photos in contacts only — Recents shows initials",
+  "contactPhotoPreviewRecentsOff": "Photos in contacts only, Recents shows initials",
   "contactPhotoPickFromGallery": "Choose from gallery",
   "contactPhotoRemove": "Remove photo",
   "contactPhotoUpdated": "Contact photo updated",
@@ -189,7 +189,7 @@
   "answerButtonSubtitle": "Tap answer or decline buttons",
   "answerHuawei": "Huawei style",
   "answerHuaweiSubtitle": "Drag the circle to the green phone to answer",
-  "answerHuaweiTileSubtitle": "Huawei — drag to green / red",
+  "answerHuaweiTileSubtitle": "Huawei - drag to green / red",
   "answerWithVolumeKey": "Answer key",
   "answerWithVolumeKeySubtitle": "Volume keys answer an incoming call",
   "endCallWithPowerKey": "End call key",
@@ -777,5 +777,55 @@
   "resetCustomizationInfoBody": "These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.",
   "resetCustomizationConfirmTitle": "Reset customization?",
   "resetCustomizationConfirmBody": "Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.",
-  "resetCustomizationDone": "Settings reset to defaults"
+  "resetCustomizationDone": "Settings reset to defaults",
+
+  "defaultDialerTitle": "SET AS\nDEFAULT",
+  "defaultDialerBody": "To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.",
+  "defaultDialerButton": "SET AS DEFAULT",
+  "appIconPickerTitle": "App icon",
+  "iconUpdatedApplied": "Icon updated. Your home screen may take a moment to refresh.",
+  "iconUpdatedSaved": "Choice saved. The home screen icon updates in release builds.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Nothing style",
+  "contactsCount": "{count} contacts",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "callsInSelectedPeriod": "{count} calls in selected period",
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "notifChannelOngoingCalls": "Ongoing calls",
+  "notifChannelIncomingCalls": "Incoming calls",
+  "notifChannelMissedCalls": "Missed calls",
+  "notifIncomingCallFrom": "Incoming call from {number}",
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "notifTapToReturn": "Tap to return to call",
+  "inCallUnmute": "Unmute",
+  "inCallEnd": "End",
+  "missedCallSingle": "Missed call",
+  "missedCallCount": "{count} missed calls",
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "missedCallBack": "Call back",
+  "nativeGrantPhonePermissionCallback": "Grant phone permission to call back",
+  "nativeCannotPlaceCall": "Cannot place call",
+  "nativeCallFailedGeneric": "Call failed",
+  "quickReplyInClass": "In class",
+  "quickReplyCallBack": "I'll call you back.",
+  "quickReplyCallLater": "I'll call you later.",
+  "quickReplyInBus": "In bus",
+  "quickReplyWriteOwn": "Write your own...",
+  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services."
 }

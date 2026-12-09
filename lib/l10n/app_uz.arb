@@ -31,13 +31,13 @@
   "fontNdot": "Hech narsa (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Ba'zi shriftlar har bir yozuv tizimini o'z ichiga olmaydi. Barcha tillar toʻgʻri koʻrsatilishi uchun ushbu paketni yuklab oling.",
-  "fontNotoAlreadyDownloaded": "Bu shriftlar allaqachon ushbu qurilmaga yuklab olingan.",
+  "fontNotoInfo": "Ba'zi shriftlar barcha yozuv tizimlarini o'z ichiga olmaydi. Barcha tillar to'g'ri ko'rinishi uchun ushbu to'plamni yuklab oling.",
+  "fontNotoAlreadyDownloaded": "Ushbu shriftlar bu qurilmada allaqachon yuklab olingan.",
   "fontNotoDownload": "Ko'p tilli shriftlar",
   "fontNotoDownloading": "Yuklab olinmoqda…",
-  "fontNotoReady": "Yuklab olingan",
+  "fontNotoReady": "Yuklab olindi",
   "fontNotoDownloadFailed": "Shrift yuklab olinmadi. Ulanishingizni tekshiring va qaytadan urining.",
-  "fontNotoUseAfterDownload": "Tilni toʻliq qoʻllab-quvvatlash uchun koʻp tilli shriftlarni yuklab oling",
+  "fontNotoUseAfterDownload": "To'liq til qo'llab-quvvatlashi uchun ko'p tilli shriftlarni yuklab oling",
   "fontPickerTitle": "Shrift",
   "fontPreviewSample": "Hech narsa teruvchi",
   "fontAppWide": "Ilova shrifti",
@@ -83,7 +83,7 @@
   "fontSurfaceSheets": "Choyshablar va tanlagichlar",
   "fontSurfaceInCall": "Qo'ng'iroq paytida ekran",
   "fontSubtitleEntireApp": "{font} - butun ilova",
-  "fontSubtitleTitlesOnly": "{font} — faqat sarlavhalar",
+  "fontSubtitleTitlesOnly": "{font} - faqat sarlavhalar",
   "fontSubtitleCustomize": "Har bir ekran uchun moslashtirilgan",
   "background": "Fon",
   "accent": "Urg'u",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontaktlar",
   "contactPhotoPreviewRecents": "Oxirgilar",
   "contactPhotoPreviewBothOn": "Fotosuratlar kontaktlar va oxirgilarda ko'rsatilgan",
-  "contactPhotoPreviewRecentsOff": "Faqat kontaktlardagi rasmlar — Oxirgilar bosh harflarni ko'rsatadi",
+  "contactPhotoPreviewRecentsOff": "Faqat kontaktlardagi rasmlar - Oxirgilar bosh harflarni ko'rsatadi",
   "contactPhotoPickFromGallery": "Galereyadan tanlang",
   "contactPhotoRemove": "Fotosuratni o'chirish",
   "contactPhotoUpdated": "Kontakt rasmi yangilandi",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Javob berish yoki rad etish tugmalarini bosing",
   "answerHuawei": "Huawei uslubi",
   "answerHuaweiSubtitle": "Javob berish uchun doirani yashil telefonga torting",
-  "answerHuaweiTileSubtitle": "Huawei — yashil / qizil rangga torting",
+  "answerHuaweiTileSubtitle": "Huawei - yashil / qizil rangga torting",
   "calling": "Qo'ng'iroq qilish",
   "callDisplay": "Qo'ng'iroqni ko'rsatish",
   "callDisplaySubtitleDefault": "Ism va raqamni ko'rsating",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Soʻnggilardagi avatar hajmi",
   "recentsAvatarSizeSubtitle": "Soʻnggilar roʻyxatidagi avatar hajmi",
   "openDialpadOnLaunch": "Ishga tushganda terishni ochish",
-  "openDialpadOnLaunchSubtitle": "Ilovani ochganda terish tugmalarini koʻrsatish"
+  "openDialpadOnLaunchSubtitle": "Ilovani ochganda terish tugmalarini koʻrsatish",
+  "answerWithVolumeKey": "Javob berish tugmasi",
+  "answerWithVolumeKeySubtitle": "Ovoz tugmalari kiruvchi qo'ng'iroqqa javob beradi",
+  "endCallWithPowerKey": "Qo'ng'iroqni tugatish tugmasi",
+  "endCallWithPowerKeySubtitle": "Quvvat tugmasi kiruvchi qo'ng'iroqni rad etadi yoki joriy qo'ng'iroqni tugatadi",
+  "contactPhotoFullscreenPlacementSection": "Fon joylashuvi",
+  "contactPhotoFullscreenPlacementFull": "To'liq ekran",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Rasm kontent ortida butun ekranni to'ldiradi",
+  "contactPhotoFullscreenPlacementCenter": "Markaz",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Rasm ekranda vertikal markazlashtirilgan",
+  "contactPhotoFullscreenPlacementTop": "Yuqori qism",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Rasm yuqori yarmida, kamroq yaqinlashtirish, yuz ko'proq ko'rinadi",
+  "contactPhotoFullscreenPlacementBottom": "Pastki qism",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Rasm ekranning pastki yarmida",
+  "dialpadDeleteButton": "O'chirish tugmasi",
+  "dialpadDeleteColorDefault": "Mavzu rangi",
+  "dialpadDeleteSize": "O'lcham",
+  "customDialpadDeletePicker": "O'chirish tugmasi rangi",
+  "incomingUi": "Kiruvchi qo'ng'iroq",
+  "incomingUiSubtitleDefault": "Qulflangan va qulfdan chiqarilganda to'liq ekran",
+  "incomingUiSheetTitle": "Kiruvchi qo'ng'iroq",
+  "incomingUiWhenLocked": "Telefon qulflangan bo'lganda",
+  "incomingUiWhenUnlocked": "Bosh ekranda yoki boshqa ilovalarda",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer ichida bo'lganingizda kiruvchi qo'ng'iroqlar ilova ichidagi kartadan foydalanadi. Bosh ekranda yoki boshqa ilovalarda tizim qalqib chiquvchi oynasi ishlatiladi.",
+  "incomingUiStyleFullscreen": "To'liq ekran",
+  "incomingUiStyleFullscreenSubtitle": "Qulf ekrani yoki joriy ilova ustida javob berish",
+  "incomingUiStylePopup": "Qalqib chiquvchi oyna",
+  "incomingUiStylePopupSubtitle": "Javob berish va rad etish tugmali yuqori karta",
+  "incomingUiFullScreenPermissionTitle": "Qulf ekranida to'liq ekran",
+  "incomingUiFullScreenPermissionBody": "Android Nothing Dialer uchun to'liq ekranli bildirishnomalarga ruxsat berishi kerak, aks holda qo'ng'iroqlar qulf ekranini qoplamaydi.",
+  "incomingUiFullScreenPermissionAction": "Sozlamalarda ruxsat berish",
+  "launcherNothingBlue": "Nothing ko'k",
+  "launcherNothingGreen": "Nothing yashil",
+  "launcherSolidBlue": "Yaxlit ko'k",
+  "launcherSolidGreen": "Yaxlit yashil",
+  "showMailSyncedContacts": "Pochta bilan sinxronlangan kontaktlarni ko'rsatish",
+  "showMailSyncedContactsInfoBody": "Telefon raqamisiz elektron pochtadan qo'shilgan odamlarni kiritish.",
+  "defaultDialerTitle": "STANDART QILIB\nBELGILASH",
+  "defaultDialerBody": "Nothing Dialer dan foydalanish uchun uni standart telefon ilovangiz qilib belgilashingiz kerak. Bu qo'ng'iroqlarni boshqarish, tarixni ko'rish va Glyph animatsiyalaridan foydalanish imkonini beradi.",
+  "defaultDialerButton": "STANDART QILIB BELGILASH",
+  "appIconPickerTitle": "Ilova belgisi",
+  "iconUpdatedApplied": "Belgi yangilandi. Bosh ekraningiz yangilanishi biroz vaqt olishi mumkin.",
+  "iconUpdatedSaved": "Tanlov saqlandi. Bosh ekran belgisi reliz versiyalarida yangilanadi.",
+  "contactAvatarStyleNormal": "Oddiy",
+  "contactAvatarStyleNothing": "Nothing uslubi",
+  "contactsCount": "{count} kontakt",
+  "callsInSelectedPeriod": "Tanlangan davrda {count} qo'ng'iroq",
+  "notifChannelOngoingCalls": "Davom etayotgan qo'ng'iroqlar",
+  "notifChannelIncomingCalls": "Kiruvchi qo'ng'iroqlar",
+  "notifChannelMissedCalls": "O'tkazib yuborilgan qo'ng'iroqlar",
+  "notifIncomingCallFrom": "{number} dan kiruvchi qo'ng'iroq",
+  "notifTapToReturn": "Qo'ng'iroqqa qaytish uchun bosing",
+  "inCallUnmute": "Ovozni yoqish",
+  "inCallEnd": "Tugatish",
+  "missedCallSingle": "O'tkazib yuborilgan qo'ng'iroq",
+  "missedCallCount": "{count} o'tkazib yuborilgan qo'ng'iroq",
+  "missedCallBack": "Qayta qo'ng'iroq qilish",
+  "nativeGrantPhonePermissionCallback": "Qayta qo'ng'iroq qilish uchun telefon ruxsatini bering",
+  "nativeCannotPlaceCall": "Qo'ng'iroq qilib bo'lmadi",
+  "nativeCallFailedGeneric": "Qo'ng'iroq amalga oshmadi",
+  "quickReplyInClass": "Darsdaman",
+  "quickReplyCallBack": "Sizga qayta qo'ng'iroq qilaman.",
+  "quickReplyCallLater": "Sizga keyinroq qo'ng'iroq qilaman.",
+  "quickReplyInBus": "Avtobusdaman",
+  "quickReplyWriteOwn": "O'zingiznikini yozing...",
+  "nativeNoSpeechRecognizer": "Bu qurilmada nutqni aniqlash o'rnatilmagan. Google ilovasini o'rnating yoki Device Speech Services ni yoqing.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

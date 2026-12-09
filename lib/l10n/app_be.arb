@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM і званкі",
   "callListsSection": "Спісы выклікаў",
   "contactsAndRecentsSection": "Кантакты і апошнія",
-  "glyphCallingSection": "Гліф — заклікаючы",
-  "glyphOngoingSection": "Гліф — падчас размовы",
+  "glyphCallingSection": "Гліф - заклікаючы",
+  "glyphOngoingSection": "Гліф - падчас размовы",
   "torchIncomingGroup": "Паступае",
   "torchOutgoingGroup": "Выходны",
   "torchDuringCallGroup": "Падчас званка",
@@ -31,10 +31,10 @@
   "fontNdot": "Нічога (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Некаторыя шрыфты не ўключаюць усе сістэмы пісьма. Спампуйце гэты пакет, каб усе мовы адлюстроўваліся правільна.",
+  "fontNotoInfo": "Некаторыя шрыфты не ўтрымліваюць усе сістэмы пісьма. Спампуйце гэты пакет, каб усе мовы адлюстроўваліся правільна.",
   "fontNotoAlreadyDownloaded": "Гэтыя шрыфты ўжо спампаваны на гэту прыладу.",
   "fontNotoDownload": "Шматмоўныя шрыфты",
-  "fontNotoDownloading": "Спампоўка...",
+  "fontNotoDownloading": "Спампоўка…",
   "fontNotoReady": "Спампавана",
   "fontNotoDownloadFailed": "Памылка спампоўкі шрыфта. Праверце падключэнне і паўтарыце спробу.",
   "fontNotoUseAfterDownload": "Спампуйце шматмоўныя шрыфты для поўнай падтрымкі моў",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Гісторыя званкоў",
   "fontSurfaceSheets": "Аркушы і падборшчыкі",
   "fontSurfaceInCall": "Экран выкліку",
-  "fontSubtitleEntireApp": "{font} — уся праграма",
-  "fontSubtitleTitlesOnly": "{font} — толькі загалоўкі",
+  "fontSubtitleEntireApp": "{font} - уся праграма",
+  "fontSubtitleTitlesOnly": "{font} - толькі загалоўкі",
   "fontSubtitleCustomize": "Індывідуальныя для кожнага экрана",
   "background": "Фон",
   "accent": "Акцэнт",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Кантакты",
   "contactPhotoPreviewRecents": "Апошнія",
   "contactPhotoPreviewBothOn": "Фота паказаны ў кантактах і апошніх",
-  "contactPhotoPreviewRecentsOff": "Фота толькі ў кантактах — Апошнія паказваюць ініцыялы",
+  "contactPhotoPreviewRecentsOff": "Фота толькі ў кантактах - Апошнія паказваюць ініцыялы",
   "contactPhotoPickFromGallery": "Абярыце з галерэі",
   "contactPhotoRemove": "Выдаліць фота",
   "contactPhotoUpdated": "Фота кантакту абноўлена",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Націсніце кнопку адказу або адмовы",
   "answerHuawei": "Стыль Huawei",
   "answerHuaweiSubtitle": "Каб адказаць, перацягніце круг на зялёны тэлефон",
-  "answerHuaweiTileSubtitle": "Huawei — перацягнуць на зялёны / чырвоны",
+  "answerHuaweiTileSubtitle": "Huawei - перацягнуць на зялёны / чырвоны",
   "calling": "Тэлефанаванне",
   "callDisplay": "Дысплей выкліку",
   "callDisplaySubtitleDefault": "Паказаць імя і нумар",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Памер аватара ў спісе «Апошнія»",
   "recentsAvatarSizeSubtitle": "Памер аватар у спісе «Апошнія»",
   "openDialpadOnLaunch": "Адкрываць клавіятуру набору нумароў пры запуску",
-  "openDialpadOnLaunchSubtitle": "Паказваць клавіятуру набору нумароў пры адкрыцці праграмы"
+  "openDialpadOnLaunchSubtitle": "Паказваць клавіятуру набору нумароў пры адкрыцці праграмы",
+  "answerWithVolumeKey": "Кнопка адказу",
+  "answerWithVolumeKeySubtitle": "Кнопкі гучнасці адказваюць на ўваходны выклік",
+  "endCallWithPowerKey": "Кнопка завяршэння выкліку",
+  "endCallWithPowerKeySubtitle": "Кнопка сілкавання адхіляе ўваходны выклік або завяршае бягучы",
+  "contactPhotoFullscreenPlacementSection": "Пазіцыя фону",
+  "contactPhotoFullscreenPlacementFull": "На ўвесь экран",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Фота запаўняе ўвесь экран за змесцівам",
+  "contactPhotoFullscreenPlacementCenter": "Па цэнтры",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Фота вертыкальна па цэнтры экрана",
+  "contactPhotoFullscreenPlacementTop": "Верхняя вобласць",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Фота ў верхняй палове, менш маштабу, лепш бачны твар",
+  "contactPhotoFullscreenPlacementBottom": "Ніжняя вобласць",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Фота ў ніжняй палове экрана",
+  "dialpadDeleteButton": "Кнопка выдалення",
+  "dialpadDeleteColorDefault": "Колер тэмы",
+  "dialpadDeleteSize": "Памер",
+  "customDialpadDeletePicker": "Колер кнопкі выдалення",
+  "incomingUi": "Уваходны выклік",
+  "incomingUiSubtitleDefault": "На ўвесь экран пры блакіроўцы і разблакіроўцы",
+  "incomingUiSheetTitle": "Уваходны выклік",
+  "incomingUiWhenLocked": "Калі тэлефон заблакіраваны",
+  "incomingUiWhenUnlocked": "На галоўным экране або ў іншых праграмах",
+  "incomingUiWhenUnlockedSubtitle": "Пакуль вы ў Nothing Dialer, уваходныя выклікі выкарыстоўваюць картку ў праграме. Сістэмнае ўсплывальнае акно выкарыстоўваецца на галоўным экране або ў іншых праграмах.",
+  "incomingUiStyleFullscreen": "На ўвесь экран",
+  "incomingUiStyleFullscreenSubtitle": "Адказваць паверх экрана блакіроўкі або бягучай праграмы",
+  "incomingUiStylePopup": "Усплывальнае акно",
+  "incomingUiStylePopupSubtitle": "Верхняя картка з кнопкамі адказу і адхілення",
+  "incomingUiFullScreenPermissionTitle": "Поўны экран пры блакіроўцы",
+  "incomingUiFullScreenPermissionBody": "Android павінен дазволіць поўнаэкранныя апавяшчэнні для Nothing Dialer, інакш выклікі не будуць перакрываць экран блакіроўкі.",
+  "incomingUiFullScreenPermissionAction": "Дазволіць у наладах",
+  "launcherNothingBlue": "Nothing сіні",
+  "launcherNothingGreen": "Nothing зялёны",
+  "launcherSolidBlue": "Суцэльны сіні",
+  "launcherSolidGreen": "Суцэльны зялёны",
+  "showMailSyncedContacts": "Паказваць кантакты з пошты",
+  "showMailSyncedContactsInfoBody": "Уключаць людзей, дададзеных з электроннай пошты без нумара тэлефона.",
+  "defaultDialerTitle": "ЗРАБІЦЬ\nАСНОЎНЫМ",
+  "defaultDialerBody": "Каб выкарыстоўваць Nothing Dialer, трэба прызначыць яго асноўнай праграмай для выклікаў. Гэта дазволіць кіраваць званкамі, праглядаць гісторыю і выкарыстоўваць анімацыі Glyph.",
+  "defaultDialerButton": "ЗРАБІЦЬ АСНОЎНЫМ",
+  "appIconPickerTitle": "Значок праграмы",
+  "iconUpdatedApplied": "Значок абноўлены. Абнаўленне галоўнага экрана можа заняць імгненне.",
+  "iconUpdatedSaved": "Выбар захаваны. Значок галоўнага экрана абнаўляецца ў рэлізных зборках.",
+  "contactAvatarStyleNormal": "Звычайны",
+  "contactAvatarStyleNothing": "Стыль Nothing",
+  "contactsCount": "{count} кантактаў",
+  "callsInSelectedPeriod": "{count} выклікаў за выбраны перыяд",
+  "notifChannelOngoingCalls": "Бягучыя выклікі",
+  "notifChannelIncomingCalls": "Уваходныя выклікі",
+  "notifChannelMissedCalls": "Прапушчаныя выклікі",
+  "notifIncomingCallFrom": "Уваходны выклік ад {number}",
+  "notifTapToReturn": "Націсніце, каб вярнуцца да выкліку",
+  "inCallUnmute": "Уключыць мікрафон",
+  "inCallEnd": "Завяршыць",
+  "missedCallSingle": "Прапушчаны выклік",
+  "missedCallCount": "{count} прапушчаных выклікаў",
+  "missedCallBack": "Ператэлефанаваць",
+  "nativeGrantPhonePermissionCallback": "Дайце дазвол тэлефона, каб ператэлефанаваць",
+  "nativeCannotPlaceCall": "Не атрымалася выканаць выклік",
+  "nativeCallFailedGeneric": "Памылка выкліку",
+  "quickReplyInClass": "На занятках",
+  "quickReplyCallBack": "Я ператэлефаную вам.",
+  "quickReplyCallLater": "Я патэлефаную вам пазней.",
+  "quickReplyInBus": "У аўтобусе",
+  "quickReplyWriteOwn": "Напісаць свой...",
+  "nativeNoSpeechRecognizer": "На гэтай прыладзе не ўсталяваны распазнавальнік маўлення. Усталюйце праграму Google або ўключыце Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

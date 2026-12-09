@@ -39,10 +39,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kontaktpersonas un jaunākās ziņas';
 
   @override
-  String get glyphCallingSection => 'Glifs — zvanīšana';
+  String get glyphCallingSection => 'Glifs - zvanīšana';
 
   @override
-  String get glyphOngoingSection => 'Glifs — zvana laikā';
+  String get glyphOngoingSection => 'Glifs - zvana laikā';
 
   @override
   String get torchIncomingGroup => 'Ienākošie';
@@ -103,7 +103,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Daži fonti neietver visas rakstīšanas sistēmas. Lejupielādējiet šo pakotni, lai visas valodas tiktu rādītas pareizi.';
+      'Daži fonti neietver visas rakstības sistēmas. Lejupielādējiet šo pakotni, lai visas valodas tiktu rādītas pareizi.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get fontNotoDownload => 'Daudzvalodu fonti';
 
   @override
-  String get fontNotoDownloading => 'Notiek lejupielāde…';
+  String get fontNotoDownloading => 'Lejupielādē…';
 
   @override
   String get fontNotoReady => 'Lejupielādēts';
@@ -124,7 +124,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Lejupielādējiet daudzvalodu fontus, lai iegūtu pilnu valodu atbalstu';
+      'Lejupielādējiet daudzvalodu fontus pilnam valodu atbalstam';
 
   @override
   String get fontPickerTitle => 'Fonts';
@@ -272,12 +272,12 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — visa lietotne';
+    return '$font - visa lietotne';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — tikai nosaukumi';
+    return '$font - tikai nosaukumi';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsLv extends AppLocalizations {
       'Izmantojiet kontaktpersonas fotoattēlu kā fonu detaļās un zvana ekrānos';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Fona pozīcija';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Pilnekrāns';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotoattēls aizpilda visu ekrānu aiz satura';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Augšējā daļa';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fotoattēls augšējā pusē, mazāks mērogs, labāk redzama seja';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Vidū';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotoattēls vertikāli centrēts ekrānā';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Apakšējā daļa';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fotoattēls ekrāna apakšējā pusē';
 
   @override
   String get contactAvatarShape => 'Avatara forma';
@@ -464,16 +464,16 @@ class AppLocalizationsLv extends AppLocalizations {
       'Atverot lietotni, rādīt numura sastādīšanas tastatūru';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Dzēšanas poga';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Motīva krāsa';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Izmērs';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Dzēšanas pogas krāsa';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontakti';
@@ -487,7 +487,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotoattēli tikai kontaktos — Nesenie parāda iniciāļus';
+      'Fotoattēli tikai kontaktos - Nesenie parāda iniciāļus';
 
   @override
   String get contactPhotoPickFromGallery => 'Izvēlieties no galerijas';
@@ -542,21 +542,21 @@ class AppLocalizationsLv extends AppLocalizations {
       'Lai atbildētu, velciet apli uz zaļo tālruni';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — velciet uz zaļu/sarkanu';
+  String get answerHuaweiTileSubtitle => 'Huawei - velciet uz zaļu/sarkanu';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Atbildes taustiņš';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Skaļuma taustiņi atbild uz ienākošo zvanu';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Zvana beigšanas taustiņš';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Barošanas poga noraida ienākošo zvanu vai beidz pašreizējo zvanu';
 
   @override
   String get calling => 'Zvana';
@@ -588,47 +588,49 @@ class AppLocalizationsLv extends AppLocalizations {
       'Sarunas laikā paslēpta SIM karte';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Ienākošais zvans';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Pilnekrāns bloķētā un atbloķētā stāvoklī';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Ienākošais zvans';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Kad tālrunis ir bloķēts';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Sākuma ekrānā vai citās lietotnēs';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Kamēr esat lietotnē Nothing Dialer, ienākošie zvani izmanto lietotnes kartīti. Sākuma ekrānā vai citās lietotnēs tiek izmantots sistēmas uznirstošais logs.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Pilnekrāns';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Atbildiet virs bloķēšanas ekrāna vai pašreizējās lietotnes';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Uznirstošais logs';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Augšējā kartīte ar atbildēšanu un noraidīšanu';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Pilnekrāns bloķēšanas ekrānā';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ir jāatļauj pilnekrāna paziņojumi lietotnei Nothing Dialer, pretējā gadījumā zvani neaizsegs bloķēšanas ekrānu.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Atļaut iestatījumos';
 
   @override
   String get callDisplaySheetTitle => 'Zvanu displejs';
@@ -1072,11 +1074,11 @@ class AppLocalizationsLv extends AppLocalizations {
       'Meklējot jaunākos, zem zvanu vēstures rezultātiem rādiet arī atbilstošas ​​personas no jūsu adrešu grāmatas.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Rādīt ar pastu sinhronizētos kontaktus';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Iekļaut personas, kas pievienotas no e-pasta bez tālruņa numura.';
 
   @override
   String get voiceSearch => 'Balss meklēšana';
@@ -1242,16 +1244,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get launcherNothingRed => 'Nekas sarkans';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing zils';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing zaļš';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Viendabīgi zaļš';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Viendabīgi zils';
 
   @override
   String get launcherDarkGrey => 'Tumši pelēks';
@@ -1850,4 +1852,104 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Iestatījumi ir atiestatīti uz noklusējuma iestatījumiem';
+
+  @override
+  String get defaultDialerTitle => 'IESTATĪT KĀ\nNOKLUSĒJUMU';
+
+  @override
+  String get defaultDialerBody =>
+      'Lai izmantotu Nothing Dialer, tā ir jāiestata kā noklusējuma tālruņa lietotne. Tas ļauj pārvaldīt zvanus, skatīt vēsturi un izmantot Glyph animācijas.';
+
+  @override
+  String get defaultDialerButton => 'IESTATĪT KĀ NOKLUSĒJUMU';
+
+  @override
+  String get appIconPickerTitle => 'Lietotnes ikona';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikona atjaunināta. Sākuma ekrāna atsvaidzināšana var aizņemt brīdi.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Izvēle saglabāta. Sākuma ekrāna ikona tiek atjaunināta izlaides versijās.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Parasts';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing stils';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakti';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count zvani atlasītajā periodā';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Pašreizējie zvani';
+
+  @override
+  String get notifChannelIncomingCalls => 'Ienākošie zvani';
+
+  @override
+  String get notifChannelMissedCalls => 'Neatbildētie zvani';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Ienākošais zvans no $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Pieskarieties, lai atgrieztos pie zvana';
+
+  @override
+  String get inCallUnmute => 'Ieslēgt skaņu';
+
+  @override
+  String get inCallEnd => 'Beigt';
+
+  @override
+  String get missedCallSingle => 'Neatbildēts zvans';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count neatbildēti zvani';
+  }
+
+  @override
+  String get missedCallBack => 'Atzvanīt';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Piešķiriet tālruņa atļauju, lai atzvanītu';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nevar veikt zvanu';
+
+  @override
+  String get nativeCallFailedGeneric => 'Zvans neizdevās';
+
+  @override
+  String get quickReplyInClass => 'Nodarbībā';
+
+  @override
+  String get quickReplyCallBack => 'Es jums atzvanīšu.';
+
+  @override
+  String get quickReplyCallLater => 'Es jums piezvanīšu vēlāk.';
+
+  @override
+  String get quickReplyInBus => 'Autobusā';
+
+  @override
+  String get quickReplyWriteOwn => 'Uzrakstīt savu...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Šajā ierīcē nav instalēts runas atpazīšanas rīks. Instalējiet lietotni Google vai iespējojiet Device Speech Services.';
 }

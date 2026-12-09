@@ -12,6 +12,7 @@
     <string name="in_call_answer">Svar</string>
     <string name="in_call_message">Meddelande</string>
     <string name="in_call_calling">Kallelse…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Inkommande samtal</string>
     <string name="in_call_select_sim">Välj SIM...</string>
     <string name="in_call_switching_sim">Byter SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Samtalet misslyckades: %1$s</string>
     <string name="native_call_permission_denied">Samtalstillstånd nekad</string>
     <string name="native_already_default_dialer">Redan inställd som standarduppringare</string>
+    <string name="notif_channel_ongoing_calls">Pågående samtal</string>
+    <string name="notif_channel_incoming_calls">Inkommande samtal</string>
+    <string name="notif_channel_missed_calls">Missade samtal</string>
+    <string name="notif_incoming_call_from">Inkommande samtal från %1$s</string>
+    <string name="notif_tap_to_return">Tryck för att återgå till samtalet</string>
+    <string name="in_call_unmute">Slå på ljudet</string>
+    <string name="in_call_end">Avsluta</string>
+    <string name="missed_call_single">Missat samtal</string>
+    <string name="missed_call_count">%1$d missade samtal</string>
+    <string name="missed_call_back">Ring tillbaka</string>
+    <string name="native_grant_phone_permission_callback">Ge telefonbehörighet för att ringa tillbaka</string>
+    <string name="native_cannot_place_call">Kan inte ringa samtal</string>
+    <string name="native_call_failed_generic">Samtalet misslyckades</string>
+    <string name="quick_reply_in_class">På lektion</string>
+    <string name="quick_reply_call_back">Jag ringer tillbaka.</string>
+    <string name="quick_reply_call_later">Jag ringer dig senare.</string>
+    <string name="quick_reply_in_bus">På bussen</string>
+    <string name="quick_reply_write_own">Skriv eget...</string>
+    <string name="native_no_speech_recognizer">Ingen taligenkänning är installerad på den här enheten. Installera Google-appen eller aktivera Device Speech Services.</string>
 </resources>

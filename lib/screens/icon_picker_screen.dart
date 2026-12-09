@@ -47,12 +47,11 @@ class _LauncherIconBottomSheetState extends State<_LauncherIconBottomSheet> {
     try {
       final applied = await LauncherIconManager.setVariant(v);
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            applied
-                ? 'Icon updated. Your home screen may take a moment to refresh.'
-                : 'Choice saved. The home screen icon updates in release builds.',
+            applied ? l10n.iconUpdatedApplied : l10n.iconUpdatedSaved,
           ),
         ),
       );
@@ -98,7 +97,7 @@ class _LauncherIconBottomSheetState extends State<_LauncherIconBottomSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
               child: Text(
-                'App icon',
+                AppLocalizations.of(context).appIconPickerTitle,
                 style: TextStyle(
                   color: scheme.onSurface,
                   fontSize: 20,

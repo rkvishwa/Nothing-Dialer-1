@@ -12,6 +12,7 @@
     <string name="in_call_answer">Përgjigju</string>
     <string name="in_call_message">Mesazh</string>
     <string name="in_call_calling">Po telefonon…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Telefonatë hyrëse</string>
     <string name="in_call_select_sim">Zgjidh SIM…</string>
     <string name="in_call_switching_sim">SIM po ndërron…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Telefonata dështoi: %1$s</string>
     <string name="native_call_permission_denied">Leja e telefonatës u refuzua</string>
     <string name="native_already_default_dialer">Është vendosur tashmë si telefonues i paracaktuar</string>
+    <string name="notif_channel_ongoing_calls">Telefonata në vazhdim</string>
+    <string name="notif_channel_incoming_calls">Telefonata hyrëse</string>
+    <string name="notif_channel_missed_calls">Telefonata të humbura</string>
+    <string name="notif_incoming_call_from">Telefonatë hyrëse nga %1$s</string>
+    <string name="notif_tap_to_return">Trokitni për t\'u kthyer te telefonata</string>
+    <string name="in_call_unmute">Hiq heshtjen</string>
+    <string name="in_call_end">Mbyll</string>
+    <string name="missed_call_single">Telefonatë e humbur</string>
+    <string name="missed_call_count">%1$d telefonata të humbura</string>
+    <string name="missed_call_back">Telefono mbrapsht</string>
+    <string name="native_grant_phone_permission_callback">Jepni lejen e telefonit për të telefonuar mbrapsht</string>
+    <string name="native_cannot_place_call">Nuk mund të kryhet telefonata</string>
+    <string name="native_call_failed_generic">Telefonata dështoi</string>
+    <string name="quick_reply_in_class">Në mësim</string>
+    <string name="quick_reply_call_back">Do t\'ju telefonoj mbrapsht.</string>
+    <string name="quick_reply_call_later">Do t\'ju telefonoj më vonë.</string>
+    <string name="quick_reply_in_bus">Në autobus</string>
+    <string name="quick_reply_write_own">Shkruani tuajën...</string>
+    <string name="native_no_speech_recognizer">Nuk ka njohës të të folurit të instaluar në këtë pajisje. Instaloni aplikacionin Google ose aktivizoni Device Speech Services.</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Одговори</string>
     <string name="in_call_message">Порака</string>
     <string name="in_call_calling">Се повикува…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Дојдовен повик</string>
     <string name="in_call_select_sim">Изберете SIM…</string>
     <string name="in_call_switching_sim">Се префрла SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Повикот не успеа: %1$s</string>
     <string name="native_call_permission_denied">Дозволата за повик е одбиена</string>
     <string name="native_already_default_dialer">Веќе поставен како стандарден бирач</string>
+    <string name="notif_channel_ongoing_calls">Тековни повици</string>
+    <string name="notif_channel_incoming_calls">Дојдовни повици</string>
+    <string name="notif_channel_missed_calls">Пропуштени повици</string>
+    <string name="notif_incoming_call_from">Дојдовен повик од %1$s</string>
+    <string name="notif_tap_to_return">Допрете за да се вратите на повикот</string>
+    <string name="in_call_unmute">Вклучи звук</string>
+    <string name="in_call_end">Заврши</string>
+    <string name="missed_call_single">Пропуштен повик</string>
+    <string name="missed_call_count">%1$d пропуштени повици</string>
+    <string name="missed_call_back">Јави се назад</string>
+    <string name="native_grant_phone_permission_callback">Доделете дозвола за телефон за да се јавите назад</string>
+    <string name="native_cannot_place_call">Не може да се оствари повик</string>
+    <string name="native_call_failed_generic">Повикот не успеа</string>
+    <string name="quick_reply_in_class">На час сум</string>
+    <string name="quick_reply_call_back">Ќе ви се јавам назад.</string>
+    <string name="quick_reply_call_later">Ќе ви се јавам подоцна.</string>
+    <string name="quick_reply_in_bus">Во автобус сум</string>
+    <string name="quick_reply_write_own">Напишете сопствена порака...</string>
+    <string name="native_no_speech_recognizer">На овој уред нема инсталирано препознавање говор. Инсталирајте ја апликацијата Google или овозможете Device Speech Services.</string>
 </resources>

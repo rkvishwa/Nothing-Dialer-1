@@ -12,6 +12,7 @@
     <string name="in_call_answer">پاسخ دهید</string>
     <string name="in_call_message">پیام</string>
     <string name="in_call_calling">تماس گرفتن…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">تماس ورودی</string>
     <string name="in_call_select_sim">سیم کارت را انتخاب کنید…</string>
     <string name="in_call_switching_sim">در حال تعویض سیم کارت…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">تماس ناموفق بود: %1$s</string>
     <string name="native_call_permission_denied">اجازه تماس رد شد</string>
     <string name="native_already_default_dialer">قبلاً به عنوان شماره گیر پیش فرض تنظیم شده است</string>
+    <string name="notif_channel_ongoing_calls">تماس‌های در حال انجام</string>
+    <string name="notif_channel_incoming_calls">تماس‌های ورودی</string>
+    <string name="notif_channel_missed_calls">تماس‌های ازدست‌رفته</string>
+    <string name="notif_incoming_call_from">تماس ورودی از %1$s</string>
+    <string name="notif_tap_to_return">برای بازگشت به تماس ضربه بزنید</string>
+    <string name="in_call_unmute">لغو بی‌صدا</string>
+    <string name="in_call_end">پایان</string>
+    <string name="missed_call_single">تماس ازدست‌رفته</string>
+    <string name="missed_call_count">%1$d تماس ازدست‌رفته</string>
+    <string name="missed_call_back">تماس مجدد</string>
+    <string name="native_grant_phone_permission_callback">برای تماس مجدد اجازه تلفن بدهید</string>
+    <string name="native_cannot_place_call">برقراری تماس ممکن نیست</string>
+    <string name="native_call_failed_generic">تماس ناموفق بود</string>
+    <string name="quick_reply_in_class">سر کلاس هستم</string>
+    <string name="quick_reply_call_back">دوباره با شما تماس می‌گیرم.</string>
+    <string name="quick_reply_call_later">بعداً با شما تماس می‌گیرم.</string>
+    <string name="quick_reply_in_bus">در اتوبوس هستم</string>
+    <string name="quick_reply_write_own">پیام خود را بنویسید...</string>
+    <string name="native_no_speech_recognizer">تشخیص گفتار روی این دستگاه نصب نیست. برنامه Google را نصب کنید یا Device Speech Services را فعال کنید.</string>
 </resources>

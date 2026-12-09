@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM и обаждания",
   "callListsSection": "Списъци с повиквания",
   "contactsAndRecentsSection": "Контакти и скорошни",
-  "glyphCallingSection": "Глиф — зов",
-  "glyphOngoingSection": "Глиф — по време на разговор",
+  "glyphCallingSection": "Глиф - зов",
+  "glyphOngoingSection": "Глиф - по време на разговор",
   "torchIncomingGroup": "Входящи",
   "torchOutgoingGroup": "Изходящ",
   "torchDuringCallGroup": "По време на разговор",
@@ -31,10 +31,10 @@
   "fontNdot": "Нищо (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Някои шрифтове не включват всяка система за писане. Изтеглете този пакет, така че всички езици да се показват правилно.",
+  "fontNotoInfo": "Някои шрифтове не включват всяка писменост. Изтеглете този пакет, за да се показват всички езици правилно.",
   "fontNotoAlreadyDownloaded": "Тези шрифтове вече са изтеглени на това устройство.",
   "fontNotoDownload": "Многоезични шрифтове",
-  "fontNotoDownloading": "Изтегля се...",
+  "fontNotoDownloading": "Изтегляне…",
   "fontNotoReady": "Изтеглено",
   "fontNotoDownloadFailed": "Изтеглянето на шрифта не бе успешно. Проверете връзката си и опитайте отново.",
   "fontNotoUseAfterDownload": "Изтеглете многоезични шрифтове за пълна езикова поддръжка",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "История на обажданията",
   "fontSurfaceSheets": "Чаршафи и брачи",
   "fontSurfaceInCall": "Екран при повикване",
-  "fontSubtitleEntireApp": "{font} — цялото приложение",
-  "fontSubtitleTitlesOnly": "{font} — само заглавия",
+  "fontSubtitleEntireApp": "{font} - цялото приложение",
+  "fontSubtitleTitlesOnly": "{font} - само заглавия",
   "fontSubtitleCustomize": "Персонализирано за екран",
   "background": "Фон",
   "accent": "Акцент",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Контакти",
   "contactPhotoPreviewRecents": "Скорошни",
   "contactPhotoPreviewBothOn": "Снимките се показват в контакти и скорошни",
-  "contactPhotoPreviewRecentsOff": "Снимки само в контактите — Скорошни показва инициали",
+  "contactPhotoPreviewRecentsOff": "Снимки само в контактите - Скорошни показва инициали",
   "contactPhotoPickFromGallery": "Изберете от галерията",
   "contactPhotoRemove": "Премахване на снимка",
   "contactPhotoUpdated": "Снимката на контакта е актуализирана",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Докоснете бутоните за отговор или отказ",
   "answerHuawei": "Стил на Huawei",
   "answerHuaweiSubtitle": "Плъзнете кръгчето до зеления телефон, за да отговорите",
-  "answerHuaweiTileSubtitle": "Huawei — плъзнете до зелено/червено",
+  "answerHuaweiTileSubtitle": "Huawei - плъзнете до зелено/червено",
   "calling": "Обаждане",
   "callDisplay": "Дисплей за повикване",
   "callDisplaySubtitleDefault": "Показване на име и номер",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Размер на аватарите в „Скорошни“",
   "recentsAvatarSizeSubtitle": "Размер на аватарите в списъка „Скорошни“",
   "openDialpadOnLaunch": "Отваряне на клавиатурата за набиране при стартиране",
-  "openDialpadOnLaunchSubtitle": "Показване на клавиатурата за набиране, когато отворите приложението"
+  "openDialpadOnLaunchSubtitle": "Показване на клавиатурата за набиране, когато отворите приложението",
+  "answerWithVolumeKey": "Бутон за отговор",
+  "answerWithVolumeKeySubtitle": "Бутоните за сила на звука отговарят на входящо обаждане",
+  "endCallWithPowerKey": "Бутон за край на обаждането",
+  "endCallWithPowerKeySubtitle": "Бутонът за захранване отхвърля входящо обаждане или прекратява текущото",
+  "contactPhotoFullscreenPlacementSection": "Позиция на фона",
+  "contactPhotoFullscreenPlacementFull": "Цял екран",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Снимката запълва целия екран зад съдържанието",
+  "contactPhotoFullscreenPlacementCenter": "В средата",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Снимката е центрирана вертикално на екрана",
+  "contactPhotoFullscreenPlacementTop": "Горна част",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Снимката е в горната половина, по-малко мащабиране, вижда се повече от лицето",
+  "contactPhotoFullscreenPlacementBottom": "Долна част",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Снимката е в долната половина на екрана",
+  "dialpadDeleteButton": "Бутон за изтриване",
+  "dialpadDeleteColorDefault": "Цвят на темата",
+  "dialpadDeleteSize": "Размер",
+  "customDialpadDeletePicker": "Цвят на бутона за изтриване",
+  "incomingUi": "Входящо обаждане",
+  "incomingUiSubtitleDefault": "На цял екран при заключен и отключен екран",
+  "incomingUiSheetTitle": "Входящо обаждане",
+  "incomingUiWhenLocked": "Когато телефонът е заключен",
+  "incomingUiWhenUnlocked": "На началния екран или в други приложения",
+  "incomingUiWhenUnlockedSubtitle": "Докато сте в Nothing Dialer, входящите обаждания използват карта в приложението. Системният изскачащ прозорец се използва на началния екран или в други приложения.",
+  "incomingUiStyleFullscreen": "Цял екран",
+  "incomingUiStyleFullscreenSubtitle": "Отговор върху заключения екран или текущото приложение",
+  "incomingUiStylePopup": "Изскачащ прозорец",
+  "incomingUiStylePopupSubtitle": "Горна карта с бутони за отговор и отхвърляне",
+  "incomingUiFullScreenPermissionTitle": "Цял екран при заключен екран",
+  "incomingUiFullScreenPermissionBody": "Android трябва да разреши известия на цял екран за Nothing Dialer, иначе обажданията няма да покриват заключения екран.",
+  "incomingUiFullScreenPermissionAction": "Разреши в Настройки",
+  "launcherNothingBlue": "Nothing синьо",
+  "launcherNothingGreen": "Nothing зелено",
+  "launcherSolidBlue": "Плътно синьо",
+  "launcherSolidGreen": "Плътно зелено",
+  "showMailSyncedContacts": "Показвай контакти от пощата",
+  "showMailSyncedContactsInfoBody": "Включвай хора, добавени от имейл без телефонен номер.",
+  "defaultDialerTitle": "ЗАДАЙ КАТО\nПО ПОДРАЗБИРАНЕ",
+  "defaultDialerBody": "За да използвате Nothing Dialer, приложението трябва да е зададено като телефон по подразбиране. Това ви позволява да управлявате обаждания, да преглеждате историята и да използвате анимации Glyph.",
+  "defaultDialerButton": "ЗАДАЙ ПО ПОДРАЗБИРАНЕ",
+  "appIconPickerTitle": "Икона на приложението",
+  "iconUpdatedApplied": "Иконата е обновена. Началният екран може да отнеме миг, за да се опресни.",
+  "iconUpdatedSaved": "Изборът е запазен. Иконата на началния екран се обновява във финалните версии.",
+  "contactAvatarStyleNormal": "Нормален",
+  "contactAvatarStyleNothing": "Стил Nothing",
+  "contactsCount": "{count} контакта",
+  "callsInSelectedPeriod": "{count} обаждания в избрания период",
+  "notifChannelOngoingCalls": "Текущи обаждания",
+  "notifChannelIncomingCalls": "Входящи обаждания",
+  "notifChannelMissedCalls": "Пропуснати обаждания",
+  "notifIncomingCallFrom": "Входящо обаждане от {number}",
+  "notifTapToReturn": "Докоснете, за да се върнете към обаждането",
+  "inCallUnmute": "Включи звука",
+  "inCallEnd": "Край",
+  "missedCallSingle": "Пропуснато обаждане",
+  "missedCallCount": "{count} пропуснати обаждания",
+  "missedCallBack": "Обади се обратно",
+  "nativeGrantPhonePermissionCallback": "Дайте разрешение за телефон, за да се обадите обратно",
+  "nativeCannotPlaceCall": "Не може да се осъществи обаждане",
+  "nativeCallFailedGeneric": "Неуспешно обаждане",
+  "quickReplyInClass": "В час съм",
+  "quickReplyCallBack": "Ще ви се обадя обратно.",
+  "quickReplyCallLater": "Ще ви се обадя по-късно.",
+  "quickReplyInBus": "В автобуса съм",
+  "quickReplyWriteOwn": "Напишете свое...",
+  "nativeNoSpeechRecognizer": "На това устройство няма инсталирано разпознаване на реч. Инсталирайте приложението Google или активирайте Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

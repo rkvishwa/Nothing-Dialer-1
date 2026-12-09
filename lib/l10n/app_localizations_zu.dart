@@ -103,20 +103,19 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Amanye amafonti awafaki zonke izinhlelo zokubhala. Landa leli phekhi ukuze zonke izilimi zibonakale kahle.';
+      'Amanye amafonti awafaki zonke izinhlelo zokubhala. Landa le phakheji ukuze zonke izilimi zibonakale ngendlela efanele.';
 
   @override
-  String get fontNotoAlreadyDownloaded =>
-      'Lawa mafonti asevele alandiwe kule divayisi.';
+  String get fontNotoAlreadyDownloaded => 'La mafonti aselandwe kule divayisi.';
 
   @override
   String get fontNotoDownload => 'Amafonti ezilimi eziningi';
 
   @override
-  String get fontNotoDownloading => 'Iyalanda...';
+  String get fontNotoDownloading => 'Iyalanda…';
 
   @override
-  String get fontNotoReady => 'Ilandiwe';
+  String get fontNotoReady => 'Kulandiwe';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +123,7 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Landa amafonti ezilimi eziningi ukuze uthole ukwesekwa kwezilimi ezigcwele';
+      'Landa amafonti ezilimi eziningi ukuze uthole ukwesekwa okugcwele kolimi';
 
   @override
   String get fontPickerTitle => 'Ifonti';
@@ -272,12 +271,12 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — lonke uhlelo lokusebenza';
+    return '$font - lonke uhlelo lokusebenza';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — izihloko kuphela';
+    return '$font - izihloko kuphela';
   }
 
   @override
@@ -360,35 +359,35 @@ class AppLocalizationsZu extends AppLocalizations {
       'Sebenzisa isithombe soxhumana naye njengengemuva lemininingwane nezikrini ezingaphakathi kwekholi';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Indawo yangemuva';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Isikrini esigcwele';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Isithombe sigcwalisa isikrini sonke ngemuva kokuqukethwe';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Indawo engaphezulu';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Isithombe engxenyeni engaphezulu, ukusondeza okuncane, ubuso bubonakala kakhulu';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Maphakathi';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Isithombe simaphakathi mpo esikrinini';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Indawo engezansi';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Isithombe engxenyeni engezansi yesikrini';
 
   @override
   String get contactAvatarShape => 'Umumo we-avatar';
@@ -463,16 +462,16 @@ class AppLocalizationsZu extends AppLocalizations {
       'Bonisa i-dialpad lapho uvula uhlelo lokusebenza';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Inkinobho yokususa';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Umbala wetimu';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Usayizi';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Umbala wenkinobho yokususa';
 
   @override
   String get contactPhotoPreviewContacts => 'Oxhumana nabo';
@@ -542,21 +541,21 @@ class AppLocalizationsZu extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'I-Huawei — donsela kokuluhlaza / obomvu';
+      'I-Huawei - donsela kokuluhlaza / obomvu';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Ukhiye wokuphendula';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Izinkinobho zevolumu ziphendula ucingo olungenayo';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Ukhiye wokuqeda ucingo';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Inkinobho yamandla yenqaba ucingo olungenayo noma iqeda ucingo lwamanje';
 
   @override
   String get calling => 'Iyafona';
@@ -591,47 +590,50 @@ class AppLocalizationsZu extends AppLocalizations {
       'I-SIM ifihliwe ngesikhathi socingo';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Ucingo olungenayo';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Isikrini esigcwele uma kukhiyiwe futhi kuvuliwe';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Ucingo olungenayo';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Uma ifoni ikhiyiwe';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Esikrinini sasekhaya noma kwezinye izinhlelo zokusebenza';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Ngenkathi uphakathi kwe-Nothing Dialer, izingcingo ezingenayo zisebenzisa ikhadi elingaphakathi kohlelo lokusebenza. Iwindi lesistimu lisetshenziswa esikrinini sasekhaya noma kwezinye izinhlelo zokusebenza.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Isikrini esigcwele';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Phendula phezu kwesikrini sokukhiya noma uhlelo lokusebenza lwamanje';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Iwindi elizivelelayo';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Ikhadi eliphezulu elinokuphendula nokwenqaba';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Isikrini esigcwele esikrinini sokukhiya';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'I-Android kufanele ivumele izaziso zesikrini esigcwele ze-Nothing Dialer noma izingcingo ngeke zimboze isikrini sokukhiya.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Vumela kuzilungiselelo';
 
   @override
   String get callDisplaySheetTitle => 'Isibonisi sekholi';
@@ -1080,11 +1082,12 @@ class AppLocalizationsZu extends AppLocalizations {
       'Ngenkathi usesha okwakamuva, futhi bonisa abantu abafanayo abavela encwadini yakho yamakheli engezansi kwemiphumela yomlando wekholi.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Bonisa oxhumana nabo abavumelaniswe nge-imeyili';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Faka abantu abangezwe kusuka ku-imeyili ngaphandle kwenombolo yocingo.';
 
   @override
   String get voiceSearch => 'Ukusesha ngezwi';
@@ -1252,16 +1255,16 @@ class AppLocalizationsZu extends AppLocalizations {
   String get launcherNothingRed => 'Akukho okubomvu';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing eluhlaza okwesibhakabhaka';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing eluhlaza okotshani';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Okuluhlaza okotshani okuqinile';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Okuluhlaza okwesibhakabhaka okuqinile';
 
   @override
   String get launcherDarkGrey => 'Okumpunga okumnyama';
@@ -1864,4 +1867,104 @@ class AppLocalizationsZu extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Izilungiselelo zisethwe kabusha zibe okumisiwe';
+
+  @override
+  String get defaultDialerTitle => 'SETHA NJENGO-\nKUZENZAKALELAYO';
+
+  @override
+  String get defaultDialerBody =>
+      'Ukuze usebenzise i-Nothing Dialer, kufanele isethwe njengohlelo lwakho lokusebenza lwefoni oluzenzakalelayo. Lokhu kukuvumela ukuthi uphathe izingcingo, ubuke umlando, futhi usebenzise izithombe ezinyakazayo ze-Glyph.';
+
+  @override
+  String get defaultDialerButton => 'SETHA NJENGOKUZENZAKALELAYO';
+
+  @override
+  String get appIconPickerTitle => 'Isithonjana sohlelo lokusebenza';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Isithonjana sibuyekeziwe. Isikrini sakho sasekhaya singathatha isikhashana ukuvuselela.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Ukukhetha kulondoloziwe. Isithonjana sesikrini sasekhaya sibuyekezwa ekwakhiweni kokukhishwa.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Okujwayelekile';
+
+  @override
+  String get contactAvatarStyleNothing => 'Isitayela se-Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return 'oxhumana nabo abangu-$count';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'izingcingo ezingu-$count esikhathini esikhethiwe';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Izingcingo eziqhubekayo';
+
+  @override
+  String get notifChannelIncomingCalls => 'Izingcingo ezingenayo';
+
+  @override
+  String get notifChannelMissedCalls => 'Izingcingo ezingaphendulwanga';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Ucingo olungenayo oluvela ku-$number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Thepha ukuze ubuyele ocingweni';
+
+  @override
+  String get inCallUnmute => 'Susa ukuthula';
+
+  @override
+  String get inCallEnd => 'Qeda';
+
+  @override
+  String get missedCallSingle => 'Ucingo olungekho';
+
+  @override
+  String missedCallCount(int count) {
+    return 'izingcingo ezingu-$count ezingaphendulwanga';
+  }
+
+  @override
+  String get missedCallBack => 'Shayela emuva';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Nikeza imvume yefoni ukuze ushayele emuva';
+
+  @override
+  String get nativeCannotPlaceCall => 'Ayikwazi ukushaya ucingo';
+
+  @override
+  String get nativeCallFailedGeneric => 'Ucingo luhlulekile';
+
+  @override
+  String get quickReplyInClass => 'Ekulasini';
+
+  @override
+  String get quickReplyCallBack => 'Ngizokushayela emuva.';
+
+  @override
+  String get quickReplyCallLater => 'Ngizokushayela kamuva.';
+
+  @override
+  String get quickReplyInBus => 'Ebhasini';
+
+  @override
+  String get quickReplyWriteOwn => 'Bhala okwakho...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Asikho isiboni senkulumo esifakwe kule divayisi. Faka uhlelo lokusebenza lwe-Google noma vumela i-Device Speech Services.';
 }

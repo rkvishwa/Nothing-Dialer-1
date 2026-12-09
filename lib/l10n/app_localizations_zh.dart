@@ -39,10 +39,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contactsAndRecentsSection => '联系人和最近记录';
 
   @override
-  String get glyphCallingSection => '字形 — 呼叫';
+  String get glyphCallingSection => '字形 - 呼叫';
 
   @override
-  String get glyphOngoingSection => '字形 — 通话期间';
+  String get glyphOngoingSection => '字形 - 通话期间';
 
   @override
   String get torchIncomingGroup => '传入';
@@ -102,16 +102,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo => '有些字体并不包含所有书写系统。下载此包以便所有语言都能正确显示。';
+  String get fontNotoInfo => '部分字体不包含所有文字系统。下载此字体包以正确显示所有语言。';
 
   @override
-  String get fontNotoAlreadyDownloaded => '这些字体已下载到该设备上。';
+  String get fontNotoAlreadyDownloaded => '此设备上已下载这些字体。';
 
   @override
   String get fontNotoDownload => '多语言字体';
 
   @override
-  String get fontNotoDownloading => '正在下载...';
+  String get fontNotoDownloading => '正在下载…';
 
   @override
   String get fontNotoReady => '已下载';
@@ -262,12 +262,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — 整个应用程序';
+    return '$font - 整个应用程序';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — 仅标题';
+    return '$font - 仅标题';
   }
 
   @override
@@ -346,35 +346,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contactPhotoModeFullscreenSubtitle => '在详细信息和通话屏幕上使用联系人照片作为背景';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => '背景位置';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => '全屏';
 
   @override
-  String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+  String get contactPhotoFullscreenPlacementFullSubtitle => '照片在内容后方填满整个屏幕';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => '上半部分';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      '照片显示在上半部分，缩放更少，面部更清晰';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => '居中';
 
   @override
-  String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+  String get contactPhotoFullscreenPlacementCenterSubtitle => '照片在屏幕上垂直居中';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => '下半部分';
 
   @override
-  String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '照片显示在屏幕下半部分';
 
   @override
   String get contactAvatarShape => '头像形状';
@@ -443,16 +440,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => '打开应用时显示拨号键盘';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => '删除按钮';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => '主题颜色';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => '大小';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => '删除按钮颜色';
 
   @override
   String get contactPhotoPreviewContacts => '联系方式';
@@ -464,7 +461,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contactPhotoPreviewBothOn => '联系人和最近通话中显示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 — 最近显示姓名缩写';
+  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 - 最近显示姓名缩写';
 
   @override
   String get contactPhotoPickFromGallery => '从画廊中选择';
@@ -515,21 +512,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get answerHuaweiSubtitle => '将圆圈拖至绿色电话即可接听';
 
   @override
-  String get answerHuaweiTileSubtitle => '华为 — 拖动至绿色/红色';
+  String get answerHuaweiTileSubtitle => '华为 - 拖动至绿色/红色';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => '接听键';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => '使用音量键接听来电';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => '结束通话键';
 
   @override
-  String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+  String get endCallWithPowerKeySubtitle => '电源键拒接来电或结束当前通话';
 
   @override
   String get calling => '呼唤';
@@ -559,47 +554,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通话期间隐藏';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => '来电';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => '锁屏和解锁时均全屏显示';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => '来电';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => '手机锁屏时';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => '在主屏幕或其他应用中';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      '在 Nothing Dialer 应用内时，来电使用应用内卡片；在主屏幕或其他应用中时，使用系统弹窗。';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => '全屏';
 
   @override
-  String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+  String get incomingUiStyleFullscreenSubtitle => '在锁屏或当前应用上方接听';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => '弹窗';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => '顶部卡片，包含接听和拒接按钮';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => '锁屏全屏显示';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android 必须允许 Nothing Dialer 使用全屏通知，否则来电将无法覆盖锁屏界面。';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => '在设置中允许';
 
   @override
   String get callDisplaySheetTitle => '来电显示';
@@ -1031,11 +1024,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '搜索“最近通话”时，还会在通话记录结果下方显示地址簿中的匹配人员。';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => '显示邮件同步的联系人';
 
   @override
-  String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+  String get showMailSyncedContactsInfoBody => '包括从电子邮件添加但没有电话号码的联系人。';
 
   @override
   String get voiceSearch => '语音搜索';
@@ -1197,16 +1189,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get launcherNothingRed => '没有什么红色的';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing 蓝';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing 绿';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => '纯绿色';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => '纯蓝色';
 
   @override
   String get launcherDarkGrey => '深灰色';
@@ -1784,6 +1776,103 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => '设置重置为默认值';
+
+  @override
+  String get defaultDialerTitle => '设为\n默认应用';
+
+  @override
+  String get defaultDialerBody =>
+      '要使用 Nothing Dialer，必须将其设为默认电话应用。这样您就可以管理通话、查看通话记录以及使用 Glyph 动画。';
+
+  @override
+  String get defaultDialerButton => '设为默认应用';
+
+  @override
+  String get appIconPickerTitle => '应用图标';
+
+  @override
+  String get iconUpdatedApplied => '图标已更新。主屏幕可能需要片刻才能刷新。';
+
+  @override
+  String get iconUpdatedSaved => '选择已保存。主屏幕图标将在正式版中更新。';
+
+  @override
+  String get contactAvatarStyleNormal => '普通';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing 风格';
+
+  @override
+  String contactsCount(int count) {
+    return '$count 位联系人';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '所选时间段内 $count 次通话';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '正在进行的通话';
+
+  @override
+  String get notifChannelIncomingCalls => '来电';
+
+  @override
+  String get notifChannelMissedCalls => '未接来电';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '来自 $number 的来电';
+  }
+
+  @override
+  String get notifTapToReturn => '点击返回通话';
+
+  @override
+  String get inCallUnmute => '取消静音';
+
+  @override
+  String get inCallEnd => '结束';
+
+  @override
+  String get missedCallSingle => '未接来电';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count 个未接来电';
+  }
+
+  @override
+  String get missedCallBack => '回拨';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '请授予电话权限以回拨';
+
+  @override
+  String get nativeCannotPlaceCall => '无法拨打电话';
+
+  @override
+  String get nativeCallFailedGeneric => '通话失败';
+
+  @override
+  String get quickReplyInClass => '正在上课';
+
+  @override
+  String get quickReplyCallBack => '我稍后回电给您。';
+
+  @override
+  String get quickReplyCallLater => '我晚点再打给您。';
+
+  @override
+  String get quickReplyInBus => '在公交车上';
+
+  @override
+  String get quickReplyWriteOwn => '自定义回复...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      '此设备上未安装语音识别器。请安装 Google 应用或启用 Device Speech Services。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1821,10 +1910,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get contactsAndRecentsSection => '联系人和最近记录';
 
   @override
-  String get glyphCallingSection => '字形 — 呼叫';
+  String get glyphCallingSection => '字形 - 呼叫';
 
   @override
-  String get glyphOngoingSection => '字形 — 通话期间';
+  String get glyphOngoingSection => '字形 - 通话期间';
 
   @override
   String get torchIncomingGroup => '传入';
@@ -1884,16 +1973,16 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo => '有些字体并不包含所有书写系统。下载此包以便所有语言都能正确显示。';
+  String get fontNotoInfo => '部分字体不包含所有文字系统。下载此字体包以正确显示所有语言。';
 
   @override
-  String get fontNotoAlreadyDownloaded => '这些字体已下载到该设备上。';
+  String get fontNotoAlreadyDownloaded => '此设备上已下载这些字体。';
 
   @override
   String get fontNotoDownload => '多语言字体';
 
   @override
-  String get fontNotoDownloading => '正在下载...';
+  String get fontNotoDownloading => '正在下载…';
 
   @override
   String get fontNotoReady => '已下载';
@@ -2044,12 +2133,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — 整个应用程序';
+    return '$font - 整个应用程序';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — 仅标题';
+    return '$font - 仅标题';
   }
 
   @override
@@ -2128,6 +2217,34 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get contactPhotoModeFullscreenSubtitle => '在详细信息和通话屏幕上使用联系人照片作为背景';
 
   @override
+  String get contactPhotoFullscreenPlacementSection => '背景位置';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => '全屏';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle => '照片在内容后方填满整个屏幕';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => '上半部分';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      '照片显示在上半部分，缩放更少，面部更清晰';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => '居中';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle => '照片在屏幕上垂直居中';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => '下半部分';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '照片显示在屏幕下半部分';
+
+  @override
   String get contactAvatarShape => '头像形状';
 
   @override
@@ -2194,6 +2311,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get openDialpadOnLaunchSubtitle => '打开应用时显示拨号键盘';
 
   @override
+  String get dialpadDeleteButton => '删除按钮';
+
+  @override
+  String get dialpadDeleteColorDefault => '主题颜色';
+
+  @override
+  String get dialpadDeleteSize => '大小';
+
+  @override
+  String get customDialpadDeletePicker => '删除按钮颜色';
+
+  @override
   String get contactPhotoPreviewContacts => '联系方式';
 
   @override
@@ -2203,7 +2332,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get contactPhotoPreviewBothOn => '联系人和最近通话中显示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 — 最近显示姓名缩写';
+  String get contactPhotoPreviewRecentsOff => '仅联系人中的照片 - 最近显示姓名缩写';
 
   @override
   String get contactPhotoPickFromGallery => '从画廊中选择';
@@ -2254,7 +2383,19 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get answerHuaweiSubtitle => '将圆圈拖至绿色电话即可接听';
 
   @override
-  String get answerHuaweiTileSubtitle => '华为 — 拖动至绿色/红色';
+  String get answerHuaweiTileSubtitle => '华为 - 拖动至绿色/红色';
+
+  @override
+  String get answerWithVolumeKey => '接听键';
+
+  @override
+  String get answerWithVolumeKeySubtitle => '使用音量键接听来电';
+
+  @override
+  String get endCallWithPowerKey => '结束通话键';
+
+  @override
+  String get endCallWithPowerKeySubtitle => '电源键拒接来电或结束当前通话';
 
   @override
   String get calling => '呼唤';
@@ -2282,6 +2423,47 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通话期间隐藏';
+
+  @override
+  String get incomingUi => '来电';
+
+  @override
+  String get incomingUiSubtitleDefault => '锁屏和解锁时均全屏显示';
+
+  @override
+  String get incomingUiSheetTitle => '来电';
+
+  @override
+  String get incomingUiWhenLocked => '手机锁屏时';
+
+  @override
+  String get incomingUiWhenUnlocked => '在主屏幕或其他应用中';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      '在 Nothing Dialer 应用内时，来电使用应用内卡片；在主屏幕或其他应用中时，使用系统弹窗。';
+
+  @override
+  String get incomingUiStyleFullscreen => '全屏';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle => '在锁屏或当前应用上方接听';
+
+  @override
+  String get incomingUiStylePopup => '弹窗';
+
+  @override
+  String get incomingUiStylePopupSubtitle => '顶部卡片，包含接听和拒接按钮';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => '锁屏全屏显示';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android 必须允许 Nothing Dialer 使用全屏通知，否则来电将无法覆盖锁屏界面。';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => '在设置中允许';
 
   @override
   String get callDisplaySheetTitle => '来电显示';
@@ -2713,6 +2895,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       '搜索“最近通话”时，还会在通话记录结果下方显示地址簿中的匹配人员。';
 
   @override
+  String get showMailSyncedContacts => '显示邮件同步的联系人';
+
+  @override
+  String get showMailSyncedContactsInfoBody => '包括从电子邮件添加但没有电话号码的联系人。';
+
+  @override
   String get voiceSearch => '语音搜索';
 
   @override
@@ -2870,6 +3058,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get launcherNothingRed => '没有什么红色的';
+
+  @override
+  String get launcherNothingBlue => 'Nothing 蓝';
+
+  @override
+  String get launcherNothingGreen => 'Nothing 绿';
+
+  @override
+  String get launcherSolidGreen => '纯绿色';
+
+  @override
+  String get launcherSolidBlue => '纯蓝色';
 
   @override
   String get launcherDarkGrey => '深灰色';
@@ -3448,6 +3648,103 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get resetCustomizationDone => '设置重置为默认值';
+
+  @override
+  String get defaultDialerTitle => '设为\n默认应用';
+
+  @override
+  String get defaultDialerBody =>
+      '要使用 Nothing Dialer，必须将其设为默认电话应用。这样您就可以管理通话、查看通话记录以及使用 Glyph 动画。';
+
+  @override
+  String get defaultDialerButton => '设为默认应用';
+
+  @override
+  String get appIconPickerTitle => '应用图标';
+
+  @override
+  String get iconUpdatedApplied => '图标已更新。主屏幕可能需要片刻才能刷新。';
+
+  @override
+  String get iconUpdatedSaved => '选择已保存。主屏幕图标将在正式版中更新。';
+
+  @override
+  String get contactAvatarStyleNormal => '普通';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing 风格';
+
+  @override
+  String contactsCount(int count) {
+    return '$count 位联系人';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '所选时间段内 $count 次通话';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '正在进行的通话';
+
+  @override
+  String get notifChannelIncomingCalls => '来电';
+
+  @override
+  String get notifChannelMissedCalls => '未接来电';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '来自 $number 的来电';
+  }
+
+  @override
+  String get notifTapToReturn => '点击返回通话';
+
+  @override
+  String get inCallUnmute => '取消静音';
+
+  @override
+  String get inCallEnd => '结束';
+
+  @override
+  String get missedCallSingle => '未接来电';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count 个未接来电';
+  }
+
+  @override
+  String get missedCallBack => '回拨';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '请授予电话权限以回拨';
+
+  @override
+  String get nativeCannotPlaceCall => '无法拨打电话';
+
+  @override
+  String get nativeCallFailedGeneric => '通话失败';
+
+  @override
+  String get quickReplyInClass => '正在上课';
+
+  @override
+  String get quickReplyCallBack => '我稍后回电给您。';
+
+  @override
+  String get quickReplyCallLater => '我晚点再打给您。';
+
+  @override
+  String get quickReplyInBus => '在公交车上';
+
+  @override
+  String get quickReplyWriteOwn => '自定义回复...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      '此设备上未安装语音识别器。请安装 Google 应用或启用 Device Speech Services。';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).
@@ -3485,10 +3782,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get contactsAndRecentsSection => '聯絡人和最近記錄';
 
   @override
-  String get glyphCallingSection => '字形 — 呼叫';
+  String get glyphCallingSection => '字形 - 呼叫';
 
   @override
-  String get glyphOngoingSection => '字形 — 通話期間';
+  String get glyphOngoingSection => '字形 - 通話期間';
 
   @override
   String get torchIncomingGroup => '傳入';
@@ -3548,16 +3845,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo => '有些字體並不包含所有書寫系統。下載此套件以便所有語言都能正確顯示。';
+  String get fontNotoInfo => '部分字體不包含所有書寫系統。下載此套件以正確顯示所有語言。';
 
   @override
-  String get fontNotoAlreadyDownloaded => '這些字體已下載到該裝置上。';
+  String get fontNotoAlreadyDownloaded => '此裝置已下載這些字體。';
 
   @override
   String get fontNotoDownload => '多語言字體';
 
   @override
-  String get fontNotoDownloading => '正在下載...';
+  String get fontNotoDownloading => '正在下載…';
 
   @override
   String get fontNotoReady => '已下載';
@@ -3566,7 +3863,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get fontNotoDownloadFailed => '字型下載失敗。檢查您的連線並重試。';
 
   @override
-  String get fontNotoUseAfterDownload => '下載多語言字體以獲得完整的語言支持';
+  String get fontNotoUseAfterDownload => '下載多語言字體以獲得完整語言支援';
 
   @override
   String get fontPickerTitle => '字體';
@@ -3708,12 +4005,12 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — 整個應用程式';
+    return '$font - 整個應用程式';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — 僅標題';
+    return '$font - 僅標題';
   }
 
   @override
@@ -3790,6 +4087,34 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get contactPhotoModeFullscreenSubtitle => '在詳細資訊和通話螢幕上使用聯絡人照片作為背景';
+
+  @override
+  String get contactPhotoFullscreenPlacementSection => '背景位置';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => '全螢幕';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle => '相片在內容後方填滿整個螢幕';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => '上方區域';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      '相片顯示在上半部，減少縮放，臉部更清晰';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => '置中';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle => '相片在螢幕上垂直置中';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => '下方區域';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '相片顯示在螢幕下半部';
 
   @override
   String get contactAvatarShape => '頭像形狀';
@@ -3858,6 +4183,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get openDialpadOnLaunchSubtitle => '開啟應用程式時顯示撥號鍵盤';
 
   @override
+  String get dialpadDeleteButton => '刪除按鈕';
+
+  @override
+  String get dialpadDeleteColorDefault => '主題顏色';
+
+  @override
+  String get dialpadDeleteSize => '大小';
+
+  @override
+  String get customDialpadDeletePicker => '刪除按鈕顏色';
+
+  @override
   String get contactPhotoPreviewContacts => '聯絡方式';
 
   @override
@@ -3867,7 +4204,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get contactPhotoPreviewBothOn => '聯絡人和最近通話中顯示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 — 最近顯示姓名縮寫';
+  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 - 最近顯示姓名縮寫';
 
   @override
   String get contactPhotoPickFromGallery => '從畫廊中選擇';
@@ -3918,7 +4255,19 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get answerHuaweiSubtitle => '將圓圈拖至綠色電話即可接聽';
 
   @override
-  String get answerHuaweiTileSubtitle => '華為 — 拖曳至綠色/紅色';
+  String get answerHuaweiTileSubtitle => '華為 - 拖曳至綠色/紅色';
+
+  @override
+  String get answerWithVolumeKey => '接聽鍵';
+
+  @override
+  String get answerWithVolumeKeySubtitle => '使用音量鍵接聽來電';
+
+  @override
+  String get endCallWithPowerKey => '結束通話鍵';
+
+  @override
+  String get endCallWithPowerKeySubtitle => '電源鍵拒接來電或結束目前通話';
 
   @override
   String get calling => '呼喚';
@@ -3946,6 +4295,47 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通話期間隱藏';
+
+  @override
+  String get incomingUi => '來電';
+
+  @override
+  String get incomingUiSubtitleDefault => '鎖定及解鎖時均全螢幕顯示';
+
+  @override
+  String get incomingUiSheetTitle => '來電';
+
+  @override
+  String get incomingUiWhenLocked => '手機鎖定時';
+
+  @override
+  String get incomingUiWhenUnlocked => '在主畫面或其他應用程式中';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      '在 Nothing Dialer 應用程式內時，來電會使用應用程式內卡片；在主畫面或其他應用程式中時，則使用系統彈出視窗。';
+
+  @override
+  String get incomingUiStyleFullscreen => '全螢幕';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle => '在鎖定畫面或目前應用程式上方接聽';
+
+  @override
+  String get incomingUiStylePopup => '彈出視窗';
+
+  @override
+  String get incomingUiStylePopupSubtitle => '頂部卡片，包含接聽及拒接按鈕';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => '鎖定畫面全螢幕顯示';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android 必須允許 Nothing Dialer 使用全螢幕通知，否則來電將無法覆蓋鎖定畫面。';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => '在設定中允許';
 
   @override
   String get callDisplaySheetTitle => '來電顯示';
@@ -4377,6 +4767,12 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
       '搜尋「最近通話」時，也會在通話記錄結果下方顯示通訊錄中的符合人員。';
 
   @override
+  String get showMailSyncedContacts => '顯示電郵同步的聯絡人';
+
+  @override
+  String get showMailSyncedContactsInfoBody => '包括從電子郵件新增但沒有電話號碼的聯絡人。';
+
+  @override
   String get voiceSearch => '語音搜尋';
 
   @override
@@ -4534,6 +4930,18 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get launcherNothingRed => '沒有什麼紅色的';
+
+  @override
+  String get launcherNothingBlue => 'Nothing 藍';
+
+  @override
+  String get launcherNothingGreen => 'Nothing 綠';
+
+  @override
+  String get launcherSolidGreen => '純綠色';
+
+  @override
+  String get launcherSolidBlue => '純藍色';
 
   @override
   String get launcherDarkGrey => '深灰色';
@@ -5111,6 +5519,103 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get resetCustomizationDone => '設定重設為預設值';
+
+  @override
+  String get defaultDialerTitle => '設為\n預設應用程式';
+
+  @override
+  String get defaultDialerBody =>
+      '要使用 Nothing Dialer，必須將其設為預設電話應用程式。這可讓您管理通話、查看紀錄及使用 Glyph 動畫。';
+
+  @override
+  String get defaultDialerButton => '設為預設應用程式';
+
+  @override
+  String get appIconPickerTitle => '應用程式圖示';
+
+  @override
+  String get iconUpdatedApplied => '圖示已更新。主畫面可能需要片刻才能重新整理。';
+
+  @override
+  String get iconUpdatedSaved => '選擇已儲存。主畫面圖示會在正式版本中更新。';
+
+  @override
+  String get contactAvatarStyleNormal => '普通';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing 風格';
+
+  @override
+  String contactsCount(int count) {
+    return '$count 位聯絡人';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '所選期間內有 $count 次通話';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '進行中的通話';
+
+  @override
+  String get notifChannelIncomingCalls => '來電';
+
+  @override
+  String get notifChannelMissedCalls => '未接來電';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '來自 $number 的來電';
+  }
+
+  @override
+  String get notifTapToReturn => '輕觸以返回通話';
+
+  @override
+  String get inCallUnmute => '取消靜音';
+
+  @override
+  String get inCallEnd => '結束';
+
+  @override
+  String get missedCallSingle => '未接來電';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count 個未接來電';
+  }
+
+  @override
+  String get missedCallBack => '回電';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '請授予電話權限以回電';
+
+  @override
+  String get nativeCannotPlaceCall => '無法撥打電話';
+
+  @override
+  String get nativeCallFailedGeneric => '通話失敗';
+
+  @override
+  String get quickReplyInClass => '上課中';
+
+  @override
+  String get quickReplyCallBack => '我稍後回電給您。';
+
+  @override
+  String get quickReplyCallLater => '我遲些再致電給您。';
+
+  @override
+  String get quickReplyInBus => '在巴士上';
+
+  @override
+  String get quickReplyWriteOwn => '自訂回覆...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      '此裝置未安裝語音辨識器。請安裝 Google 應用程式或啟用 Device Speech Services。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5148,10 +5653,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get contactsAndRecentsSection => '聯絡人和最近記錄';
 
   @override
-  String get glyphCallingSection => '字形 — 呼叫';
+  String get glyphCallingSection => '字形 - 呼叫';
 
   @override
-  String get glyphOngoingSection => '字形 — 通話期間';
+  String get glyphOngoingSection => '字形 - 通話期間';
 
   @override
   String get torchIncomingGroup => '傳入';
@@ -5211,16 +5716,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fontNoto => 'Noto';
 
   @override
-  String get fontNotoInfo => '有些字體並不包含所有書寫系統。下載此套件以便所有語言都能正確顯示。';
+  String get fontNotoInfo => '部分字型不包含所有書寫系統。下載此套件以正確顯示所有語言。';
 
   @override
-  String get fontNotoAlreadyDownloaded => '這些字體已下載到該裝置上。';
+  String get fontNotoAlreadyDownloaded => '此裝置已下載這些字型。';
 
   @override
-  String get fontNotoDownload => '多語言字體';
+  String get fontNotoDownload => '多語言字型';
 
   @override
-  String get fontNotoDownloading => '正在下載...';
+  String get fontNotoDownloading => '正在下載…';
 
   @override
   String get fontNotoReady => '已下載';
@@ -5229,7 +5734,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fontNotoDownloadFailed => '字型下載失敗。檢查您的連線並重試。';
 
   @override
-  String get fontNotoUseAfterDownload => '下載多語言字體以獲得完整的語言支持';
+  String get fontNotoUseAfterDownload => '下載多語言字型以獲得完整語言支援';
 
   @override
   String get fontPickerTitle => '字體';
@@ -5371,12 +5876,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — 整個應用程式';
+    return '$font - 整個應用程式';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — 僅標題';
+    return '$font - 僅標題';
   }
 
   @override
@@ -5455,6 +5960,34 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get contactPhotoModeFullscreenSubtitle => '在詳細資訊和通話螢幕上使用聯絡人照片作為背景';
 
   @override
+  String get contactPhotoFullscreenPlacementSection => '背景位置';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => '全螢幕';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle => '照片在內容後方填滿整個螢幕';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => '上方區域';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      '照片顯示在上半部，減少縮放，臉部更清晰';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => '置中';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle => '照片在螢幕上垂直置中';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => '下方區域';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '照片顯示在螢幕下半部';
+
+  @override
   String get contactAvatarShape => '頭像形狀';
 
   @override
@@ -5521,6 +6054,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get openDialpadOnLaunchSubtitle => '開啟應用程式時顯示撥號鍵盤';
 
   @override
+  String get dialpadDeleteButton => '刪除按鈕';
+
+  @override
+  String get dialpadDeleteColorDefault => '主題顏色';
+
+  @override
+  String get dialpadDeleteSize => '大小';
+
+  @override
+  String get customDialpadDeletePicker => '刪除按鈕顏色';
+
+  @override
   String get contactPhotoPreviewContacts => '聯絡方式';
 
   @override
@@ -5530,7 +6075,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get contactPhotoPreviewBothOn => '聯絡人和最近通話中顯示的照片';
 
   @override
-  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 — 最近顯示姓名縮寫';
+  String get contactPhotoPreviewRecentsOff => '僅聯絡人中的照片 - 最近顯示姓名縮寫';
 
   @override
   String get contactPhotoPickFromGallery => '從畫廊中選擇';
@@ -5581,7 +6126,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get answerHuaweiSubtitle => '將圓圈拖至綠色電話即可接聽';
 
   @override
-  String get answerHuaweiTileSubtitle => '華為 — 拖曳至綠色/紅色';
+  String get answerHuaweiTileSubtitle => '華為 - 拖曳至綠色/紅色';
+
+  @override
+  String get answerWithVolumeKey => '接聽鍵';
+
+  @override
+  String get answerWithVolumeKeySubtitle => '使用音量鍵接聽來電';
+
+  @override
+  String get endCallWithPowerKey => '結束通話鍵';
+
+  @override
+  String get endCallWithPowerKeySubtitle => '電源鍵拒接來電或結束目前通話';
 
   @override
   String get calling => '呼喚';
@@ -5609,6 +6166,47 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get callDisplaySubtitleSimHiddenInCall => 'SIM 卡在通話期間隱藏';
+
+  @override
+  String get incomingUi => '來電';
+
+  @override
+  String get incomingUiSubtitleDefault => '鎖定及解鎖時均全螢幕顯示';
+
+  @override
+  String get incomingUiSheetTitle => '來電';
+
+  @override
+  String get incomingUiWhenLocked => '手機鎖定時';
+
+  @override
+  String get incomingUiWhenUnlocked => '在主畫面或其他應用程式中';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      '在 Nothing Dialer 應用程式內時，來電會使用應用程式內卡片；在主畫面或其他應用程式中時，則使用系統彈出視窗。';
+
+  @override
+  String get incomingUiStyleFullscreen => '全螢幕';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle => '在鎖定畫面或目前應用程式上方接聽';
+
+  @override
+  String get incomingUiStylePopup => '彈出視窗';
+
+  @override
+  String get incomingUiStylePopupSubtitle => '頂部卡片，包含接聽及拒接按鈕';
+
+  @override
+  String get incomingUiFullScreenPermissionTitle => '鎖定畫面全螢幕顯示';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android 必須允許 Nothing Dialer 使用全螢幕通知，否則來電將無法覆蓋鎖定畫面。';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => '在設定中允許';
 
   @override
   String get callDisplaySheetTitle => '來電顯示';
@@ -6040,6 +6638,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '搜尋「最近通話」時，也會在通話記錄結果下方顯示通訊錄中的符合人員。';
 
   @override
+  String get showMailSyncedContacts => '顯示郵件同步的聯絡人';
+
+  @override
+  String get showMailSyncedContactsInfoBody => '包括從電子郵件新增但沒有電話號碼的聯絡人。';
+
+  @override
   String get voiceSearch => '語音搜尋';
 
   @override
@@ -6197,6 +6801,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get launcherNothingRed => '沒有什麼紅色的';
+
+  @override
+  String get launcherNothingBlue => 'Nothing 藍';
+
+  @override
+  String get launcherNothingGreen => 'Nothing 綠';
+
+  @override
+  String get launcherSolidGreen => '純綠色';
+
+  @override
+  String get launcherSolidBlue => '純藍色';
 
   @override
   String get launcherDarkGrey => '深灰色';
@@ -6774,4 +7390,101 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get resetCustomizationDone => '設定重設為預設值';
+
+  @override
+  String get defaultDialerTitle => '設為\n預設應用程式';
+
+  @override
+  String get defaultDialerBody =>
+      '要使用 Nothing Dialer，必須將其設為預設電話應用程式。這可讓您管理通話、查看紀錄及使用 Glyph 動畫。';
+
+  @override
+  String get defaultDialerButton => '設為預設應用程式';
+
+  @override
+  String get appIconPickerTitle => '應用程式圖示';
+
+  @override
+  String get iconUpdatedApplied => '圖示已更新。主畫面可能需要片刻才能重新整理。';
+
+  @override
+  String get iconUpdatedSaved => '選擇已儲存。主畫面圖示會在正式版本中更新。';
+
+  @override
+  String get contactAvatarStyleNormal => '一般';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing 風格';
+
+  @override
+  String contactsCount(int count) {
+    return '$count 位聯絡人';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '所選期間內有 $count 次通話';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '進行中的通話';
+
+  @override
+  String get notifChannelIncomingCalls => '來電';
+
+  @override
+  String get notifChannelMissedCalls => '未接來電';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '來自 $number 的來電';
+  }
+
+  @override
+  String get notifTapToReturn => '輕觸以返回通話';
+
+  @override
+  String get inCallUnmute => '取消靜音';
+
+  @override
+  String get inCallEnd => '結束';
+
+  @override
+  String get missedCallSingle => '未接來電';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count 通未接來電';
+  }
+
+  @override
+  String get missedCallBack => '回撥';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '請授予電話權限以回撥';
+
+  @override
+  String get nativeCannotPlaceCall => '無法撥打電話';
+
+  @override
+  String get nativeCallFailedGeneric => '通話失敗';
+
+  @override
+  String get quickReplyInClass => '上課中';
+
+  @override
+  String get quickReplyCallBack => '我稍後回電給您。';
+
+  @override
+  String get quickReplyCallLater => '我晚點再打給您。';
+
+  @override
+  String get quickReplyInBus => '在公車上';
+
+  @override
+  String get quickReplyWriteOwn => '自訂回覆...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      '此裝置未安裝語音辨識器。請安裝 Google 應用程式或啟用 Device Speech Services。';
 }

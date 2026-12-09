@@ -10,7 +10,7 @@
   "simAndCallsSection": "ਸਿਮ ਅਤੇ ਕਾਲਾਂ",
   "callListsSection": "ਕਾਲ ਸੂਚੀਆਂ",
   "contactsAndRecentsSection": "ਸੰਪਰਕ ਅਤੇ ਹਾਲੀਆ",
-  "glyphCallingSection": "ਗਲਾਈਫ — ਕਾਲ ਕਰਨਾ",
+  "glyphCallingSection": "ਗਲਾਈਫ - ਕਾਲ ਕਰਨਾ",
   "glyphOngoingSection": "ਗਲਾਈਫ - ਕਾਲ ਦੇ ਦੌਰਾਨ",
   "torchIncomingGroup": "ਇਨਕਮਿੰਗ",
   "torchOutgoingGroup": "ਆਊਟਗੋਇੰਗ",
@@ -31,11 +31,11 @@
   "fontNdot": "ਕੁਝ ਨਹੀਂ (NDot)",
   "fontSerif": "ਰੋਬੋਟੋ ਸੇਰੀਫ",
   "fontNoto": "Noto",
-  "fontNotoInfo": "ਕੁਝ ਫੌਂਟਾਂ ਵਿੱਚ ਹਰੇਕ ਲਿਖਣ ਪ੍ਰਣਾਲੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ ਹੈ। ਇਸ ਪੈਕ ਨੂੰ ਡਾਉਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਸਹੀ ਢੰਗ ਨਾਲ ਪ੍ਰਦਰਸ਼ਿਤ ਹੋਣ।",
-  "fontNotoAlreadyDownloaded": "ਇਹ ਫੌਂਟ ਪਹਿਲਾਂ ਹੀ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਡਾਊਨਲੋਡ ਕੀਤੇ ਗਏ ਹਨ।",
-  "fontNotoDownload": "ਬਹੁਭਾਸ਼ਾਈ ਫੌਂਟ",
-  "fontNotoDownloading": "ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
-  "fontNotoReady": "ਡਾਊਨਲੋਡ ਕੀਤਾ",
+  "fontNotoInfo": "ਕੁਝ ਫੌਂਟਾਂ ਵਿੱਚ ਹਰ ਲਿਪੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ। ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਸਹੀ ਦਿਖਣ ਲਈ ਇਹ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰੋ।",
+  "fontNotoAlreadyDownloaded": "ਇਹ ਫੌਂਟ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਪਹਿਲਾਂ ਹੀ ਡਾਊਨਲੋਡ ਹਨ।",
+  "fontNotoDownload": "ਬਹੁ-ਭਾਸ਼ਾਈ ਫੌਂਟ",
+  "fontNotoDownloading": "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+  "fontNotoReady": "ਡਾਊਨਲੋਡ ਹੋਇਆ",
   "fontNotoDownloadFailed": "ਫੌਂਟ ਡਾਊਨਲੋਡ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ। ਆਪਣੇ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "fontNotoUseAfterDownload": "ਪੂਰੀ ਭਾਸ਼ਾ ਸਹਾਇਤਾ ਲਈ ਬਹੁ-ਭਾਸ਼ਾਈ ਫੌਂਟ ਡਾਊਨਲੋਡ ਕਰੋ",
   "fontPickerTitle": "ਫੌਂਟ",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "ਕਾਲ ਇਤਿਹਾਸ",
   "fontSurfaceSheets": "ਸ਼ੀਟਾਂ ਅਤੇ ਚੋਣਕਾਰ",
   "fontSurfaceInCall": "ਇਨ-ਕਾਲ ਸਕ੍ਰੀਨ",
-  "fontSubtitleEntireApp": "{font} — ਪੂਰੀ ਐਪ",
-  "fontSubtitleTitlesOnly": "{font} — ਸਿਰਫ਼ ਸਿਰਲੇਖ",
+  "fontSubtitleEntireApp": "{font} - ਪੂਰੀ ਐਪ",
+  "fontSubtitleTitlesOnly": "{font} - ਸਿਰਫ਼ ਸਿਰਲੇਖ",
   "fontSubtitleCustomize": "ਪ੍ਰਤੀ ਸਕ੍ਰੀਨ ਕਸਟਮ",
   "background": "ਪਿਛੋਕੜ",
   "accent": "ਲਹਿਜ਼ਾ",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "ਸੰਪਰਕ",
   "contactPhotoPreviewRecents": "ਹਾਲੀਆ",
   "contactPhotoPreviewBothOn": "ਸੰਪਰਕਾਂ ਅਤੇ ਹਾਲੀਆ ਵਿੱਚ ਦਿਖਾਈਆਂ ਗਈਆਂ ਫੋਟੋਆਂ",
-  "contactPhotoPreviewRecentsOff": "ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਵਿੱਚ ਫ਼ੋਟੋਆਂ — ਹਾਲੀਆ ਅੱਖਰ ਦਿਖਾਉਂਦਾ ਹੈ",
+  "contactPhotoPreviewRecentsOff": "ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਵਿੱਚ ਫ਼ੋਟੋਆਂ - ਹਾਲੀਆ ਅੱਖਰ ਦਿਖਾਉਂਦਾ ਹੈ",
   "contactPhotoPickFromGallery": "ਗੈਲਰੀ ਵਿੱਚੋਂ ਚੁਣੋ",
   "contactPhotoRemove": "ਫੋਟੋ ਹਟਾਓ",
   "contactPhotoUpdated": "ਸੰਪਰਕ ਫੋਟੋ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "ਜਵਾਬ ਜਾਂ ਅਸਵੀਕਾਰ ਬਟਨ 'ਤੇ ਟੈਪ ਕਰੋ",
   "answerHuawei": "Huawei ਸ਼ੈਲੀ",
   "answerHuaweiSubtitle": "ਜਵਾਬ ਦੇਣ ਲਈ ਚੱਕਰ ਨੂੰ ਹਰੇ ਫ਼ੋਨ 'ਤੇ ਘਸੀਟੋ",
-  "answerHuaweiTileSubtitle": "Huawei — ਹਰੇ/ਲਾਲ ਵੱਲ ਖਿੱਚੋ",
+  "answerHuaweiTileSubtitle": "Huawei - ਹਰੇ/ਲਾਲ ਵੱਲ ਖਿੱਚੋ",
   "calling": "ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ",
   "callDisplay": "ਡਿਸਪਲੇ ਨੂੰ ਕਾਲ ਕਰੋ",
   "callDisplaySubtitleDefault": "ਨਾਮ ਅਤੇ ਨੰਬਰ ਦਿਖਾਓ",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "ਹਾਲੀਆ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
   "recentsAvatarSizeSubtitle": "ਹਾਲੀਆ ਸੂਚੀ ਵਿੱਚ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
   "openDialpadOnLaunch": "ਸ਼ੁਰੂ ਕਰਨ ਤੇ ਡਾਇਲਪੈਡ ਖੋਲ੍ਹੋ",
-  "openDialpadOnLaunchSubtitle": "ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਡਾਇਲਪੈਡ ਦਿਖਾਓ"
+  "openDialpadOnLaunchSubtitle": "ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਡਾਇਲਪੈਡ ਦਿਖਾਓ",
+  "answerWithVolumeKey": "ਜਵਾਬ ਕੁੰਜੀ",
+  "answerWithVolumeKeySubtitle": "ਵਾਲੀਅਮ ਬਟਨ ਆਉਣ ਵਾਲੀ ਕਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦੇ ਹਨ",
+  "endCallWithPowerKey": "ਕਾਲ ਸਮਾਪਤ ਕੁੰਜੀ",
+  "endCallWithPowerKeySubtitle": "ਪਾਵਰ ਬਟਨ ਆਉਣ ਵਾਲੀ ਕਾਲ ਨੂੰ ਅਸਵੀਕਾਰ ਕਰਦਾ ਹੈ ਜਾਂ ਮੌਜੂਦਾ ਕਾਲ ਨੂੰ ਸਮਾਪਤ ਕਰਦਾ ਹੈ",
+  "contactPhotoFullscreenPlacementSection": "ਪਿਛੋਕੜ ਸਥਿਤੀ",
+  "contactPhotoFullscreenPlacementFull": "ਪੂਰੀ ਸਕ੍ਰੀਨ",
+  "contactPhotoFullscreenPlacementFullSubtitle": "ਸਮੱਗਰੀ ਦੇ ਪਿੱਛੇ ਫੋਟੋ ਪੂਰੀ ਸਕ੍ਰੀਨ ਭਰਦੀ ਹੈ",
+  "contactPhotoFullscreenPlacementCenter": "ਵਿਚਕਾਰ",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "ਫੋਟੋ ਸਕ੍ਰੀਨ 'ਤੇ ਲੰਬਕਾਰੀ ਤੌਰ 'ਤੇ ਵਿਚਕਾਰ",
+  "contactPhotoFullscreenPlacementTop": "ਉੱਪਰਲਾ ਹਿੱਸਾ",
+  "contactPhotoFullscreenPlacementTopSubtitle": "ਉੱਪਰਲੇ ਅੱਧ ਵਿੱਚ ਫੋਟੋ, ਘੱਟ ਜ਼ੂਮ, ਚਿਹਰਾ ਵੱਧ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ",
+  "contactPhotoFullscreenPlacementBottom": "ਹੇਠਲਾ ਹਿੱਸਾ",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "ਸਕ੍ਰੀਨ ਦੇ ਹੇਠਲੇ ਅੱਧ ਵਿੱਚ ਫੋਟੋ",
+  "dialpadDeleteButton": "ਮਿਟਾਉਣ ਵਾਲਾ ਬਟਨ",
+  "dialpadDeleteColorDefault": "ਥੀਮ ਰੰਗ",
+  "dialpadDeleteSize": "ਆਕਾਰ",
+  "customDialpadDeletePicker": "ਮਿਟਾਉਣ ਵਾਲੇ ਬਟਨ ਦਾ ਰੰਗ",
+  "incomingUi": "ਆਉਣ ਵਾਲੀ ਕਾਲ",
+  "incomingUiSubtitleDefault": "ਲਾਕ ਅਤੇ ਅਨਲਾਕ ਹੋਣ 'ਤੇ ਪੂਰੀ ਸਕ੍ਰੀਨ",
+  "incomingUiSheetTitle": "ਆਉਣ ਵਾਲੀ ਕਾਲ",
+  "incomingUiWhenLocked": "ਜਦੋਂ ਫ਼ੋਨ ਲਾਕ ਹੋਵੇ",
+  "incomingUiWhenUnlocked": "ਹੋਮ ਸਕ੍ਰੀਨ ਜਾਂ ਹੋਰ ਐਪਾਂ ਵਿੱਚ",
+  "incomingUiWhenUnlockedSubtitle": "ਜਦੋਂ ਤੁਸੀਂ Nothing Dialer ਦੇ ਅੰਦਰ ਹੁੰਦੇ ਹੋ, ਤਾਂ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਇਨ-ਐਪ ਕਾਰਡ ਵਰਤਦੀਆਂ ਹਨ। ਹੋਮ ਸਕ੍ਰੀਨ ਜਾਂ ਹੋਰ ਐਪਾਂ ਵਿੱਚ ਸਿਸਟਮ ਪੌਪ-ਅੱਪ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।",
+  "incomingUiStyleFullscreen": "ਪੂਰੀ ਸਕ੍ਰੀਨ",
+  "incomingUiStyleFullscreenSubtitle": "ਲਾਕ ਸਕ੍ਰੀਨ ਜਾਂ ਮੌਜੂਦਾ ਐਪ ਦੇ ਉੱਪਰ ਜਵਾਬ ਦਿਓ",
+  "incomingUiStylePopup": "ਪੌਪ-ਅੱਪ",
+  "incomingUiStylePopupSubtitle": "ਜਵਾਬ ਅਤੇ ਅਸਵੀਕਾਰ ਬਟਨਾਂ ਵਾਲਾ ਉੱਪਰਲਾ ਕਾਰਡ",
+  "incomingUiFullScreenPermissionTitle": "ਲਾਕ ਸਕ੍ਰੀਨ ਪੂਰੀ ਸਕ੍ਰੀਨ",
+  "incomingUiFullScreenPermissionBody": "Android ਨੂੰ Nothing Dialer ਲਈ ਪੂਰੀ ਸਕ੍ਰੀਨ ਸੂਚਨਾਵਾਂ ਦੀ ਆਗਿਆ ਦੇਣੀ ਚਾਹੀਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਕਾਲਾਂ ਲਾਕ ਸਕ੍ਰੀਨ ਨੂੰ ਨਹੀਂ ਢੱਕਣਗੀਆਂ।",
+  "incomingUiFullScreenPermissionAction": "ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ",
+  "launcherNothingBlue": "Nothing ਨੀਲਾ",
+  "launcherNothingGreen": "Nothing ਹਰਾ",
+  "launcherSolidBlue": "ਗੂੜ੍ਹਾ ਨੀਲਾ",
+  "launcherSolidGreen": "ਗੂੜ੍ਹਾ ਹਰਾ",
+  "showMailSyncedContacts": "ਮੇਲ-ਸਿੰਕ ਕੀਤੇ ਸੰਪਰਕ ਦਿਖਾਓ",
+  "showMailSyncedContactsInfoBody": "ਬਿਨਾਂ ਫ਼ੋਨ ਨੰਬਰ ਤੋਂ ਈਮੇਲ ਰਾਹੀਂ ਸ਼ਾਮਲ ਕੀਤੇ ਲੋਕਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰੋ।",
+  "defaultDialerTitle": "ਡਿਫੌਲਟ ਵਜੋਂ\nਸੈੱਟ ਕਰੋ",
+  "defaultDialerBody": "Nothing Dialer ਵਰਤਣ ਲਈ, ਇਸਨੂੰ ਤੁਹਾਡੀ ਡਿਫੌਲਟ ਫ਼ੋਨ ਐਪ ਵਜੋਂ ਸੈੱਟ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ। ਇਹ ਤੁਹਾਨੂੰ ਕਾਲਾਂ ਪ੍ਰਬੰਧਿਤ ਕਰਨ, ਇਤਿਹਾਸ ਦੇਖਣ ਅਤੇ Glyph ਐਨੀਮੇਸ਼ਨਾਂ ਵਰਤਣ ਦਿੰਦਾ ਹੈ।",
+  "defaultDialerButton": "ਡਿਫੌਲਟ ਵਜੋਂ ਸੈੱਟ ਕਰੋ",
+  "appIconPickerTitle": "ਐਪ ਆਈਕਨ",
+  "iconUpdatedApplied": "ਆਈਕਨ ਅੱਪਡੇਟ ਹੋ ਗਿਆ। ਤੁਹਾਡੀ ਹੋਮ ਸਕ੍ਰੀਨ ਨੂੰ ਤਾਜ਼ਾ ਹੋਣ ਵਿੱਚ ਥੋੜ੍ਹਾ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।",
+  "iconUpdatedSaved": "ਚੋਣ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ। ਰਿਲੀਜ਼ ਬਿਲਡ ਵਿੱਚ ਹੋਮ ਸਕ੍ਰੀਨ ਆਈਕਨ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ।",
+  "contactAvatarStyleNormal": "ਆਮ",
+  "contactAvatarStyleNothing": "Nothing ਸ਼ੈਲੀ",
+  "contactsCount": "{count} ਸੰਪਰਕ",
+  "callsInSelectedPeriod": "ਚੁਣੀ ਮਿਆਦ ਵਿੱਚ {count} ਕਾਲਾਂ",
+  "notifChannelOngoingCalls": "ਚੱਲ ਰਹੀਆਂ ਕਾਲਾਂ",
+  "notifChannelIncomingCalls": "ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ",
+  "notifChannelMissedCalls": "ਮਿਸਡ ਕਾਲਾਂ",
+  "notifIncomingCallFrom": "{number} ਤੋਂ ਆਉਣ ਵਾਲੀ ਕਾਲ",
+  "notifTapToReturn": "ਕਾਲ 'ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਟੈਪ ਕਰੋ",
+  "inCallUnmute": "ਅਨਮਿਊਟ",
+  "inCallEnd": "ਸਮਾਪਤ",
+  "missedCallSingle": "ਮਿਸਡ ਕਾਲ",
+  "missedCallCount": "{count} ਮਿਸਡ ਕਾਲਾਂ",
+  "missedCallBack": "ਵਾਪਸ ਕਾਲ ਕਰੋ",
+  "nativeGrantPhonePermissionCallback": "ਵਾਪਸ ਕਾਲ ਕਰਨ ਲਈ ਫ਼ੋਨ ਇਜਾਜ਼ਤ ਦਿਓ",
+  "nativeCannotPlaceCall": "ਕਾਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ",
+  "nativeCallFailedGeneric": "ਕਾਲ ਅਸਫਲ ਰਹੀ",
+  "quickReplyInClass": "ਕਲਾਸ ਵਿੱਚ ਹਾਂ",
+  "quickReplyCallBack": "ਮੈਂ ਤੁਹਾਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰਾਂਗਾ।",
+  "quickReplyCallLater": "ਮੈਂ ਤੁਹਾਨੂੰ ਬਾਅਦ ਵਿੱਚ ਕਾਲ ਕਰਾਂਗਾ।",
+  "quickReplyInBus": "ਬੱਸ ਵਿੱਚ ਹਾਂ",
+  "quickReplyWriteOwn": "ਆਪਣਾ ਲਿਖੋ...",
+  "nativeNoSpeechRecognizer": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਕੋਈ ਸਪੀਚ ਰਿਕੋਗਨਾਈਜ਼ਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। Google ਐਪ ਇੰਸਟਾਲ ਕਰੋ ਜਾਂ Device Speech Services ਚਾਲੂ ਕਰੋ।",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

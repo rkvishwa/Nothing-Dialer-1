@@ -12,6 +12,7 @@
     <string name="in_call_answer">उत्तर दें</string>
     <string name="in_call_message">संदेश</string>
     <string name="in_call_calling">कॉल हो रही है…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">आने वाली कॉल</string>
     <string name="in_call_select_sim">SIM चुनें…</string>
     <string name="in_call_switching_sim">SIM बदली जा रही है…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">कॉल विफल: %1$s</string>
     <string name="native_call_permission_denied">कॉल अनुमति अस्वीकृत</string>
     <string name="native_already_default_dialer">पहले से डिफ़ॉल्ट डायलर है</string>
+    <string name="notif_channel_ongoing_calls">चल रही कॉल</string>
+    <string name="notif_channel_incoming_calls">इनकमिंग कॉल</string>
+    <string name="notif_channel_missed_calls">मिस्ड कॉल</string>
+    <string name="notif_incoming_call_from">%1$s से इनकमिंग कॉल</string>
+    <string name="notif_tap_to_return">कॉल पर वापस जाने के लिए टैप करें</string>
+    <string name="in_call_unmute">अनम्यूट</string>
+    <string name="in_call_end">समाप्त</string>
+    <string name="missed_call_single">मिस्ड कॉल</string>
+    <string name="missed_call_count">%1$d मिस्ड कॉल</string>
+    <string name="missed_call_back">वापस कॉल करें</string>
+    <string name="native_grant_phone_permission_callback">वापस कॉल करने के लिए फ़ोन अनुमति दें</string>
+    <string name="native_cannot_place_call">कॉल नहीं की जा सकी</string>
+    <string name="native_call_failed_generic">कॉल विफल रही</string>
+    <string name="quick_reply_in_class">क्लास में हूँ</string>
+    <string name="quick_reply_call_back">मैं आपको वापस कॉल करूँगा।</string>
+    <string name="quick_reply_call_later">मैं आपको बाद में कॉल करूँगा।</string>
+    <string name="quick_reply_in_bus">बस में हूँ</string>
+    <string name="quick_reply_write_own">अपना संदेश लिखें...</string>
+    <string name="native_no_speech_recognizer">इस डिवाइस पर कोई स्पीच रिकग्निज़र इंस्टॉल नहीं है। Google ऐप इंस्टॉल करें या Device Speech Services सक्षम करें।</string>
 </resources>

@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM 및 통화",
   "callListsSection": "통화 목록",
   "contactsAndRecentsSection": "연락처 및 최근 항목",
-  "glyphCallingSection": "문양 — 전화",
-  "glyphOngoingSection": "문양 — 통화 중",
+  "glyphCallingSection": "문양 - 전화",
+  "glyphOngoingSection": "문양 - 통화 중",
   "torchIncomingGroup": "수신",
   "torchOutgoingGroup": "발신",
   "torchDuringCallGroup": "통화 중",
@@ -31,13 +31,13 @@
   "fontNdot": "아무것도 (NDot)",
   "fontSerif": "로보토 세리프",
   "fontNoto": "Noto",
-  "fontNotoInfo": "일부 글꼴에는 모든 쓰기 시스템이 포함되어 있지 않습니다. 모든 언어가 올바르게 표시되도록 이 팩을 다운로드하세요.",
-  "fontNotoAlreadyDownloaded": "이 글꼴은 이미 이 기기에 다운로드되어 있습니다.",
+  "fontNotoInfo": "일부 글꼴은 모든 문자 체계를 지원하지 않습니다. 모든 언어가 올바르게 표시되도록 이 팩을 다운로드하세요.",
+  "fontNotoAlreadyDownloaded": "이 글꼴은 이 기기에 이미 다운로드되어 있습니다.",
   "fontNotoDownload": "다국어 글꼴",
   "fontNotoDownloading": "다운로드 중…",
   "fontNotoReady": "다운로드됨",
   "fontNotoDownloadFailed": "글꼴 다운로드에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
-  "fontNotoUseAfterDownload": "전체 언어 지원을 위해 다국어 글꼴을 다운로드하세요.",
+  "fontNotoUseAfterDownload": "전체 언어 지원을 위해 다국어 글꼴을 다운로드하세요",
   "fontPickerTitle": "세례반",
   "fontPreviewSample": "아무것도 걸지 않음",
   "fontAppWide": "앱 글꼴",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "통화 기록",
   "fontSurfaceSheets": "시트 및 선택기",
   "fontSurfaceInCall": "통화 중 화면",
-  "fontSubtitleEntireApp": "{font} — 전체 앱",
-  "fontSubtitleTitlesOnly": "{font} — 제목만",
+  "fontSubtitleEntireApp": "{font} - 전체 앱",
+  "fontSubtitleTitlesOnly": "{font} - 제목만",
   "fontSubtitleCustomize": "화면별 맞춤",
   "background": "배경",
   "accent": "악센트",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "연락처",
   "contactPhotoPreviewRecents": "최근",
   "contactPhotoPreviewBothOn": "연락처 및 최근 항목에 표시된 사진",
-  "contactPhotoPreviewRecentsOff": "연락처에 있는 사진만 — 최근 항목에는 이니셜이 표시됩니다.",
+  "contactPhotoPreviewRecentsOff": "연락처에 있는 사진만 - 최근 항목에는 이니셜이 표시됩니다.",
   "contactPhotoPickFromGallery": "갤러리에서 선택",
   "contactPhotoRemove": "사진 삭제",
   "contactPhotoUpdated": "연락처 사진이 업데이트되었습니다.",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "응답 또는 거부 버튼을 탭하세요.",
   "answerHuawei": "화웨이 스타일",
   "answerHuaweiSubtitle": "전화를 받으려면 원을 녹색 전화로 드래그하세요.",
-  "answerHuaweiTileSubtitle": "Huawei — 녹색/빨간색으로 드래그",
+  "answerHuaweiTileSubtitle": "Huawei - 녹색/빨간색으로 드래그",
   "calling": "부름",
   "callDisplay": "통화 표시",
   "callDisplaySubtitleDefault": "이름과 전화번호 표시",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "최근 항목 아바타 크기",
   "recentsAvatarSizeSubtitle": "최근 목록의 아바타 크기",
   "openDialpadOnLaunch": "앱 실행 시 다이얼 패드 열기",
-  "openDialpadOnLaunchSubtitle": "앱을 열 때 다이얼 패드 표시"
+  "openDialpadOnLaunchSubtitle": "앱을 열 때 다이얼 패드 표시",
+  "answerWithVolumeKey": "통화 수신 키",
+  "answerWithVolumeKeySubtitle": "음량 버튼으로 수신 전화에 응답합니다",
+  "endCallWithPowerKey": "통화 종료 키",
+  "endCallWithPowerKeySubtitle": "전원 버튼으로 수신 전화를 거절하거나 현재 통화를 종료합니다",
+  "contactPhotoFullscreenPlacementSection": "배경 위치",
+  "contactPhotoFullscreenPlacementFull": "전체 화면",
+  "contactPhotoFullscreenPlacementFullSubtitle": "사진이 콘텐츠 뒤의 전체 화면을 채웁니다",
+  "contactPhotoFullscreenPlacementCenter": "가운데",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "사진이 화면 세로 중앙에 배치됩니다",
+  "contactPhotoFullscreenPlacementTop": "상단 영역",
+  "contactPhotoFullscreenPlacementTopSubtitle": "상단 절반에 사진 배치, 확대 감소, 얼굴이 더 잘 보임",
+  "contactPhotoFullscreenPlacementBottom": "하단 영역",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "화면 하단 절반에 사진 배치",
+  "dialpadDeleteButton": "삭제 버튼",
+  "dialpadDeleteColorDefault": "테마 색상",
+  "dialpadDeleteSize": "크기",
+  "customDialpadDeletePicker": "삭제 버튼 색상",
+  "incomingUi": "수신 전화",
+  "incomingUiSubtitleDefault": "잠금 및 잠금 해제 시 전체 화면",
+  "incomingUiSheetTitle": "수신 전화",
+  "incomingUiWhenLocked": "휴대전화가 잠겨 있을 때",
+  "incomingUiWhenUnlocked": "홈 화면 또는 다른 앱에서",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer 내부에 있는 동안 수신 전화는 앱 내 카드를 사용합니다. 홈 화면이나 다른 앱에서는 시스템 팝업이 사용됩니다.",
+  "incomingUiStyleFullscreen": "전체 화면",
+  "incomingUiStyleFullscreenSubtitle": "잠금 화면 또는 현재 앱 위에 표시하여 응답",
+  "incomingUiStylePopup": "팝업",
+  "incomingUiStylePopupSubtitle": "응답 및 거절 버튼이 있는 상단 카드",
+  "incomingUiFullScreenPermissionTitle": "잠금 화면 전체 화면",
+  "incomingUiFullScreenPermissionBody": "Android에서 Nothing Dialer의 전체 화면 알림을 허용해야 통화가 잠금 화면을 덮을 수 있습니다.",
+  "incomingUiFullScreenPermissionAction": "설정에서 허용",
+  "launcherNothingBlue": "Nothing 블루",
+  "launcherNothingGreen": "Nothing 그린",
+  "launcherSolidBlue": "단색 블루",
+  "launcherSolidGreen": "단색 그린",
+  "showMailSyncedContacts": "메일 동기화 연락처 표시",
+  "showMailSyncedContactsInfoBody": "전화번호 없이 이메일에서 추가된 사람도 포함합니다.",
+  "defaultDialerTitle": "기본 앱으로\n설정",
+  "defaultDialerBody": "Nothing Dialer를 사용하려면 기본 전화 앱으로 설정해야 합니다. 이를 통해 통화 관리, 기록 보기, Glyph 애니메이션을 사용할 수 있습니다.",
+  "defaultDialerButton": "기본 앱으로 설정",
+  "appIconPickerTitle": "앱 아이콘",
+  "iconUpdatedApplied": "아이콘이 업데이트되었습니다. 홈 화면이 새로고침되는 데 잠시 시간이 걸릴 수 있습니다.",
+  "iconUpdatedSaved": "선택이 저장되었습니다. 홈 화면 아이콘은 출시 빌드에서 업데이트됩니다.",
+  "contactAvatarStyleNormal": "일반",
+  "contactAvatarStyleNothing": "Nothing 스타일",
+  "contactsCount": "연락처 {count}개",
+  "callsInSelectedPeriod": "선택한 기간 내 통화 {count}건",
+  "notifChannelOngoingCalls": "진행 중인 통화",
+  "notifChannelIncomingCalls": "수신 전화",
+  "notifChannelMissedCalls": "부재중 전화",
+  "notifIncomingCallFrom": "{number}에서 걸려온 전화",
+  "notifTapToReturn": "통화로 돌아가려면 탭하세요",
+  "inCallUnmute": "음소거 해제",
+  "inCallEnd": "종료",
+  "missedCallSingle": "부재중 전화",
+  "missedCallCount": "부재중 전화 {count}건",
+  "missedCallBack": "다시 걸기",
+  "nativeGrantPhonePermissionCallback": "다시 전화를 걸려면 전화 권한을 허용하세요",
+  "nativeCannotPlaceCall": "전화를 걸 수 없습니다",
+  "nativeCallFailedGeneric": "통화 실패",
+  "quickReplyInClass": "수업 중입니다",
+  "quickReplyCallBack": "다시 전화드리겠습니다.",
+  "quickReplyCallLater": "나중에 전화드리겠습니다.",
+  "quickReplyInBus": "버스 안입니다",
+  "quickReplyWriteOwn": "직접 입력...",
+  "nativeNoSpeechRecognizer": "이 기기에 음성 인식기가 설치되어 있지 않습니다. Google 앱을 설치하거나 Device Speech Services를 활성화하세요.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

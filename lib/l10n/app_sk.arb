@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM a hovory",
   "callListsSection": "Zoznamy hovorov",
   "contactsAndRecentsSection": "Kontakty a aktuálne informácie",
-  "glyphCallingSection": "Glyph — volanie",
-  "glyphOngoingSection": "Glyph — počas hovoru",
+  "glyphCallingSection": "Glyph - volanie",
+  "glyphOngoingSection": "Glyph - počas hovoru",
   "torchIncomingGroup": "Prichádzajúce",
   "torchOutgoingGroup": "Odchádzajúce",
   "torchDuringCallGroup": "Počas hovoru",
@@ -31,13 +31,13 @@
   "fontNdot": "nič (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Niektoré písma nezahŕňajú každý systém písania. Stiahnite si tento balík, aby sa všetky jazyky zobrazovali správne.",
+  "fontNotoInfo": "Niektoré písma neobsahujú všetky znakové sústavy. Stiahnite tento balík, aby sa všetky jazyky zobrazovali správne.",
   "fontNotoAlreadyDownloaded": "Tieto písma sú už v tomto zariadení stiahnuté.",
-  "fontNotoDownload": "Viacjazyčné fonty",
+  "fontNotoDownload": "Viacjazyčné písma",
   "fontNotoDownloading": "Sťahuje sa…",
   "fontNotoReady": "Stiahnuté",
   "fontNotoDownloadFailed": "Sťahovanie písma zlyhalo. Skontrolujte pripojenie a skúste to znova.",
-  "fontNotoUseAfterDownload": "Stiahnite si viacjazyčné písma pre plnú jazykovú podporu",
+  "fontNotoUseAfterDownload": "Stiahnite viacjazyčné písma pre plnú podporu jazykov",
   "fontPickerTitle": "Písmo",
   "fontPreviewSample": "Nič Dialer",
   "fontAppWide": "Písmo aplikácie",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "História hovorov",
   "fontSurfaceSheets": "Listy a zberače",
   "fontSurfaceInCall": "Obrazovka počas hovoru",
-  "fontSubtitleEntireApp": "{font} — celá aplikácia",
-  "fontSubtitleTitlesOnly": "{font} — len tituly",
+  "fontSubtitleEntireApp": "{font} - celá aplikácia",
+  "fontSubtitleTitlesOnly": "{font} - len tituly",
   "fontSubtitleCustomize": "Vlastné na obrazovku",
   "background": "Pozadie",
   "accent": "Prízvuk",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontakty",
   "contactPhotoPreviewRecents": "Nedávne",
   "contactPhotoPreviewBothOn": "Fotografie zobrazené v kontaktoch a nedávnom",
-  "contactPhotoPreviewRecentsOff": "Fotografie iba v kontaktoch — Nedávne zobrazuje iniciály",
+  "contactPhotoPreviewRecentsOff": "Fotografie iba v kontaktoch - Nedávne zobrazuje iniciály",
   "contactPhotoPickFromGallery": "Vyberte si z galérie",
   "contactPhotoRemove": "Odstrániť fotografiu",
   "contactPhotoUpdated": "Fotografia kontaktu bola aktualizovaná",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Klepnite na tlačidlá prijatia alebo odmietnutia",
   "answerHuawei": "Huawei štýl",
   "answerHuaweiSubtitle": "Ak chcete odpovedať, presuňte kruh na zelený telefón",
-  "answerHuaweiTileSubtitle": "Huawei — potiahnite na zelenú / červenú",
+  "answerHuaweiTileSubtitle": "Huawei - potiahnite na zelenú / červenú",
   "calling": "Volanie",
   "callDisplay": "Zobrazenie hovoru",
   "callDisplaySubtitleDefault": "Zobraziť meno a číslo",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Veľkosť avatara v Posledných",
   "recentsAvatarSizeSubtitle": "Veľkosť avatarov v zozname Posledné",
   "openDialpadOnLaunch": "Pri spustení otvoriť číselník",
-  "openDialpadOnLaunchSubtitle": "Zobraziť číselník pri otvorení aplikácie"
+  "openDialpadOnLaunchSubtitle": "Zobraziť číselník pri otvorení aplikácie",
+  "answerWithVolumeKey": "Tlačidlo prijatia",
+  "answerWithVolumeKeySubtitle": "Tlačidlá hlasitosti prijmú prichádzajúci hovor",
+  "endCallWithPowerKey": "Tlačidlo ukončenia hovoru",
+  "endCallWithPowerKeySubtitle": "Tlačidlo napájania odmietne prichádzajúci hovor alebo ukončí prebiehajúci hovor",
+  "contactPhotoFullscreenPlacementSection": "Pozícia pozadia",
+  "contactPhotoFullscreenPlacementFull": "Celá obrazovka",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotka vyplní celú obrazovku za obsahom",
+  "contactPhotoFullscreenPlacementCenter": "V strede",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotka zvislo vycentrovaná na obrazovke",
+  "contactPhotoFullscreenPlacementTop": "Horná oblasť",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fotka v hornej polovici, menšie priblíženie, viac vidno tvár",
+  "contactPhotoFullscreenPlacementBottom": "Dolná oblasť",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fotka v dolnej polovici obrazovky",
+  "dialpadDeleteButton": "Tlačidlo vymazania",
+  "dialpadDeleteColorDefault": "Farba motívu",
+  "dialpadDeleteSize": "Veľkosť",
+  "customDialpadDeletePicker": "Farba tlačidla vymazania",
+  "incomingUi": "Prichádzajúci hovor",
+  "incomingUiSubtitleDefault": "Celá obrazovka pri uzamknutí aj odomknutí",
+  "incomingUiSheetTitle": "Prichádzajúci hovor",
+  "incomingUiWhenLocked": "Keď je telefón uzamknutý",
+  "incomingUiWhenUnlocked": "Na domovskej obrazovke alebo v iných aplikáciách",
+  "incomingUiWhenUnlockedSubtitle": "Keď ste v aplikácii Nothing Dialer, prichádzajúce hovory používajú kartu v aplikácii. Systémové vyskakovacie okno sa používa na domovskej obrazovke alebo v iných aplikáciách.",
+  "incomingUiStyleFullscreen": "Celá obrazovka",
+  "incomingUiStyleFullscreenSubtitle": "Prijať nad uzamknutou obrazovkou alebo aktuálnou aplikáciou",
+  "incomingUiStylePopup": "Vyskakovacie okno",
+  "incomingUiStylePopupSubtitle": "Horná karta s tlačidlami prijať a odmietnuť",
+  "incomingUiFullScreenPermissionTitle": "Celá obrazovka na uzamknutej obrazovke",
+  "incomingUiFullScreenPermissionBody": "Android musí povoliť oznámenia na celú obrazovku pre Nothing Dialer, inak hovory nezakryjú uzamknutú obrazovku.",
+  "incomingUiFullScreenPermissionAction": "Povoliť v Nastaveniach",
+  "launcherNothingBlue": "Nothing modrá",
+  "launcherNothingGreen": "Nothing zelená",
+  "launcherSolidBlue": "Jednofarebná modrá",
+  "launcherSolidGreen": "Jednofarebná zelená",
+  "showMailSyncedContacts": "Zobraziť kontakty synchronizované s poštou",
+  "showMailSyncedContactsInfoBody": "Zahrnúť ľudí pridaných z e-mailu bez telefónneho čísla.",
+  "defaultDialerTitle": "NASTAVIŤ AKO\nPREDVOLENÚ",
+  "defaultDialerBody": "Ak chcete používať Nothing Dialer, musí byť nastavená ako predvolená aplikácia telefónu. Umožní vám to spravovať hovory, prezerať históriu a používať animácie Glyph.",
+  "defaultDialerButton": "NASTAVIŤ AKO PREDVOLENÚ",
+  "appIconPickerTitle": "Ikona aplikácie",
+  "iconUpdatedApplied": "Ikona aktualizovaná. Obnovenie domovskej obrazovky môže chvíľu trvať.",
+  "iconUpdatedSaved": "Voľba uložená. Ikona domovskej obrazovky sa aktualizuje vo finálnych zostavách.",
+  "contactAvatarStyleNormal": "Normálny",
+  "contactAvatarStyleNothing": "Štýl Nothing",
+  "contactsCount": "{count} kontaktov",
+  "callsInSelectedPeriod": "{count} hovorov vo vybranom období",
+  "notifChannelOngoingCalls": "Prebiehajúce hovory",
+  "notifChannelIncomingCalls": "Prichádzajúce hovory",
+  "notifChannelMissedCalls": "Zmeškané hovory",
+  "notifIncomingCallFrom": "Prichádzajúci hovor od {number}",
+  "notifTapToReturn": "Klepnutím sa vrátite k hovoru",
+  "inCallUnmute": "Zrušiť stlmenie",
+  "inCallEnd": "Ukončiť",
+  "missedCallSingle": "Zmeškaný hovor",
+  "missedCallCount": "{count} zmeškaných hovorov",
+  "missedCallBack": "Zavolať späť",
+  "nativeGrantPhonePermissionCallback": "Udeľte povolenie telefónu na spätné zavolanie",
+  "nativeCannotPlaceCall": "Nedá sa uskutočniť hovor",
+  "nativeCallFailedGeneric": "Hovor zlyhal",
+  "quickReplyInClass": "Na hodine",
+  "quickReplyCallBack": "Zavolám vám späť.",
+  "quickReplyCallLater": "Zavolám vám neskôr.",
+  "quickReplyInBus": "V autobuse",
+  "quickReplyWriteOwn": "Napísať vlastnú...",
+  "nativeNoSpeechRecognizer": "V tomto zariadení nie je nainštalované rozpoznávanie reči. Nainštalujte aplikáciu Google alebo povoľte Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

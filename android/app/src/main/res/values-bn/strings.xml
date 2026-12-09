@@ -12,6 +12,7 @@
     <string name="in_call_answer">উত্তর</string>
     <string name="in_call_message">বার্তা</string>
     <string name="in_call_calling">কল করা হচ্ছে...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ইনকামিং কল</string>
     <string name="in_call_select_sim">সিম নির্বাচন করুন...</string>
     <string name="in_call_switching_sim">সিম পাল্টানো হচ্ছে...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">কল ব্যর্থ হয়েছে: %1$s</string>
     <string name="native_call_permission_denied">কল অনুমতি অস্বীকার করা হয়েছে</string>
     <string name="native_already_default_dialer">ইতিমধ্যেই ডিফল্ট ডায়ালার হিসেবে সেট করা আছে</string>
+    <string name="notif_channel_ongoing_calls">চলমান কল</string>
+    <string name="notif_channel_incoming_calls">ইনকামিং কল</string>
+    <string name="notif_channel_missed_calls">মিসড কল</string>
+    <string name="notif_incoming_call_from">%1$s থেকে ইনকামিং কল</string>
+    <string name="notif_tap_to_return">কলে ফিরে যেতে ট্যাপ করুন</string>
+    <string name="in_call_unmute">আনমিউট</string>
+    <string name="in_call_end">শেষ করুন</string>
+    <string name="missed_call_single">মিসড কল</string>
+    <string name="missed_call_count">%1$dটি মিসড কল</string>
+    <string name="missed_call_back">ফিরে কল করুন</string>
+    <string name="native_grant_phone_permission_callback">ফিরে কল করতে ফোনের অনুমতি দিন</string>
+    <string name="native_cannot_place_call">কল করা যাচ্ছে না</string>
+    <string name="native_call_failed_generic">কল ব্যর্থ হয়েছে</string>
+    <string name="quick_reply_in_class">ক্লাসে আছি</string>
+    <string name="quick_reply_call_back">আমি আপনাকে ফিরে কল করব।</string>
+    <string name="quick_reply_call_later">আমি আপনাকে পরে কল করব।</string>
+    <string name="quick_reply_in_bus">বাসে আছি</string>
+    <string name="quick_reply_write_own">নিজে লিখুন...</string>
+    <string name="native_no_speech_recognizer">এই ডিভাইসে কোনো স্পিচ রিকগনাইজার ইনস্টল করা নেই। Google অ্যাপ ইনস্টল করুন বা Device Speech Services চালু করুন।</string>
 </resources>

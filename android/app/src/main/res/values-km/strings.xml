@@ -12,6 +12,7 @@
     <string name="in_call_answer">ចម្លើយ</string>
     <string name="in_call_message">សារ</string>
     <string name="in_call_calling">កំពុងហៅ…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ការហៅចូល</string>
     <string name="in_call_select_sim">ជ្រើសរើស SIM…</string>
     <string name="in_call_switching_sim">កំពុងប្តូរស៊ីម…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ការហៅទូរសព្ទបរាជ័យ៖ %1$s</string>
     <string name="native_call_permission_denied">ការអនុញ្ញាតការហៅទូរសព្ទត្រូវបានបដិសេធ</string>
     <string name="native_already_default_dialer">កំណត់ជាកម្មវិធីហៅទូរសព្ទលំនាំដើមរួចហើយ</string>
+    <string name="notif_channel_ongoing_calls">ការហៅកំពុងដំណើរការ</string>
+    <string name="notif_channel_incoming_calls">ការហៅចូល</string>
+    <string name="notif_channel_missed_calls">ការហៅខកខាន</string>
+    <string name="notif_incoming_call_from">ការហៅចូលពី %1$s</string>
+    <string name="notif_tap_to_return">ប៉ះដើម្បីត្រឡប់ទៅការហៅ</string>
+    <string name="in_call_unmute">បើកសំឡេង</string>
+    <string name="in_call_end">បញ្ចប់</string>
+    <string name="missed_call_single">ការហៅខកខាន</string>
+    <string name="missed_call_count">ការហៅខកខាន %1$d</string>
+    <string name="missed_call_back">ហៅត្រឡប់</string>
+    <string name="native_grant_phone_permission_callback">ផ្តល់សិទ្ធិទូរសព្ទដើម្បីហៅត្រឡប់</string>
+    <string name="native_cannot_place_call">មិនអាចហៅចេញបានទេ</string>
+    <string name="native_call_failed_generic">ការហៅបរាជ័យ</string>
+    <string name="quick_reply_in_class">កំពុងរៀន</string>
+    <string name="quick_reply_call_back">ខ្ញុំនឹងហៅត្រឡប់ទៅអ្នកវិញ។</string>
+    <string name="quick_reply_call_later">ខ្ញុំនឹងហៅទៅអ្នកពេលក្រោយ។</string>
+    <string name="quick_reply_in_bus">នៅលើឡានក្រុង</string>
+    <string name="quick_reply_write_own">សរសេរផ្ទាល់ខ្លួន...</string>
+    <string name="native_no_speech_recognizer">គ្មានកម្មវិធីស្គាល់សំឡេងត្រូវបានដំឡើងលើឧបករណ៍នេះទេ។ សូមដំឡើងកម្មវិធី Google ឬបើក Device Speech Services។</string>
 </resources>

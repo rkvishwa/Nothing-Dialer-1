@@ -12,6 +12,7 @@
     <string name="in_call_answer">Svar</string>
     <string name="in_call_message">Besked</string>
     <string name="in_call_calling">Ringer...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Indgående opkald</string>
     <string name="in_call_select_sim">Vælg SIM...</string>
     <string name="in_call_switching_sim">Skifter SIM-kort...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Opkald mislykkedes: %1$s</string>
     <string name="native_call_permission_denied">Opkaldstilladelse nægtet</string>
     <string name="native_already_default_dialer">Allerede indstillet som standardopkaldsfunktion</string>
+    <string name="notif_channel_ongoing_calls">Igangværende opkald</string>
+    <string name="notif_channel_incoming_calls">Indgående opkald</string>
+    <string name="notif_channel_missed_calls">Ubesvarede opkald</string>
+    <string name="notif_incoming_call_from">Indgående opkald fra %1$s</string>
+    <string name="notif_tap_to_return">Tryk for at vende tilbage til opkaldet</string>
+    <string name="in_call_unmute">Slå lyd til</string>
+    <string name="in_call_end">Afslut</string>
+    <string name="missed_call_single">Ubesvaret opkald</string>
+    <string name="missed_call_count">%1$d ubesvarede opkald</string>
+    <string name="missed_call_back">Ring tilbage</string>
+    <string name="native_grant_phone_permission_callback">Giv telefontilladelse for at ringe tilbage</string>
+    <string name="native_cannot_place_call">Kan ikke foretage opkald</string>
+    <string name="native_call_failed_generic">Opkald mislykkedes</string>
+    <string name="quick_reply_in_class">I timen</string>
+    <string name="quick_reply_call_back">Jeg ringer tilbage til dig.</string>
+    <string name="quick_reply_call_later">Jeg ringer til dig senere.</string>
+    <string name="quick_reply_in_bus">I bussen</string>
+    <string name="quick_reply_write_own">Skriv din egen...</string>
+    <string name="native_no_speech_recognizer">Ingen talegenkendelse installeret på denne enhed. Installer Google-appen eller aktiver Device Speech Services.</string>
 </resources>

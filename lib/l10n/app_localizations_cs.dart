@@ -39,10 +39,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kontakty a novinky';
 
   @override
-  String get glyphCallingSection => 'Glyph — volání';
+  String get glyphCallingSection => 'Glyph - volání';
 
   @override
-  String get glyphOngoingSection => 'Glyph — během hovoru';
+  String get glyphOngoingSection => 'Glyph - během hovoru';
 
   @override
   String get torchIncomingGroup => 'Příchozí';
@@ -103,14 +103,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Některá písma nezahrnují každý systém psaní. Stáhněte si tento balíček, aby se všechny jazyky zobrazovaly správně.';
+      'Některá písma neobsahují všechny znakové sady. Stáhněte tento balíček, aby se všechny jazyky zobrazovaly správně.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Tato písma jsou již v tomto zařízení stažena.';
+      'Tato písma jsou v tomto zařízení již stažena.';
 
   @override
-  String get fontNotoDownload => 'Vícejazyčné fonty';
+  String get fontNotoDownload => 'Vícejazyčná písma';
 
   @override
   String get fontNotoDownloading => 'Stahování…';
@@ -124,7 +124,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Stáhněte si vícejazyčná písma pro plnou jazykovou podporu';
+      'Stáhněte vícejazyčná písma pro plnou podporu jazyků';
 
   @override
   String get fontPickerTitle => 'Písmo';
@@ -270,12 +270,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — celá aplikace';
+    return '$font - celá aplikace';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — pouze tituly';
+    return '$font - pouze tituly';
   }
 
   @override
@@ -358,35 +358,35 @@ class AppLocalizationsCs extends AppLocalizations {
       'Použijte fotografii kontaktu jako pozadí na obrazovkách detailů a během hovoru';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Pozice pozadí';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Celá obrazovka';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotka vyplní celou obrazovku za obsahem';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Horní oblast';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fotka v horní polovině, menší přiblížení, více obličeje';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Uprostřed';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotka svisle vycentrovaná na obrazovce';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Dolní oblast';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fotka v dolní polovině obrazovky';
 
   @override
   String get contactAvatarShape => 'Tvar avatara';
@@ -460,16 +460,16 @@ class AppLocalizationsCs extends AppLocalizations {
       'Při otevření aplikace zobrazit číselník';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Tlačítko smazání';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Barva motivu';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Velikost';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Barva tlačítka smazání';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontakty';
@@ -483,7 +483,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotografie pouze v kontaktech — Poslední zobrazuje iniciály';
+      'Fotografie pouze v kontaktech - Poslední zobrazuje iniciály';
 
   @override
   String get contactPhotoPickFromGallery => 'Vyberte si z galerie';
@@ -539,21 +539,21 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — přetáhněte na zelenou / červenou';
+      'Huawei - přetáhněte na zelenou / červenou';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Tlačítko pro přijetí';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Tlačítka hlasitosti přijmou příchozí hovor';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Tlačítko pro ukončení hovoru';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Tlačítko napájení odmítne příchozí hovor nebo ukončí probíhající hovor';
 
   @override
   String get calling => 'Povolání';
@@ -584,47 +584,50 @@ class AppLocalizationsCs extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM skrytá během hovoru';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Příchozí hovor';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Celá obrazovka při zamčení i odemčení';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Příchozí hovor';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Když je telefon zamčený';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Na domovské obrazovce nebo v jiných aplikacích';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Když jste v aplikaci Nothing Dialer, příchozí hovory používají kartu v aplikaci. Systémové vyskakovací okno se používá na domovské obrazovce nebo v jiných aplikacích.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Celá obrazovka';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Přijmout přes zamykací obrazovku nebo aktuální aplikaci';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Vyskakovací okno';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Horní karta s tlačítky přijmout a odmítnout';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Celá obrazovka na zamykací obrazovce';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android musí povolit oznámení na celou obrazovku pro Nothing Dialer, jinak hovory nezakryjí zamykací obrazovku.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Povolit v Nastavení';
 
   @override
   String get callDisplaySheetTitle => 'Zobrazení hovoru';
@@ -1069,11 +1072,12 @@ class AppLocalizationsCs extends AppLocalizations {
       'Při vyhledávání Nedávné také zobrazit odpovídající osoby z vašeho adresáře pod výsledky historie hovorů.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Zobrazit kontakty synchronizované z pošty';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Zahrnout lidi přidané z e-mailu bez telefonního čísla.';
 
   @override
   String get voiceSearch => 'Hlasové vyhledávání';
@@ -1239,16 +1243,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get launcherNothingRed => 'Nic červeného';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing modrá';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing zelená';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Plná zelená';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Plná modrá';
 
   @override
   String get launcherDarkGrey => 'Tmavě šedá';
@@ -1842,4 +1846,104 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Nastavení se resetuje na výchozí';
+
+  @override
+  String get defaultDialerTitle => 'NASTAVIT JAKO\nVÝCHOZÍ';
+
+  @override
+  String get defaultDialerBody =>
+      'Chcete-li používat Nothing Dialer, musí být nastaven jako výchozí aplikace telefonu. To vám umožní spravovat hovory, prohlížet historii a používat animace Glyph.';
+
+  @override
+  String get defaultDialerButton => 'NASTAVIT JAKO VÝCHOZÍ';
+
+  @override
+  String get appIconPickerTitle => 'Ikona aplikace';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikona aktualizována. Obnovení domovské obrazovky může chvíli trvat.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Volba uložena. Ikona na domovské obrazovce se aktualizuje ve finálních verzích.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normální';
+
+  @override
+  String get contactAvatarStyleNothing => 'Styl Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontaktů';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count hovorů ve vybraném období';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Probíhající hovory';
+
+  @override
+  String get notifChannelIncomingCalls => 'Příchozí hovory';
+
+  @override
+  String get notifChannelMissedCalls => 'Zmeškané hovory';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Příchozí hovor od $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Klepnutím se vrátíte k hovoru';
+
+  @override
+  String get inCallUnmute => 'Zrušit ztlumení';
+
+  @override
+  String get inCallEnd => 'Ukončit';
+
+  @override
+  String get missedCallSingle => 'Zmeškaný hovor';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count zmeškaných hovorů';
+  }
+
+  @override
+  String get missedCallBack => 'Zavolat zpět';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Udělte oprávnění k telefonu pro zpětné zavolání';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nelze uskutečnit hovor';
+
+  @override
+  String get nativeCallFailedGeneric => 'Hovor se nezdařil';
+
+  @override
+  String get quickReplyInClass => 'Ve třídě';
+
+  @override
+  String get quickReplyCallBack => 'Zavolám vám zpět.';
+
+  @override
+  String get quickReplyCallLater => 'Zavolám vám později.';
+
+  @override
+  String get quickReplyInBus => 'V autobuse';
+
+  @override
+  String get quickReplyWriteOwn => 'Napsat vlastní...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'V tomto zařízení není nainstalováno rozpoznávání řeči. Nainstalujte aplikaci Google nebo povolte Device Speech Services.';
 }

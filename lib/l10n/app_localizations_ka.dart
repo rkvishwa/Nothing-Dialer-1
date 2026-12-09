@@ -103,7 +103,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'ზოგიერთი შრიფტი არ შეიცავს ყველა წერილობით სისტემას. ჩამოტვირთეთ ეს პაკეტი, რათა ყველა ენა სწორად გამოჩნდეს.';
+      'ზოგი შრიფტი არ მოიცავს ყველა დამწერლობას. ჩამოტვირთეთ ეს პაკეტი, რათა ყველა ენა სწორად გამოჩნდეს.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get fontNotoDownload => 'მრავალენოვანი შრიფტები';
 
   @override
-  String get fontNotoDownloading => 'მიმდინარეობს ჩამოტვირთვა…';
+  String get fontNotoDownloading => 'იტვირთება…';
 
   @override
   String get fontNotoReady => 'ჩამოტვირთულია';
@@ -124,7 +124,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'ჩამოტვირთეთ მრავალენოვანი შრიფტები სრული ენის მხარდაჭერისთვის';
+      'ჩამოტვირთეთ მრავალენოვანი შრიფტები ენების სრული მხარდაჭერისთვის';
 
   @override
   String get fontPickerTitle => 'შრიფტი';
@@ -271,12 +271,12 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — მთელი აპლიკაცია';
+    return '$font - მთელი აპლიკაცია';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — მხოლოდ სათაურები';
+    return '$font - მხოლოდ სათაურები';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsKa extends AppLocalizations {
       'გამოიყენეთ საკონტაქტო ფოტო, როგორც ფონი დეტალების და ზარის ეკრანებზე';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'ფონის პოზიცია';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'სრული ეკრანი';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'ფოტო ავსებს მთელ ეკრანს შიგთავსის უკან';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'ზედა არე';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'ფოტო ზედა ნახევარში, ნაკლები მასშტაბირება, სახე უკეთ ჩანს';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'ცენტრი';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'ფოტო ვერტიკალურად ცენტრირებულია ეკრანზე';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'ქვედა არე';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'ფოტო ეკრანის ქვედა ნახევარში';
 
   @override
   String get contactAvatarShape => 'ავატარის ფორმა';
@@ -461,16 +461,16 @@ class AppLocalizationsKa extends AppLocalizations {
       'აპის გახსნისას ნომრის აკრეფის პანელის ჩვენება';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'წაშლის ღილაკი';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'თემის ფერი';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'ზომა';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'წაშლის ღილაკის ფერი';
 
   @override
   String get contactPhotoPreviewContacts => 'კონტაქტები';
@@ -484,7 +484,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'ფოტოები მხოლოდ კონტაქტებში — Recents აჩვენებს ინიციალებს';
+      'ფოტოები მხოლოდ კონტაქტებში - Recents აჩვენებს ინიციალებს';
 
   @override
   String get contactPhotoPickFromGallery => 'აირჩიეთ გალერეიდან';
@@ -537,21 +537,21 @@ class AppLocalizationsKa extends AppLocalizations {
       'გადაიტანეთ წრე მწვანე ტელეფონზე პასუხის გასაცემად';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — გადაათრიეთ მწვანე/წითელზე';
+  String get answerHuaweiTileSubtitle => 'Huawei - გადაათრიეთ მწვანე/წითელზე';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'პასუხის ღილაკი';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'ხმის ღილაკები პასუხობს შემომავალ ზარს';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'ზარის დასრულების ღილაკი';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'ჩართვის ღილაკი უარყოფს შემომავალ ზარს ან ასრულებს მიმდინარე ზარს';
 
   @override
   String get calling => 'რეკავს';
@@ -584,47 +584,49 @@ class AppLocalizationsKa extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM დამალულია ზარის დროს';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'შემომავალი ზარი';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'სრული ეკრანი დაბლოკილზე და განბლოკილზე';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'შემომავალი ზარი';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'როცა ტელეფონი დაბლოკილია';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'მთავარ ეკრანზე ან სხვა აპებში';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'როცა Nothing Dialer-ში ხართ, შემომავალი ზარები იყენებს აპშიდა ბარათს. მთავარ ეკრანზე ან სხვა აპებში გამოიყენება სისტემური ამომხტარი ფანჯარა.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'სრული ეკრანი';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'უპასუხეთ დაბლოკვის ეკრანზე ან მიმდინარე აპზე';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ამომხტარი ფანჯარა';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'ზედა ბარათი პასუხისა და უარყოფის ღილაკებით';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'დაბლოკვის ეკრანი სრულ ეკრანზე';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android-მა უნდა დაუშვას სრულეკრანიანი შეტყობინებები Nothing Dialer-ისთვის, წინააღმდეგ შემთხვევაში ზარები არ დაფარავს დაბლოკვის ეკრანს.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'დაშვება პარამეტრებში';
 
   @override
   String get callDisplaySheetTitle => 'ზარის ჩვენება';
@@ -1068,11 +1070,12 @@ class AppLocalizationsKa extends AppLocalizations {
       'უახლესი ამბების ძიებისას, ასევე აჩვენეთ შესაბამისი ადამიანები თქვენი მისამართების წიგნიდან ზარების ისტორიის შედეგების ქვემოთ.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'ფოსტით სინქრონიზებული კონტაქტების ჩვენება';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'ჩართეთ ელფოსტიდან ტელეფონის ნომრის გარეშე დამატებული ადამიანები.';
 
   @override
   String get voiceSearch => 'ხმოვანი ძებნა';
@@ -1237,16 +1240,16 @@ class AppLocalizationsKa extends AppLocalizations {
   String get launcherNothingRed => 'არაფერი წითელი';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ლურჯი';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing მწვანე';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ერთგვაროვანი მწვანე';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ერთგვაროვანი ლურჯი';
 
   @override
   String get launcherDarkGrey => 'მუქი ნაცრისფერი';
@@ -1845,4 +1848,104 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'პარამეტრები გადატვირთულია ნაგულისხმევად';
+
+  @override
+  String get defaultDialerTitle => 'ნაგულისხმევად\nდაყენება';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer-ის გამოსაყენებლად ის უნდა დააყენოთ თქვენს ნაგულისხმევ სატელეფონო აპად. ეს საშუალებას გაძლევთ მართოთ ზარები, ნახოთ ისტორია და გამოიყენოთ Glyph ანიმაციები.';
+
+  @override
+  String get defaultDialerButton => 'ნაგულისხმევად დაყენება';
+
+  @override
+  String get appIconPickerTitle => 'აპის ხატულა';
+
+  @override
+  String get iconUpdatedApplied =>
+      'ხატულა განახლდა. მთავარ ეკრანს შეიძლება წამი დასჭირდეს განახლებისთვის.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'არჩევანი შენახულია. მთავარი ეკრანის ხატულა განახლდება გამოშვების ვერსიებში.';
+
+  @override
+  String get contactAvatarStyleNormal => 'ჩვეულებრივი';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing სტილი';
+
+  @override
+  String contactsCount(int count) {
+    return '$count კონტაქტი';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count ზარი არჩეულ პერიოდში';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'მიმდინარე ზარები';
+
+  @override
+  String get notifChannelIncomingCalls => 'შემომავალი ზარები';
+
+  @override
+  String get notifChannelMissedCalls => 'გამოტოვებული ზარები';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'შემომავალი ზარი $number-დან';
+  }
+
+  @override
+  String get notifTapToReturn => 'შეეხეთ ზარზე დასაბრუნებლად';
+
+  @override
+  String get inCallUnmute => 'ხმის ჩართვა';
+
+  @override
+  String get inCallEnd => 'დასრულება';
+
+  @override
+  String get missedCallSingle => 'გამოტოვებული ზარი';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count გამოტოვებული ზარი';
+  }
+
+  @override
+  String get missedCallBack => 'უკან დარეკვა';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'უკან დასარეკად მიეცით ტელეფონის ნებართვა';
+
+  @override
+  String get nativeCannotPlaceCall => 'ზარის განხორციელება ვერ მოხერხდა';
+
+  @override
+  String get nativeCallFailedGeneric => 'ზარი ვერ შედგა';
+
+  @override
+  String get quickReplyInClass => 'ლექციაზე ვარ';
+
+  @override
+  String get quickReplyCallBack => 'გადმოგირეკავთ.';
+
+  @override
+  String get quickReplyCallLater => 'მოგვიანებით დაგირეკავთ.';
+
+  @override
+  String get quickReplyInBus => 'ავტობუსში ვარ';
+
+  @override
+  String get quickReplyWriteOwn => 'დაწერეთ თქვენი...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'ამ მოწყობილობაზე მეტყველების ამომცნობი არ არის დაყენებული. დააყენეთ Google აპი ან ჩართეთ Device Speech Services.';
 }

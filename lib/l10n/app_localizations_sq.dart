@@ -103,14 +103,14 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Disa fonte nuk përfshijnë çdo sistem shkrimi. Shkarkoni këtë paketë në mënyrë që të gjitha gjuhët të shfaqen siç duhet.';
+      'Disa shkronja nuk përfshijnë çdo sistem shkrimi. Shkarkoni këtë paketë që të gjitha gjuhët të shfaqen saktë.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Këto fonte janë shkarkuar tashmë në këtë pajisje.';
+      'Këto shkronja janë shkarkuar tashmë në këtë pajisje.';
 
   @override
-  String get fontNotoDownload => 'Fontet shumëgjuhëshe';
+  String get fontNotoDownload => 'Shkronja shumëgjuhëshe';
 
   @override
   String get fontNotoDownloading => 'Po shkarkohet…';
@@ -124,7 +124,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Shkarkoni fontet shumëgjuhëshe për mbështetje të plotë gjuhësore';
+      'Shkarkoni shkronjat shumëgjuhëshe për mbështetje të plotë gjuhësore';
 
   @override
   String get fontPickerTitle => 'Fonti';
@@ -272,12 +272,12 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — i gjithë aplikacioni';
+    return '$font - i gjithë aplikacioni';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — vetëm titujt';
+    return '$font - vetëm titujt';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsSq extends AppLocalizations {
       'Përdorni foton e kontaktit si sfond në ekranet e detajeve dhe gjatë thirrjes';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Pozicioni i sfondit';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Ekran i plotë';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotoja mbush të gjithë ekranin pas përmbajtjes';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Zona e sipërme';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fotoja në gjysmën e sipërme, më pak zmadhim, fytyra duket më shumë';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Në mes';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotoja e qendërzuar vertikalisht në ekran';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Zona e poshtme';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fotoja në gjysmën e poshtme të ekranit';
 
   @override
   String get contactAvatarShape => 'Forma e avatarit';
@@ -463,16 +463,16 @@ class AppLocalizationsSq extends AppLocalizations {
       'Shfaq tastierën kur hap aplikacionin';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Butoni i fshirjes';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Ngjyra e temës';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Madhësia';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Ngjyra e butonit të fshirjes';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontaktet';
@@ -486,7 +486,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotot vetëm në kontakte — Të fundit tregojnë inicialet';
+      'Fotot vetëm në kontakte - Të fundit tregojnë inicialet';
 
   @override
   String get contactPhotoPickFromGallery => 'Zgjidhni nga galeria';
@@ -545,18 +545,18 @@ class AppLocalizationsSq extends AppLocalizations {
       'Huawei - zvarriteni në jeshile / të kuqe';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Tasti i përgjigjes';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Tastet e volumit i përgjigjen një telefonate hyrëse';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Tasti i mbylljes së telefonatës';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Butoni i ndezjes refuzon një telefonatë hyrëse ose mbyll telefonatën aktuale';
 
   @override
   String get calling => 'Duke thirrur';
@@ -588,47 +588,50 @@ class AppLocalizationsSq extends AppLocalizations {
       'SIM i fshehur gjatë telefonatës';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Telefonatë hyrëse';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Ekran i plotë kur është i kyçur dhe i shkyçur';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Telefonatë hyrëse';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Kur telefoni është i kyçur';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Në ekranin bazë ose në aplikacione të tjera';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Ndërsa jeni brenda Nothing Dialer, telefonatat hyrëse përdorin një kartë brenda aplikacionit. Dritarja kërcyese e sistemit përdoret në ekranin bazë ose në aplikacione të tjera.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Ekran i plotë';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Përgjigjuni mbi ekranin e kyçjes ose aplikacionin aktual';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Dritare kërcyese';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Karta e sipërme me përgjigje dhe refuzim';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Ekran i plotë në ekranin e kyçjes';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android duhet të lejojë njoftimet në ekran të plotë për Nothing Dialer, përndryshe telefonatat nuk do ta mbulojnë ekranin e kyçjes.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Lejo te Cilësimet';
 
   @override
   String get callDisplaySheetTitle => 'Shfaqja e thirrjes';
@@ -1077,11 +1080,12 @@ class AppLocalizationsSq extends AppLocalizations {
       'Ndërsa kërkoni \"Të fundit\", shfaqni gjithashtu personat që përputhen nga libri juaj i adresave më poshtë rezultatet e historikut të telefonatave.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Shfaq kontaktet e sinkronizuara me postën';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Përfshini personat e shtuar nga emaili pa numër telefoni.';
 
   @override
   String get voiceSearch => 'Kërkimi me zë';
@@ -1248,16 +1252,16 @@ class AppLocalizationsSq extends AppLocalizations {
   String get launcherNothingRed => 'Asgjë e kuqe';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing blu';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing jeshile';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Jeshile e plotë';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Blu e plotë';
 
   @override
   String get launcherDarkGrey => 'Gri e errët';
@@ -1860,4 +1864,104 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Cilësimet rivendosen në parazgjedhje';
+
+  @override
+  String get defaultDialerTitle => 'CAKTO SI\nPARAZGJEDHJE';
+
+  @override
+  String get defaultDialerBody =>
+      'Për të përdorur Nothing Dialer, duhet të caktohet si aplikacioni juaj i parazgjedhur i telefonit. Kjo ju lejon të menaxhoni telefonatat, të shikoni historikun dhe të përdorni animacionet Glyph.';
+
+  @override
+  String get defaultDialerButton => 'CAKTO SI PARAZGJEDHJE';
+
+  @override
+  String get appIconPickerTitle => 'Ikona e aplikacionit';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikona u përditësua. Ekrani bazë mund të marrë një moment për t\'u rifreskuar.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Zgjedhja u ruajt. Ikona e ekranit bazë përditësohet në versionet e publikimit.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normale';
+
+  @override
+  String get contactAvatarStyleNothing => 'Stili Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakte';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count telefonata në periudhën e zgjedhur';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Telefonata në vazhdim';
+
+  @override
+  String get notifChannelIncomingCalls => 'Telefonata hyrëse';
+
+  @override
+  String get notifChannelMissedCalls => 'Telefonata të humbura';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Telefonatë hyrëse nga $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Trokitni për t\'u kthyer te telefonata';
+
+  @override
+  String get inCallUnmute => 'Hiq heshtjen';
+
+  @override
+  String get inCallEnd => 'Mbyll';
+
+  @override
+  String get missedCallSingle => 'Telefonatë e humbur';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count telefonata të humbura';
+  }
+
+  @override
+  String get missedCallBack => 'Telefono mbrapsht';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Jepni lejen e telefonit për të telefonuar mbrapsht';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nuk mund të kryhet telefonata';
+
+  @override
+  String get nativeCallFailedGeneric => 'Telefonata dështoi';
+
+  @override
+  String get quickReplyInClass => 'Në mësim';
+
+  @override
+  String get quickReplyCallBack => 'Do t\'ju telefonoj mbrapsht.';
+
+  @override
+  String get quickReplyCallLater => 'Do t\'ju telefonoj më vonë.';
+
+  @override
+  String get quickReplyInBus => 'Në autobus';
+
+  @override
+  String get quickReplyWriteOwn => 'Shkruani tuajën...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Nuk ka njohës të të folurit të instaluar në këtë pajisje. Instaloni aplikacionin Google ose aktivizoni Device Speech Services.';
 }

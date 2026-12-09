@@ -12,6 +12,7 @@
     <string name="in_call_answer">Ateb</string>
     <string name="in_call_message">Neges</string>
     <string name="in_call_calling">Yn galw…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Galwad i mewn</string>
     <string name="in_call_select_sim">Dewiswch SIM…</string>
     <string name="in_call_switching_sim">Wrthi\'n newid SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Galwad wedi methu: %1$s</string>
     <string name="native_call_permission_denied">Caniatâd galwad wedi\'i wrthod</string>
     <string name="native_already_default_dialer">Eisoes wedi\'i osod fel deialydd diofyn</string>
+    <string name="notif_channel_ongoing_calls">Galwadau parhaus</string>
+    <string name="notif_channel_incoming_calls">Galwadau i mewn</string>
+    <string name="notif_channel_missed_calls">Galwadau a gollwyd</string>
+    <string name="notif_incoming_call_from">Galwad i mewn gan %1$s</string>
+    <string name="notif_tap_to_return">Tapiwch i ddychwelyd i\'r alwad</string>
+    <string name="in_call_unmute">Dad-dewi</string>
+    <string name="in_call_end">Gorffen</string>
+    <string name="missed_call_single">Galwad a gollwyd</string>
+    <string name="missed_call_count">%1$d galwad a gollwyd</string>
+    <string name="missed_call_back">Galw yn ôl</string>
+    <string name="native_grant_phone_permission_callback">Rhowch ganiatâd ffôn i alw yn ôl</string>
+    <string name="native_cannot_place_call">Methu gosod galwad</string>
+    <string name="native_call_failed_generic">Methodd yr alwad</string>
+    <string name="quick_reply_in_class">Mewn dosbarth</string>
+    <string name="quick_reply_call_back">Fe alwaf yn ôl atoch.</string>
+    <string name="quick_reply_call_later">Fe alwaf atoch yn nes ymlaen.</string>
+    <string name="quick_reply_in_bus">Ar y bws</string>
+    <string name="quick_reply_write_own">Ysgrifennwch eich un eich hun...</string>
+    <string name="native_no_speech_recognizer">Dim adnabod llais wedi\'i osod ar y ddyfais hon. Gosodwch ap Google neu galluogwch Device Speech Services.</string>
 </resources>

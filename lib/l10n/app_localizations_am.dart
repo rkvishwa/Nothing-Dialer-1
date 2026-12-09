@@ -103,11 +103,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'አንዳንድ ቅርጸ ቁምፊዎች እያንዳንዱን የአጻጻፍ ስርዓት አያካትቱም. ሁሉም ቋንቋዎች በትክክል እንዲታዩ ይህን ጥቅል ያውርዱ።';
+      'አንዳንድ ቅርጸ-ቁምፊዎች ሁሉንም የጽሑፍ ስርዓት አያካትቱም። ሁሉም ቋንቋዎች በትክክል እንዲታዩ ይህን ጥቅል ያውርዱ።';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'እነዚህ ቅርጸ ቁምፊዎች አስቀድመው በዚህ መሣሪያ ላይ ወርደዋል።';
+      'እነዚህ ቅርጸ-ቁምፊዎች በዚህ መሣሪያ ላይ አስቀድመው ወርደዋል።';
 
   @override
   String get fontNotoDownload => 'ባለብዙ ቋንቋ ቅርጸ-ቁምፊዎች';
@@ -356,35 +356,35 @@ class AppLocalizationsAm extends AppLocalizations {
       'የእውቂያ ፎቶን እንደ ዳራ በዝርዝር እና በጥሪ ስክሪኖች ተጠቀም';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'የጀርባ አቀማመጥ';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'ሙሉ ማያ ገጽ';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'ፎቶ ከይዘቱ ጀርባ ሙሉውን ማያ ገጽ ይሞላል';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'የላይኛው ክፍል';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'ፎቶ በላይኛው ግማሽ ላይ፣ አነስተኛ ማጉላት፣ ፊት የበለጠ ይታያል';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'መካከል';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'ፎቶ በማያ ገጹ ላይ በአቀባዊ መካከል ላይ';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'የታችኛው ክፍል';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'ፎቶ በማያ ገጹ የታችኛው ግማሽ ላይ';
 
   @override
   String get contactAvatarShape => 'የአቫታር ቅርጽ';
@@ -456,16 +456,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => 'መተግበሪያውን ሲከፍቱ የዳያል ፓድ ያሳዩ';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'ማጥፊያ ቁልፍ';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'የገጽታ ቀለም';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'መጠን';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'የማጥፊያ ቁልፍ ቀለም';
 
   @override
   String get contactPhotoPreviewContacts => 'እውቂያዎች';
@@ -532,18 +532,17 @@ class AppLocalizationsAm extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei - ወደ አረንጓዴ / ቀይ ይጎትቱ';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'የመልስ ቁልፍ';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => 'የድምጽ ቁልፎች ገቢ ጥሪን ይመልሳሉ';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'ጥሪ መዝጊያ ቁልፍ';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'የኃይል ቁልፍ ገቢ ጥሪን ይቀበላል ወይም የአሁኑን ጥሪ ይዘጋል';
 
   @override
   String get calling => 'በመደወል ላይ';
@@ -573,47 +572,46 @@ class AppLocalizationsAm extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'ሲም በጥሪ ጊዜ ተደብቋል';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'ገቢ ጥሪ';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'ሲቆለፍ እና ሲከፈት ሙሉ ማያ ገጽ';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'ገቢ ጥሪ';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'ስልኩ ሲቆለፍ';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'በመነሻ ማያ ገጽ ወይም በሌሎች መተግበሪያዎች ላይ';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'በ Nothing Dialer ውስጥ ሲሆኑ ገቢ ጥሪዎች የውስጥ መተግበሪያ ካርድ ይጠቀማሉ። በመነሻ ማያ ገጽ ወይም በሌሎች መተግበሪያዎች ላይ የስርዓት ብቅ ባይ ይውላል።';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'ሙሉ ማያ ገጽ';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'በመቆለፊያ ማያ ገጽ ወይም አሁን ባለው መተግበሪያ ላይ ይመልሱ';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'ብቅ ባይ';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'መልስ እና አለመቀበል ያለው የላይኛው ካርድ';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'የመቆለፊያ ማያ ገጽ ሙሉ ማያ';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ለ Nothing Dialer ሙሉ ማያ ገጽ ማሳወቂያዎችን መፍቀድ አለበት፣ አለበለዚያ ጥሪዎች የመቆለፊያ ማያ ገጹን አይሸፍኑም።';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'በቅንብሮች ውስጥ ፍቀድ';
 
   @override
   String get callDisplaySheetTitle => 'የጥሪ ማሳያ';
@@ -1047,11 +1045,11 @@ class AppLocalizationsAm extends AppLocalizations {
       'የቅርብ ጊዜዎችን በሚፈልጉበት ጊዜ፣ እንዲሁም ተዛማጅ ሰዎችን ከአድራሻ ደብተርዎ ከጥሪ ታሪክ ውጤቶች በታች ያሳዩ።';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'በኢሜይል የተመሳሰሉ እውቂያዎችን አሳይ';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'ያለ ስልክ ቁጥር ከኢሜይል የተጨመሩ ሰዎችን አካትት።';
 
   @override
   String get voiceSearch => 'የድምጽ ፍለጋ';
@@ -1215,16 +1213,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get launcherNothingRed => 'ምንም ቀይ የለም';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ሰማያዊ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing አረንጓዴ';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ድፍን አረንጓዴ';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'ድፍን ሰማያዊ';
 
   @override
   String get launcherDarkGrey => 'ጥቁር ግራጫ';
@@ -1808,4 +1806,103 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'ቅንብሮች ወደ ነባሪዎች ዳግም ተጀምረዋል።';
+
+  @override
+  String get defaultDialerTitle => 'እንደ ነባሪ\nአዘጋጅ';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer ለመጠቀም እንደ ነባሪ የስልክ መተግበሪያዎ መዘጋጀት አለበት። ይህ ጥሪዎችን እንዲያስተዳድሩ፣ ታሪክ እንዲያዩ እና Glyph እነማዎችን እንዲጠቀሙ ያስችልዎታል።';
+
+  @override
+  String get defaultDialerButton => 'እንደ ነባሪ አዘጋጅ';
+
+  @override
+  String get appIconPickerTitle => 'የመተግበሪያ አዶ';
+
+  @override
+  String get iconUpdatedApplied =>
+      'አዶ ተዘምኗል። የመነሻ ማያ ገጽዎ ለማደስ ትንሽ ጊዜ ሊወስድ ይችላል።';
+
+  @override
+  String get iconUpdatedSaved =>
+      'ምርጫ ተቀምጧል። የመነሻ ማያ ገጽ አዶው በሚለቀቁ ግንባታዎች ውስጥ ይዘምናል።';
+
+  @override
+  String get contactAvatarStyleNormal => 'መደበኛ';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing ቅጥ';
+
+  @override
+  String contactsCount(int count) {
+    return '$count እውቂያዎች';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'በተመረጠው ጊዜ ውስጥ $count ጥሪዎች';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'በሂደት ላይ ያሉ ጥሪዎች';
+
+  @override
+  String get notifChannelIncomingCalls => 'ገቢ ጥሪዎች';
+
+  @override
+  String get notifChannelMissedCalls => 'ያመለጡ ጥሪዎች';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'ገቢ ጥሪ ከ $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'ወደ ጥሪ ለመመለስ መታ ያድርጉ';
+
+  @override
+  String get inCallUnmute => 'ድምጽ ክፈት';
+
+  @override
+  String get inCallEnd => 'ዝጋ';
+
+  @override
+  String get missedCallSingle => 'ያመለጠ ጥሪ';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count ያመለጡ ጥሪዎች';
+  }
+
+  @override
+  String get missedCallBack => 'መልሰው ይደውሉ';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => 'መልሶ ለመደወል የስልክ ፈቃድ ይስጡ';
+
+  @override
+  String get nativeCannotPlaceCall => 'ጥሪ ማድረግ አልተቻለም';
+
+  @override
+  String get nativeCallFailedGeneric => 'ጥሪ አልተሳካም';
+
+  @override
+  String get quickReplyInClass => 'ክፍል ውስጥ ነኝ';
+
+  @override
+  String get quickReplyCallBack => 'መልሼ እደውልልሃለሁ።';
+
+  @override
+  String get quickReplyCallLater => 'በኋላ እደውልልሃለሁ።';
+
+  @override
+  String get quickReplyInBus => 'አውቶቡስ ውስጥ ነኝ';
+
+  @override
+  String get quickReplyWriteOwn => 'የራስዎን ይጻፉ...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'በዚህ መሣሪያ ላይ የንግግር ማወቂያ አልተጫነም። Google መተግበሪያን ይጫኑ ወይም Device Speech Servicesን ያንቁ።';
 }

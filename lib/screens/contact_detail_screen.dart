@@ -151,16 +151,17 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
     }
 
     // Keep prefs aligned with Contacts so UI survives offline/glitches.
+    final resolvedL10n = mounted ? AppLocalizations.of(context) : l10n;
     switch (selection) {
       case 'silent':
         await prefs.setString('pref_ringtone_${_contact.id}', 'silent');
-        title = l10n?.ringtoneSilent ?? 'Silent';
+        title = resolvedL10n?.ringtoneSilent;
         break;
       case 'ringtone':
         if (uri != null) {
           await prefs.setString('pref_ringtone_${_contact.id}', uri);
         }
-        title ??= l10n?.customRingtone ?? 'Custom';
+        title ??= resolvedL10n?.customRingtone;
         break;
       default:
         await prefs.remove('pref_ringtone_${_contact.id}');
@@ -188,6 +189,12 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
       withAccounts: true,
     );
     if (fullContact != null && mounted) {
+      final photoBytes = fullContact.photo ?? fullContact.thumbnail;
+      if (photoBytes != null && photoBytes.isNotEmpty) {
+        ContactPhotoCache.put(fullContact.id, photoBytes);
+      } else {
+        ContactPhotoCache.markMissing(fullContact.id);
+      }
       setState(() => _contact = fullContact);
     }
   }
@@ -294,7 +301,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
       late final Contact updated;
       if (savedDirectly) {
         full.photo = bytes;
-        full.thumbnail = bytes;
+        full.thumbnail = null;
         updated = full;
       } else {
         prioritizePhotoAccount(full);

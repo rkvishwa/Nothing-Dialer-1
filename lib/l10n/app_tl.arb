@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM at mga tawag",
   "callListsSection": "Mga listahan ng tawag",
   "contactsAndRecentsSection": "Mga contact at kamakailang",
-  "glyphCallingSection": "Glyph — tumatawag",
-  "glyphOngoingSection": "Glyph — habang tumatawag",
+  "glyphCallingSection": "Glyph - tumatawag",
+  "glyphOngoingSection": "Glyph - habang tumatawag",
   "torchIncomingGroup": "Papasok",
   "torchOutgoingGroup": "Papalabas",
   "torchDuringCallGroup": "Habang tumatawag",
@@ -31,13 +31,13 @@
   "fontNdot": "wala (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Ang ilang mga font ay hindi kasama ang bawat sistema ng pagsulat. I-download ang pack na ito para maipakita nang tama ang lahat ng mga wika.",
+  "fontNotoInfo": "Hindi kasama sa ilang font ang bawat sistema ng pagsulat. I-download ang pack na ito para maipakita nang tama ang lahat ng wika.",
   "fontNotoAlreadyDownloaded": "Na-download na ang mga font na ito sa device na ito.",
-  "fontNotoDownload": "Multilingual na mga font",
+  "fontNotoDownload": "Mga font para sa maraming wika",
   "fontNotoDownloading": "Dina-download…",
   "fontNotoReady": "Na-download",
   "fontNotoDownloadFailed": "Nabigo ang pag-download ng font. Suriin ang iyong koneksyon at subukang muli.",
-  "fontNotoUseAfterDownload": "Mag-download ng mga multilingguwal na font para sa suporta sa buong wika",
+  "fontNotoUseAfterDownload": "I-download ang mga font para sa maraming wika para sa buong suporta",
   "fontPickerTitle": "Font",
   "fontPreviewSample": "Walang Dialer",
   "fontAppWide": "Font ng app",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "History ng tawag",
   "fontSurfaceSheets": "Mga sheet at picker",
   "fontSurfaceInCall": "In-call screen",
-  "fontSubtitleEntireApp": "{font} — buong app",
-  "fontSubtitleTitlesOnly": "{font} — mga pamagat lamang",
+  "fontSubtitleEntireApp": "{font} - buong app",
+  "fontSubtitleTitlesOnly": "{font} - mga pamagat lamang",
   "fontSubtitleCustomize": "Custom bawat screen",
   "background": "Background",
   "accent": "Accent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Mga contact",
   "contactPhotoPreviewRecents": "Recents",
   "contactPhotoPreviewBothOn": "Mga larawang ipinapakita sa mga contact at Recents",
-  "contactPhotoPreviewRecentsOff": "Mga larawan sa mga contact lamang — Nagpapakita ng mga inisyal ang Recents",
+  "contactPhotoPreviewRecentsOff": "Mga larawan sa mga contact lamang - Nagpapakita ng mga inisyal ang Recents",
   "contactPhotoPickFromGallery": "Pumili mula sa gallery",
   "contactPhotoRemove": "Alisin ang larawan",
   "contactPhotoUpdated": "Na-update ang larawan ng contact",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "I-tap ang mga button na sagot o tanggihan",
   "answerHuawei": "Estilo ng Huawei",
   "answerHuaweiSubtitle": "I-drag ang bilog sa berdeng telepono upang sagutin",
-  "answerHuaweiTileSubtitle": "Huawei — i-drag sa berde / pula",
+  "answerHuaweiTileSubtitle": "Huawei - i-drag sa berde / pula",
   "calling": "Tumatawag",
   "callDisplay": "Display ng tawag",
   "callDisplaySubtitleDefault": "Ipakita ang pangalan at numero",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Laki ng avatar sa Kamakailan",
   "recentsAvatarSizeSubtitle": "Laki ng mga avatar sa listahan ng Kamakailan",
   "openDialpadOnLaunch": "Buksan ang dialpad sa pagsisimula",
-  "openDialpadOnLaunchSubtitle": "Ipakita ang dialpad kapag binuksan mo ang app"
+  "openDialpadOnLaunchSubtitle": "Ipakita ang dialpad kapag binuksan mo ang app",
+  "answerWithVolumeKey": "Pindutan sa pagsagot",
+  "answerWithVolumeKeySubtitle": "Sinasagot ng mga volume key ang papasok na tawag",
+  "endCallWithPowerKey": "Pindutan sa pagtapos ng tawag",
+  "endCallWithPowerKeySubtitle": "Tinatanggihan ng power button ang papasok na tawag o tinatapos ang kasalukuyang tawag",
+  "contactPhotoFullscreenPlacementSection": "Posisyon ng background",
+  "contactPhotoFullscreenPlacementFull": "Buong screen",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Pinupuno ng larawan ang buong screen sa likod ng nilalaman",
+  "contactPhotoFullscreenPlacementCenter": "Gitna",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Nakasentro nang patayo ang larawan sa screen",
+  "contactPhotoFullscreenPlacementTop": "Itaas na bahagi",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Larawan sa itaas na kalahati, mas kaunting zoom, mas kita ang mukha",
+  "contactPhotoFullscreenPlacementBottom": "Ibabang bahagi",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Larawan sa ibabang kalahati ng screen",
+  "dialpadDeleteButton": "Button ng pagbura",
+  "dialpadDeleteColorDefault": "Kulay ng tema",
+  "dialpadDeleteSize": "Laki",
+  "customDialpadDeletePicker": "Kulay ng button ng pagbura",
+  "incomingUi": "Papasok na tawag",
+  "incomingUiSubtitleDefault": "Buong screen kapag naka-lock at naka-unlock",
+  "incomingUiSheetTitle": "Papasok na tawag",
+  "incomingUiWhenLocked": "Kapag naka-lock ang telepono",
+  "incomingUiWhenUnlocked": "Sa home screen o sa ibang mga app",
+  "incomingUiWhenUnlockedSubtitle": "Habang nasa loob ka ng Nothing Dialer, gumagamit ng in-app card ang mga papasok na tawag. Ginagamit ang system popup sa home screen o sa ibang mga app.",
+  "incomingUiStyleFullscreen": "Buong screen",
+  "incomingUiStyleFullscreenSubtitle": "Sumagot sa ibabaw ng lock screen o kasalukuyang app",
+  "incomingUiStylePopup": "Popup",
+  "incomingUiStylePopupSubtitle": "Card sa itaas na may sagot at tanggi",
+  "incomingUiFullScreenPermissionTitle": "Buong screen sa lock screen",
+  "incomingUiFullScreenPermissionBody": "Dapat payagan ng Android ang mga full screen notification para sa Nothing Dialer o hindi tatakpan ng mga tawag ang lock screen.",
+  "incomingUiFullScreenPermissionAction": "Payagan sa Mga Setting",
+  "launcherNothingBlue": "Nothing asul",
+  "launcherNothingGreen": "Nothing berde",
+  "launcherSolidBlue": "Purong asul",
+  "launcherSolidGreen": "Purong berde",
+  "showMailSyncedContacts": "Ipakita ang mga contact na naka-sync sa mail",
+  "showMailSyncedContactsInfoBody": "Isama ang mga taong idinagdag mula sa email na walang numero ng telepono.",
+  "defaultDialerTitle": "ITAKDA BILANG\nDEFAULT",
+  "defaultDialerBody": "Para magamit ang Nothing Dialer, dapat itong itakda bilang iyong default na phone app. Pinapayagan ka nitong pamahalaan ang mga tawag, tingnan ang history, at gamitin ang mga Glyph animation.",
+  "defaultDialerButton": "ITAKDA BILANG DEFAULT",
+  "appIconPickerTitle": "Icon ng app",
+  "iconUpdatedApplied": "Na-update ang icon. Maaaring tumagal nang saglit bago mag-refresh ang iyong home screen.",
+  "iconUpdatedSaved": "Nai-save ang napili. Nag-a-update ang icon ng home screen sa mga release build.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Istilong Nothing",
+  "contactsCount": "{count} contact",
+  "callsInSelectedPeriod": "{count} tawag sa napiling panahon",
+  "notifChannelOngoingCalls": "Mga kasalukuyang tawag",
+  "notifChannelIncomingCalls": "Mga papasok na tawag",
+  "notifChannelMissedCalls": "Mga hindi nasagot na tawag",
+  "notifIncomingCallFrom": "Papasok na tawag mula sa {number}",
+  "notifTapToReturn": "I-tap upang bumalik sa tawag",
+  "inCallUnmute": "I-unmute",
+  "inCallEnd": "Tapusin",
+  "missedCallSingle": "Hindi nasagot na tawag",
+  "missedCallCount": "{count} hindi nasagot na tawag",
+  "missedCallBack": "Tawagan pabalik",
+  "nativeGrantPhonePermissionCallback": "Magbigay ng pahintulot sa telepono upang tumawag pabalik",
+  "nativeCannotPlaceCall": "Hindi makatawag",
+  "nativeCallFailedGeneric": "Nabigo ang tawag",
+  "quickReplyInClass": "Nasa klase",
+  "quickReplyCallBack": "Tatawagan kita pabalik.",
+  "quickReplyCallLater": "Tatawagan kita mamaya.",
+  "quickReplyInBus": "Nasa bus",
+  "quickReplyWriteOwn": "Sumulat ng sarili...",
+  "nativeNoSpeechRecognizer": "Walang naka-install na speech recognizer sa device na ito. I-install ang Google app o paganahin ang Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

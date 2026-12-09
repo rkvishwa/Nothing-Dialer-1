@@ -39,7 +39,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get contactsAndRecentsSection => 'Կոնտակտներ և վերջին տվյալները';
 
   @override
-  String get glyphCallingSection => 'Գլիֆ — կանչող';
+  String get glyphCallingSection => 'Գլիֆ - կանչող';
 
   @override
   String get glyphOngoingSection => 'Գլիֆ - զանգի ժամանակ';
@@ -103,11 +103,11 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Որոշ տառատեսակներ չեն ներառում գրելու յուրաքանչյուր համակարգ: Ներբեռնեք այս փաթեթը, որպեսզի բոլոր լեզուները ճիշտ ցուցադրվեն:';
+      'Որոշ տառատեսակներ չեն ներառում բոլոր գրային համակարգերը։ Ներբեռնեք այս փաթեթը, որպեսզի բոլոր լեզուները ճիշտ ցուցադրվեն։';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Այս տառատեսակներն արդեն ներբեռնված են այս սարքում:';
+      'Այս տառատեսակներն արդեն ներբեռնված են այս սարքում։';
 
   @override
   String get fontNotoDownload => 'Բազմալեզու տառատեսակներ';
@@ -116,7 +116,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get fontNotoDownloading => 'Ներբեռնվում է…';
 
   @override
-  String get fontNotoReady => 'Ներբեռնված';
+  String get fontNotoReady => 'Ներբեռնված է';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Ներբեռնեք բազմալեզու տառատեսակներ՝ ամբողջական լեզվական աջակցության համար';
+      'Ներբեռնեք բազմալեզու տառատեսակները՝ լեզուների ամբողջական աջակցման համար';
 
   @override
   String get fontPickerTitle => 'Տառատեսակ';
@@ -271,12 +271,12 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — ամբողջ հավելվածը';
+    return '$font - ամբողջ հավելվածը';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — միայն վերնագրեր';
+    return '$font - միայն վերնագրեր';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsHy extends AppLocalizations {
       'Օգտագործեք կոնտակտային լուսանկարը որպես ֆոն մանրամասների և զանգի էկրանների վրա';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Ֆոնի դիրք';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Ամբողջ էկրան';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Լուսանկարը լրացնում է ամբողջ էկրանը բովանդակության հետևում';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Վերին հատված';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Լուսանկարը վերին կեսում, ավելի քիչ խոշորացում, դեմքը ավելի տեսանելի է';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Կենտրոն';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Լուսանկարը ուղղահայաց կենտրոնացված է էկրանին';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Ստորին հատված';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Լուսանկարը էկրանի ստորին կեսում';
 
   @override
   String get contactAvatarShape => 'Ավատարի ձևը';
@@ -463,16 +463,16 @@ class AppLocalizationsHy extends AppLocalizations {
       'Ցույց տալ հավաքման ստեղնախումբը հավելվածը բացելիս';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Ջնջելու կոճակ';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Թեմայի գույն';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Չափ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Ջնջելու կոճակի գույն';
 
   @override
   String get contactPhotoPreviewContacts => 'Կոնտակտներ';
@@ -486,7 +486,7 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Լուսանկարները միայն կոնտակտներում — Վերջինները ցույց են տալիս սկզբնատառերը';
+      'Լուսանկարները միայն կոնտակտներում - Վերջինները ցույց են տալիս սկզբնատառերը';
 
   @override
   String get contactPhotoPickFromGallery => 'Ընտրեք պատկերասրահից';
@@ -540,21 +540,21 @@ class AppLocalizationsHy extends AppLocalizations {
       'Քաշեք շրջանակը դեպի կանաչ հեռախոս՝ պատասխանելու համար';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — քաշել կանաչ / կարմիր';
+  String get answerHuaweiTileSubtitle => 'Huawei - քաշել կանաչ / կարմիր';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Պատասխանելու կոճակ';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Ձայնի կոճակները պատասխանում են մուտքային զանգին';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Զանգն ավարտելու կոճակ';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Սնուցման կոճակը մերժում է մուտքային զանգը կամ ավարտում ընթացիկ զանգը';
 
   @override
   String get calling => 'Զանգահարելով';
@@ -588,47 +588,50 @@ class AppLocalizationsHy extends AppLocalizations {
       'SIM քարտը թաքնված է զանգի ընթացքում';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Մուտքային զանգ';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Ամբողջ էկրանով կողպված և ապակողպված վիճակում';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Մուտքային զանգ';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Երբ հեռախոսը կողպված է';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Գլխավոր էկրանին կամ այլ հավելվածներում';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Մինչ դուք Nothing Dialer-ի ներսում եք, մուտքային զանգերն օգտագործում են ներհավելվածային քարտ։ Համակարգային ելնող պատուհանը օգտագործվում է գլխավոր էկրանին կամ այլ հավելվածներում։';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Ամբողջ էկրան';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Պատասխանել կողպէկրանի կամ ընթացիկ հավելվածի վրա';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Ելնող պատուհան';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Վերին քարտ՝ պատասխանելու և մերժելու կոճակներով';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Կողպէկրանը՝ ամբողջ էկրանով';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android-ը պետք է թույլատրի ամբողջ էկրանով ծանուցումները Nothing Dialer-ի համար, հակառակ դեպքում զանգերը չեն ծածկի կողպէկրանը։';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'Թույլատրել Կարգավորումներում';
 
   @override
   String get callDisplaySheetTitle => 'Զանգի ցուցադրում';
@@ -1074,11 +1077,12 @@ class AppLocalizationsHy extends AppLocalizations {
       '«Վերջիններ» որոնելիս, զանգերի պատմության արդյունքների տակ ցույց տվեք նաև ձեր հասցեագրքից համապատասխան մարդկանց:';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Ցուցադրել փոստով համաժամեցված կոնտակտները';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Ներառել առանց հեռախոսահամարի էլ. փոստից ավելացված մարդկանց։';
 
   @override
   String get voiceSearch => 'Ձայնային որոնում';
@@ -1244,16 +1248,16 @@ class AppLocalizationsHy extends AppLocalizations {
   String get launcherNothingRed => 'Կարմիր ոչինչ';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing կապույտ';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing կանաչ';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Հոծ կանաչ';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Հոծ կապույտ';
 
   @override
   String get launcherDarkGrey => 'Մուգ մոխրագույն';
@@ -1851,4 +1855,104 @@ class AppLocalizationsHy extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Կարգավորումները վերականգնվել են լռելյայն';
+
+  @override
+  String get defaultDialerTitle => 'ՍԱՀՄԱՆԵԼ\nՈՐՊԵՍ ՀԻՄՆԱԿԱՆ';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer-ն օգտագործելու համար այն պետք է սահմանվի որպես ձեր հիմնական հեռախոսային հավելված։ Սա թույլ է տալիս կառավարել զանգերը, դիտել պատմությունը և օգտագործել Glyph անիմացիաները։';
+
+  @override
+  String get defaultDialerButton => 'ՍԱՀՄԱՆԵԼ ՈՐՊԵՍ ՀԻՄՆԱԿԱՆ';
+
+  @override
+  String get appIconPickerTitle => 'Հավելվածի պատկերակ';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Պատկերակը թարմացվել է։ Գլխավոր էկրանը կարող է մի պահ պահանջել թարմացման համար։';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Ընտրությունը պահպանվել է։ Գլխավոր էկրանի պատկերակը թարմացվում է թողարկման տարբերակներում։';
+
+  @override
+  String get contactAvatarStyleNormal => 'Սովորական';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing ոճ';
+
+  @override
+  String contactsCount(int count) {
+    return '$count կոնտակտ';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count զանգ ընտրված ժամանակահատվածում';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Ընթացիկ զանգեր';
+
+  @override
+  String get notifChannelIncomingCalls => 'Մուտքային զանգեր';
+
+  @override
+  String get notifChannelMissedCalls => 'Բաց թողնված զանգեր';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Մուտքային զանգ $number-ից';
+  }
+
+  @override
+  String get notifTapToReturn => 'Հպեք՝ զանգին վերադառնալու համար';
+
+  @override
+  String get inCallUnmute => 'Միացնել ձայնը';
+
+  @override
+  String get inCallEnd => 'Ավարտել';
+
+  @override
+  String get missedCallSingle => 'Բաց թողնված զանգ';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count բաց թողնված զանգ';
+  }
+
+  @override
+  String get missedCallBack => 'Հետ զանգել';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Տրամադրեք հեռախոսի թույլտվություն՝ հետ զանգելու համար';
+
+  @override
+  String get nativeCannotPlaceCall => 'Հնարավոր չէ զանգ կատարել';
+
+  @override
+  String get nativeCallFailedGeneric => 'Զանգը ձախողվեց';
+
+  @override
+  String get quickReplyInClass => 'Դասի եմ';
+
+  @override
+  String get quickReplyCallBack => 'Ես ձեզ հետ կզանգեմ։';
+
+  @override
+  String get quickReplyCallLater => 'Ես ձեզ ավելի ուշ կզանգեմ։';
+
+  @override
+  String get quickReplyInBus => 'Ավտոբուսում եմ';
+
+  @override
+  String get quickReplyWriteOwn => 'Գրեք ձեր սեփականը...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Այս սարքում խոսքի ճանաչիչ տեղադրված չէ։ Տեղադրեք Google հավելվածը կամ միացրեք Device Speech Services-ը։';
 }

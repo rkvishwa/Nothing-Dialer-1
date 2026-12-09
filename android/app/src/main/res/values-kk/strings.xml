@@ -12,6 +12,7 @@
     <string name="in_call_answer">Жауап</string>
     <string name="in_call_message">Хабарлама</string>
     <string name="in_call_calling">Қоңырау шалуда...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Кіріс қоңырау</string>
     <string name="in_call_select_sim">SIM картасын таңдау…</string>
     <string name="in_call_switching_sim">SIM картасы ауыстырылуда…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Қоңырау орындалмады: %1$s</string>
     <string name="native_call_permission_denied">Қоңырауға рұқсат берілмеді</string>
     <string name="native_already_default_dialer">Әдепкі тергіш ретінде әлдеқашан орнатылған</string>
+    <string name="notif_channel_ongoing_calls">Ағымдағы қоңыраулар</string>
+    <string name="notif_channel_incoming_calls">Кіріс қоңыраулар</string>
+    <string name="notif_channel_missed_calls">Қабылданбаған қоңыраулар</string>
+    <string name="notif_incoming_call_from">%1$s нөмірінен кіріс қоңырау</string>
+    <string name="notif_tap_to_return">Қоңырауға оралу үшін түртіңіз</string>
+    <string name="in_call_unmute">Дыбысты қосу</string>
+    <string name="in_call_end">Аяқтау</string>
+    <string name="missed_call_single">Қабылданбаған қоңырау</string>
+    <string name="missed_call_count">%1$d қабылданбаған қоңырау</string>
+    <string name="missed_call_back">Қайта қоңырау шалу</string>
+    <string name="native_grant_phone_permission_callback">Қайта қоңырау шалу үшін телефон рұқсатын беріңіз</string>
+    <string name="native_cannot_place_call">Қоңырау шалу мүмкін емес</string>
+    <string name="native_call_failed_generic">Қоңырау сәтсіз аяқталды</string>
+    <string name="quick_reply_in_class">Сабақтамын</string>
+    <string name="quick_reply_call_back">Сізге қайта қоңырау шаламын.</string>
+    <string name="quick_reply_call_later">Сізге кейінірек қоңырау шаламын.</string>
+    <string name="quick_reply_in_bus">Автобустамын</string>
+    <string name="quick_reply_write_own">Өзіңіз жазыңыз...</string>
+    <string name="native_no_speech_recognizer">Бұл құрылғыда сөйлеуді тану құралы орнатылмаған. Google қолданбасын орнатыңыз немесе Device Speech Services қосыңыз.</string>
 </resources>

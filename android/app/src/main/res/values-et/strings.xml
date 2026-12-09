@@ -12,6 +12,7 @@
     <string name="in_call_answer">Vastus</string>
     <string name="in_call_message">Sõnum</string>
     <string name="in_call_calling">Helistamine…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Sissetulev kõne</string>
     <string name="in_call_select_sim">Valige SIM…</string>
     <string name="in_call_switching_sim">SIM-kaardi vahetamine…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Kõne ebaõnnestus: %1$s</string>
     <string name="native_call_permission_denied">Helistamisluba on keelatud</string>
     <string name="native_already_default_dialer">Juba määratud vaikevalijaks</string>
+    <string name="notif_channel_ongoing_calls">Käimasolevad kõned</string>
+    <string name="notif_channel_incoming_calls">Sissetulevad kõned</string>
+    <string name="notif_channel_missed_calls">Vastamata kõned</string>
+    <string name="notif_incoming_call_from">Sissetulev kõne numbrilt %1$s</string>
+    <string name="notif_tap_to_return">Puudutage kõnesse naasmiseks</string>
+    <string name="in_call_unmute">Lülita heli sisse</string>
+    <string name="in_call_end">Lõpeta</string>
+    <string name="missed_call_single">Vastamata kõne</string>
+    <string name="missed_call_count">%1$d vastamata kõnet</string>
+    <string name="missed_call_back">Helista tagasi</string>
+    <string name="native_grant_phone_permission_callback">Andke tagasihelistamiseks telefoniluba</string>
+    <string name="native_cannot_place_call">Kõnet ei saa teha</string>
+    <string name="native_call_failed_generic">Kõne ebaõnnestus</string>
+    <string name="quick_reply_in_class">Tunnis</string>
+    <string name="quick_reply_call_back">Helistan teile tagasi.</string>
+    <string name="quick_reply_call_later">Helistan teile hiljem.</string>
+    <string name="quick_reply_in_bus">Bussis</string>
+    <string name="quick_reply_write_own">Kirjutage oma...</string>
+    <string name="native_no_speech_recognizer">Selles seadmes pole kõnetuvastust installitud. Installige Google\'i rakendus või lubage Device Speech Services.</string>
 </resources>

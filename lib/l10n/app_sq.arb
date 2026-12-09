@@ -31,13 +31,13 @@
   "fontNdot": "Asgjë (Jo)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Disa fonte nuk përfshijnë çdo sistem shkrimi. Shkarkoni këtë paketë në mënyrë që të gjitha gjuhët të shfaqen siç duhet.",
-  "fontNotoAlreadyDownloaded": "Këto fonte janë shkarkuar tashmë në këtë pajisje.",
-  "fontNotoDownload": "Fontet shumëgjuhëshe",
+  "fontNotoInfo": "Disa shkronja nuk përfshijnë çdo sistem shkrimi. Shkarkoni këtë paketë që të gjitha gjuhët të shfaqen saktë.",
+  "fontNotoAlreadyDownloaded": "Këto shkronja janë shkarkuar tashmë në këtë pajisje.",
+  "fontNotoDownload": "Shkronja shumëgjuhëshe",
   "fontNotoDownloading": "Po shkarkohet…",
   "fontNotoReady": "U shkarkua",
   "fontNotoDownloadFailed": "Shkarkimi i fontit dështoi. Kontrollo lidhjen tënde dhe provo sërish.",
-  "fontNotoUseAfterDownload": "Shkarkoni fontet shumëgjuhëshe për mbështetje të plotë gjuhësore",
+  "fontNotoUseAfterDownload": "Shkarkoni shkronjat shumëgjuhëshe për mbështetje të plotë gjuhësore",
   "fontPickerTitle": "Fonti",
   "fontPreviewSample": "Asgjë Dialer",
   "fontAppWide": "Fonti i aplikacionit",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Historia e thirrjeve",
   "fontSurfaceSheets": "Fletët dhe mbledhësit",
   "fontSurfaceInCall": "Ekrani në thirrje",
-  "fontSubtitleEntireApp": "{font} — i gjithë aplikacioni",
-  "fontSubtitleTitlesOnly": "{font} — vetëm titujt",
+  "fontSubtitleEntireApp": "{font} - i gjithë aplikacioni",
+  "fontSubtitleTitlesOnly": "{font} - vetëm titujt",
   "fontSubtitleCustomize": "Me porosi për ekran",
   "background": "Sfondi",
   "accent": "Theksim",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontaktet",
   "contactPhotoPreviewRecents": "Kohët e fundit",
   "contactPhotoPreviewBothOn": "Fotografitë e shfaqura në kontaktet dhe të fundit",
-  "contactPhotoPreviewRecentsOff": "Fotot vetëm në kontakte — Të fundit tregojnë inicialet",
+  "contactPhotoPreviewRecentsOff": "Fotot vetëm në kontakte - Të fundit tregojnë inicialet",
   "contactPhotoPickFromGallery": "Zgjidhni nga galeria",
   "contactPhotoRemove": "Hiq foton",
   "contactPhotoUpdated": "Fotografia e kontaktit u përditësua",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Madhësia e avatarit në të fundit",
   "recentsAvatarSizeSubtitle": "Madhësia e avatareve në listën e fundit",
   "openDialpadOnLaunch": "Hap tastierën kur niset",
-  "openDialpadOnLaunchSubtitle": "Shfaq tastierën kur hap aplikacionin"
+  "openDialpadOnLaunchSubtitle": "Shfaq tastierën kur hap aplikacionin",
+  "answerWithVolumeKey": "Tasti i përgjigjes",
+  "answerWithVolumeKeySubtitle": "Tastet e volumit i përgjigjen një telefonate hyrëse",
+  "endCallWithPowerKey": "Tasti i mbylljes së telefonatës",
+  "endCallWithPowerKeySubtitle": "Butoni i ndezjes refuzon një telefonatë hyrëse ose mbyll telefonatën aktuale",
+  "contactPhotoFullscreenPlacementSection": "Pozicioni i sfondit",
+  "contactPhotoFullscreenPlacementFull": "Ekran i plotë",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotoja mbush të gjithë ekranin pas përmbajtjes",
+  "contactPhotoFullscreenPlacementCenter": "Në mes",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotoja e qendërzuar vertikalisht në ekran",
+  "contactPhotoFullscreenPlacementTop": "Zona e sipërme",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fotoja në gjysmën e sipërme, më pak zmadhim, fytyra duket më shumë",
+  "contactPhotoFullscreenPlacementBottom": "Zona e poshtme",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fotoja në gjysmën e poshtme të ekranit",
+  "dialpadDeleteButton": "Butoni i fshirjes",
+  "dialpadDeleteColorDefault": "Ngjyra e temës",
+  "dialpadDeleteSize": "Madhësia",
+  "customDialpadDeletePicker": "Ngjyra e butonit të fshirjes",
+  "incomingUi": "Telefonatë hyrëse",
+  "incomingUiSubtitleDefault": "Ekran i plotë kur është i kyçur dhe i shkyçur",
+  "incomingUiSheetTitle": "Telefonatë hyrëse",
+  "incomingUiWhenLocked": "Kur telefoni është i kyçur",
+  "incomingUiWhenUnlocked": "Në ekranin bazë ose në aplikacione të tjera",
+  "incomingUiWhenUnlockedSubtitle": "Ndërsa jeni brenda Nothing Dialer, telefonatat hyrëse përdorin një kartë brenda aplikacionit. Dritarja kërcyese e sistemit përdoret në ekranin bazë ose në aplikacione të tjera.",
+  "incomingUiStyleFullscreen": "Ekran i plotë",
+  "incomingUiStyleFullscreenSubtitle": "Përgjigjuni mbi ekranin e kyçjes ose aplikacionin aktual",
+  "incomingUiStylePopup": "Dritare kërcyese",
+  "incomingUiStylePopupSubtitle": "Karta e sipërme me përgjigje dhe refuzim",
+  "incomingUiFullScreenPermissionTitle": "Ekran i plotë në ekranin e kyçjes",
+  "incomingUiFullScreenPermissionBody": "Android duhet të lejojë njoftimet në ekran të plotë për Nothing Dialer, përndryshe telefonatat nuk do ta mbulojnë ekranin e kyçjes.",
+  "incomingUiFullScreenPermissionAction": "Lejo te Cilësimet",
+  "launcherNothingBlue": "Nothing blu",
+  "launcherNothingGreen": "Nothing jeshile",
+  "launcherSolidBlue": "Blu e plotë",
+  "launcherSolidGreen": "Jeshile e plotë",
+  "showMailSyncedContacts": "Shfaq kontaktet e sinkronizuara me postën",
+  "showMailSyncedContactsInfoBody": "Përfshini personat e shtuar nga emaili pa numër telefoni.",
+  "defaultDialerTitle": "CAKTO SI\nPARAZGJEDHJE",
+  "defaultDialerBody": "Për të përdorur Nothing Dialer, duhet të caktohet si aplikacioni juaj i parazgjedhur i telefonit. Kjo ju lejon të menaxhoni telefonatat, të shikoni historikun dhe të përdorni animacionet Glyph.",
+  "defaultDialerButton": "CAKTO SI PARAZGJEDHJE",
+  "appIconPickerTitle": "Ikona e aplikacionit",
+  "iconUpdatedApplied": "Ikona u përditësua. Ekrani bazë mund të marrë një moment për t'u rifreskuar.",
+  "iconUpdatedSaved": "Zgjedhja u ruajt. Ikona e ekranit bazë përditësohet në versionet e publikimit.",
+  "contactAvatarStyleNormal": "Normale",
+  "contactAvatarStyleNothing": "Stili Nothing",
+  "contactsCount": "{count} kontakte",
+  "callsInSelectedPeriod": "{count} telefonata në periudhën e zgjedhur",
+  "notifChannelOngoingCalls": "Telefonata në vazhdim",
+  "notifChannelIncomingCalls": "Telefonata hyrëse",
+  "notifChannelMissedCalls": "Telefonata të humbura",
+  "notifIncomingCallFrom": "Telefonatë hyrëse nga {number}",
+  "notifTapToReturn": "Trokitni për t'u kthyer te telefonata",
+  "inCallUnmute": "Hiq heshtjen",
+  "inCallEnd": "Mbyll",
+  "missedCallSingle": "Telefonatë e humbur",
+  "missedCallCount": "{count} telefonata të humbura",
+  "missedCallBack": "Telefono mbrapsht",
+  "nativeGrantPhonePermissionCallback": "Jepni lejen e telefonit për të telefonuar mbrapsht",
+  "nativeCannotPlaceCall": "Nuk mund të kryhet telefonata",
+  "nativeCallFailedGeneric": "Telefonata dështoi",
+  "quickReplyInClass": "Në mësim",
+  "quickReplyCallBack": "Do t'ju telefonoj mbrapsht.",
+  "quickReplyCallLater": "Do t'ju telefonoj më vonë.",
+  "quickReplyInBus": "Në autobus",
+  "quickReplyWriteOwn": "Shkruani tuajën...",
+  "nativeNoSpeechRecognizer": "Nuk ka njohës të të folurit të instaluar në këtë pajisje. Instaloni aplikacionin Google ose aktivizoni Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

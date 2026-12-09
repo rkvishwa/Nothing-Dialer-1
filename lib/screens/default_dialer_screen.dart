@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:nothing_dialer/l10n/app_localizations.dart';
 
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
@@ -21,6 +22,7 @@ class DefaultDialerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return DialerFontScope(
       surface: DialerFontSurface.defaultDialer,
@@ -34,7 +36,7 @@ class DefaultDialerScreen extends StatelessWidget {
             children: [
               const SizedBox(height: 40),
               Text(
-                'SET AS\nDEFAULT',
+                l10n.defaultDialerTitle,
                 style: context.dialerTextStyle(
                   DialerFontRole.pageTitle,
                   TextStyle(
@@ -47,7 +49,7 @@ class DefaultDialerScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'To use Nothing Dialer, it must be set as your default phone app. This allows you to manage calls, view history, and use Glyph animations.',
+                l10n.defaultDialerBody,
                 style: context.dialerTextStyle(
                   DialerFontRole.secondary,
                   TextStyle(
@@ -94,7 +96,7 @@ class DefaultDialerScreen extends StatelessWidget {
                     elevation: 0,
                   ),
                   child: Text(
-                    'SET AS DEFAULT',
+                    l10n.defaultDialerButton,
                     style: context.dialerTextStyle(
                       DialerFontRole.button,
                       const TextStyle(

@@ -12,6 +12,7 @@
     <string name="in_call_answer">ഉത്തരം</string>
     <string name="in_call_message">സന്ദേശം</string>
     <string name="in_call_calling">വിളിക്കുന്നു...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ഇൻകമിംഗ് കോൾ</string>
     <string name="in_call_select_sim">സിം തിരഞ്ഞെടുക്കുക...</string>
     <string name="in_call_switching_sim">സിം മാറുന്നു...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">കോൾ പരാജയപ്പെട്ടു: %1$s</string>
     <string name="native_call_permission_denied">കോൾ അനുമതി നിരസിച്ചു</string>
     <string name="native_already_default_dialer">ഡിഫോൾട്ട് ഡയലറായി ഇതിനകം സജ്ജീകരിച്ചിരിക്കുന്നു</string>
+    <string name="notif_channel_ongoing_calls">നടന്നുകൊണ്ടിരിക്കുന്ന കോളുകൾ</string>
+    <string name="notif_channel_incoming_calls">ഇൻകമിംഗ് കോളുകൾ</string>
+    <string name="notif_channel_missed_calls">മിസ്ഡ് കോളുകൾ</string>
+    <string name="notif_incoming_call_from">%1$s-ൽ നിന്ന് ഇൻകമിംഗ് കോൾ</string>
+    <string name="notif_tap_to_return">കോളിലേക്ക് മടങ്ങാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="in_call_unmute">അൺമ്യൂട്ട്</string>
+    <string name="in_call_end">അവസാനിപ്പിക്കുക</string>
+    <string name="missed_call_single">മിസ്ഡ് കോൾ</string>
+    <string name="missed_call_count">%1$d മിസ്ഡ് കോളുകൾ</string>
+    <string name="missed_call_back">തിരിച്ചുവിളിക്കുക</string>
+    <string name="native_grant_phone_permission_callback">തിരിച്ചുവിളിക്കാൻ ഫോൺ അനുമതി നൽകുക</string>
+    <string name="native_cannot_place_call">കോൾ ചെയ്യാനായില്ല</string>
+    <string name="native_call_failed_generic">കോൾ പരാജയപ്പെട്ടു</string>
+    <string name="quick_reply_in_class">ക്ലാസിലാണ്</string>
+    <string name="quick_reply_call_back">ഞാൻ തിരിച്ചുവിളിക്കാം.</string>
+    <string name="quick_reply_call_later">ഞാൻ പിന്നീട് വിളിക്കാം.</string>
+    <string name="quick_reply_in_bus">ബസിലാണ്</string>
+    <string name="quick_reply_write_own">സ്വന്തമായി എഴുതുക...</string>
+    <string name="native_no_speech_recognizer">ഈ ഉപകരണത്തിൽ സ്പീച്ച് റെക്കഗ്നൈസർ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. Google ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക അല്ലെങ്കിൽ Device Speech Services പ്രവർത്തനക്ഷമമാക്കുക.</string>
 </resources>

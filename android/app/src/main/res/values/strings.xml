@@ -34,4 +34,23 @@
     <string name="native_call_failed">Call failed: %1$s</string>
     <string name="native_call_permission_denied">Call permission denied</string>
     <string name="native_already_default_dialer">Already set as default dialer</string>
+    <string name="notif_channel_ongoing_calls">Ongoing calls</string>
+    <string name="notif_channel_incoming_calls">Incoming calls</string>
+    <string name="notif_channel_missed_calls">Missed calls</string>
+    <string name="notif_incoming_call_from">Incoming call from %1$s</string>
+    <string name="notif_tap_to_return">Tap to return to call</string>
+    <string name="in_call_unmute">Unmute</string>
+    <string name="in_call_end">End</string>
+    <string name="missed_call_single">Missed call</string>
+    <string name="missed_call_count">%1$d missed calls</string>
+    <string name="missed_call_back">Call back</string>
+    <string name="native_grant_phone_permission_callback">Grant phone permission to call back</string>
+    <string name="native_cannot_place_call">Cannot place call</string>
+    <string name="native_call_failed_generic">Call failed</string>
+    <string name="quick_reply_in_class">In class</string>
+    <string name="quick_reply_call_back">I\'ll call you back.</string>
+    <string name="quick_reply_call_later">I\'ll call you later.</string>
+    <string name="quick_reply_in_bus">In bus</string>
+    <string name="quick_reply_write_own">Write your own...</string>
+    <string name="native_no_speech_recognizer">No speech recognizer installed on this device. Install Google app or enable Device Speech Services.</string>
 </resources>

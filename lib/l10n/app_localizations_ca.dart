@@ -42,7 +42,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get glyphCallingSection => 'Glif: trucada';
 
   @override
-  String get glyphOngoingSection => 'Glif — durant la trucada';
+  String get glyphOngoingSection => 'Glif - durant la trucada';
 
   @override
   String get torchIncomingGroup => 'Entrant';
@@ -103,20 +103,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Alguns tipus de lletra no inclouen tots els sistemes d\'escriptura. Baixeu aquest paquet perquè tots els idiomes es mostrin correctament.';
+      'Algunes tipografies no inclouen tots els sistemes d\'escriptura. Baixeu aquest paquet perquè tots els idiomes es mostrin correctament.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Aquests tipus de lletra ja estan baixats en aquest dispositiu.';
+      'Aquestes tipografies ja estan baixades en aquest dispositiu.';
 
   @override
-  String get fontNotoDownload => 'Tipus de lletra multilingües';
+  String get fontNotoDownload => 'Tipografies multilingües';
 
   @override
   String get fontNotoDownloading => 'S\'està baixant…';
 
   @override
-  String get fontNotoReady => 'Descarregat';
+  String get fontNotoReady => 'Baixat';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Baixeu tipus de lletra multilingües per a un suport complet d\'idiomes';
+      'Baixeu tipografies multilingües per a compatibilitat total d\'idiomes';
 
   @override
   String get fontPickerTitle => 'Font';
@@ -272,7 +272,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — aplicació sencera';
+    return '$font - aplicació sencera';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsCa extends AppLocalizations {
       'Utilitzeu la foto de contacte com a fons a les pantalles de detalls i de trucades';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Posició del fons';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Pantalla completa';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'La foto omple tota la pantalla darrere del contingut';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Zona superior';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Foto a la meitat superior, menys zoom, es veu més la cara';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Centre';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Foto centrada verticalment a la pantalla';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Zona inferior';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Foto a la meitat inferior de la pantalla';
 
   @override
   String get contactAvatarShape => 'Forma d\'avatar';
@@ -464,16 +464,16 @@ class AppLocalizationsCa extends AppLocalizations {
       'Mostra el teclat numèric quan obris l\'aplicació';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Botó d\'esborrar';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Color del tema';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Mida';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Color del botó d\'esborrar';
 
   @override
   String get contactPhotoPreviewContacts => 'Contactes';
@@ -487,7 +487,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotos només als contactes — Recents mostra inicials';
+      'Fotos només als contactes - Recents mostra inicials';
 
   @override
   String get contactPhotoPickFromGallery => 'Trieu de la galeria';
@@ -545,18 +545,18 @@ class AppLocalizationsCa extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei: arrossegueu a verd/vermell';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Tecla per respondre';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Les tecles de volum responen una trucada entrant';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Tecla per finalitzar';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'El botó d\'engegada rebutja una trucada entrant o finalitza la trucada actual';
 
   @override
   String get calling => 'Trucant';
@@ -587,47 +587,50 @@ class AppLocalizationsCa extends AppLocalizations {
       'SIM oculta durant la trucada';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Trucada entrant';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Pantalla completa amb el telèfon bloquejat i desbloquejat';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Trucada entrant';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Quan el telèfon està bloquejat';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'A la pantalla d\'inici o en altres aplicacions';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Mentre sou dins de Nothing Dialer, les trucades entrants utilitzen una targeta integrada. La finestra emergent del sistema s\'utilitza a la pantalla d\'inici o en altres aplicacions.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Pantalla completa';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Respon sobre la pantalla de bloqueig o l\'aplicació actual';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Finestra emergent';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Targeta superior amb botons per respondre i rebutjar';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Pantalla completa a la pantalla de bloqueig';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android ha de permetre notificacions en pantalla completa per a Nothing Dialer o les trucades no cobriran la pantalla de bloqueig.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Permet a Configuració';
 
   @override
   String get callDisplaySheetTitle => 'Visualització de trucades';
@@ -1075,11 +1078,12 @@ class AppLocalizationsCa extends AppLocalizations {
       'Mentre cerques Recents, també mostra les persones que coincideixen de la teva llibreta d\'adreces a sota dels resultats de l\'historial de trucades.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Mostra contactes sincronitzats amb el correu';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Inclou persones afegides des del correu sense número de telèfon.';
 
   @override
   String get voiceSearch => 'Cerca per veu';
@@ -1247,16 +1251,16 @@ class AppLocalizationsCa extends AppLocalizations {
   String get launcherNothingRed => 'Res de vermell';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing blau';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing verd';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Verd sòlid';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Blau sòlid';
 
   @override
   String get launcherDarkGrey => 'Gris fosc';
@@ -1863,4 +1867,104 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'La configuració es restableix als valors predeterminats';
+
+  @override
+  String get defaultDialerTitle => 'DEFINEIX PER\nDEFECTE';
+
+  @override
+  String get defaultDialerBody =>
+      'Per fer servir Nothing Dialer, cal definir-lo com a aplicació de telèfon per defecte. Això us permet gestionar trucades, veure l\'historial i utilitzar animacions Glyph.';
+
+  @override
+  String get defaultDialerButton => 'DEFINEIX PER DEFECTE';
+
+  @override
+  String get appIconPickerTitle => 'Icona de l\'aplicació';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Icona actualitzada. La pantalla d\'inici pot trigar un moment a actualitzar-se.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Selecció desada. La icona de la pantalla d\'inici s\'actualitza a les compilacions finals.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Estil Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contactes';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count trucades en el període seleccionat';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Trucades en curs';
+
+  @override
+  String get notifChannelIncomingCalls => 'Trucades entrants';
+
+  @override
+  String get notifChannelMissedCalls => 'Trucades perdudes';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Trucada entrant de $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Toca per tornar a la trucada';
+
+  @override
+  String get inCallUnmute => 'Reactiva el so';
+
+  @override
+  String get inCallEnd => 'Finalitza';
+
+  @override
+  String get missedCallSingle => 'Trucada perduda';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count trucades perdudes';
+  }
+
+  @override
+  String get missedCallBack => 'Torna la trucada';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Concediu permís de telèfon per tornar la trucada';
+
+  @override
+  String get nativeCannotPlaceCall => 'No s\'ha pogut fer la trucada';
+
+  @override
+  String get nativeCallFailedGeneric => 'Error en la trucada';
+
+  @override
+  String get quickReplyInClass => 'A classe';
+
+  @override
+  String get quickReplyCallBack => 'Et torno la trucada.';
+
+  @override
+  String get quickReplyCallLater => 'Et truco més tard.';
+
+  @override
+  String get quickReplyInBus => 'A l\'autobús';
+
+  @override
+  String get quickReplyWriteOwn => 'Escriu el teu...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'No hi ha cap reconeixedor de veu instal·lat en aquest dispositiu. Instal·leu l\'aplicació Google o activeu Device Speech Services.';
 }

@@ -39,10 +39,10 @@ class AppLocalizationsAf extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kontakte en onlangse';
 
   @override
-  String get glyphCallingSection => 'Glyph — roep';
+  String get glyphCallingSection => 'Glyph - roep';
 
   @override
-  String get glyphOngoingSection => 'Glyph — tydens oproep';
+  String get glyphOngoingSection => 'Glyph - tydens oproep';
 
   @override
   String get torchIncomingGroup => 'Inkomende';
@@ -113,7 +113,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get fontNotoDownload => 'Veeltalige lettertipes';
 
   @override
-  String get fontNotoDownloading => 'Laai tans af …';
+  String get fontNotoDownloading => 'Laai tans af…';
 
   @override
   String get fontNotoReady => 'Afgelaai';
@@ -124,7 +124,7 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Laai meertalige lettertipes af vir volledige taalondersteuning';
+      'Laai veeltalige lettertipes af vir volle taalondersteuning';
 
   @override
   String get fontPickerTitle => 'Lettertipe';
@@ -243,7 +243,7 @@ class AppLocalizationsAf extends AppLocalizations {
   String get fontSurfaceSettings => 'Instellings';
 
   @override
-  String get fontSurfaceDialpad => 'Toetsblok';
+  String get fontSurfaceDialpad => 'Dialpad';
 
   @override
   String get fontSurfaceShell => 'Navigasie';
@@ -271,12 +271,12 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — hele toepassing';
+    return '$font - hele toepassing';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — slegs titels';
+    return '$font - slegs titels';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsAf extends AppLocalizations {
       'Gebruik kontakfoto as agtergrond op detail en in-oproep skerms';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Agtergrondposisie';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Volskerm';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Foto vul die hele skerm agter inhoud';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Boonste area';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Foto in die boonste helfte, minder zoem, meer van die gesig sigbaar';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Middel';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Foto vertikaal gesentreer op die skerm';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Onderste area';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Foto in die onderste helfte van die skerm';
 
   @override
   String get contactAvatarShape => 'Avatar vorm';
@@ -462,16 +462,16 @@ class AppLocalizationsAf extends AppLocalizations {
       'Wys die nommerblok wanneer jy die toepassing oopmaak';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Skrap-knoppie';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Temakleur';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Grootte';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Skrap-knoppiekleur';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontakte';
@@ -485,7 +485,7 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Foto\'s slegs in kontakte — Recents wys voorletters';
+      'Foto\'s slegs in kontakte - Recents wys voorletters';
 
   @override
   String get contactPhotoPickFromGallery => 'Kies uit gallery';
@@ -538,21 +538,21 @@ class AppLocalizationsAf extends AppLocalizations {
       'Sleep die sirkel na die groen foon om te antwoord';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — sleep na groen / rooi';
+  String get answerHuaweiTileSubtitle => 'Huawei - sleep na groen / rooi';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Antwoordsleutel';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Volumesleutels antwoord \'n inkomende oproep';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Beëindig oproep-sleutel';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Aan/af-knoppie weier \'n inkomende oproep of beëindig die huidige oproep';
 
   @override
   String get calling => 'Roep';
@@ -584,47 +584,48 @@ class AppLocalizationsAf extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM versteek tydens oproep';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Inkomende oproep';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Volskerm wanneer gesluit en ontsluit';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Inkomende oproep';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Wanneer foon gesluit is';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Op tuisskerm of in ander toepassings';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Terwyl jy in Nothing Dialer is, gebruik inkomende oproepe \'n in-toep-kaart. Die stelsel-opspringvenster word op die tuisskerm of in ander toepassings gebruik.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Volskerm';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Antwoord oor die sluitskerm of huidige toepassing';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Opspringvenster';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Boonste kaart met antwoord en weier';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Sluitskerm volskerm';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android moet volskermkennisgewings vir Nothing Dialer toelaat, anders dek oproepe nie die sluitskerm nie.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Laat toe in Instellings';
 
   @override
   String get callDisplaySheetTitle => 'Oproep vertoon';
@@ -1068,11 +1069,11 @@ class AppLocalizationsAf extends AppLocalizations {
       'Terwyl jy Recents soek, wys ook passende mense uit jou adresboek onder oproepgeskiedenisresultate.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Wys e-pos-gesinkroniseerde kontakte';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Sluit mense in wat vanaf e-pos sonder \'n foonnommer bygevoeg is.';
 
   @override
   String get voiceSearch => 'Stemsoektog';
@@ -1237,16 +1238,16 @@ class AppLocalizationsAf extends AppLocalizations {
   String get launcherNothingRed => 'Niks rooi nie';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing blou';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing groen';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Soliede groen';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Soliede blou';
 
   @override
   String get launcherDarkGrey => 'Donkergrys';
@@ -1841,4 +1842,104 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Instellings teruggestel na verstek';
+
+  @override
+  String get defaultDialerTitle => 'STEL AS\nVERSTEK';
+
+  @override
+  String get defaultDialerBody =>
+      'Om Nothing Dialer te gebruik, moet dit as jou verstek foontoepassing gestel word. Dit laat jou toe om oproepe te bestuur, geskiedenis te bekyk en Glyph-animasies te gebruik.';
+
+  @override
+  String get defaultDialerButton => 'STEL AS VERSTEK';
+
+  @override
+  String get appIconPickerTitle => 'Toepassing-ikoon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikoon opgedateer. Jou tuisskerm kan \'n oomblik neem om te verfris.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Keuse gestoor. Die tuisskerm-ikoon word in vrystelling-boue opgedateer.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normaal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing-styl';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakte';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count oproepe in gekose tydperk';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Deurlopende oproepe';
+
+  @override
+  String get notifChannelIncomingCalls => 'Inkomende oproepe';
+
+  @override
+  String get notifChannelMissedCalls => 'Gemiste oproepe';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Inkomende oproep vanaf $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tik om terug te keer na oproep';
+
+  @override
+  String get inCallUnmute => 'Ontdemp';
+
+  @override
+  String get inCallEnd => 'Beëindig';
+
+  @override
+  String get missedCallSingle => 'Gemiste oproep';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count gemiste oproepe';
+  }
+
+  @override
+  String get missedCallBack => 'Bel terug';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Gee foontoestemming om terug te bel';
+
+  @override
+  String get nativeCannotPlaceCall => 'Kan nie oproep plaas nie';
+
+  @override
+  String get nativeCallFailedGeneric => 'Oproep het misluk';
+
+  @override
+  String get quickReplyInClass => 'In die klas';
+
+  @override
+  String get quickReplyCallBack => 'Ek bel jou terug.';
+
+  @override
+  String get quickReplyCallLater => 'Ek bel jou later.';
+
+  @override
+  String get quickReplyInBus => 'Op die bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Skryf jou eie...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Geen spraakherkenner op hierdie toestel geïnstalleer nie. Installeer Google-toepassing of aktiveer Device Speech Services.';
 }

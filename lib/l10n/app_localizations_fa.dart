@@ -103,14 +103,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'برخی از فونت ها شامل هر سیستم نوشتاری نمی شوند. این بسته را دانلود کنید تا همه زبان ها به درستی نمایش داده شوند.';
+      'برخی فونت‌ها همه سیستم‌های نوشتاری را پشتیبانی نمی‌کنند. این بسته را دانلود کنید تا همه زبان‌ها درست نمایش داده شوند.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
       'این فونت‌ها قبلاً در این دستگاه دانلود شده‌اند.';
 
   @override
-  String get fontNotoDownload => 'فونت های چند زبانه';
+  String get fontNotoDownload => 'فونت‌های چندزبانه';
 
   @override
   String get fontNotoDownloading => 'در حال دانلود…';
@@ -124,7 +124,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'فونت های چند زبانه را برای پشتیبانی کامل از زبان دانلود کنید';
+      'فونت‌های چندزبانه را برای پشتیبانی کامل زبان دانلود کنید';
 
   @override
   String get fontPickerTitle => 'فونت';
@@ -275,7 +275,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — فقط عنوان';
+    return '$font - فقط عنوان';
   }
 
   @override
@@ -358,35 +358,35 @@ class AppLocalizationsFa extends AppLocalizations {
       'از عکس مخاطب به عنوان پس‌زمینه در صفحه‌های جزئیات و حین تماس استفاده کنید';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'موقعیت پس‌زمینه';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'تمام‌صفحه';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'عکس کل صفحه را در پشت محتوا پر می‌کند';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'بخش بالایی';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'عکس در نیمه بالایی، بزرگ‌نمایی کمتر، چهره بیشتر دیده می‌شود';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'وسط';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'عکس به صورت عمودی در مرکز صفحه';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'بخش پایینی';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'عکس در نیمه پایینی صفحه';
 
   @override
   String get contactAvatarShape => 'شکل آواتار';
@@ -460,16 +460,16 @@ class AppLocalizationsFa extends AppLocalizations {
       'هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'دکمه حذف';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'رنگ پوسته';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'اندازه';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'رنگ دکمه حذف';
 
   @override
   String get contactPhotoPreviewContacts => 'مخاطبین';
@@ -539,18 +539,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'هواوی - به رنگ سبز/قرمز بکشید';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'کلید پاسخ';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'دکمه‌های صدا به تماس ورودی پاسخ می‌دهند';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'کلید پایان تماس';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'دکمه روشن/خاموش تماس ورودی را رد می‌کند یا تماس فعلی را پایان می‌دهد';
 
   @override
   String get calling => 'تماس گرفتن';
@@ -583,47 +583,47 @@ class AppLocalizationsFa extends AppLocalizations {
       'سیم کارت در حین تماس مخفی شد';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'تماس ورودی';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'تمام‌صفحه در حالت قفل و باز';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'تماس ورودی';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'وقتی گوشی قفل است';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'در صفحه اصلی یا برنامه‌های دیگر';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'وقتی داخل Nothing Dialer هستید، تماس‌های ورودی از کارت درون‌برنامه استفاده می‌کنند. در صفحه اصلی یا برنامه‌های دیگر از پنجره بازشوی سیستم استفاده می‌شود.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'تمام‌صفحه';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'پاسخ روی صفحه قفل یا برنامه فعلی';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'پنجره بازشو';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'کارت بالایی با گزینه‌های پاسخ و رد';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'تمام‌صفحه در صفحه قفل';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android باید اعلان‌های تمام‌صفحه را برای Nothing Dialer مجاز کند، وگرنه تماس‌ها صفحه قفل را نمی‌پوشانند.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'اجازه در تنظیمات';
 
   @override
   String get callDisplaySheetTitle => 'نمایش تماس';
@@ -1069,11 +1069,11 @@ class AppLocalizationsFa extends AppLocalizations {
       'هنگام جستجوی Recents، همچنین افراد منطبق از دفترچه آدرس خود را در زیر نتایج سابقه تماس نشان دهید.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'نمایش مخاطبین همگام‌سازی‌شده با ایمیل';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'افرادی را که بدون شماره تلفن از ایمیل اضافه شده‌اند شامل شود.';
 
   @override
   String get voiceSearch => 'جستجوی صوتی';
@@ -1238,16 +1238,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get launcherNothingRed => 'هیچی قرمز نیست';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing آبی';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing سبز';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'سبز یکدست';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'آبی یکدست';
 
   @override
   String get launcherDarkGrey => 'خاکستری تیره';
@@ -1845,4 +1845,104 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'تنظیمات به حالت پیش فرض بازنشانی می شود';
+
+  @override
+  String get defaultDialerTitle => 'تنظیم به عنوان\nپیش‌فرض';
+
+  @override
+  String get defaultDialerBody =>
+      'برای استفاده از Nothing Dialer، باید به عنوان برنامه تلفن پیش‌فرض شما تنظیم شود. این به شما امکان مدیریت تماس‌ها، مشاهده تاریخچه و استفاده از انیمیشن‌های Glyph را می‌دهد.';
+
+  @override
+  String get defaultDialerButton => 'تنظیم به عنوان پیش‌فرض';
+
+  @override
+  String get appIconPickerTitle => 'آیکون برنامه';
+
+  @override
+  String get iconUpdatedApplied =>
+      'آیکون به‌روزرسانی شد. ممکن است تازه‌سازی صفحه اصلی لحظه‌ای طول بکشد.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'انتخاب ذخیره شد. آیکون صفحه اصلی در نسخه‌های نهایی به‌روزرسانی می‌شود.';
+
+  @override
+  String get contactAvatarStyleNormal => 'عادی';
+
+  @override
+  String get contactAvatarStyleNothing => 'سبک Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count مخاطب';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count تماس در بازه انتخاب‌شده';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'تماس‌های در حال انجام';
+
+  @override
+  String get notifChannelIncomingCalls => 'تماس‌های ورودی';
+
+  @override
+  String get notifChannelMissedCalls => 'تماس‌های ازدست‌رفته';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'تماس ورودی از $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'برای بازگشت به تماس ضربه بزنید';
+
+  @override
+  String get inCallUnmute => 'لغو بی‌صدا';
+
+  @override
+  String get inCallEnd => 'پایان';
+
+  @override
+  String get missedCallSingle => 'تماس ازدست‌رفته';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count تماس ازدست‌رفته';
+  }
+
+  @override
+  String get missedCallBack => 'تماس مجدد';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'برای تماس مجدد اجازه تلفن بدهید';
+
+  @override
+  String get nativeCannotPlaceCall => 'برقراری تماس ممکن نیست';
+
+  @override
+  String get nativeCallFailedGeneric => 'تماس ناموفق بود';
+
+  @override
+  String get quickReplyInClass => 'سر کلاس هستم';
+
+  @override
+  String get quickReplyCallBack => 'دوباره با شما تماس می‌گیرم.';
+
+  @override
+  String get quickReplyCallLater => 'بعداً با شما تماس می‌گیرم.';
+
+  @override
+  String get quickReplyInBus => 'در اتوبوس هستم';
+
+  @override
+  String get quickReplyWriteOwn => 'پیام خود را بنویسید...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'تشخیص گفتار روی این دستگاه نصب نیست. برنامه Google را نصب کنید یا Device Speech Services را فعال کنید.';
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Odpowiedź</string>
     <string name="in_call_message">Wiadomość</string>
     <string name="in_call_calling">Powołanie…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Połączenie przychodzące</string>
     <string name="in_call_select_sim">Wybierz kartę SIM…</string>
     <string name="in_call_switching_sim">Przełączanie karty SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Połączenie nie powiodło się: %1$s</string>
     <string name="native_call_permission_denied">Odmowa pozwolenia na połączenie</string>
     <string name="native_already_default_dialer">Już ustawiony jako domyślny dialer</string>
+    <string name="notif_channel_ongoing_calls">Trwające połączenia</string>
+    <string name="notif_channel_incoming_calls">Połączenia przychodzące</string>
+    <string name="notif_channel_missed_calls">Nieodebrane połączenia</string>
+    <string name="notif_incoming_call_from">Połączenie przychodzące od %1$s</string>
+    <string name="notif_tap_to_return">Dotknij, aby wrócić do połączenia</string>
+    <string name="in_call_unmute">Wyłącz wyciszenie</string>
+    <string name="in_call_end">Zakończ</string>
+    <string name="missed_call_single">Nieodebrane połączenie</string>
+    <string name="missed_call_count">%1$d nieodebranych połączeń</string>
+    <string name="missed_call_back">Oddzwoń</string>
+    <string name="native_grant_phone_permission_callback">Przyznaj uprawnienie telefonu, aby oddzwonić</string>
+    <string name="native_cannot_place_call">Nie można nawiązać połączenia</string>
+    <string name="native_call_failed_generic">Połączenie nie powiodło się</string>
+    <string name="quick_reply_in_class">Na zajęciach</string>
+    <string name="quick_reply_call_back">Oddzwonię do Ciebie.</string>
+    <string name="quick_reply_call_later">Zadzwonię później.</string>
+    <string name="quick_reply_in_bus">W autobusie</string>
+    <string name="quick_reply_write_own">Napisz własną...</string>
+    <string name="native_no_speech_recognizer">Na tym urządzeniu nie zainstalowano rozpoznawania mowy. Zainstaluj aplikację Google lub włącz Device Speech Services.</string>
 </resources>

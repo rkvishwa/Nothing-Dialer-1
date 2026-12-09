@@ -12,6 +12,7 @@
     <string name="in_call_answer">Ответить</string>
     <string name="in_call_message">Сообщение</string>
     <string name="in_call_calling">Вызов…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Входящий вызов</string>
     <string name="in_call_select_sim">Выберите SIM…</string>
     <string name="in_call_switching_sim">Смена SIM…</string>
@@ -19,7 +20,7 @@
     <string name="in_call_calling_via">Вызов через %1$s</string>
     <string name="in_call_calling_via_html">Вызов через &amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt;</string>
     <string name="in_call_choose_sim">Выберите SIM для этого вызова</string>
-    <string name="in_call_drag_answer_decline">Вправо — ответить · влево — отклонить</string>
+    <string name="in_call_drag_answer_decline">Вправо - ответить · влево - отклонить</string>
     <string name="in_call_mobile_number">Мобильный %1$s</string>
     <string name="in_call_audio_route_current">%1$s  (Текущий)</string>
     <string name="in_call_call_via_from">Вызов через &amp;lt;b&amp;gt;%1$s&amp;lt;/b&amp;gt; с</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Не удалось позвонить: %1$s</string>
     <string name="native_call_permission_denied">В разрешении на вызов отказано</string>
     <string name="native_already_default_dialer">Уже приложение для звонков по умолчанию</string>
+    <string name="notif_channel_ongoing_calls">Текущие вызовы</string>
+    <string name="notif_channel_incoming_calls">Входящие вызовы</string>
+    <string name="notif_channel_missed_calls">Пропущенные вызовы</string>
+    <string name="notif_incoming_call_from">Входящий вызов от %1$s</string>
+    <string name="notif_tap_to_return">Нажмите, чтобы вернуться к вызову</string>
+    <string name="in_call_unmute">Включить звук</string>
+    <string name="in_call_end">Завершить</string>
+    <string name="missed_call_single">Пропущенный вызов</string>
+    <string name="missed_call_count">%1$d пропущенных вызовов</string>
+    <string name="missed_call_back">Перезвонить</string>
+    <string name="native_grant_phone_permission_callback">Предоставьте разрешение телефону, чтобы перезвонить</string>
+    <string name="native_cannot_place_call">Не удалось выполнить вызов</string>
+    <string name="native_call_failed_generic">Ошибка вызова</string>
+    <string name="quick_reply_in_class">На занятии</string>
+    <string name="quick_reply_call_back">Я перезвоню вам.</string>
+    <string name="quick_reply_call_later">Я позвоню вам позже.</string>
+    <string name="quick_reply_in_bus">В автобусе</string>
+    <string name="quick_reply_write_own">Написать свой ответ...</string>
+    <string name="native_no_speech_recognizer">На этом устройстве не установлен распознаватель речи. Установите приложение Google или включите Device Speech Services.</string>
 </resources>

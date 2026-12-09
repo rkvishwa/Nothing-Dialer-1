@@ -46,6 +46,25 @@ ANDROID_TO_ARB: dict[str, str] = {
     "native_call_failed": "callFailed",
     "native_call_permission_denied": "callPermissionDenied",
     "native_already_default_dialer": "alreadyDefaultDialer",
+    "notif_channel_ongoing_calls": "notifChannelOngoingCalls",
+    "notif_channel_incoming_calls": "notifChannelIncomingCalls",
+    "notif_channel_missed_calls": "notifChannelMissedCalls",
+    "notif_incoming_call_from": "notifIncomingCallFrom",
+    "notif_tap_to_return": "notifTapToReturn",
+    "in_call_unmute": "inCallUnmute",
+    "in_call_end": "inCallEnd",
+    "missed_call_single": "missedCallSingle",
+    "missed_call_count": "missedCallCount",
+    "missed_call_back": "missedCallBack",
+    "native_grant_phone_permission_callback": "nativeGrantPhonePermissionCallback",
+    "native_cannot_place_call": "nativeCannotPlaceCall",
+    "native_call_failed_generic": "nativeCallFailedGeneric",
+    "quick_reply_in_class": "quickReplyInClass",
+    "quick_reply_call_back": "quickReplyCallBack",
+    "quick_reply_call_later": "quickReplyCallLater",
+    "quick_reply_in_bus": "quickReplyInBus",
+    "quick_reply_write_own": "quickReplyWriteOwn",
+    "native_no_speech_recognizer": "nativeNoSpeechRecognizer",
 }
 
 def stem_to_android_folder(stem: str) -> str | None:
@@ -71,6 +90,8 @@ def discover_locales() -> dict[str, str]:
         if path.name.endswith("_by_locale.json"):
             continue
         stem = path.stem
+        if not (L10N / f"app_{stem}.arb").exists():
+            continue
         folder = stem_to_android_folder(stem)
         if folder:
             out[folder] = stem
@@ -120,6 +141,10 @@ def format_with_placeholders(android_name: str, text: str) -> str:
         return t.replace("<b>", "&lt;b&gt;").replace("</b>", "&lt;/b&gt;")
     if android_name == "native_call_failed":
         return text.replace("{error}", "%1$s")
+    if android_name == "notif_incoming_call_from":
+        return text.replace("{number}", "%1$s")
+    if android_name == "missed_call_count":
+        return text.replace("{count}", "%1$d")
     return text
 
 

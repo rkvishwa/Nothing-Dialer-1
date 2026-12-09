@@ -12,6 +12,7 @@
     <string name="in_call_answer">సమాధానం</string>
     <string name="in_call_message">సందేశం</string>
     <string name="in_call_calling">కాల్ చేస్తోంది...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ఇన్‌కమింగ్ కాల్</string>
     <string name="in_call_select_sim">SIMని ఎంచుకోండి...</string>
     <string name="in_call_switching_sim">SIM మారుతోంది…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">కాల్ విఫలమైంది: %1$s</string>
     <string name="native_call_permission_denied">కాల్ అనుమతి నిరాకరించబడింది</string>
     <string name="native_already_default_dialer">ఇప్పటికే డిఫాల్ట్ డయలర్‌గా సెట్ చేయబడింది</string>
+    <string name="notif_channel_ongoing_calls">కొనసాగుతున్న కాల్‌లు</string>
+    <string name="notif_channel_incoming_calls">ఇన్‌కమింగ్ కాల్‌లు</string>
+    <string name="notif_channel_missed_calls">మిస్డ్ కాల్‌లు</string>
+    <string name="notif_incoming_call_from">%1$s నుండి ఇన్‌కమింగ్ కాల్</string>
+    <string name="notif_tap_to_return">కాల్‌కు తిరిగి వెళ్లడానికి నొక్కండి</string>
+    <string name="in_call_unmute">అన్‌మ్యూట్</string>
+    <string name="in_call_end">ముగించు</string>
+    <string name="missed_call_single">మిస్డ్ కాల్</string>
+    <string name="missed_call_count">%1$d మిస్డ్ కాల్‌లు</string>
+    <string name="missed_call_back">తిరిగి కాల్ చేయండి</string>
+    <string name="native_grant_phone_permission_callback">తిరిగి కాల్ చేయడానికి ఫోన్ అనుమతి ఇవ్వండి</string>
+    <string name="native_cannot_place_call">కాల్ చేయడం సాధ్యం కాలేదు</string>
+    <string name="native_call_failed_generic">కాల్ విఫలమైంది</string>
+    <string name="quick_reply_in_class">క్లాస్‌లో ఉన్నాను</string>
+    <string name="quick_reply_call_back">నేను మీకు తిరిగి కాల్ చేస్తాను.</string>
+    <string name="quick_reply_call_later">నేను మీకు తర్వాత కాల్ చేస్తాను.</string>
+    <string name="quick_reply_in_bus">బస్సులో ఉన్నాను</string>
+    <string name="quick_reply_write_own">మీ స్వంతం రాయండి...</string>
+    <string name="native_no_speech_recognizer">ఈ పరికరంలో స్పీచ్ రికగ్నైజర్ ఇన్‌స్టాల్ చేయబడలేదు. Google యాప్ ఇన్‌స్టాల్ చేయండి లేదా Device Speech Services ప్రారంభించండి.</string>
 </resources>

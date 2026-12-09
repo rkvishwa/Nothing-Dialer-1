@@ -12,6 +12,7 @@
     <string name="in_call_answer">Odgovor</string>
     <string name="in_call_message">Poruka</string>
     <string name="in_call_calling">Pozivanje…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Dolazni poziv</string>
     <string name="in_call_select_sim">Odaberite SIM…</string>
     <string name="in_call_switching_sim">Promjena SIM-a…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Poziv nije uspio: %1$s</string>
     <string name="native_call_permission_denied">Dopuštenje za poziv odbijeno</string>
     <string name="native_already_default_dialer">Već je postavljeno kao zadani birač brojeva</string>
+    <string name="notif_channel_ongoing_calls">Tekući pozivi</string>
+    <string name="notif_channel_incoming_calls">Dolazni pozivi</string>
+    <string name="notif_channel_missed_calls">Propušteni pozivi</string>
+    <string name="notif_incoming_call_from">Dolazni poziv od %1$s</string>
+    <string name="notif_tap_to_return">Dodirnite za povratak na poziv</string>
+    <string name="in_call_unmute">Uključi zvuk</string>
+    <string name="in_call_end">Završi</string>
+    <string name="missed_call_single">Propušten poziv</string>
+    <string name="missed_call_count">%1$d propuštenih poziva</string>
+    <string name="missed_call_back">Uzvrati poziv</string>
+    <string name="native_grant_phone_permission_callback">Dodijelite dopuštenje telefona za uzvraćanje poziva</string>
+    <string name="native_cannot_place_call">Nije moguće uspostaviti poziv</string>
+    <string name="native_call_failed_generic">Poziv nije uspio</string>
+    <string name="quick_reply_in_class">Na nastavi sam</string>
+    <string name="quick_reply_call_back">Nazvat ću vas natrag.</string>
+    <string name="quick_reply_call_later">Nazvat ću vas kasnije.</string>
+    <string name="quick_reply_in_bus">U autobusu sam</string>
+    <string name="quick_reply_write_own">Napišite vlastitu poruku...</string>
+    <string name="native_no_speech_recognizer">Na ovom uređaju nije instaliran prepoznavač govora. Instalirajte Google aplikaciju ili omogućite Device Speech Services.</string>
 </resources>

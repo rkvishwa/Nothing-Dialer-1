@@ -39,10 +39,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get contactsAndRecentsSection => 'Mga contact at kamakailang';
 
   @override
-  String get glyphCallingSection => 'Glyph — tumatawag';
+  String get glyphCallingSection => 'Glyph - tumatawag';
 
   @override
-  String get glyphOngoingSection => 'Glyph — habang tumatawag';
+  String get glyphOngoingSection => 'Glyph - habang tumatawag';
 
   @override
   String get torchIncomingGroup => 'Papasok';
@@ -103,14 +103,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Ang ilang mga font ay hindi kasama ang bawat sistema ng pagsulat. I-download ang pack na ito para maipakita nang tama ang lahat ng mga wika.';
+      'Hindi kasama sa ilang font ang bawat sistema ng pagsulat. I-download ang pack na ito para maipakita nang tama ang lahat ng wika.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
       'Na-download na ang mga font na ito sa device na ito.';
 
   @override
-  String get fontNotoDownload => 'Multilingual na mga font';
+  String get fontNotoDownload => 'Mga font para sa maraming wika';
 
   @override
   String get fontNotoDownloading => 'Dina-download…';
@@ -124,7 +124,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Mag-download ng mga multilingguwal na font para sa suporta sa buong wika';
+      'I-download ang mga font para sa maraming wika para sa buong suporta';
 
   @override
   String get fontPickerTitle => 'Font';
@@ -271,12 +271,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — buong app';
+    return '$font - buong app';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — mga pamagat lamang';
+    return '$font - mga pamagat lamang';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsFil extends AppLocalizations {
       'Gamitin ang larawan ng contact bilang background sa detalye at mga in-call na screen';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Posisyon ng background';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Buong screen';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Pinupuno ng larawan ang buong screen sa likod ng nilalaman';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Itaas na bahagi';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Larawan sa itaas na kalahati, mas kaunting zoom, mas kita ang mukha';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Gitna';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Nakasentro nang patayo ang larawan sa screen';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Ibabang bahagi';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Larawan sa ibabang kalahati ng screen';
 
   @override
   String get contactAvatarShape => 'Hugis ng avatar';
@@ -462,16 +462,16 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ipakita ang dial pad kapag binuksan mo ang app';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Button ng pagbura';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Kulay ng tema';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Laki';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Kulay ng button ng pagbura';
 
   @override
   String get contactPhotoPreviewContacts => 'Mga contact';
@@ -485,7 +485,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Mga larawan sa mga contact lamang — Nagpapakita ng mga inisyal ang Recents';
+      'Mga larawan sa mga contact lamang - Nagpapakita ng mga inisyal ang Recents';
 
   @override
   String get contactPhotoPickFromGallery => 'Pumili mula sa gallery';
@@ -539,21 +539,21 @@ class AppLocalizationsFil extends AppLocalizations {
       'I-drag ang bilog sa berdeng telepono upang sagutin';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — i-drag sa berde / pula';
+  String get answerHuaweiTileSubtitle => 'Huawei - i-drag sa berde / pula';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Pindutan sa pagsagot';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Sinasagot ng mga volume key ang papasok na tawag';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Pindutan sa pagtapos ng tawag';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Tinatanggihan ng power button ang papasok na tawag o tinatapos ang kasalukuyang tawag';
 
   @override
   String get calling => 'Tumatawag';
@@ -589,47 +589,49 @@ class AppLocalizationsFil extends AppLocalizations {
       'Nakatago ang SIM habang tumatawag';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Papasok na tawag';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Buong screen kapag naka-lock at naka-unlock';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Papasok na tawag';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Kapag naka-lock ang telepono';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Sa home screen o sa ibang mga app';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Habang nasa loob ka ng Nothing Dialer, gumagamit ng in-app card ang mga papasok na tawag. Ginagamit ang system popup sa home screen o sa ibang mga app.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Buong screen';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Sumagot sa ibabaw ng lock screen o kasalukuyang app';
 
   @override
   String get incomingUiStylePopup => 'Popup';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Card sa itaas na may sagot at tanggi';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Buong screen sa lock screen';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Dapat payagan ng Android ang mga full screen notification para sa Nothing Dialer o hindi tatakpan ng mga tawag ang lock screen.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Payagan sa Mga Setting';
 
   @override
   String get callDisplaySheetTitle => 'Display ng tawag';
@@ -1078,11 +1080,12 @@ class AppLocalizationsFil extends AppLocalizations {
       'Habang naghahanap ng Recents, ipakita din ang mga tumutugmang tao mula sa iyong address book sa ibaba ng mga resulta ng history ng tawag.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Ipakita ang mga contact na naka-sync sa mail';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Isama ang mga taong idinagdag mula sa email na walang numero ng telepono.';
 
   @override
   String get voiceSearch => 'Paghahanap gamit ang boses';
@@ -1248,16 +1251,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get launcherNothingRed => 'Walang pula';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing asul';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing berde';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Purong berde';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Purong asul';
 
   @override
   String get launcherDarkGrey => 'Madilim na kulay abo';
@@ -1862,4 +1865,104 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Ni-reset ang mga setting sa mga default';
+
+  @override
+  String get defaultDialerTitle => 'ITAKDA BILANG\nDEFAULT';
+
+  @override
+  String get defaultDialerBody =>
+      'Para magamit ang Nothing Dialer, dapat itong itakda bilang iyong default na phone app. Pinapayagan ka nitong pamahalaan ang mga tawag, tingnan ang history, at gamitin ang mga Glyph animation.';
+
+  @override
+  String get defaultDialerButton => 'ITAKDA BILANG DEFAULT';
+
+  @override
+  String get appIconPickerTitle => 'Icon ng app';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Na-update ang icon. Maaaring tumagal nang saglit bago mag-refresh ang iyong home screen.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Nai-save ang napili. Nag-a-update ang icon ng home screen sa mga release build.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Istilong Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contact';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count tawag sa napiling panahon';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Mga kasalukuyang tawag';
+
+  @override
+  String get notifChannelIncomingCalls => 'Mga papasok na tawag';
+
+  @override
+  String get notifChannelMissedCalls => 'Mga hindi nasagot na tawag';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Papasok na tawag mula sa $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'I-tap upang bumalik sa tawag';
+
+  @override
+  String get inCallUnmute => 'I-unmute';
+
+  @override
+  String get inCallEnd => 'Tapusin';
+
+  @override
+  String get missedCallSingle => 'Hindi nasagot na tawag';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count hindi nasagot na tawag';
+  }
+
+  @override
+  String get missedCallBack => 'Tawagan pabalik';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Magbigay ng pahintulot sa telepono upang tumawag pabalik';
+
+  @override
+  String get nativeCannotPlaceCall => 'Hindi makatawag';
+
+  @override
+  String get nativeCallFailedGeneric => 'Nabigo ang tawag';
+
+  @override
+  String get quickReplyInClass => 'Nasa klase';
+
+  @override
+  String get quickReplyCallBack => 'Tatawagan kita pabalik.';
+
+  @override
+  String get quickReplyCallLater => 'Tatawagan kita mamaya.';
+
+  @override
+  String get quickReplyInBus => 'Nasa bus';
+
+  @override
+  String get quickReplyWriteOwn => 'Sumulat ng sarili...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Walang naka-install na speech recognizer sa device na ito. I-install ang Google app o paganahin ang Device Speech Services.';
 }

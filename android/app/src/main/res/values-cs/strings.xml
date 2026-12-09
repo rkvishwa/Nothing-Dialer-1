@@ -12,6 +12,7 @@
     <string name="in_call_answer">Odpověď</string>
     <string name="in_call_message">Zpráva</string>
     <string name="in_call_calling">Povolání…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Příchozí hovor</string>
     <string name="in_call_select_sim">Vyberte SIM…</string>
     <string name="in_call_switching_sim">Přepínání SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Volání se nezdařilo: %1$s</string>
     <string name="native_call_permission_denied">Povolení k hovoru odepřeno</string>
     <string name="native_already_default_dialer">Již nastaven jako výchozí číselník</string>
+    <string name="notif_channel_ongoing_calls">Probíhající hovory</string>
+    <string name="notif_channel_incoming_calls">Příchozí hovory</string>
+    <string name="notif_channel_missed_calls">Zmeškané hovory</string>
+    <string name="notif_incoming_call_from">Příchozí hovor od %1$s</string>
+    <string name="notif_tap_to_return">Klepnutím se vrátíte k hovoru</string>
+    <string name="in_call_unmute">Zrušit ztlumení</string>
+    <string name="in_call_end">Ukončit</string>
+    <string name="missed_call_single">Zmeškaný hovor</string>
+    <string name="missed_call_count">%1$d zmeškaných hovorů</string>
+    <string name="missed_call_back">Zavolat zpět</string>
+    <string name="native_grant_phone_permission_callback">Udělte oprávnění k telefonu pro zpětné zavolání</string>
+    <string name="native_cannot_place_call">Nelze uskutečnit hovor</string>
+    <string name="native_call_failed_generic">Hovor se nezdařil</string>
+    <string name="quick_reply_in_class">Ve třídě</string>
+    <string name="quick_reply_call_back">Zavolám vám zpět.</string>
+    <string name="quick_reply_call_later">Zavolám vám později.</string>
+    <string name="quick_reply_in_bus">V autobuse</string>
+    <string name="quick_reply_write_own">Napsat vlastní...</string>
+    <string name="native_no_speech_recognizer">V tomto zařízení není nainstalováno rozpoznávání řeči. Nainstalujte aplikaci Google nebo povolte Device Speech Services.</string>
 </resources>

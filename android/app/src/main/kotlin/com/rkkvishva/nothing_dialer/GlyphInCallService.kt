@@ -140,7 +140,7 @@ class GlyphInCallService : InCallService() {
             // Channel for ongoing calls
             val ongoingChannel = NotificationChannel(
                 "ongoing_call",
-                "Ongoing Calls",
+                getString(R.string.notif_channel_ongoing_calls),
                 NotificationManager.IMPORTANCE_LOW
             )
             manager.createNotificationChannel(ongoingChannel)
@@ -148,7 +148,7 @@ class GlyphInCallService : InCallService() {
             // Channel for incoming calls (high importance + lock-screen visibility).
             val incomingChannel = NotificationChannel(
                 INCOMING_CALL_CHANNEL_ID,
-                "Incoming Calls",
+                getString(R.string.notif_channel_incoming_calls),
                 NotificationManager.IMPORTANCE_HIGH,
             )
             incomingChannel.setSound(null, null) // System / Telecom plays ringtone for the default dialer.
@@ -418,10 +418,10 @@ class GlyphInCallService : InCallService() {
         }
         val alertNow = waitingPopupCall !== call
         val handle = call.details?.handle
-        val number = handle?.schemeSpecificPart ?: "Unknown"
+        val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
         val contactName = ContactLookup.peekName(number)
         val title = contactName ?: number
-        val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
+        val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else getString(R.string.in_call_incoming)
 
         val contentIntent = inCallContentPendingIntent()
         val answerPending = inCallAnswerPendingIntent()
@@ -464,16 +464,16 @@ class GlyphInCallService : InCallService() {
             )
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             builder.addAction(
-                Notification.Action.Builder(R.drawable.ic_call_end, "Decline", declinePending).build()
+                Notification.Action.Builder(R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePending).build()
             )
             builder.addAction(
-                Notification.Action.Builder(R.drawable.ic_call_end, "Answer", answerPending).build()
+                Notification.Action.Builder(R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPending).build()
             )
         } else {
             @Suppress("DEPRECATION")
-            builder.addAction(R.drawable.ic_call_end, "Decline", declinePending)
+            builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePending)
             @Suppress("DEPRECATION")
-            builder.addAction(R.drawable.ic_call_end, "Answer", answerPending)
+            builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPending)
         }
 
         // Android 14+ requires CallStyle notifications without a fullScreenIntent
@@ -725,7 +725,7 @@ class GlyphInCallService : InCallService() {
         }
         val isMuted = latestAudioState?.isMuted ?: callAudioState?.isMuted ?: false
         val muteIconRes = if (isMuted) R.drawable.ic_mic_off else R.drawable.ic_mic_on
-        val muteLabel = if (isMuted) "Unmute" else "Mute"
+        val muteLabel = if (isMuted) getString(R.string.in_call_unmute) else getString(R.string.in_call_mute)
 
         val pendingIntent = inCallContentPendingIntent()
         val fullScreenPendingIntent =
@@ -775,11 +775,11 @@ class GlyphInCallService : InCallService() {
 
         if (isRingingState(state)) {
             val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: "Unknown"
+            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
             val contactName = ContactLookup.peekName(number)
 
             val title = contactName ?: number
-            val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
+            val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else getString(R.string.in_call_incoming)
 
             builder.setContentTitle(title)
                    .setContentText(text)
@@ -813,18 +813,18 @@ class GlyphInCallService : InCallService() {
                     )
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     val answerAction = Notification.Action.Builder(
-                        R.drawable.ic_call_end, "Answer", answerPendingIntent
+                        R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPendingIntent
                     ).build()
                     val declineAction = Notification.Action.Builder(
-                        R.drawable.ic_call_end, "Decline", declinePendingIntent
+                        R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePendingIntent
                     ).build()
                     builder.addAction(declineAction)
                     builder.addAction(answerAction)
                 } else {
                     @Suppress("DEPRECATION")
-                    builder.addAction(R.drawable.ic_call_end, "Decline", declinePendingIntent)
+                    builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePendingIntent)
                     @Suppress("DEPRECATION")
-                    builder.addAction(R.drawable.ic_call_end, "Answer", answerPendingIntent)
+                    builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPendingIntent)
                 }
             } else {
                 // Full-screen InCallActivity already covers answer/decline — keep a quiet FGS entry.
@@ -832,32 +832,32 @@ class GlyphInCallService : InCallService() {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         builder.addAction(
                             Notification.Action.Builder(
-                                R.drawable.ic_call_end, "Decline", declinePendingIntent
+                                R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePendingIntent
                             ).build()
                         )
                         builder.addAction(
                             Notification.Action.Builder(
-                                R.drawable.ic_call_end, "Answer", answerPendingIntent
+                                R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPendingIntent
                             ).build()
                         )
                     } else {
                         @Suppress("DEPRECATION")
-                        builder.addAction(R.drawable.ic_call_end, "Decline", declinePendingIntent)
+                        builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_decline), declinePendingIntent)
                         @Suppress("DEPRECATION")
-                        builder.addAction(R.drawable.ic_call_end, "Answer", answerPendingIntent)
+                        builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_answer), answerPendingIntent)
                     }
                 }
             }
         } else {
             val route = latestAudioState?.route ?: callAudioState?.route ?: CallAudioState.ROUTE_EARPIECE
             val (routeIconRes, routeLabel) = when (route) {
-                CallAudioState.ROUTE_SPEAKER -> R.drawable.ic_volume_up to "Speaker"
-                CallAudioState.ROUTE_BLUETOOTH -> R.drawable.ic_bluetooth to "Bluetooth"
-                else -> R.drawable.ic_phone_in_talk to "Phone"
+                CallAudioState.ROUTE_SPEAKER -> R.drawable.ic_volume_up to getString(R.string.in_call_speaker)
+                CallAudioState.ROUTE_BLUETOOTH -> R.drawable.ic_bluetooth to getString(R.string.in_call_bluetooth)
+                else -> R.drawable.ic_phone_in_talk to getString(R.string.in_call_phone)
             }
 
             val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: "Unknown"
+            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
             val contactName = ContactLookup.peekName(number)
             val title = contactName ?: number
             val text = when (state) {
@@ -866,7 +866,7 @@ class GlyphInCallService : InCallService() {
                 Call.STATE_HOLDING -> getString(R.string.in_call_on_hold)
                 Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING ->
                     getString(R.string.in_call_call_ended)
-                else -> "Tap to return to call"
+                else -> getString(R.string.notif_tap_to_return)
             }
 
             val hangupIntent = Intent(this, CallActionReceiver::class.java).apply {
@@ -903,12 +903,12 @@ class GlyphInCallService : InCallService() {
                 builder.style = Notification.CallStyle.forOngoingCall(person, hangupPendingIntent)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val hangupAction = Notification.Action.Builder(
-                    R.drawable.ic_call_end, "End", hangupPendingIntent
+                    R.drawable.ic_call_end, getString(R.string.in_call_end), hangupPendingIntent
                 ).build()
                 builder.addAction(hangupAction)
             } else {
                 @Suppress("DEPRECATION")
-                builder.addAction(R.drawable.ic_call_end, "End", hangupPendingIntent)
+                builder.addAction(R.drawable.ic_call_end, getString(R.string.in_call_end), hangupPendingIntent)
             }
 
             if (timerWhen > 0L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -978,9 +978,16 @@ class GlyphInCallService : InCallService() {
             val cause = call.details?.disconnectCause?.code ?: DisconnectCause.UNKNOWN
             if (cause != DisconnectCause.REJECTED) {
                 if (MissedCallDedupe.shouldShow(number)) {
-                    val cname = ContactLookup.getContactName(this, number)
-                    MissedCallNotifier.show(this, number, cname, 1)
-                    Log.d(TAG, "Posted missed call (fallback) for $number")
+                    val appCtx = applicationContext
+                    Thread {
+                        try {
+                            val cname = ContactLookup.getContactName(appCtx, number)
+                            MissedCallNotifier.show(appCtx, number, cname, 1)
+                            Log.d(TAG, "Posted missed call (fallback) for $number")
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Failed to post missed call fallback: ${e.message}")
+                        }
+                    }.apply { isDaemon = true }.start()
                 }
             }
         }
@@ -1205,7 +1212,7 @@ class GlyphInCallService : InCallService() {
         val call = currentCall
         val payload: Map<String, Any?>? = if (call != null) {
             val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: "Unknown"
+            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
             val contactName = ContactLookup.peekName(number)
             mapOf(
                 "state" to call.state,

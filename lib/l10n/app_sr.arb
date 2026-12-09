@@ -10,8 +10,8 @@
   "simAndCallsSection": "СИМ и позиви",
   "callListsSection": "Листе позива",
   "contactsAndRecentsSection": "Контакти и новине",
-  "glyphCallingSection": "Глиф — позивање",
-  "glyphOngoingSection": "Глиф — током позива",
+  "glyphCallingSection": "Глиф - позивање",
+  "glyphOngoingSection": "Глиф - током позива",
   "torchIncomingGroup": "Инцоминг",
   "torchOutgoingGroup": "Одлазни",
   "torchDuringCallGroup": "Током позива",
@@ -31,13 +31,13 @@
   "fontNdot": "Ништа (НДот)",
   "fontSerif": "Робото Сериф",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Неки фонтови не укључују сваки систем писања. Преузмите овај пакет да би се сви језици правилно приказивали.",
-  "fontNotoAlreadyDownloaded": "Ови фонтови су већ преузети на овом уређају.",
-  "fontNotoDownload": "Вишејезични фонтови",
-  "fontNotoDownloading": "Преузимање…",
-  "fontNotoReady": "Преузето",
+  "fontNotoInfo": "Neki fontovi ne obuhvataju sva pisma. Preuzmite ovaj paket kako bi se svi jezici pravilno prikazivali.",
+  "fontNotoAlreadyDownloaded": "Ovi fontovi su već preuzeti na ovom uređaju.",
+  "fontNotoDownload": "Višejezični fontovi",
+  "fontNotoDownloading": "Preuzimanje…",
+  "fontNotoReady": "Preuzeto",
   "fontNotoDownloadFailed": "Преузимање фонта није успело. Проверите своју везу и покушајте поново.",
-  "fontNotoUseAfterDownload": "Преузмите вишејезичне фонтове за пуну језичку подршку",
+  "fontNotoUseAfterDownload": "Preuzmite višejezične fontove za punu jezičku podršku",
   "fontPickerTitle": "Фонт",
   "fontPreviewSample": "Нотхинг Диалер",
   "fontAppWide": "Фонт апликације",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Историја позива",
   "fontSurfaceSheets": "Листови и берачи",
   "fontSurfaceInCall": "Екран током позива",
-  "fontSubtitleEntireApp": "{font} — цела апликација",
-  "fontSubtitleTitlesOnly": "{font} — само наслови",
+  "fontSubtitleEntireApp": "{font} - цела апликација",
+  "fontSubtitleTitlesOnly": "{font} - само наслови",
   "fontSubtitleCustomize": "Прилагођено по екрану",
   "background": "Позадина",
   "accent": "Аццент",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Контакти",
   "contactPhotoPreviewRecents": "Недавно",
   "contactPhotoPreviewBothOn": "Фотографије приказане у контактима и Недавно",
-  "contactPhotoPreviewRecentsOff": "Фотографије само у контактима — Недавно приказује иницијале",
+  "contactPhotoPreviewRecentsOff": "Фотографије само у контактима - Недавно приказује иницијале",
   "contactPhotoPickFromGallery": "Изаберите из галерије",
   "contactPhotoRemove": "Уклоните фотографију",
   "contactPhotoUpdated": "Фотографија контакта је ажурирана",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Додирните дугме за одговор или одбијање",
   "answerHuawei": "Хуавеи стил",
   "answerHuaweiSubtitle": "Превуците круг до зеленог телефона да бисте одговорили",
-  "answerHuaweiTileSubtitle": "Хуавеи — превуците на зелено / црвено",
+  "answerHuaweiTileSubtitle": "Хуавеи - превуците на зелено / црвено",
   "calling": "Цаллинг",
   "callDisplay": "Приказ позива",
   "callDisplaySubtitleDefault": "Покажите име и број",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Veličina avatara u nedavnim",
   "recentsAvatarSizeSubtitle": "Veličina avatara na listi nedavnih",
   "openDialpadOnLaunch": "Otvori tastaturu pri pokretanju",
-  "openDialpadOnLaunchSubtitle": "Prikaži tastaturu kada otvoriš aplikaciju"
+  "openDialpadOnLaunchSubtitle": "Prikaži tastaturu kada otvoriš aplikaciju",
+  "answerWithVolumeKey": "Taster za javljanje",
+  "answerWithVolumeKeySubtitle": "Tasteri za jačinu zvuka odgovaraju na dolazni poziv",
+  "endCallWithPowerKey": "Taster za prekid poziva",
+  "endCallWithPowerKeySubtitle": "Dugme za napajanje odbija dolazni poziv ili prekida trenutni poziv",
+  "contactPhotoFullscreenPlacementSection": "Pozicija pozadine",
+  "contactPhotoFullscreenPlacementFull": "Ceo ekran",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotografija ispunjava ceo ekran iza sadržaja",
+  "contactPhotoFullscreenPlacementCenter": "Sredina",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotografija vertikalno centrirana na ekranu",
+  "contactPhotoFullscreenPlacementTop": "Gornji deo",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fotografija u gornjoj polovini, manje zuma, više lica vidljivo",
+  "contactPhotoFullscreenPlacementBottom": "Donji deo",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fotografija u donjoj polovini ekrana",
+  "dialpadDeleteButton": "Dugme za brisanje",
+  "dialpadDeleteColorDefault": "Boja teme",
+  "dialpadDeleteSize": "Veličina",
+  "customDialpadDeletePicker": "Boja dugmeta za brisanje",
+  "incomingUi": "Dolazni poziv",
+  "incomingUiSubtitleDefault": "Ceo ekran kada je zaključan i otključan",
+  "incomingUiSheetTitle": "Dolazni poziv",
+  "incomingUiWhenLocked": "Kada je telefon zaključan",
+  "incomingUiWhenUnlocked": "Na početnom ekranu ili u drugim aplikacijama",
+  "incomingUiWhenUnlockedSubtitle": "Dok ste u aplikaciji Nothing Dialer, dolazni pozivi koriste karticu u aplikaciji. Sistemski iskačući prozor se koristi na početnom ekranu ili u drugim aplikacijama.",
+  "incomingUiStyleFullscreen": "Ceo ekran",
+  "incomingUiStyleFullscreenSubtitle": "Odgovorite preko zaključanog ekrana ili trenutne aplikacije",
+  "incomingUiStylePopup": "Iskačući prozor",
+  "incomingUiStylePopupSubtitle": "Gornja kartica sa opcijama odgovori i odbij",
+  "incomingUiFullScreenPermissionTitle": "Ceo ekran na zaključanom ekranu",
+  "incomingUiFullScreenPermissionBody": "Android mora dozvoliti obaveštenja preko celog ekrana za Nothing Dialer ili pozivi neće prekriti zaključani ekran.",
+  "incomingUiFullScreenPermissionAction": "Dozvoli u Podešavanjima",
+  "launcherNothingBlue": "Nothing plava",
+  "launcherNothingGreen": "Nothing zelena",
+  "launcherSolidBlue": "Puna plava",
+  "launcherSolidGreen": "Puna zelena",
+  "showMailSyncedContacts": "Prikaži kontakte sinhronizovane sa poštom",
+  "showMailSyncedContactsInfoBody": "Uključi osobe dodate iz e-pošte bez broja telefona.",
+  "defaultDialerTitle": "POSTAVI KAO\nPODRAZUMEVANO",
+  "defaultDialerBody": "Da biste koristili Nothing Dialer, morate ga postaviti kao podrazumevanu aplikaciju za telefon. Ovo vam omogućava upravljanje pozivima, pregled istorije i korišćenje Glyph animacija.",
+  "defaultDialerButton": "POSTAVI KAO PODRAZUMEVANO",
+  "appIconPickerTitle": "Ikona aplikacije",
+  "iconUpdatedApplied": "Ikona je ažurirana. Početnom ekranu može trebati trenutak da se osveži.",
+  "iconUpdatedSaved": "Izbor je sačuvan. Ikona početnog ekrana se ažurira u završnim verzijama.",
+  "contactAvatarStyleNormal": "Normalan",
+  "contactAvatarStyleNothing": "Nothing stil",
+  "contactsCount": "{count} kontakata",
+  "callsInSelectedPeriod": "{count} poziva u izabranom periodu",
+  "notifChannelOngoingCalls": "Tekući pozivi",
+  "notifChannelIncomingCalls": "Dolazni pozivi",
+  "notifChannelMissedCalls": "Propušteni pozivi",
+  "notifIncomingCallFrom": "Dolazni poziv od {number}",
+  "notifTapToReturn": "Dodirnite za povratak na poziv",
+  "inCallUnmute": "Uključi zvuk",
+  "inCallEnd": "Završi",
+  "missedCallSingle": "Propušten poziv",
+  "missedCallCount": "{count} propuštenih poziva",
+  "missedCallBack": "Pozovi nazad",
+  "nativeGrantPhonePermissionCallback": "Dajte dozvolu za telefon da biste pozvali nazad",
+  "nativeCannotPlaceCall": "Nije moguće uspostaviti poziv",
+  "nativeCallFailedGeneric": "Poziv nije uspeo",
+  "quickReplyInClass": "Na času sam",
+  "quickReplyCallBack": "Pozvaću vas nazad.",
+  "quickReplyCallLater": "Pozvaću vas kasnije.",
+  "quickReplyInBus": "U autobusu sam",
+  "quickReplyWriteOwn": "Napišite svoju poruku...",
+  "nativeNoSpeechRecognizer": "Na ovom uređaju nije instaliran prepoznavač govora. Instalirajte Google aplikaciju ili omogućite Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

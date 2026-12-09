@@ -12,6 +12,7 @@
     <string name="in_call_answer">Svare</string>
     <string name="in_call_message">Beskjed</string>
     <string name="in_call_calling">Ringer …</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Innkommende samtale</string>
     <string name="in_call_select_sim">Velg SIM...</string>
     <string name="in_call_switching_sim">Bytter SIM-kort …</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Anrop mislyktes: %1$s</string>
     <string name="native_call_permission_denied">Samtaletillatelse nektet</string>
     <string name="native_already_default_dialer">Allerede satt som standard oppringer</string>
+    <string name="notif_channel_ongoing_calls">Pågående anrop</string>
+    <string name="notif_channel_incoming_calls">Innkommende anrop</string>
+    <string name="notif_channel_missed_calls">Tapte anrop</string>
+    <string name="notif_incoming_call_from">Innkommende anrop fra %1$s</string>
+    <string name="notif_tap_to_return">Trykk for å gå tilbake til samtalen</string>
+    <string name="in_call_unmute">Slå på lyd</string>
+    <string name="in_call_end">Avslutt</string>
+    <string name="missed_call_single">Tapt anrop</string>
+    <string name="missed_call_count">%1$d tapte anrop</string>
+    <string name="missed_call_back">Ring tilbake</string>
+    <string name="native_grant_phone_permission_callback">Gi telefontillatelse for å ringe tilbake</string>
+    <string name="native_cannot_place_call">Kan ikke ringe</string>
+    <string name="native_call_failed_generic">Anrop mislyktes</string>
+    <string name="quick_reply_in_class">I timen</string>
+    <string name="quick_reply_call_back">Jeg ringer deg tilbake.</string>
+    <string name="quick_reply_call_later">Jeg ringer deg senere.</string>
+    <string name="quick_reply_in_bus">På bussen</string>
+    <string name="quick_reply_write_own">Skriv din egen...</string>
+    <string name="native_no_speech_recognizer">Ingen talegjenkjenning er installert på denne enheten. Installer Google-appen eller aktiver Device Speech Services.</string>
 </resources>

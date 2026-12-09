@@ -12,6 +12,7 @@
     <string name="in_call_answer">جواب دیں۔</string>
     <string name="in_call_message">پیغام</string>
     <string name="in_call_calling">کال کی جا رہی ہے…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">آنے والی کال</string>
     <string name="in_call_select_sim">سم منتخب کریں…</string>
     <string name="in_call_switching_sim">سم بدل رہا ہے…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">کال ناکام ہو گئی: %1$s</string>
     <string name="native_call_permission_denied">کال کی اجازت مسترد کر دی گئی۔</string>
     <string name="native_already_default_dialer">پہلے سے ہی ڈیفالٹ ڈائلر کے طور پر سیٹ ہے۔</string>
+    <string name="notif_channel_ongoing_calls">جاری کالز</string>
+    <string name="notif_channel_incoming_calls">آنے والی کالز</string>
+    <string name="notif_channel_missed_calls">مسڈ کالز</string>
+    <string name="notif_incoming_call_from">%1$s سے آنے والی کال</string>
+    <string name="notif_tap_to_return">کال پر واپس جانے کے لیے تھپتھپائیں</string>
+    <string name="in_call_unmute">ان میوٹ</string>
+    <string name="in_call_end">ختم کریں</string>
+    <string name="missed_call_single">مسڈ کال</string>
+    <string name="missed_call_count">%1$d مسڈ کالز</string>
+    <string name="missed_call_back">واپس کال کریں</string>
+    <string name="native_grant_phone_permission_callback">واپس کال کرنے کے لیے فون کی اجازت دیں</string>
+    <string name="native_cannot_place_call">کال نہیں کی جا سکی</string>
+    <string name="native_call_failed_generic">کال ناکام ہو گئی</string>
+    <string name="quick_reply_in_class">کلاس میں ہوں</string>
+    <string name="quick_reply_call_back">میں آپ کو واپس کال کروں گا۔</string>
+    <string name="quick_reply_call_later">میں آپ کو بعد میں کال کروں گا۔</string>
+    <string name="quick_reply_in_bus">بس میں ہوں</string>
+    <string name="quick_reply_write_own">اپنا پیغام لکھیں...</string>
+    <string name="native_no_speech_recognizer">اس آلے پر کوئی اسپیچ ریکگنائزر انسٹال نہیں ہے۔ Google ایپ انسٹال کریں یا Device Speech Services فعال کریں۔</string>
 </resources>

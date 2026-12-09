@@ -12,6 +12,7 @@
     <string name="in_call_answer">คำตอบ</string>
     <string name="in_call_message">ข้อความ</string>
     <string name="in_call_calling">กำลังโทร...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">สายเรียกเข้า</string>
     <string name="in_call_select_sim">เลือกซิม...</string>
     <string name="in_call_switching_sim">กำลังสลับซิม...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">โทรล้มเหลว: %1$s</string>
     <string name="native_call_permission_denied">การอนุญาตการโทรถูกปฏิเสธ</string>
     <string name="native_already_default_dialer">ตั้งเป็นตัวเรียกเลขหมายเริ่มต้นแล้ว</string>
+    <string name="notif_channel_ongoing_calls">สายที่กำลังสนทนา</string>
+    <string name="notif_channel_incoming_calls">สายเรียกเข้า</string>
+    <string name="notif_channel_missed_calls">สายที่ไม่ได้รับ</string>
+    <string name="notif_incoming_call_from">สายเรียกเข้าจาก %1$s</string>
+    <string name="notif_tap_to_return">แตะเพื่อกลับไปยังสาย</string>
+    <string name="in_call_unmute">เปิดเสียง</string>
+    <string name="in_call_end">วางสาย</string>
+    <string name="missed_call_single">สายที่ไม่ได้รับ</string>
+    <string name="missed_call_count">สายที่ไม่ได้รับ %1$d สาย</string>
+    <string name="missed_call_back">โทรกลับ</string>
+    <string name="native_grant_phone_permission_callback">อนุญาตสิทธิ์โทรศัพท์เพื่อโทรกลับ</string>
+    <string name="native_cannot_place_call">ไม่สามารถโทรออกได้</string>
+    <string name="native_call_failed_generic">การโทรล้มเหลว</string>
+    <string name="quick_reply_in_class">อยู่ในชั้นเรียน</string>
+    <string name="quick_reply_call_back">ฉันจะโทรกลับหาคุณ</string>
+    <string name="quick_reply_call_later">ฉันจะโทรหาคุณภายหลัง</string>
+    <string name="quick_reply_in_bus">อยู่บนรถบัส</string>
+    <string name="quick_reply_write_own">เขียนข้อความเอง...</string>
+    <string name="native_no_speech_recognizer">ไม่ได้ติดตั้งตัวรู้จำเสียงพูดบนอุปกรณ์นี้ ติดตั้งแอป Google หรือเปิดใช้ Device Speech Services</string>
 </resources>

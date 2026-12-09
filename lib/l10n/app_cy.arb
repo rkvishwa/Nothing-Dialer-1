@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM a galwadau",
   "callListsSection": "Rhestrau galwadau",
   "contactsAndRecentsSection": "Cysylltiadau a diweddar",
-  "glyphCallingSection": "Glyph—galw",
-  "glyphOngoingSection": "Glyph—yn ystod galwad",
+  "glyphCallingSection": "Glyph-galw",
+  "glyphOngoingSection": "Glyph-yn ystod galwad",
   "torchIncomingGroup": "Yn dod i mewn",
   "torchOutgoingGroup": "Yn mynd allan",
   "torchDuringCallGroup": "Yn ystod galwad",
@@ -31,13 +31,13 @@
   "fontNdot": "Dim byd (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Nid yw rhai ffontiau yn cynnwys pob system ysgrifennu. Lawrlwythwch y pecyn hwn fel bod pob iaith yn cael ei harddangos yn gywir.",
-  "fontNotoAlreadyDownloaded": "Mae'r ffontiau hyn eisoes wedi'u llwytho i lawr ar y ddyfais hon.",
+  "fontNotoInfo": "Nid yw rhai ffontiau'n cynnwys pob system ysgrifennu. Lawrlwythwch y pecyn hwn fel bod pob iaith yn dangos yn gywir.",
+  "fontNotoAlreadyDownloaded": "Mae'r ffontiau hyn eisoes wedi'u lawrlwytho ar y ddyfais hon.",
   "fontNotoDownload": "Ffontiau amlieithog",
-  "fontNotoDownloading": "Wrthi'n llwytho i lawr…",
+  "fontNotoDownloading": "Yn lawrlwytho…",
   "fontNotoReady": "Wedi'i lawrlwytho",
   "fontNotoDownloadFailed": "Methodd lawrlwytho'r ffont. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
-  "fontNotoUseAfterDownload": "Dadlwythwch ffontiau amlieithog i gael cefnogaeth iaith lawn",
+  "fontNotoUseAfterDownload": "Lawrlwythwch ffontiau amlieithog am gefnogaeth iaith lawn",
   "fontPickerTitle": "Ffont",
   "fontPreviewSample": "Dim Deialydd",
   "fontAppWide": "Ffont ap",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Hanes galwadau",
   "fontSurfaceSheets": "Taflenni a chasglwyr",
   "fontSurfaceInCall": "Sgrin mewn galwad",
-  "fontSubtitleEntireApp": "{font} — ap cyfan",
-  "fontSubtitleTitlesOnly": "{font} — teitlau yn unig",
+  "fontSubtitleEntireApp": "{font} - ap cyfan",
+  "fontSubtitleTitlesOnly": "{font} - teitlau yn unig",
   "fontSubtitleCustomize": "Custom fesul sgrin",
   "background": "Cefndir",
   "accent": "Acen",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Cysylltiadau",
   "contactPhotoPreviewRecents": "Diweddar",
   "contactPhotoPreviewBothOn": "Lluniau a ddangosir mewn cysylltiadau a Diweddar",
-  "contactPhotoPreviewRecentsOff": "Lluniau mewn cysylltiadau yn unig — Mae diweddar yn dangos llythrennau blaen",
+  "contactPhotoPreviewRecentsOff": "Lluniau mewn cysylltiadau yn unig - Mae diweddar yn dangos llythrennau blaen",
   "contactPhotoPickFromGallery": "Dewiswch o'r oriel",
   "contactPhotoRemove": "Tynnu llun",
   "contactPhotoUpdated": "Llun cyswllt wedi'i ddiweddaru",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Maint afatarau Diweddar",
   "recentsAvatarSizeSubtitle": "Maint afatarau yn rhestr Diweddar",
   "openDialpadOnLaunch": "Agor pad deialu wrth gychwyn",
-  "openDialpadOnLaunchSubtitle": "Dangos y pad deialu pan fyddwch yn agor yr ap"
+  "openDialpadOnLaunchSubtitle": "Dangos y pad deialu pan fyddwch yn agor yr ap",
+  "answerWithVolumeKey": "Allwedd ateb",
+  "answerWithVolumeKeySubtitle": "Mae bysellau sain yn ateb galwad sy'n dod i mewn",
+  "endCallWithPowerKey": "Allwedd gorffen galwad",
+  "endCallWithPowerKeySubtitle": "Mae'r botwm pŵer yn gwrthod galwad sy'n dod i mewn neu'n gorffen yr alwad gyfredol",
+  "contactPhotoFullscreenPlacementSection": "Safle'r cefndir",
+  "contactPhotoFullscreenPlacementFull": "Sgrin lawn",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Mae'r llun yn llenwi'r sgrin gyfan y tu ôl i'r cynnwys",
+  "contactPhotoFullscreenPlacementCenter": "Canol",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Llun wedi'i ganoli'n fertigol ar y sgrin",
+  "contactPhotoFullscreenPlacementTop": "Ardal uchaf",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Llun yn yr hanner uchaf, llai o chwyddo, mwy o'r wyneb i'w weld",
+  "contactPhotoFullscreenPlacementBottom": "Ardal isaf",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Llun yn hanner isaf y sgrin",
+  "dialpadDeleteButton": "Botwm dileu",
+  "dialpadDeleteColorDefault": "Lliw thema",
+  "dialpadDeleteSize": "Maint",
+  "customDialpadDeletePicker": "Lliw botwm dileu",
+  "incomingUi": "Galwad i mewn",
+  "incomingUiSubtitleDefault": "Sgrin lawn pan fydd wedi'i gloi a'i ddatgloi",
+  "incomingUiSheetTitle": "Galwad i mewn",
+  "incomingUiWhenLocked": "Pan fydd y ffôn wedi'i gloi",
+  "incomingUiWhenUnlocked": "Ar y sgrin gartref neu mewn apiau eraill",
+  "incomingUiWhenUnlockedSubtitle": "Tra byddwch y tu mewn i Nothing Dialer, mae galwadau sy'n dod i mewn yn defnyddio cerdyn yn yr ap. Defnyddir naidlen y system ar y sgrin gartref neu mewn apiau eraill.",
+  "incomingUiStyleFullscreen": "Sgrin lawn",
+  "incomingUiStyleFullscreenSubtitle": "Ateb dros y sgrin gloi neu'r ap presennol",
+  "incomingUiStylePopup": "Naidlen",
+  "incomingUiStylePopupSubtitle": "Cerdyn uchaf gydag ateb a gwrthod",
+  "incomingUiFullScreenPermissionTitle": "Sgrin gloi sgrin lawn",
+  "incomingUiFullScreenPermissionBody": "Rhaid i Android ganiatáu hysbysiadau sgrin lawn ar gyfer Nothing Dialer neu ni fydd galwadau'n gorchuddio'r sgrin gloi.",
+  "incomingUiFullScreenPermissionAction": "Caniatáu yn y Gosodiadau",
+  "launcherNothingBlue": "Nothing glas",
+  "launcherNothingGreen": "Nothing gwyrdd",
+  "launcherSolidBlue": "Glas solet",
+  "launcherSolidGreen": "Gwyrdd solet",
+  "showMailSyncedContacts": "Dangos cysylltiadau wedi'u cysoni â phost",
+  "showMailSyncedContactsInfoBody": "Cynnwys pobl a ychwanegwyd o e-bost heb rif ffôn.",
+  "defaultDialerTitle": "GOSOD FEL\nDIOGED",
+  "defaultDialerBody": "I ddefnyddio Nothing Dialer, rhaid ei osod fel eich ap ffôn diofyn. Mae hyn yn caniatáu ichi reoli galwadau, gweld hanes, a defnyddio animeiddiadau Glyph.",
+  "defaultDialerButton": "GOSOD FEL DIOFYN",
+  "appIconPickerTitle": "Eicon yr ap",
+  "iconUpdatedApplied": "Eicon wedi'i ddiweddaru. Gall gymryd eiliad i'ch sgrin gartref adnewyddu.",
+  "iconUpdatedSaved": "Dewis wedi'i gadw. Mae eicon y sgrin gartref yn diweddaru mewn fersiynau rhyddhau.",
+  "contactAvatarStyleNormal": "Arferol",
+  "contactAvatarStyleNothing": "Arddull Nothing",
+  "contactsCount": "{count} cyswllt",
+  "callsInSelectedPeriod": "{count} galwad yn y cyfnod a ddewiswyd",
+  "notifChannelOngoingCalls": "Galwadau parhaus",
+  "notifChannelIncomingCalls": "Galwadau i mewn",
+  "notifChannelMissedCalls": "Galwadau a gollwyd",
+  "notifIncomingCallFrom": "Galwad i mewn gan {number}",
+  "notifTapToReturn": "Tapiwch i ddychwelyd i'r alwad",
+  "inCallUnmute": "Dad-dewi",
+  "inCallEnd": "Gorffen",
+  "missedCallSingle": "Galwad a gollwyd",
+  "missedCallCount": "{count} galwad a gollwyd",
+  "missedCallBack": "Galw yn ôl",
+  "nativeGrantPhonePermissionCallback": "Rhowch ganiatâd ffôn i alw yn ôl",
+  "nativeCannotPlaceCall": "Methu gosod galwad",
+  "nativeCallFailedGeneric": "Methodd yr alwad",
+  "quickReplyInClass": "Mewn dosbarth",
+  "quickReplyCallBack": "Fe alwaf yn ôl atoch.",
+  "quickReplyCallLater": "Fe alwaf atoch yn nes ymlaen.",
+  "quickReplyInBus": "Ar y bws",
+  "quickReplyWriteOwn": "Ysgrifennwch eich un eich hun...",
+  "nativeNoSpeechRecognizer": "Dim adnabod llais wedi'i osod ar y ddyfais hon. Gosodwch ap Google neu galluogwch Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Phendula</string>
     <string name="in_call_message">Umlayezo</string>
     <string name="in_call_calling">Iyashaya...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Ucingo olungenayo</string>
     <string name="in_call_select_sim">Khetha i-SIM...</string>
     <string name="in_call_switching_sim">Ishintsha i-SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Ucingo lwehlulekile: %1$s</string>
     <string name="native_call_permission_denied">Imvume yocingo inqatshiwe</string>
     <string name="native_already_default_dialer">Sekuvele kusethwe njengokudayela okuzenzakalelayo</string>
+    <string name="notif_channel_ongoing_calls">Izingcingo eziqhubekayo</string>
+    <string name="notif_channel_incoming_calls">Izingcingo ezingenayo</string>
+    <string name="notif_channel_missed_calls">Izingcingo ezingaphendulwanga</string>
+    <string name="notif_incoming_call_from">Ucingo olungenayo oluvela ku-%1$s</string>
+    <string name="notif_tap_to_return">Thepha ukuze ubuyele ocingweni</string>
+    <string name="in_call_unmute">Susa ukuthula</string>
+    <string name="in_call_end">Qeda</string>
+    <string name="missed_call_single">Ucingo olungekho</string>
+    <string name="missed_call_count">izingcingo ezingu-%1$d ezingaphendulwanga</string>
+    <string name="missed_call_back">Shayela emuva</string>
+    <string name="native_grant_phone_permission_callback">Nikeza imvume yefoni ukuze ushayele emuva</string>
+    <string name="native_cannot_place_call">Ayikwazi ukushaya ucingo</string>
+    <string name="native_call_failed_generic">Ucingo luhlulekile</string>
+    <string name="quick_reply_in_class">Ekulasini</string>
+    <string name="quick_reply_call_back">Ngizokushayela emuva.</string>
+    <string name="quick_reply_call_later">Ngizokushayela kamuva.</string>
+    <string name="quick_reply_in_bus">Ebhasini</string>
+    <string name="quick_reply_write_own">Bhala okwakho...</string>
+    <string name="native_no_speech_recognizer">Asikho isiboni senkulumo esifakwe kule divayisi. Faka uhlelo lokusebenza lwe-Google noma vumela i-Device Speech Services.</string>
 </resources>

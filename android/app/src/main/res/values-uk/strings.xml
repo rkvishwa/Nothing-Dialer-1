@@ -12,6 +12,7 @@
     <string name="in_call_answer">Відповідь</string>
     <string name="in_call_message">повідомлення</string>
     <string name="in_call_calling">Телефоную…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Вхідний дзвінок</string>
     <string name="in_call_select_sim">Виберіть SIM…</string>
     <string name="in_call_switching_sim">Перемикання SIM-карти…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Помилка виклику: %1$s</string>
     <string name="native_call_permission_denied">У дозволі на виклик відмовлено</string>
     <string name="native_already_default_dialer">Уже встановлено як номеронабирач за замовчуванням</string>
+    <string name="notif_channel_ongoing_calls">Поточні виклики</string>
+    <string name="notif_channel_incoming_calls">Вхідні виклики</string>
+    <string name="notif_channel_missed_calls">Пропущені виклики</string>
+    <string name="notif_incoming_call_from">Вхідний виклик від %1$s</string>
+    <string name="notif_tap_to_return">Торкніться, щоб повернутися до виклику</string>
+    <string name="in_call_unmute">Увімкнути звук</string>
+    <string name="in_call_end">Завершити</string>
+    <string name="missed_call_single">Пропущений виклик</string>
+    <string name="missed_call_count">%1$d пропущених викликів</string>
+    <string name="missed_call_back">Передзвонити</string>
+    <string name="native_grant_phone_permission_callback">Надайте дозвіл телефону, щоб передзвонити</string>
+    <string name="native_cannot_place_call">Не вдалося здійснити виклик</string>
+    <string name="native_call_failed_generic">Помилка виклику</string>
+    <string name="quick_reply_in_class">На занятті</string>
+    <string name="quick_reply_call_back">Я передзвоню вам.</string>
+    <string name="quick_reply_call_later">Я зателефоную вам пізніше.</string>
+    <string name="quick_reply_in_bus">В автобусі</string>
+    <string name="quick_reply_write_own">Написати своє...</string>
+    <string name="native_no_speech_recognizer">На цьому пристрої не встановлено розпізнавач мовлення. Встановіть програму Google або увімкніть Device Speech Services.</string>
 </resources>

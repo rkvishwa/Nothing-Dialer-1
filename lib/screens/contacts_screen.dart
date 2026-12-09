@@ -32,6 +32,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
       DialerFontScope(surface: DialerFontSurface.contacts, child: child);
 
   List<Object> _flatItems = []; // 'create_new', section String, or Contact
+  int _visibleContactCount = 0;
   int _totalContactsOnDevice = 0;
   bool _loading = true;
   bool _permissionDenied = false;
@@ -160,6 +161,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     if (!mounted) return;
     final byId = {for (final c in contacts) c.id: c};
     final next = <Object>[];
+    var contactCount = 0;
     for (final m in flatMaps) {
       final kind = m['kind'] as String;
       if (kind == 'create_new') {
@@ -169,10 +171,16 @@ class _ContactsScreenState extends State<ContactsScreen> {
       } else if (kind == 'contact_id') {
         final id = m['id'] as String;
         final c = byId[id];
-        if (c != null) next.add(c);
+        if (c != null) {
+          next.add(c);
+          contactCount++;
+        }
       }
     }
-    setState(() => _flatItems = next);
+    setState(() {
+      _flatItems = next;
+      _visibleContactCount = contactCount;
+    });
   }
 
   Timer? _searchRebuild;
@@ -230,8 +238,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
       await _loadContacts(forceRefresh: true);
     }
   }
-
-  int get _visibleContactCount => _flatItems.whereType<Contact>().length;
 
   // ── Alphabet sectioned list ─────────────────────────────────────────────
 
@@ -354,7 +360,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                '$_visibleContactCount contacts',
+                AppLocalizations.of(context).contactsCount(_visibleContactCount),
                 style: context.dialerTextStyle(
                   DialerFontRole.secondary,
                   TextStyle(

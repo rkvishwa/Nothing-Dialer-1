@@ -12,6 +12,7 @@
     <string name="in_call_answer">Respon</string>
     <string name="in_call_message">Missatge</string>
     <string name="in_call_calling">S\'està trucant…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Trucada entrant</string>
     <string name="in_call_select_sim">Seleccioneu SIM...</string>
     <string name="in_call_switching_sim">S\'està canviant la SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">La trucada ha fallat: %1$s</string>
     <string name="native_call_permission_denied">S\'ha denegat el permís de trucada</string>
     <string name="native_already_default_dialer">Ja està configurat com a marcador predeterminat</string>
+    <string name="notif_channel_ongoing_calls">Trucades en curs</string>
+    <string name="notif_channel_incoming_calls">Trucades entrants</string>
+    <string name="notif_channel_missed_calls">Trucades perdudes</string>
+    <string name="notif_incoming_call_from">Trucada entrant de %1$s</string>
+    <string name="notif_tap_to_return">Toca per tornar a la trucada</string>
+    <string name="in_call_unmute">Reactiva el so</string>
+    <string name="in_call_end">Finalitza</string>
+    <string name="missed_call_single">Trucada perduda</string>
+    <string name="missed_call_count">%1$d trucades perdudes</string>
+    <string name="missed_call_back">Torna la trucada</string>
+    <string name="native_grant_phone_permission_callback">Concediu permís de telèfon per tornar la trucada</string>
+    <string name="native_cannot_place_call">No s\'ha pogut fer la trucada</string>
+    <string name="native_call_failed_generic">Error en la trucada</string>
+    <string name="quick_reply_in_class">A classe</string>
+    <string name="quick_reply_call_back">Et torno la trucada.</string>
+    <string name="quick_reply_call_later">Et truco més tard.</string>
+    <string name="quick_reply_in_bus">A l\'autobús</string>
+    <string name="quick_reply_write_own">Escriu el teu...</string>
+    <string name="native_no_speech_recognizer">No hi ha cap reconeixedor de veu instal·lat en aquest dispositiu. Instal·leu l\'aplicació Google o activeu Device Speech Services.</string>
 </resources>

@@ -39,10 +39,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get contactsAndRecentsSection => 'Kontakter och senaste';
 
   @override
-  String get glyphCallingSection => 'Glyf — ringer';
+  String get glyphCallingSection => 'Glyf - ringer';
 
   @override
-  String get glyphOngoingSection => 'Glyf — under samtal';
+  String get glyphOngoingSection => 'Glyf - under samtal';
 
   @override
   String get torchIncomingGroup => 'Inkommande';
@@ -87,7 +87,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get languageSearchHint => 'Sök efter språk';
 
   @override
-  String get font => 'Teckensnitt';
+  String get font => 'Font';
 
   @override
   String get fontSystem => 'Systemstandard';
@@ -103,20 +103,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Vissa teckensnitt inkluderar inte alla skrivsystem. Ladda ner det här paketet så att alla språk visas korrekt.';
+      'Vissa teckensnitt stöder inte alla skriftsystem. Ladda ner detta paket så att alla språk visas korrekt.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
       'Dessa teckensnitt är redan nedladdade på den här enheten.';
 
   @override
-  String get fontNotoDownload => 'Flerspråkiga typsnitt';
+  String get fontNotoDownload => 'Flerspråkiga teckensnitt';
 
   @override
-  String get fontNotoDownloading => 'Laddar ned...';
+  String get fontNotoDownloading => 'Laddar ner…';
 
   @override
-  String get fontNotoReady => 'Nedladdat';
+  String get fontNotoReady => 'Nedladdad';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,10 +124,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Ladda ner flerspråkiga typsnitt för fullständigt språkstöd';
+      'Ladda ner flerspråkiga teckensnitt för fullt språkstöd';
 
   @override
-  String get fontPickerTitle => 'Teckensnitt';
+  String get fontPickerTitle => 'Font';
 
   @override
   String get fontPreviewSample => 'Ingenting Dialer';
@@ -271,12 +271,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — hela appen';
+    return '$font - hela appen';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — endast titlar';
+    return '$font - endast titlar';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsSv extends AppLocalizations {
       'Använd kontaktfoto som bakgrund på detalj- och samtalsskärmar';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Bakgrundsposition';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Helskärm';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotot fyller hela skärmen bakom innehållet';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Övre område';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Foto i övre halvan, mindre zoom, mer av ansiktet synligt';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Mitten';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotot centrerat vertikalt på skärmen';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Nedre område';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Foto i nedre halvan av skärmen';
 
   @override
   String get contactAvatarShape => 'Avatar form';
@@ -462,16 +462,16 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa knappsatsen när du öppnar appen';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Raderingsknapp';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Temafärg';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Storlek';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Färg på raderingsknapp';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontakter';
@@ -484,7 +484,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Foton endast i kontakter — Senaste visar initialer';
+      'Foton endast i kontakter - Senaste visar initialer';
 
   @override
   String get contactPhotoPickFromGallery => 'Välj från galleri';
@@ -537,21 +537,21 @@ class AppLocalizationsSv extends AppLocalizations {
       'Dra cirkeln till den gröna telefonen för att svara';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — dra till grönt/rött';
+  String get answerHuaweiTileSubtitle => 'Huawei - dra till grönt/rött';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Svarsknapp';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Volymknapparna svarar på ett inkommande samtal';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Avsluta samtal-knapp';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Strömknappen avvisar ett inkommande samtal eller avslutar det aktuella samtalet';
 
   @override
   String get calling => 'Kallelse';
@@ -581,47 +581,46 @@ class AppLocalizationsSv extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM dolt under samtal';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Inkommande samtal';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'Helskärm när låst och upplåst';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Inkommande samtal';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'När telefonen är låst';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'På startskärmen eller i andra appar';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'När du är i Nothing Dialer använder inkommande samtal ett kort i appen. Systemets popup används på startskärmen eller i andra appar.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Helskärm';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Svara över låsskärmen eller den aktuella appen';
 
   @override
   String get incomingUiStylePopup => 'Popup';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'Övre kort med svara och avvisa';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Låsskärm i helskärm';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android måste tillåta helskärmsaviseringar för Nothing Dialer, annars täcker samtal inte låsskärmen.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Tillåt i Inställningar';
 
   @override
   String get callDisplaySheetTitle => 'Samtalsdisplay';
@@ -1065,11 +1064,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'När du söker på Senaste, visa även matchande personer från din adressbok nedanför samtalshistorikresultat.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Visa e-postsynkroniserade kontakter';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Inkludera personer som lagts till från e-post utan telefonnummer.';
 
   @override
   String get voiceSearch => 'Röstsökning';
@@ -1235,16 +1234,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get launcherNothingRed => 'Inget rött';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing blå';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing grön';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Enfärgad grön';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Enfärgad blå';
 
   @override
   String get launcherDarkGrey => 'Mörkgrå';
@@ -1842,4 +1841,104 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Inställningarna återställs till standardinställningarna';
+
+  @override
+  String get defaultDialerTitle => 'ANGE SOM\nSTANDARD';
+
+  @override
+  String get defaultDialerBody =>
+      'För att använda Nothing Dialer måste den anges som din standardtelefonapp. Detta låter dig hantera samtal, se historik och använda Glyph-animationer.';
+
+  @override
+  String get defaultDialerButton => 'ANGE SOM STANDARD';
+
+  @override
+  String get appIconPickerTitle => 'Appikon';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Ikonen uppdaterades. Startskärmen kan ta en stund att uppdateras.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Valet har sparats. Startskärmsikonen uppdateras i utgivningsversioner.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing-stil';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakter';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count samtal under vald period';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Pågående samtal';
+
+  @override
+  String get notifChannelIncomingCalls => 'Inkommande samtal';
+
+  @override
+  String get notifChannelMissedCalls => 'Missade samtal';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Inkommande samtal från $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Tryck för att återgå till samtalet';
+
+  @override
+  String get inCallUnmute => 'Slå på ljudet';
+
+  @override
+  String get inCallEnd => 'Avsluta';
+
+  @override
+  String get missedCallSingle => 'Missat samtal';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count missade samtal';
+  }
+
+  @override
+  String get missedCallBack => 'Ring tillbaka';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Ge telefonbehörighet för att ringa tillbaka';
+
+  @override
+  String get nativeCannotPlaceCall => 'Kan inte ringa samtal';
+
+  @override
+  String get nativeCallFailedGeneric => 'Samtalet misslyckades';
+
+  @override
+  String get quickReplyInClass => 'På lektion';
+
+  @override
+  String get quickReplyCallBack => 'Jag ringer tillbaka.';
+
+  @override
+  String get quickReplyCallLater => 'Jag ringer dig senare.';
+
+  @override
+  String get quickReplyInBus => 'På bussen';
+
+  @override
+  String get quickReplyWriteOwn => 'Skriv eget...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Ingen taligenkänning är installerad på den här enheten. Installera Google-appen eller aktivera Device Speech Services.';
 }

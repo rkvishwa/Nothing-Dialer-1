@@ -12,6 +12,7 @@
     <string name="in_call_answer">Antwoord</string>
     <string name="in_call_message">Bericht</string>
     <string name="in_call_calling">Roeping…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Inkomend gesprek</string>
     <string name="in_call_select_sim">Selecteer SIM…</string>
     <string name="in_call_switching_sim">Van simkaart wisselen...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Oproep mislukt: %1$s</string>
     <string name="native_call_permission_denied">Oproeptoestemming geweigerd</string>
     <string name="native_already_default_dialer">Al ingesteld als standaardkiezer</string>
+    <string name="notif_channel_ongoing_calls">Lopende gesprekken</string>
+    <string name="notif_channel_incoming_calls">Inkomende oproepen</string>
+    <string name="notif_channel_missed_calls">Gemiste oproepen</string>
+    <string name="notif_incoming_call_from">Inkomende oproep van %1$s</string>
+    <string name="notif_tap_to_return">Tik om terug te keren naar het gesprek</string>
+    <string name="in_call_unmute">Dempen opheffen</string>
+    <string name="in_call_end">Beëindigen</string>
+    <string name="missed_call_single">Gemiste oproep</string>
+    <string name="missed_call_count">%1$d gemiste oproepen</string>
+    <string name="missed_call_back">Terugbellen</string>
+    <string name="native_grant_phone_permission_callback">Geef telefoontoestemming om terug te bellen</string>
+    <string name="native_cannot_place_call">Kan oproep niet plaatsen</string>
+    <string name="native_call_failed_generic">Oproep mislukt</string>
+    <string name="quick_reply_in_class">In de les</string>
+    <string name="quick_reply_call_back">Ik bel je terug.</string>
+    <string name="quick_reply_call_later">Ik bel je later.</string>
+    <string name="quick_reply_in_bus">In de bus</string>
+    <string name="quick_reply_write_own">Zelf schrijven...</string>
+    <string name="native_no_speech_recognizer">Geen spraakherkenning geïnstalleerd op dit apparaat. Installeer de Google-app of schakel Device Speech Services in.</string>
 </resources>

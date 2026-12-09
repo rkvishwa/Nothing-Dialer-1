@@ -12,6 +12,7 @@
     <string name="in_call_answer">Annehmen</string>
     <string name="in_call_message">Nachricht</string>
     <string name="in_call_calling">Wird angerufen…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Eingehender Anruf</string>
     <string name="in_call_select_sim">SIM wählen…</string>
     <string name="in_call_switching_sim">SIM wird gewechselt…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Anruf fehlgeschlagen: %1$s</string>
     <string name="native_call_permission_denied">Anrufberechtigung verweigert</string>
     <string name="native_already_default_dialer">Bereits Standard-Telefon-App</string>
+    <string name="notif_channel_ongoing_calls">Laufende Anrufe</string>
+    <string name="notif_channel_incoming_calls">Eingehende Anrufe</string>
+    <string name="notif_channel_missed_calls">Verpasste Anrufe</string>
+    <string name="notif_incoming_call_from">Eingehender Anruf von %1$s</string>
+    <string name="notif_tap_to_return">Tippen, um zum Anruf zurückzukehren</string>
+    <string name="in_call_unmute">Stummschaltung aufheben</string>
+    <string name="in_call_end">Beenden</string>
+    <string name="missed_call_single">Verpasster Anruf</string>
+    <string name="missed_call_count">%1$d verpasste Anrufe</string>
+    <string name="missed_call_back">Zurückrufen</string>
+    <string name="native_grant_phone_permission_callback">Telefonberechtigung für Rückruf erteilen</string>
+    <string name="native_cannot_place_call">Anruf kann nicht getätigt werden</string>
+    <string name="native_call_failed_generic">Anruf fehlgeschlagen</string>
+    <string name="quick_reply_in_class">Im Unterricht</string>
+    <string name="quick_reply_call_back">Ich rufe Sie zurück.</string>
+    <string name="quick_reply_call_later">Ich rufe Sie später an.</string>
+    <string name="quick_reply_in_bus">Im Bus</string>
+    <string name="quick_reply_write_own">Eigene Nachricht schreiben...</string>
+    <string name="native_no_speech_recognizer">Auf diesem Gerät ist keine Spracherkennung installiert. Installieren Sie die Google-App oder aktivieren Sie Device Speech Services.</string>
 </resources>

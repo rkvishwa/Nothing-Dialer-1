@@ -32,12 +32,12 @@
   "fontSerif": "Robô Serif",
   "fontNoto": "Noto",
   "fontNotoInfo": "Algumas fontes não incluem todos os sistemas de escrita. Baixe este pacote para que todos os idiomas sejam exibidos corretamente.",
-  "fontNotoAlreadyDownloaded": "Essas fontes já foram baixadas neste dispositivo.",
+  "fontNotoAlreadyDownloaded": "Estas fontes já foram baixadas neste dispositivo.",
   "fontNotoDownload": "Fontes multilíngues",
   "fontNotoDownloading": "Baixando…",
   "fontNotoReady": "Baixado",
   "fontNotoDownloadFailed": "Falha no download da fonte. Verifique sua conexão e tente novamente.",
-  "fontNotoUseAfterDownload": "Baixe fontes multilíngues para suporte completo ao idioma",
+  "fontNotoUseAfterDownload": "Baixe fontes multilíngues para suporte completo a idiomas",
   "fontPickerTitle": "Fonte",
   "fontPreviewSample": "Nada discador",
   "fontAppWide": "Fonte do aplicativo",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Histórico de chamadas",
   "fontSurfaceSheets": "Planilhas e seletores",
   "fontSurfaceInCall": "Tela de chamada",
-  "fontSubtitleEntireApp": "{font} — aplicativo inteiro",
-  "fontSubtitleTitlesOnly": "{font} — apenas títulos",
+  "fontSubtitleEntireApp": "{font} - aplicativo inteiro",
+  "fontSubtitleTitlesOnly": "{font} - apenas títulos",
   "fontSubtitleCustomize": "Personalizado por tela",
   "background": "Fundo",
   "accent": "Sotaque",
@@ -250,7 +250,7 @@
   "favourites": "Favoritos",
   "addFavourite": "Adicionar favorito",
   "favouritesDrawerHint": "Use o menu para adicionar contatos. Toque fora da gaveta ou deslize-a para fechá-la. Marque um contato a partir de seus detalhes ou mantenha uma chamada pressionada em Recentes.",
-  "menu": "Cardápio",
+  "menu": "Menu",
   "noFavouritesYet": "Ainda não há favoritos.\nAbra o menu para adicionar um ou marcar um contato com estrela.",
   "contactsPermissionNeeded": "Permissão de contatos necessária",
   "chooseContact": "Escolha o contato",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Tamanho do avatar em Recentes",
   "recentsAvatarSizeSubtitle": "Tamanho dos avatares na lista Recentes",
   "openDialpadOnLaunch": "Abrir discador ao iniciar",
-  "openDialpadOnLaunchSubtitle": "Mostrar o discador ao abrir o app"
+  "openDialpadOnLaunchSubtitle": "Mostrar o discador ao abrir o app",
+  "answerWithVolumeKey": "Tecla de atendimento",
+  "answerWithVolumeKeySubtitle": "As teclas de volume atendem uma chamada recebida",
+  "endCallWithPowerKey": "Tecla para encerrar chamada",
+  "endCallWithPowerKeySubtitle": "O botão liga/desliga recusa uma chamada recebida ou encerra a chamada atual",
+  "contactPhotoFullscreenPlacementSection": "Posição do plano de fundo",
+  "contactPhotoFullscreenPlacementFull": "Tela cheia",
+  "contactPhotoFullscreenPlacementFullSubtitle": "A foto preenche toda a tela atrás do conteúdo",
+  "contactPhotoFullscreenPlacementCenter": "Centro",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto centralizada verticalmente na tela",
+  "contactPhotoFullscreenPlacementTop": "Área superior",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto na metade superior, menos zoom, rosto mais visível",
+  "contactPhotoFullscreenPlacementBottom": "Área inferior",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto na metade inferior da tela",
+  "dialpadDeleteButton": "Botão apagar",
+  "dialpadDeleteColorDefault": "Cor do tema",
+  "dialpadDeleteSize": "Tamanho",
+  "customDialpadDeletePicker": "Cor do botão apagar",
+  "incomingUi": "Chamada recebida",
+  "incomingUiSubtitleDefault": "Tela cheia quando bloqueado e desbloqueado",
+  "incomingUiSheetTitle": "Chamada recebida",
+  "incomingUiWhenLocked": "Quando o telefone está bloqueado",
+  "incomingUiWhenUnlocked": "Na tela inicial ou em outros apps",
+  "incomingUiWhenUnlockedSubtitle": "Enquanto você está no Nothing Dialer, as chamadas recebidas usam um cartão no app. O pop-up do sistema é usado na tela inicial ou em outros apps.",
+  "incomingUiStyleFullscreen": "Tela cheia",
+  "incomingUiStyleFullscreenSubtitle": "Responder sobre a tela de bloqueio ou o app atual",
+  "incomingUiStylePopup": "Pop-up",
+  "incomingUiStylePopupSubtitle": "Cartão superior com atender e recusar",
+  "incomingUiFullScreenPermissionTitle": "Tela cheia na tela de bloqueio",
+  "incomingUiFullScreenPermissionBody": "O Android precisa permitir notificações em tela cheia para o Nothing Dialer, caso contrário as chamadas não cobrirão a tela de bloqueio.",
+  "incomingUiFullScreenPermissionAction": "Permitir nas Configurações",
+  "launcherNothingBlue": "Nothing azul",
+  "launcherNothingGreen": "Nothing verde",
+  "launcherSolidBlue": "Azul sólido",
+  "launcherSolidGreen": "Verde sólido",
+  "showMailSyncedContacts": "Mostrar contatos sincronizados com o e-mail",
+  "showMailSyncedContactsInfoBody": "Incluir pessoas adicionadas do e-mail sem número de telefone.",
+  "defaultDialerTitle": "DEFINIR COMO\nPADRÃO",
+  "defaultDialerBody": "Para usar o Nothing Dialer, ele precisa ser definido como seu app de telefone padrão. Isso permite gerenciar chamadas, ver o histórico e usar animações Glyph.",
+  "defaultDialerButton": "DEFINIR COMO PADRÃO",
+  "appIconPickerTitle": "Ícone do app",
+  "iconUpdatedApplied": "Ícone atualizado. A tela inicial pode levar um momento para atualizar.",
+  "iconUpdatedSaved": "Escolha salva. O ícone da tela inicial é atualizado nas versões de lançamento.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Estilo Nothing",
+  "contactsCount": "{count} contatos",
+  "callsInSelectedPeriod": "{count} chamadas no período selecionado",
+  "notifChannelOngoingCalls": "Chamadas em andamento",
+  "notifChannelIncomingCalls": "Chamadas recebidas",
+  "notifChannelMissedCalls": "Chamadas perdidas",
+  "notifIncomingCallFrom": "Chamada recebida de {number}",
+  "notifTapToReturn": "Toque para voltar à chamada",
+  "inCallUnmute": "Ativar som",
+  "inCallEnd": "Encerrar",
+  "missedCallSingle": "Chamada perdida",
+  "missedCallCount": "{count} chamadas perdidas",
+  "missedCallBack": "Ligar de volta",
+  "nativeGrantPhonePermissionCallback": "Conceda permissão de telefone para ligar de volta",
+  "nativeCannotPlaceCall": "Não foi possível fazer a chamada",
+  "nativeCallFailedGeneric": "A chamada falhou",
+  "quickReplyInClass": "Em aula",
+  "quickReplyCallBack": "Eu ligo de volta.",
+  "quickReplyCallLater": "Eu ligo mais tarde.",
+  "quickReplyInBus": "No ônibus",
+  "quickReplyWriteOwn": "Escrever sua própria...",
+  "nativeNoSpeechRecognizer": "Nenhum reconhecedor de voz instalado neste dispositivo. Instale o app Google ou ative o Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

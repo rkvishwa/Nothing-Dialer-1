@@ -12,6 +12,7 @@
     <string name="in_call_answer">отговор</string>
     <string name="in_call_message">Съобщение</string>
     <string name="in_call_calling">Обаждане...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Входящо повикване</string>
     <string name="in_call_select_sim">Изберете SIM...</string>
     <string name="in_call_switching_sim">SIM картата се превключва...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Неуспешно обаждане: %1$s</string>
     <string name="native_call_permission_denied">Разрешението за обаждане е отказано</string>
     <string name="native_already_default_dialer">Вече е зададено като набиране по подразбиране</string>
+    <string name="notif_channel_ongoing_calls">Текущи обаждания</string>
+    <string name="notif_channel_incoming_calls">Входящи обаждания</string>
+    <string name="notif_channel_missed_calls">Пропуснати обаждания</string>
+    <string name="notif_incoming_call_from">Входящо обаждане от %1$s</string>
+    <string name="notif_tap_to_return">Докоснете, за да се върнете към обаждането</string>
+    <string name="in_call_unmute">Включи звука</string>
+    <string name="in_call_end">Край</string>
+    <string name="missed_call_single">Пропуснато обаждане</string>
+    <string name="missed_call_count">%1$d пропуснати обаждания</string>
+    <string name="missed_call_back">Обади се обратно</string>
+    <string name="native_grant_phone_permission_callback">Дайте разрешение за телефон, за да се обадите обратно</string>
+    <string name="native_cannot_place_call">Не може да се осъществи обаждане</string>
+    <string name="native_call_failed_generic">Неуспешно обаждане</string>
+    <string name="quick_reply_in_class">В час съм</string>
+    <string name="quick_reply_call_back">Ще ви се обадя обратно.</string>
+    <string name="quick_reply_call_later">Ще ви се обадя по-късно.</string>
+    <string name="quick_reply_in_bus">В автобуса съм</string>
+    <string name="quick_reply_write_own">Напишете свое...</string>
+    <string name="native_no_speech_recognizer">На това устройство няма инсталирано разпознаване на реч. Инсталирайте приложението Google или активирайте Device Speech Services.</string>
 </resources>

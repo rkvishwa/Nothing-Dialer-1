@@ -103,11 +103,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Jotkut kirjasimet eivät sisällä kaikkia kirjoitusjärjestelmiä. Lataa tämä paketti, jotta kaikki kielet näkyvät oikein.';
+      'Kaikki fontit eivät tue kaikkia kirjoitusjärjestelmiä. Lataa tämä paketti, jotta kaikki kielet näkyvät oikein.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Nämä fontit on jo ladattu tälle laitteelle.';
+      'Nämä fontit on jo ladattu tähän laitteeseen.';
 
   @override
   String get fontNotoDownload => 'Monikieliset fontit';
@@ -124,7 +124,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Lataa monikieliset kirjasimet saadaksesi täyden kielen tuen';
+      'Lataa monikieliset fontit täyttä kielitukea varten';
 
   @override
   String get fontPickerTitle => 'Fontti';
@@ -271,12 +271,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — koko sovellus';
+    return '$font - koko sovellus';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — vain otsikot';
+    return '$font - vain otsikot';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsFi extends AppLocalizations {
       'Käytä yhteystietokuvaa taustana yksityiskohdissa ja puhelun aikana';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Taustan sijainti';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Koko näyttö';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Kuva täyttää koko näytön sisällön takana';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Yläosa';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Kuva yläpuoliskossa, vähemmän zoomia, kasvot näkyvät paremmin';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Keskellä';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Kuva pystysuunnassa keskitettynä näytöllä';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Alaosa';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Kuva näytön alapuoliskossa';
 
   @override
   String get contactAvatarShape => 'Avatarin muoto';
@@ -462,16 +462,16 @@ class AppLocalizationsFi extends AppLocalizations {
       'Näytä näppäimistö, kun avaat sovelluksen';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Poistopainike';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Teeman väri';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Koko';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Poistopainikkeen väri';
 
   @override
   String get contactPhotoPreviewContacts => 'Yhteystiedot';
@@ -485,7 +485,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Valokuvat vain yhteystiedoissa — Äskettäiset näyttää nimikirjaimet';
+      'Valokuvat vain yhteystiedoissa - Äskettäiset näyttää nimikirjaimet';
 
   @override
   String get contactPhotoPickFromGallery => 'Valitse galleriasta';
@@ -543,18 +543,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei – vedä vihreään/punaiseen';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Vastausnäppäin';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Äänenvoimakkuusnäppäimet vastaavat saapuvaan puheluun';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Lopeta puhelu -näppäin';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Virtapainike hylkää saapuvan puhelun tai lopettaa nykyisen puhelun';
 
   @override
   String get calling => 'Soittaminen';
@@ -588,47 +588,49 @@ class AppLocalizationsFi extends AppLocalizations {
       'SIM piilotettu puhelun aikana';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Saapuva puhelu';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'Koko näyttö lukittuna ja avattuna';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Saapuva puhelu';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Kun puhelin on lukittu';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Aloitusnäytössä tai muissa sovelluksissa';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Kun olet Nothing Dialerissa, saapuvat puhelut käyttävät sovelluksen sisäistä korttia. Järjestelmän ponnahdusikkunaa käytetään aloitusnäytössä tai muissa sovelluksissa.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Koko näyttö';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Vastaa lukitusnäytön tai nykyisen sovelluksen päällä';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Ponnahdusikkuna';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Yläkortti vastaus- ja hylkäyspainikkeilla';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Lukitusnäyttö koko näytöllä';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Androidin on sallittava koko näytön ilmoitukset sovellukselle Nothing Dialer, muuten puhelut eivät peitä lukitusnäyttöä.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Salli asetuksissa';
 
   @override
   String get callDisplaySheetTitle => 'Puhelun näyttö';
@@ -1075,11 +1077,12 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kun haet Viimeisimmät, näytä myös vastaavat ihmiset osoitekirjastasi soittohistorian tulosten alla.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Näytä sähköpostin kanssa synkronoidut yhteystiedot';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Sisällytä sähköpostista ilman puhelinnumeroa lisätyt henkilöt.';
 
   @override
   String get voiceSearch => 'Äänihaku';
@@ -1245,16 +1248,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get launcherNothingRed => 'Ei mitään punaista';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing sininen';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing vihreä';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Yhtenäinen vihreä';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Yhtenäinen sininen';
 
   @override
   String get launcherDarkGrey => 'Tumman harmaa';
@@ -1852,4 +1855,104 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Asetukset palautetaan oletusasetuksiin';
+
+  @override
+  String get defaultDialerTitle => 'ASETA\nOLETUKSEKSI';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialerin käyttäminen edellyttää sen asettamista oletuspuhelinsovellukseksi. Näin voit hallita puheluita, tarkastella historiaa ja käyttää Glyph-animaatioita.';
+
+  @override
+  String get defaultDialerButton => 'ASETA OLETUKSEKSI';
+
+  @override
+  String get appIconPickerTitle => 'Sovelluksen kuvake';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Kuvake päivitetty. Aloitusnäytön päivittyminen voi kestää hetken.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Valinta tallennettu. Aloitusnäytön kuvake päivittyy julkaisuversioissa.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normaali';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing-tyyli';
+
+  @override
+  String contactsCount(int count) {
+    return '$count yhteystietoa';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count puhelua valitulla jaksolla';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Käynnissä olevat puhelut';
+
+  @override
+  String get notifChannelIncomingCalls => 'Saapuvat puhelut';
+
+  @override
+  String get notifChannelMissedCalls => 'Vastaamattomat puhelut';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Saapuva puhelu numerosta $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Napauta palataksesi puheluun';
+
+  @override
+  String get inCallUnmute => 'Poista mykistys';
+
+  @override
+  String get inCallEnd => 'Lopeta';
+
+  @override
+  String get missedCallSingle => 'Vastaamaton puhelu';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count vastaamatonta puhelua';
+  }
+
+  @override
+  String get missedCallBack => 'Soita takaisin';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Myönnä puhelinlupa takaisinsoittoa varten';
+
+  @override
+  String get nativeCannotPlaceCall => 'Puhelua ei voi soittaa';
+
+  @override
+  String get nativeCallFailedGeneric => 'Puhelu epäonnistui';
+
+  @override
+  String get quickReplyInClass => 'Tunnilla';
+
+  @override
+  String get quickReplyCallBack => 'Soitan sinulle takaisin.';
+
+  @override
+  String get quickReplyCallLater => 'Soitan sinulle myöhemmin.';
+
+  @override
+  String get quickReplyInBus => 'Bussissa';
+
+  @override
+  String get quickReplyWriteOwn => 'Kirjoita oma...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Tähän laitteeseen ei ole asennettu puheentunnistinta. Asenna Google-sovellus tai ota Device Speech Services käyttöön.';
 }

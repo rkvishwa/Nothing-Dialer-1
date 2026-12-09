@@ -39,10 +39,10 @@ class AppLocalizationsIs extends AppLocalizations {
   String get contactsAndRecentsSection => 'Tengiliðir og nýlegar';
 
   @override
-  String get glyphCallingSection => 'Glyph — kallar';
+  String get glyphCallingSection => 'Glyph - kallar';
 
   @override
-  String get glyphOngoingSection => 'Glyph — meðan á símtali stendur';
+  String get glyphOngoingSection => 'Glyph - meðan á símtali stendur';
 
   @override
   String get torchIncomingGroup => 'Komandi';
@@ -103,20 +103,20 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Sumar leturgerðir innihalda ekki öll ritkerfi. Sæktu þennan pakka svo öll tungumál birtast rétt.';
+      'Sumar leturgerðir styðja ekki öll ritkerfi. Sæktu þennan pakka svo öll tungumál birtist rétt.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Þessum leturgerðum er þegar hlaðið niður á þetta tæki.';
+      'Þessar leturgerðir eru þegar sóttar á þetta tæki.';
 
   @override
-  String get fontNotoDownload => 'Fjöltyng leturgerð';
+  String get fontNotoDownload => 'Fjöltyngdar leturgerðir';
 
   @override
-  String get fontNotoDownloading => 'Sækir…';
+  String get fontNotoDownloading => 'Sæki…';
 
   @override
-  String get fontNotoReady => 'Hlaðið niður';
+  String get fontNotoReady => 'Sótt';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Sæktu fjöltyngt leturgerð fyrir fullan tungumálastuðning';
+      'Sæktu fjöltyngdar leturgerðir fyrir fullan tungumálastuðning';
 
   @override
   String get fontPickerTitle => 'Leturgerð';
@@ -271,12 +271,12 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — allt appið';
+    return '$font - allt appið';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — aðeins titlar';
+    return '$font - aðeins titlar';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsIs extends AppLocalizations {
       'Notaðu tengiliðamynd sem bakgrunn á smáatriðum og símtölum';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Staðsetning bakgrunns';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Fullur skjár';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Mynd fyllir allan skjáinn á bak við efni';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Efri hluti';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Mynd í efri helmingi, minni aðdráttur, meira af andlitinu sést';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Miðja';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Mynd miðjuð lóðrétt á skjánum';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Neðri hluti';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Mynd í neðri helmingi skjásins';
 
   @override
   String get contactAvatarShape => 'Avatar lögun';
@@ -462,16 +462,16 @@ class AppLocalizationsIs extends AppLocalizations {
       'Sýna númeratöfluna þegar þú opnar appið';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Eyðingarhnappur';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Þemulitur';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Stærð';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Litur eyðingarhnapps';
 
   @override
   String get contactPhotoPreviewContacts => 'Tengiliðir';
@@ -485,7 +485,7 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Myndir eingöngu í tengiliðum — Nýlegar sýnir upphafsstafi';
+      'Myndir eingöngu í tengiliðum - Nýlegar sýnir upphafsstafi';
 
   @override
   String get contactPhotoPickFromGallery => 'Veldu úr myndasafni';
@@ -538,21 +538,21 @@ class AppLocalizationsIs extends AppLocalizations {
       'Dragðu hringinn að græna símanum til að svara';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — dragðu í grænt / rautt';
+  String get answerHuaweiTileSubtitle => 'Huawei - dragðu í grænt / rautt';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Svarhnappur';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Hljóðstyrkstakkar svara innhringingu';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Slíta símtali takki';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Aflhnappur hafnar innhringingu eða slítur núverandi símtali';
 
   @override
   String get calling => 'Hringir';
@@ -584,47 +584,46 @@ class AppLocalizationsIs extends AppLocalizations {
       'SIM falið meðan á símtali stendur';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Innhringing';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'Fullur skjár þegar læst og ólæst';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Innhringing';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Þegar síminn er læstur';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Á heimaskjá eða í öðrum forritum';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Þegar þú ert inni í Nothing Dialer nota innhringingar kort í forritinu. Kerfissprettigluggi er notaður á heimaskjá eða í öðrum forritum.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Fullur skjár';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Svara yfir lásskjá eða núverandi forrit';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Sprettigluggi';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'Efsta kort með svara og hafna';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Lásskjár á fullum skjá';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android verður að leyfa tilkynningar á fullum skjá fyrir Nothing Dialer annars ná símtöl ekki yfir lásskjáinn.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Leyfa í Stillingum';
 
   @override
   String get callDisplaySheetTitle => 'Hringjaskjár';
@@ -1067,11 +1066,11 @@ class AppLocalizationsIs extends AppLocalizations {
       'Þegar þú leitar að Nýlegum skaltu einnig sýna samsvarandi fólk úr netfangaskránni þinni fyrir neðan niðurstöður símtalaferils.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Sýna tengiliði samstillta við póst';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Taka með fólk sem bætt var við úr tölvupósti án símanúmers.';
 
   @override
   String get voiceSearch => 'Raddleit';
@@ -1236,16 +1235,16 @@ class AppLocalizationsIs extends AppLocalizations {
   String get launcherNothingRed => 'Ekkert rautt';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing blár';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing grænn';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Heilgrænn';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Heilblár';
 
   @override
   String get launcherDarkGrey => 'Dökkgrár';
@@ -1843,4 +1842,104 @@ class AppLocalizationsIs extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Stillingar endurstilltar á sjálfgefnar stillingar';
+
+  @override
+  String get defaultDialerTitle => 'STILLA SEM\nSJÁLFGEFIÐ';
+
+  @override
+  String get defaultDialerBody =>
+      'Til að nota Nothing Dialer þarf að stilla það sem sjálfgefið símaforrit. Það gerir þér kleift að stjórna símtölum, skoða feril og nota Glyph-hreyfimyndir.';
+
+  @override
+  String get defaultDialerButton => 'STILLA SEM SJÁLFGEFIÐ';
+
+  @override
+  String get appIconPickerTitle => 'Forritstákn';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Tákn uppfært. Heimaskjárinn gæti tekið augnablik að endurnýjast.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Val vistað. Tákn heimaskjás uppfærist í útgáfum.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Venjulegt';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing-stíll';
+
+  @override
+  String contactsCount(int count) {
+    return '$count tengiliðir';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count símtöl á völdu tímabili';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Yfirstandandi símtöl';
+
+  @override
+  String get notifChannelIncomingCalls => 'Innhringingar';
+
+  @override
+  String get notifChannelMissedCalls => 'Ósvöruð símtöl';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Innhringing frá $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Pikkaðu til að fara aftur í símtalið';
+
+  @override
+  String get inCallUnmute => 'Afþagga';
+
+  @override
+  String get inCallEnd => 'Slíta';
+
+  @override
+  String get missedCallSingle => 'Ósvarað símtal';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count ósvöruð símtöl';
+  }
+
+  @override
+  String get missedCallBack => 'Hringja til baka';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Veittu símaheimild til að hringja til baka';
+
+  @override
+  String get nativeCannotPlaceCall => 'Ekki tókst að hringja';
+
+  @override
+  String get nativeCallFailedGeneric => 'Símtal mistókst';
+
+  @override
+  String get quickReplyInClass => 'Í tíma';
+
+  @override
+  String get quickReplyCallBack => 'Ég hringi aftur í þig.';
+
+  @override
+  String get quickReplyCallLater => 'Ég hringi í þig seinna.';
+
+  @override
+  String get quickReplyInBus => 'Í strætó';
+
+  @override
+  String get quickReplyWriteOwn => 'Skrifaðu þitt eigið...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Enginn talgreinir uppsettur á þessu tæki. Settu upp Google-forritið eða virkjaðu Device Speech Services.';
 }

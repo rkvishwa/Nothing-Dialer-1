@@ -103,11 +103,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Kai kurie šriftai neapima visų rašymo sistemų. Atsisiųskite šį paketą, kad visos kalbos būtų rodomos teisingai.';
+      'Kai kurie šriftai neapima visų rašto sistemų. Atsisiųskite šį paketą, kad visos kalbos būtų rodomos teisingai.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Šie šriftai jau atsisiųsti į šį įrenginį.';
+      'Šie šriftai jau atsisiųsti šiame įrenginyje.';
 
   @override
   String get fontNotoDownload => 'Daugiakalbiai šriftai';
@@ -124,7 +124,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Atsisiųskite daugiakalbius šriftus, kad galėtumėte visiškai palaikyti kalbą';
+      'Atsisiųskite daugiakalbius šriftus visiškam kalbų palaikymui';
 
   @override
   String get fontPickerTitle => 'Šriftas';
@@ -359,35 +359,35 @@ class AppLocalizationsLt extends AppLocalizations {
       'Naudokite kontakto nuotrauką kaip foną išsamiuose ir skambučio ekranuose';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Fono padėtis';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Visas ekranas';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Nuotrauka užpildo visą ekraną už turinio';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Viršutinė sritis';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Nuotrauka viršutinėje pusėje, mažiau priartinimo, matosi daugiau veido';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Vidurys';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Nuotrauka vertikaliai centruota ekrane';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Apatinė sritis';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Nuotrauka apatinėje ekrano pusėje';
 
   @override
   String get contactAvatarShape => 'Avataro forma';
@@ -462,16 +462,16 @@ class AppLocalizationsLt extends AppLocalizations {
       'Atidarius programėlę rodyti numerio rinkimo klaviatūrą';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Trynimo mygtukas';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Temos spalva';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Dydis';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Trynimo mygtuko spalva';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontaktai';
@@ -485,7 +485,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Nuotraukos tik adresatuose — Naujausi rodo inicialus';
+      'Nuotraukos tik adresatuose - Naujausi rodo inicialus';
 
   @override
   String get contactPhotoPickFromGallery => 'Pasirinkite iš galerijos';
@@ -542,18 +542,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei – vilkite į žalią / raudoną';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Atsiliepimo mygtukas';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Garsumo mygtukai atsiliepia į įeinantį skambutį';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Skambučio baigimo mygtukas';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Maitinimo mygtukas atmeta įeinantį skambutį arba baigia esamą skambutį';
 
   @override
   String get calling => 'Skambina';
@@ -586,47 +586,50 @@ class AppLocalizationsLt extends AppLocalizations {
       'SIM kortelė pokalbio metu paslėpta';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Įeinantis skambutis';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Visas ekranas užrakinus ir atrakinus';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Įeinantis skambutis';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Kai telefonas užrakintas';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Pradiniame ekrane arba kitose programose';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Kai esate programoje Nothing Dialer, įeinantys skambučiai rodomi kortelėje programoje. Sistemos iššokantis langas naudojamas pradiniame ekrane arba kitose programose.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Visas ekranas';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Atsiliepti virš užrakto ekrano arba dabartinės programos';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Iššokantis langas';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Viršutinė kortelė su atsiliepimo ir atmetimo mygtukais';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Visas ekranas užrakto ekrane';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android turi leisti viso ekrano pranešimus programai Nothing Dialer, kitaip skambučiai neuždengs užrakto ekrano.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Leisti nustatymuose';
 
   @override
   String get callDisplaySheetTitle => 'Skambučio ekranas';
@@ -1074,11 +1077,12 @@ class AppLocalizationsLt extends AppLocalizations {
       'Ieškodami Naujausi, po skambučių istorijos rezultatais taip pat rodykite atitinkančius žmones iš savo adresų knygos.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Rodyti su paštu sinchronizuotus adresatus';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Įtraukti žmones, pridėtus iš el. pašto be telefono numerio.';
 
   @override
   String get voiceSearch => 'Balso paieška';
@@ -1243,16 +1247,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get launcherNothingRed => 'Nieko raudono';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing mėlyna';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing žalia';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Vientisa žalia';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Vientisa mėlyna';
 
   @override
   String get launcherDarkGrey => 'Tamsiai pilka';
@@ -1853,4 +1857,104 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get resetCustomizationDone =>
       'Nustatymai atstatyti į numatytuosius nustatymus';
+
+  @override
+  String get defaultDialerTitle => 'NUSTATYTI KAIP\nNUMATYTĄJĄ';
+
+  @override
+  String get defaultDialerBody =>
+      'Norint naudoti Nothing Dialer, ją reikia nustatyti kaip numatytąją telefono programą. Tai leidžia valdyti skambučius, peržiūrėti istoriją ir naudoti Glyph animacijas.';
+
+  @override
+  String get defaultDialerButton => 'NUSTATYTI KAIP NUMATYTĄJĄ';
+
+  @override
+  String get appIconPickerTitle => 'Programos piktograma';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Piktograma atnaujinta. Pradinis ekranas gali atsinaujinti po akimirkos.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Pasirinkimas išsaugotas. Pradinio ekrano piktograma atnaujinama išleidimo versijose.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Įprastas';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing stilius';
+
+  @override
+  String contactsCount(int count) {
+    return '$count adresatai';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count skambučiai per pasirinktą laikotarpį';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Vykstantys skambučiai';
+
+  @override
+  String get notifChannelIncomingCalls => 'Įeinantys skambučiai';
+
+  @override
+  String get notifChannelMissedCalls => 'Praleisti skambučiai';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Įeinantis skambutis iš $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Bakstelėkite, kad grįžtumėte į skambutį';
+
+  @override
+  String get inCallUnmute => 'Įjungti garsą';
+
+  @override
+  String get inCallEnd => 'Baigti';
+
+  @override
+  String get missedCallSingle => 'Praleistas skambutis';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count praleisti skambučiai';
+  }
+
+  @override
+  String get missedCallBack => 'Perskambinti';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Suteikite telefono leidimą, kad galėtumėte perskambinti';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nepavyko paskambinti';
+
+  @override
+  String get nativeCallFailedGeneric => 'Skambutis nepavyko';
+
+  @override
+  String get quickReplyInClass => 'Paskaitoje';
+
+  @override
+  String get quickReplyCallBack => 'Perskambinsiu jums.';
+
+  @override
+  String get quickReplyCallLater => 'Paskambinsiu jums vėliau.';
+
+  @override
+  String get quickReplyInBus => 'Autobuse';
+
+  @override
+  String get quickReplyWriteOwn => 'Įrašyti savo...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Šiame įrenginyje neįdiegtas kalbos atpažinimas. Įdiekite Google programą arba įjunkite Device Speech Services.';
 }

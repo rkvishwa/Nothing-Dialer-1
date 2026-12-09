@@ -31,11 +31,11 @@
   "fontNdot": "ಏನೂ ಇಲ್ಲ (NDot)",
   "fontSerif": "ರೋಬೋಟೋ ಸೆರಿಫ್",
   "fontNoto": "Noto",
-  "fontNotoInfo": "ಕೆಲವು ಫಾಂಟ್‌ಗಳು ಪ್ರತಿ ಬರವಣಿಗೆ ವ್ಯವಸ್ಥೆಯನ್ನು ಒಳಗೊಂಡಿರುವುದಿಲ್ಲ. ಎಲ್ಲಾ ಭಾಷೆಗಳನ್ನು ಸರಿಯಾಗಿ ಪ್ರದರ್ಶಿಸಲು ಈ ಪ್ಯಾಕ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
-  "fontNotoAlreadyDownloaded": "ಈ ಫಾಂಟ್‌ಗಳನ್ನು ಈಗಾಗಲೇ ಈ ಸಾಧನದಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ.",
+  "fontNotoInfo": "ಕೆಲವು ಫಾಂಟ್‌ಗಳಲ್ಲಿ ಎಲ್ಲಾ ಲಿಪಿಗಳು ಇರುವುದಿಲ್ಲ. ಎಲ್ಲಾ ಭಾಷೆಗಳು ಸರಿಯಾಗಿ ಕಾಣಲು ಈ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+  "fontNotoAlreadyDownloaded": "ಈ ಸಾಧನದಲ್ಲಿ ಈ ಫಾಂಟ್‌ಗಳು ಈಗಾಗಲೇ ಡೌನ್‌ಲೋಡ್ ಆಗಿವೆ.",
   "fontNotoDownload": "ಬಹುಭಾಷಾ ಫಾಂಟ್‌ಗಳು",
-  "fontNotoDownloading": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
-  "fontNotoReady": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ",
+  "fontNotoDownloading": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+  "fontNotoReady": "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ",
   "fontNotoDownloadFailed": "ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗೂ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "fontNotoUseAfterDownload": "ಪೂರ್ಣ ಭಾಷಾ ಬೆಂಬಲಕ್ಕಾಗಿ ಬಹುಭಾಷಾ ಫಾಂಟ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
   "fontPickerTitle": "ಫಾಂಟ್",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "ಕರೆ ಇತಿಹಾಸ",
   "fontSurfaceSheets": "ಶೀಟ್‌ಗಳು ಮತ್ತು ಪಿಕ್ಕರ್‌ಗಳು",
   "fontSurfaceInCall": "ಇನ್-ಕಾಲ್ ಸ್ಕ್ರೀನ್",
-  "fontSubtitleEntireApp": "{font} — ಸಂಪೂರ್ಣ ಅಪ್ಲಿಕೇಶನ್",
-  "fontSubtitleTitlesOnly": "{font} — ಶೀರ್ಷಿಕೆಗಳು ಮಾತ್ರ",
+  "fontSubtitleEntireApp": "{font} - ಸಂಪೂರ್ಣ ಅಪ್ಲಿಕೇಶನ್",
+  "fontSubtitleTitlesOnly": "{font} - ಶೀರ್ಷಿಕೆಗಳು ಮಾತ್ರ",
   "fontSubtitleCustomize": "ಪ್ರತಿ ಪರದೆಗೆ ಕಸ್ಟಮ್",
   "background": "ಹಿನ್ನೆಲೆ",
   "accent": "ಉಚ್ಚಾರಣೆ",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "ಇತ್ತೀಚಿನ ಅವತಾರ್ ಗಾತ್ರ",
   "recentsAvatarSizeSubtitle": "ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯಲ್ಲಿನ ಅವತಾರಗಳ ಗಾತ್ರ",
   "openDialpadOnLaunch": "ಆ್ಯಪ್‌ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೆರೆಯಿರಿ",
-  "openDialpadOnLaunchSubtitle": "ನೀವು ಆ್ಯಪ್ ತೆರೆದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ"
+  "openDialpadOnLaunchSubtitle": "ನೀವು ಆ್ಯಪ್ ತೆರೆದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ",
+  "answerWithVolumeKey": "ಉತ್ತರಿಸುವ ಕೀ",
+  "answerWithVolumeKeySubtitle": "ವಾಲ್ಯೂಮ್ ಕೀಗಳು ಒಳಬರುವ ಕರೆಗೆ ಉತ್ತರಿಸುತ್ತವೆ",
+  "endCallWithPowerKey": "ಕರೆ ಮುಗಿಸುವ ಕೀ",
+  "endCallWithPowerKeySubtitle": "ಪವರ್ ಬಟನ್ ಒಳಬರುವ ಕರೆಯನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ ಅಥವಾ ಪ್ರಸ್ತುತ ಕರೆಯನ್ನು ಮುಗಿಸುತ್ತದೆ",
+  "contactPhotoFullscreenPlacementSection": "ಹಿನ್ನೆಲೆ ಸ್ಥಾನ",
+  "contactPhotoFullscreenPlacementFull": "ಪೂರ್ಣ ಪರದೆ",
+  "contactPhotoFullscreenPlacementFullSubtitle": "ವಿಷಯದ ಹಿಂದೆ ಫೋಟೋ ಸಂಪೂರ್ಣ ಪರದೆಯನ್ನು ತುಂಬುತ್ತದೆ",
+  "contactPhotoFullscreenPlacementCenter": "ಮಧ್ಯ",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "ಪರದೆಯ ಮೇಲೆ ಫೋಟೋ ಲಂಬವಾಗಿ ಮಧ್ಯದಲ್ಲಿದೆ",
+  "contactPhotoFullscreenPlacementTop": "ಮೇಲಿನ ಪ್ರದೇಶ",
+  "contactPhotoFullscreenPlacementTopSubtitle": "ಮೇಲಿನ ಅರ್ಧದಲ್ಲಿ ಫೋಟೋ, ಕಡಿಮೆ ಜೂಮ್, ಮುಖ ಹೆಚ್ಚು ಕಾಣಿಸುತ್ತದೆ",
+  "contactPhotoFullscreenPlacementBottom": "ಕೆಳಗಿನ ಪ್ರದೇಶ",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "ಪರದೆಯ ಕೆಳಗಿನ ಅರ್ಧದಲ್ಲಿ ಫೋಟೋ",
+  "dialpadDeleteButton": "ಅಳಿಸುವ ಬಟನ್",
+  "dialpadDeleteColorDefault": "ಥೀಮ್ ಬಣ್ಣ",
+  "dialpadDeleteSize": "ಗಾತ್ರ",
+  "customDialpadDeletePicker": "ಅಳಿಸುವ ಬಟನ್ ಬಣ್ಣ",
+  "incomingUi": "ಒಳಬರುವ ಕರೆ",
+  "incomingUiSubtitleDefault": "ಲಾಕ್ ಮತ್ತು ಅನ್‌ಲಾಕ್ ಮಾಡಿದಾಗ ಪೂರ್ಣ ಪರದೆ",
+  "incomingUiSheetTitle": "ಒಳಬರುವ ಕರೆ",
+  "incomingUiWhenLocked": "ಫೋನ್ ಲಾಕ್ ಆಗಿರುವಾಗ",
+  "incomingUiWhenUnlocked": "ಹೋಮ್ ಪರದೆಯಲ್ಲಿ ಅಥವಾ ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ",
+  "incomingUiWhenUnlockedSubtitle": "ನೀವು Nothing Dialer ಒಳಗೆ ಇರುವಾಗ ಒಳಬರುವ ಕರೆಗಳು ಆ್ಯಪ್‌ನಲ್ಲಿನ ಕಾರ್ಡ್ ಬಳಸುತ್ತವೆ. ಹೋಮ್ ಪರದೆ ಅಥವಾ ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಸಿಸ್ಟಮ್ ಪಾಪ್ಅಪ್ ಬಳಸಲಾಗುತ್ತದೆ.",
+  "incomingUiStyleFullscreen": "ಪೂರ್ಣ ಪರದೆ",
+  "incomingUiStyleFullscreenSubtitle": "ಲಾಕ್ ಪರದೆ ಅಥವಾ ಪ್ರಸ್ತುತ ಆ್ಯಪ್ ಮೇಲೆ ಉತ್ತರಿಸಿ",
+  "incomingUiStylePopup": "ಪಾಪ್ಅಪ್",
+  "incomingUiStylePopupSubtitle": "ಉತ್ತರಿಸಿ ಮತ್ತು ತಿರಸ್ಕರಿಸಿ ಬಟನ್‌ಗಳೊಂದಿಗೆ ಮೇಲಿನ ಕಾರ್ಡ್",
+  "incomingUiFullScreenPermissionTitle": "ಲಾಕ್ ಪರದೆ ಪೂರ್ಣ ಪರದೆ",
+  "incomingUiFullScreenPermissionBody": "Android Nothing Dialer ಗಾಗಿ ಪೂರ್ಣ ಪರದೆಯ ಅಧಿಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಬೇಕು, ಇಲ್ಲದಿದ್ದರೆ ಕರೆಗಳು ಲಾಕ್ ಪರದೆಯನ್ನು ಆವರಿಸುವುದಿಲ್ಲ.",
+  "incomingUiFullScreenPermissionAction": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ",
+  "launcherNothingBlue": "Nothing ನೀಲಿ",
+  "launcherNothingGreen": "Nothing ಹಸಿರು",
+  "launcherSolidBlue": "ಗಾಢ ನೀಲಿ",
+  "launcherSolidGreen": "ಗಾಢ ಹಸಿರು",
+  "showMailSyncedContacts": "ಮೇಲ್-ಸಿಂಕ್ ಮಾಡಿದ ಸಂಪರ್ಕಗಳನ್ನು ತೋರಿಸಿ",
+  "showMailSyncedContactsInfoBody": "ಫೋನ್ ಸಂಖ್ಯೆ ಇಲ್ಲದೆ ಇಮೇಲ್‌ನಿಂದ ಸೇರಿಸಲಾದ ಜನರನ್ನು ಸೇರಿಸಿ.",
+  "defaultDialerTitle": "ಡೀಫಾಲ್ಟ್ ಆಗಿ\nಹೊಂದಿಸಿ",
+  "defaultDialerBody": "Nothing Dialer ಬಳಸಲು, ಅದನ್ನು ನಿಮ್ಮ ಡೀಫಾಲ್ಟ್ ಫೋನ್ ಆ್ಯಪ್ ಆಗಿ ಹೊಂದಿಸಬೇಕು. ಇದು ಕರೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು, ಇತಿಹಾಸವನ್ನು ವೀಕ್ಷಿಸಲು ಮತ್ತು Glyph ಅನಿಮೇಷನ್‌ಗಳನ್ನು ಬಳಸಲು ನಿಮಗೆ ಅನುಮತಿಸುತ್ತದೆ.",
+  "defaultDialerButton": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹೊಂದಿಸಿ",
+  "appIconPickerTitle": "ಆ್ಯಪ್ ಐಕಾನ್",
+  "iconUpdatedApplied": "ಐಕಾನ್ ನವೀಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಹೋಮ್ ಪರದೆ ರಿಫ್ರೆಶ್ ಆಗಲು ಸ್ವಲ್ಪ ಸಮಯ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.",
+  "iconUpdatedSaved": "ಆಯ್ಕೆಯನ್ನು ಉಳಿಸಲಾಗಿದೆ. ರಿಲೀಸ್ ಬಿಲ್ಡ್‌ಗಳಲ್ಲಿ ಹೋಮ್ ಪರದೆಯ ಐಕಾನ್ ನವೀಕರಿಸಲ್ಪಡುತ್ತದೆ.",
+  "contactAvatarStyleNormal": "ಸಾಮಾನ್ಯ",
+  "contactAvatarStyleNothing": "Nothing ಶೈಲಿ",
+  "contactsCount": "{count} ಸಂಪರ್ಕಗಳು",
+  "callsInSelectedPeriod": "ಆಯ್ದ ಅವಧಿಯಲ್ಲಿ {count} ಕರೆಗಳು",
+  "notifChannelOngoingCalls": "ನಡೆಯುತ್ತಿರುವ ಕರೆಗಳು",
+  "notifChannelIncomingCalls": "ಒಳಬರುವ ಕರೆಗಳು",
+  "notifChannelMissedCalls": "ಮಿಸ್ಡ್ ಕರೆಗಳು",
+  "notifIncomingCallFrom": "{number} ನಿಂದ ಒಳಬರುವ ಕರೆ",
+  "notifTapToReturn": "ಕರೆಗೆ ಹಿಂತಿರುಗಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "inCallUnmute": "ಅನ್‌ಮ್ಯೂಟ್",
+  "inCallEnd": "ಮುಗಿಸಿ",
+  "missedCallSingle": "ಮಿಸ್ಡ್ ಕರೆ",
+  "missedCallCount": "{count} ಮಿಸ್ಡ್ ಕರೆಗಳು",
+  "missedCallBack": "ಮರಳಿ ಕರೆ ಮಾಡಿ",
+  "nativeGrantPhonePermissionCallback": "ಮರಳಿ ಕರೆ ಮಾಡಲು ಫೋನ್ ಅನುಮತಿ ನೀಡಿ",
+  "nativeCannotPlaceCall": "ಕರೆ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ",
+  "nativeCallFailedGeneric": "ಕರೆ ವಿಫಲವಾಗಿದೆ",
+  "quickReplyInClass": "ತರಗತಿಯಲ್ಲಿದ್ದೇನೆ",
+  "quickReplyCallBack": "ನಾನು ನಿಮಗೆ ಮರಳಿ ಕರೆ ಮಾಡುತ್ತೇನೆ.",
+  "quickReplyCallLater": "ನಾನು ನಿಮಗೆ ನಂತರ ಕರೆ ಮಾಡುತ್ತೇನೆ.",
+  "quickReplyInBus": "ಬಸ್‌ನಲ್ಲಿದ್ದೇನೆ",
+  "quickReplyWriteOwn": "ನಿಮ್ಮದೇ ಬರೆಯಿರಿ...",
+  "nativeNoSpeechRecognizer": "ಈ ಸಾಧನದಲ್ಲಿ ಯಾವುದೇ ಸ್ಪೀಚ್ ರೆಕಗ್ನೈಸರ್ ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ. Google ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ ಅಥವಾ Device Speech Services ಸಕ್ರಿಯಗೊಳಿಸಿ.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

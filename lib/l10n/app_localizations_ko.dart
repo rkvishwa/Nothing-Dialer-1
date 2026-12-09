@@ -39,10 +39,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get contactsAndRecentsSection => '연락처 및 최근 항목';
 
   @override
-  String get glyphCallingSection => '문양 — 전화';
+  String get glyphCallingSection => '문양 - 전화';
 
   @override
-  String get glyphOngoingSection => '문양 — 통화 중';
+  String get glyphOngoingSection => '문양 - 통화 중';
 
   @override
   String get torchIncomingGroup => '수신';
@@ -103,10 +103,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      '일부 글꼴에는 모든 쓰기 시스템이 포함되어 있지 않습니다. 모든 언어가 올바르게 표시되도록 이 팩을 다운로드하세요.';
+      '일부 글꼴은 모든 문자 체계를 지원하지 않습니다. 모든 언어가 올바르게 표시되도록 이 팩을 다운로드하세요.';
 
   @override
-  String get fontNotoAlreadyDownloaded => '이 글꼴은 이미 이 기기에 다운로드되어 있습니다.';
+  String get fontNotoAlreadyDownloaded => '이 글꼴은 이 기기에 이미 다운로드되어 있습니다.';
 
   @override
   String get fontNotoDownload => '다국어 글꼴';
@@ -121,7 +121,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fontNotoDownloadFailed => '글꼴 다운로드에 실패했습니다. 연결을 확인하고 다시 시도하세요.';
 
   @override
-  String get fontNotoUseAfterDownload => '전체 언어 지원을 위해 다국어 글꼴을 다운로드하세요.';
+  String get fontNotoUseAfterDownload => '전체 언어 지원을 위해 다국어 글꼴을 다운로드하세요';
 
   @override
   String get fontPickerTitle => '세례반';
@@ -264,12 +264,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — 전체 앱';
+    return '$font - 전체 앱';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — 제목만';
+    return '$font - 제목만';
   }
 
   @override
@@ -349,35 +349,34 @@ class AppLocalizationsKo extends AppLocalizations {
       '세부정보 및 통화 중 화면에서 연락처 사진을 배경으로 사용';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => '배경 위치';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => '전체 화면';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      '사진이 콘텐츠 뒤의 전체 화면을 채웁니다';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => '상단 영역';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      '상단 절반에 사진 배치, 확대 감소, 얼굴이 더 잘 보임';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => '가운데';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      '사진이 화면 세로 중앙에 배치됩니다';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => '하단 영역';
 
   @override
-  String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+  String get contactPhotoFullscreenPlacementBottomSubtitle => '화면 하단 절반에 사진 배치';
 
   @override
   String get contactAvatarShape => '아바타 모양';
@@ -447,16 +446,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get openDialpadOnLaunchSubtitle => '앱을 열 때 다이얼 패드 표시';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => '삭제 버튼';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => '테마 색상';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => '크기';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => '삭제 버튼 색상';
 
   @override
   String get contactPhotoPreviewContacts => '연락처';
@@ -469,7 +468,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      '연락처에 있는 사진만 — 최근 항목에는 이니셜이 표시됩니다.';
+      '연락처에 있는 사진만 - 최근 항목에는 이니셜이 표시됩니다.';
 
   @override
   String get contactPhotoPickFromGallery => '갤러리에서 선택';
@@ -520,21 +519,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get answerHuaweiSubtitle => '전화를 받으려면 원을 녹색 전화로 드래그하세요.';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — 녹색/빨간색으로 드래그';
+  String get answerHuaweiTileSubtitle => 'Huawei - 녹색/빨간색으로 드래그';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => '통화 수신 키';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => '음량 버튼으로 수신 전화에 응답합니다';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => '통화 종료 키';
 
   @override
-  String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+  String get endCallWithPowerKeySubtitle => '전원 버튼으로 수신 전화를 거절하거나 현재 통화를 종료합니다';
 
   @override
   String get calling => '부름';
@@ -564,47 +561,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => '통화 중에 SIM이 숨겨졌습니다.';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => '수신 전화';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => '잠금 및 잠금 해제 시 전체 화면';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => '수신 전화';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => '휴대전화가 잠겨 있을 때';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => '홈 화면 또는 다른 앱에서';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer 내부에 있는 동안 수신 전화는 앱 내 카드를 사용합니다. 홈 화면이나 다른 앱에서는 시스템 팝업이 사용됩니다.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => '전체 화면';
 
   @override
-  String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+  String get incomingUiStyleFullscreenSubtitle => '잠금 화면 또는 현재 앱 위에 표시하여 응답';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => '팝업';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => '응답 및 거절 버튼이 있는 상단 카드';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => '잠금 화면 전체 화면';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android에서 Nothing Dialer의 전체 화면 알림을 허용해야 통화가 잠금 화면을 덮을 수 있습니다.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => '설정에서 허용';
 
   @override
   String get callDisplaySheetTitle => '통화 표시';
@@ -1037,11 +1032,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '최근 항목을 검색하는 동안 통화 기록 결과 아래에 주소록에서 일치하는 사람도 표시됩니다.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => '메일 동기화 연락처 표시';
 
   @override
-  String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+  String get showMailSyncedContactsInfoBody => '전화번호 없이 이메일에서 추가된 사람도 포함합니다.';
 
   @override
   String get voiceSearch => '음성 검색';
@@ -1204,16 +1198,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get launcherNothingRed => '빨간색은 없습니다';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing 블루';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing 그린';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => '단색 그린';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => '단색 블루';
 
   @override
   String get launcherDarkGrey => '다크 그레이';
@@ -1796,4 +1790,102 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => '설정이 기본값으로 재설정됨';
+
+  @override
+  String get defaultDialerTitle => '기본 앱으로\n설정';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer를 사용하려면 기본 전화 앱으로 설정해야 합니다. 이를 통해 통화 관리, 기록 보기, Glyph 애니메이션을 사용할 수 있습니다.';
+
+  @override
+  String get defaultDialerButton => '기본 앱으로 설정';
+
+  @override
+  String get appIconPickerTitle => '앱 아이콘';
+
+  @override
+  String get iconUpdatedApplied =>
+      '아이콘이 업데이트되었습니다. 홈 화면이 새로고침되는 데 잠시 시간이 걸릴 수 있습니다.';
+
+  @override
+  String get iconUpdatedSaved => '선택이 저장되었습니다. 홈 화면 아이콘은 출시 빌드에서 업데이트됩니다.';
+
+  @override
+  String get contactAvatarStyleNormal => '일반';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing 스타일';
+
+  @override
+  String contactsCount(int count) {
+    return '연락처 $count개';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '선택한 기간 내 통화 $count건';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => '진행 중인 통화';
+
+  @override
+  String get notifChannelIncomingCalls => '수신 전화';
+
+  @override
+  String get notifChannelMissedCalls => '부재중 전화';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number에서 걸려온 전화';
+  }
+
+  @override
+  String get notifTapToReturn => '통화로 돌아가려면 탭하세요';
+
+  @override
+  String get inCallUnmute => '음소거 해제';
+
+  @override
+  String get inCallEnd => '종료';
+
+  @override
+  String get missedCallSingle => '부재중 전화';
+
+  @override
+  String missedCallCount(int count) {
+    return '부재중 전화 $count건';
+  }
+
+  @override
+  String get missedCallBack => '다시 걸기';
+
+  @override
+  String get nativeGrantPhonePermissionCallback => '다시 전화를 걸려면 전화 권한을 허용하세요';
+
+  @override
+  String get nativeCannotPlaceCall => '전화를 걸 수 없습니다';
+
+  @override
+  String get nativeCallFailedGeneric => '통화 실패';
+
+  @override
+  String get quickReplyInClass => '수업 중입니다';
+
+  @override
+  String get quickReplyCallBack => '다시 전화드리겠습니다.';
+
+  @override
+  String get quickReplyCallLater => '나중에 전화드리겠습니다.';
+
+  @override
+  String get quickReplyInBus => '버스 안입니다';
+
+  @override
+  String get quickReplyWriteOwn => '직접 입력...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      '이 기기에 음성 인식기가 설치되어 있지 않습니다. Google 앱을 설치하거나 Device Speech Services를 활성화하세요.';
 }

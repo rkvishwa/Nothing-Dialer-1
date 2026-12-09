@@ -12,6 +12,7 @@
     <string name="in_call_answer">Адказ</string>
     <string name="in_call_message">паведамленне</string>
     <string name="in_call_calling">Выклік…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Уваходны званок</string>
     <string name="in_call_select_sim">Выберыце SIM…</string>
     <string name="in_call_switching_sim">Пераключэнне SIM-карты…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Збой выкліку: %1$s</string>
     <string name="native_call_permission_denied">У дазволе на выклік адмоўлена</string>
     <string name="native_already_default_dialer">Ужо ўстаноўлена ў якасці дазвону па змаўчанні</string>
+    <string name="notif_channel_ongoing_calls">Бягучыя выклікі</string>
+    <string name="notif_channel_incoming_calls">Уваходныя выклікі</string>
+    <string name="notif_channel_missed_calls">Прапушчаныя выклікі</string>
+    <string name="notif_incoming_call_from">Уваходны выклік ад %1$s</string>
+    <string name="notif_tap_to_return">Націсніце, каб вярнуцца да выкліку</string>
+    <string name="in_call_unmute">Уключыць мікрафон</string>
+    <string name="in_call_end">Завяршыць</string>
+    <string name="missed_call_single">Прапушчаны выклік</string>
+    <string name="missed_call_count">%1$d прапушчаных выклікаў</string>
+    <string name="missed_call_back">Ператэлефанаваць</string>
+    <string name="native_grant_phone_permission_callback">Дайце дазвол тэлефона, каб ператэлефанаваць</string>
+    <string name="native_cannot_place_call">Не атрымалася выканаць выклік</string>
+    <string name="native_call_failed_generic">Памылка выкліку</string>
+    <string name="quick_reply_in_class">На занятках</string>
+    <string name="quick_reply_call_back">Я ператэлефаную вам.</string>
+    <string name="quick_reply_call_later">Я патэлефаную вам пазней.</string>
+    <string name="quick_reply_in_bus">У аўтобусе</string>
+    <string name="quick_reply_write_own">Напісаць свой...</string>
+    <string name="native_no_speech_recognizer">На гэтай прыладзе не ўсталяваны распазнавальнік маўлення. Усталюйце праграму Google або ўключыце Device Speech Services.</string>
 </resources>

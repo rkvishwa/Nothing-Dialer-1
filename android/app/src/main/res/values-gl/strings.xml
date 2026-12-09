@@ -12,6 +12,7 @@
     <string name="in_call_answer">Resposta</string>
     <string name="in_call_message">Mensaxe</string>
     <string name="in_call_calling">Chamando…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Chamada entrante</string>
     <string name="in_call_select_sim">Selecciona SIM...</string>
     <string name="in_call_switching_sim">Cambiando SIM...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Fallou a chamada: %1$s</string>
     <string name="native_call_permission_denied">Permiso de chamada denegado</string>
     <string name="native_already_default_dialer">Xa está definido como marcador predeterminado</string>
+    <string name="notif_channel_ongoing_calls">Chamadas en curso</string>
+    <string name="notif_channel_incoming_calls">Chamadas entrantes</string>
+    <string name="notif_channel_missed_calls">Chamadas perdidas</string>
+    <string name="notif_incoming_call_from">Chamada entrante de %1$s</string>
+    <string name="notif_tap_to_return">Toca para volver á chamada</string>
+    <string name="in_call_unmute">Reactivar son</string>
+    <string name="in_call_end">Finalizar</string>
+    <string name="missed_call_single">Chamada perdida</string>
+    <string name="missed_call_count">%1$d chamadas perdidas</string>
+    <string name="missed_call_back">Devolver chamada</string>
+    <string name="native_grant_phone_permission_callback">Concede permiso de teléfono para devolver a chamada</string>
+    <string name="native_cannot_place_call">Non se pode realizar a chamada</string>
+    <string name="native_call_failed_generic">Erro na chamada</string>
+    <string name="quick_reply_in_class">Na clase</string>
+    <string name="quick_reply_call_back">Devólvoche a chamada.</string>
+    <string name="quick_reply_call_later">Chámote máis tarde.</string>
+    <string name="quick_reply_in_bus">No autobús</string>
+    <string name="quick_reply_write_own">Escribe o teu...</string>
+    <string name="native_no_speech_recognizer">Non hai ningún recoñecedor de voz instalado neste dispositivo. Instala a aplicación Google ou activa Device Speech Services.</string>
 </resources>

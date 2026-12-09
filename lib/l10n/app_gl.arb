@@ -32,12 +32,12 @@
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
   "fontNotoInfo": "Algunhas fontes non inclúen todos os sistemas de escritura. Descarga este paquete para que todos os idiomas se mostren correctamente.",
-  "fontNotoAlreadyDownloaded": "Estes tipos de letra xa están descargados neste dispositivo.",
-  "fontNotoDownload": "Tipos de letra multilingües",
+  "fontNotoAlreadyDownloaded": "Estas fontes xa están descargadas neste dispositivo.",
+  "fontNotoDownload": "Fontes multilingües",
   "fontNotoDownloading": "Descargando…",
   "fontNotoReady": "Descargado",
   "fontNotoDownloadFailed": "Produciuse un erro na descarga da fonte. Comproba a túa conexión e téntao de novo.",
-  "fontNotoUseAfterDownload": "Descarga fontes multilingües para obter compatibilidade completa con idiomas",
+  "fontNotoUseAfterDownload": "Descarga fontes multilingües para compatibilidade total de idiomas",
   "fontPickerTitle": "Fonte",
   "fontPreviewSample": "Marcador de nada",
   "fontAppWide": "Fonte da aplicación",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Historial de chamadas",
   "fontSurfaceSheets": "Follas e recolectores",
   "fontSurfaceInCall": "Pantalla de chamada",
-  "fontSubtitleEntireApp": "{font} — toda a aplicación",
-  "fontSubtitleTitlesOnly": "{font} — só títulos",
+  "fontSubtitleEntireApp": "{font} - toda a aplicación",
+  "fontSubtitleTitlesOnly": "{font} - só títulos",
   "fontSubtitleCustomize": "Personalizado por pantalla",
   "background": "Fondo",
   "accent": "Acento",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Contactos",
   "contactPhotoPreviewRecents": "Recentes",
   "contactPhotoPreviewBothOn": "Fotos mostradas en contactos e recentes",
-  "contactPhotoPreviewRecentsOff": "Fotos só nos contactos — Recentes mostra as iniciais",
+  "contactPhotoPreviewRecentsOff": "Fotos só nos contactos - Recentes mostra as iniciais",
   "contactPhotoPickFromGallery": "Escolle na galería",
   "contactPhotoRemove": "Eliminar foto",
   "contactPhotoUpdated": "Foto de contacto actualizada",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Tamaño do avatar dos Recentes",
   "recentsAvatarSizeSubtitle": "Tamaño dos avatares na lista de Recentes",
   "openDialpadOnLaunch": "Abrir o teclado de marcación ao iniciar",
-  "openDialpadOnLaunchSubtitle": "Mostrar o teclado numérico ao abrir a aplicación"
+  "openDialpadOnLaunchSubtitle": "Mostrar o teclado numérico ao abrir a aplicación",
+  "answerWithVolumeKey": "Tecla para responder",
+  "answerWithVolumeKeySubtitle": "As teclas de volume responden unha chamada entrante",
+  "endCallWithPowerKey": "Tecla para finalizar a chamada",
+  "endCallWithPowerKeySubtitle": "O botón de acendido rexeita unha chamada entrante ou finaliza a chamada actual",
+  "contactPhotoFullscreenPlacementSection": "Posición do fondo",
+  "contactPhotoFullscreenPlacementFull": "Pantalla completa",
+  "contactPhotoFullscreenPlacementFullSubtitle": "A foto enche toda a pantalla detrás do contido",
+  "contactPhotoFullscreenPlacementCenter": "Centro",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto centrada verticalmente na pantalla",
+  "contactPhotoFullscreenPlacementTop": "Zona superior",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto na metade superior, menos zoom, vese máis a cara",
+  "contactPhotoFullscreenPlacementBottom": "Zona inferior",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto na metade inferior da pantalla",
+  "dialpadDeleteButton": "Botón de borrar",
+  "dialpadDeleteColorDefault": "Cor do tema",
+  "dialpadDeleteSize": "Tamaño",
+  "customDialpadDeletePicker": "Cor do botón de borrar",
+  "incomingUi": "Chamada entrante",
+  "incomingUiSubtitleDefault": "Pantalla completa bloqueado e desbloqueado",
+  "incomingUiSheetTitle": "Chamada entrante",
+  "incomingUiWhenLocked": "Cando o teléfono está bloqueado",
+  "incomingUiWhenUnlocked": "Na pantalla de inicio ou noutras aplicacións",
+  "incomingUiWhenUnlockedSubtitle": "Mentres esteas dentro de Nothing Dialer, as chamadas entrantes usan unha tarxeta na aplicación. A xanela emerxente do sistema úsase na pantalla de inicio ou noutras aplicacións.",
+  "incomingUiStyleFullscreen": "Pantalla completa",
+  "incomingUiStyleFullscreenSubtitle": "Responder sobre a pantalla de bloqueo ou a aplicación actual",
+  "incomingUiStylePopup": "Xanela emerxente",
+  "incomingUiStylePopupSubtitle": "Tarxeta superior con responder e rexeitar",
+  "incomingUiFullScreenPermissionTitle": "Pantalla completa na pantalla de bloqueo",
+  "incomingUiFullScreenPermissionBody": "Android debe permitir notificacións a pantalla completa para Nothing Dialer ou as chamadas non cubrirán a pantalla de bloqueo.",
+  "incomingUiFullScreenPermissionAction": "Permitir en Axustes",
+  "launcherNothingBlue": "Nothing azul",
+  "launcherNothingGreen": "Nothing verde",
+  "launcherSolidBlue": "Azul sólido",
+  "launcherSolidGreen": "Verde sólido",
+  "showMailSyncedContacts": "Mostrar contactos sincronizados co correo",
+  "showMailSyncedContactsInfoBody": "Incluír persoas engadidas desde o correo electrónico sen número de teléfono.",
+  "defaultDialerTitle": "ESTABLECER\nPOR DEFECTO",
+  "defaultDialerBody": "Para usar Nothing Dialer, debe establecerse como a túa aplicación de teléfono predeterminada. Isto permíteche xestionar chamadas, ver o historial e usar animacións Glyph.",
+  "defaultDialerButton": "ESTABLECER POR DEFECTO",
+  "appIconPickerTitle": "Icona da aplicación",
+  "iconUpdatedApplied": "Icona actualizada. A túa pantalla de inicio pode tardar un momento en actualizarse.",
+  "iconUpdatedSaved": "Elección gardada. A icona da pantalla de inicio actualízase nas versións finais.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Estilo Nothing",
+  "contactsCount": "{count} contactos",
+  "callsInSelectedPeriod": "{count} chamadas no período seleccionado",
+  "notifChannelOngoingCalls": "Chamadas en curso",
+  "notifChannelIncomingCalls": "Chamadas entrantes",
+  "notifChannelMissedCalls": "Chamadas perdidas",
+  "notifIncomingCallFrom": "Chamada entrante de {number}",
+  "notifTapToReturn": "Toca para volver á chamada",
+  "inCallUnmute": "Reactivar son",
+  "inCallEnd": "Finalizar",
+  "missedCallSingle": "Chamada perdida",
+  "missedCallCount": "{count} chamadas perdidas",
+  "missedCallBack": "Devolver chamada",
+  "nativeGrantPhonePermissionCallback": "Concede permiso de teléfono para devolver a chamada",
+  "nativeCannotPlaceCall": "Non se pode realizar a chamada",
+  "nativeCallFailedGeneric": "Erro na chamada",
+  "quickReplyInClass": "Na clase",
+  "quickReplyCallBack": "Devólvoche a chamada.",
+  "quickReplyCallLater": "Chámote máis tarde.",
+  "quickReplyInBus": "No autobús",
+  "quickReplyWriteOwn": "Escribe o teu...",
+  "nativeNoSpeechRecognizer": "Non hai ningún recoñecedor de voz instalado neste dispositivo. Instala a aplicación Google ou activa Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Жооп</string>
     <string name="in_call_message">Кабар</string>
     <string name="in_call_calling">Чалуу…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Кирүүчү чалуу</string>
     <string name="in_call_select_sim">SIM тандоо…</string>
     <string name="in_call_switching_sim">SIM которулууда…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Чалуу ишке ашкан жок: %1$s</string>
     <string name="native_call_permission_denied">Чалууга уруксат четке кагылды</string>
     <string name="native_already_default_dialer">Демейки терүүчү катары мурунтан эле коюлган</string>
+    <string name="notif_channel_ongoing_calls">Учурдагы чалуулар</string>
+    <string name="notif_channel_incoming_calls">Кирүүчү чалуулар</string>
+    <string name="notif_channel_missed_calls">Кабыл алынбаган чалуулар</string>
+    <string name="notif_incoming_call_from">%1$s номеринен кирүүчү чалуу</string>
+    <string name="notif_tap_to_return">Чалууга кайтуу үчүн таптаңыз</string>
+    <string name="in_call_unmute">Үндү күйгүзүү</string>
+    <string name="in_call_end">Бүтүрүү</string>
+    <string name="missed_call_single">Кабыл алынбаган чалуу</string>
+    <string name="missed_call_count">%1$d кабыл алынбаган чалуу</string>
+    <string name="missed_call_back">Кайра чалуу</string>
+    <string name="native_grant_phone_permission_callback">Кайра чалуу үчүн телефон уруксатын бериңиз</string>
+    <string name="native_cannot_place_call">Чалуу аткаруу мүмкүн эмес</string>
+    <string name="native_call_failed_generic">Чалуу ишке ашкан жок</string>
+    <string name="quick_reply_in_class">Сабактамын</string>
+    <string name="quick_reply_call_back">Кайра чалам.</string>
+    <string name="quick_reply_call_later">Кийинчерээк чалам.</string>
+    <string name="quick_reply_in_bus">Автобустамын</string>
+    <string name="quick_reply_write_own">Өзүңүз жазыңыз...</string>
+    <string name="native_no_speech_recognizer">Бул түзмөктө үн таануучу орнотулган эмес. Google колдонмосун орнотуңуз же Device Speech Services күйгүзүңүз.</string>
 </resources>

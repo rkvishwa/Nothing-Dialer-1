@@ -139,7 +139,13 @@ class _ContactPhotoSettingsSheetState
     _recentsAvatarSizeScale = main_app.recentsAvatarSizeScaleNotifier.value;
   }
 
-  Future<void> _saveContactAvatarSizeScale(double scale) async {
+  void _previewContactAvatarSizeScale(double scale) {
+    final clamped = loadAvatarSizeScaleFromPrefs(scale);
+    if (mounted) setState(() => _contactAvatarSizeScale = clamped);
+    main_app.contactAvatarSizeScaleNotifier.value = clamped;
+  }
+
+  Future<void> _persistContactAvatarSizeScale(double scale) async {
     final clamped = loadAvatarSizeScaleFromPrefs(scale);
     if (mounted) setState(() => _contactAvatarSizeScale = clamped);
     main_app.contactAvatarSizeScaleNotifier.value = clamped;
@@ -147,7 +153,13 @@ class _ContactPhotoSettingsSheetState
     await prefs.setDouble(kContactAvatarSizeScalePrefKey, clamped);
   }
 
-  Future<void> _saveRecentsAvatarSizeScale(double scale) async {
+  void _previewRecentsAvatarSizeScale(double scale) {
+    final clamped = loadAvatarSizeScaleFromPrefs(scale);
+    if (mounted) setState(() => _recentsAvatarSizeScale = clamped);
+    main_app.recentsAvatarSizeScaleNotifier.value = clamped;
+  }
+
+  Future<void> _persistRecentsAvatarSizeScale(double scale) async {
     final clamped = loadAvatarSizeScaleFromPrefs(scale);
     if (mounted) setState(() => _recentsAvatarSizeScale = clamped);
     main_app.recentsAvatarSizeScaleNotifier.value = clamped;
@@ -237,10 +249,13 @@ class _ContactPhotoSettingsSheetState
   }
 
   @override
-  Widget build(BuildContext context) {
-    // initState does not re-run on hot reload; re-sync so new fields stay valid.
+  void reassemble() {
+    super.reassemble();
     _syncFromNotifiers();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
     return wrapSettingsPickerSheet(
@@ -303,7 +318,8 @@ class _ContactPhotoSettingsSheetState
             label: l10n.contactAvatarSize,
             subtitle: l10n.contactAvatarSizeSubtitle,
             scale: _contactAvatarSizeScale,
-            onChanged: _saveContactAvatarSizeScale,
+            onChanged: _previewContactAvatarSizeScale,
+            onChangeEnd: _persistContactAvatarSizeScale,
           ),
           const SizedBox(height: 12),
           SettingsPickerSectionLabel(label: l10n.recentsContactPhotosSection),
@@ -332,7 +348,8 @@ class _ContactPhotoSettingsSheetState
             label: l10n.recentsAvatarSize,
             subtitle: l10n.recentsAvatarSizeSubtitle,
             scale: _recentsAvatarSizeScale,
-            onChanged: _saveRecentsAvatarSizeScale,
+            onChanged: _previewRecentsAvatarSizeScale,
+            onChangeEnd: _persistRecentsAvatarSizeScale,
           ),
           const SizedBox(height: 24),
         ],
@@ -683,7 +700,7 @@ class _AvatarShapeGrid extends StatelessWidget {
             children: [
               Expanded(
                 child: _StyleTab(
-                  label: 'Normal',
+                  label: AppLocalizations.of(context).contactAvatarStyleNormal,
                   selected: selectedStyle == ContactAvatarStyle.normal,
                   onTap: () => onStyleSelected(ContactAvatarStyle.normal),
                 ),
@@ -691,7 +708,7 @@ class _AvatarShapeGrid extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _StyleTab(
-                  label: 'Nothing style',
+                  label: AppLocalizations.of(context).contactAvatarStyleNothing,
                   selected: selectedStyle == ContactAvatarStyle.nothing,
                   onTap: () => onStyleSelected(ContactAvatarStyle.nothing),
                 ),
@@ -781,12 +798,14 @@ class _AvatarSizeSliderRow extends StatelessWidget {
     required this.subtitle,
     required this.scale,
     required this.onChanged,
+    required this.onChangeEnd,
   });
 
   final String label;
   final String subtitle;
   final double scale;
   final ValueChanged<double> onChanged;
+  final ValueChanged<double> onChangeEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -832,6 +851,7 @@ class _AvatarSizeSliderRow extends StatelessWidget {
           Slider(
             value: _sliderFromAvatarScale(scale),
             onChanged: (v) => onChanged(_avatarScaleFromSlider(v)),
+            onChangeEnd: (v) => onChangeEnd(_avatarScaleFromSlider(v)),
           ),
         ],
       ),

@@ -10,8 +10,8 @@
   "simAndCallsSection": "Karta SIM i połączenia",
   "callListsSection": "Listy połączeń",
   "contactsAndRecentsSection": "Kontakty i ostatnie",
-  "glyphCallingSection": "Glif — wzywanie",
-  "glyphOngoingSection": "Glif — podczas rozmowy",
+  "glyphCallingSection": "Glif - wzywanie",
+  "glyphOngoingSection": "Glif - podczas rozmowy",
   "torchIncomingGroup": "Przychodzące",
   "torchOutgoingGroup": "Wychodzące",
   "torchDuringCallGroup": "Podczas rozmowy",
@@ -31,10 +31,10 @@
   "fontNdot": "Nic (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Niektóre czcionki nie obsługują każdego systemu pisma. Pobierz ten pakiet, aby wszystkie języki wyświetlały się poprawnie.",
-  "fontNotoAlreadyDownloaded": "Te czcionki zostały już pobrane na to urządzenie.",
+  "fontNotoInfo": "Niektóre czcionki nie obsługują wszystkich systemów pisma. Pobierz ten pakiet, aby wszystkie języki wyświetlały się poprawnie.",
+  "fontNotoAlreadyDownloaded": "Te czcionki są już pobrane na tym urządzeniu.",
   "fontNotoDownload": "Czcionki wielojęzyczne",
-  "fontNotoDownloading": "Pobieram…",
+  "fontNotoDownloading": "Pobieranie…",
   "fontNotoReady": "Pobrano",
   "fontNotoDownloadFailed": "Pobieranie czcionki nie powiodło się. Sprawdź połączenie i spróbuj ponownie.",
   "fontNotoUseAfterDownload": "Pobierz czcionki wielojęzyczne, aby uzyskać pełną obsługę języków",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Historia połączeń",
   "fontSurfaceSheets": "Arkusze i zbieracze",
   "fontSurfaceInCall": "Ekran połączenia",
-  "fontSubtitleEntireApp": "{font} — cała aplikacja",
-  "fontSubtitleTitlesOnly": "{font} — tylko tytuły",
+  "fontSubtitleEntireApp": "{font} - cała aplikacja",
+  "fontSubtitleTitlesOnly": "{font} - tylko tytuły",
   "fontSubtitleCustomize": "Niestandardowe na ekran",
   "background": "Tło",
   "accent": "Akcent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Kontakty",
   "contactPhotoPreviewRecents": "Najnowsze",
   "contactPhotoPreviewBothOn": "Zdjęcia pokazane w kontaktach i w Ostatnich",
-  "contactPhotoPreviewRecentsOff": "Zdjęcia tylko w kontaktach — w sekcji Ostatnie wyświetlane są inicjały",
+  "contactPhotoPreviewRecentsOff": "Zdjęcia tylko w kontaktach - w sekcji Ostatnie wyświetlane są inicjały",
   "contactPhotoPickFromGallery": "Wybierz z galerii",
   "contactPhotoRemove": "Usuń zdjęcie",
   "contactPhotoUpdated": "Zdjęcie kontaktu zaktualizowane",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Stuknij przyciski odbierania lub odrzucania",
   "answerHuawei": "Styl Huaweia",
   "answerHuaweiSubtitle": "Przeciągnij kółko na zielony telefon, aby odebrać",
-  "answerHuaweiTileSubtitle": "Huawei — przeciągnij na kolor zielony/czerwony",
+  "answerHuaweiTileSubtitle": "Huawei - przeciągnij na kolor zielony/czerwony",
   "calling": "Powołanie",
   "callDisplay": "Wyświetlanie połączenia",
   "callDisplaySubtitleDefault": "Pokaż nazwę i numer",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Rozmiar awatara ostatnich",
   "recentsAvatarSizeSubtitle": "Rozmiar awatarów na liście Ostatnie",
   "openDialpadOnLaunch": "Otwórz klawiaturę numeryczną przy starcie",
-  "openDialpadOnLaunchSubtitle": "Pokaż klawiaturę numeryczną po otwarciu aplikacji"
+  "openDialpadOnLaunchSubtitle": "Pokaż klawiaturę numeryczną po otwarciu aplikacji",
+  "answerWithVolumeKey": "Przycisk odbierania",
+  "answerWithVolumeKeySubtitle": "Przyciski głośności odbierają połączenie przychodzące",
+  "endCallWithPowerKey": "Przycisk kończenia połączenia",
+  "endCallWithPowerKeySubtitle": "Przycisk zasilania odrzuca połączenie przychodzące lub kończy bieżące połączenie",
+  "contactPhotoFullscreenPlacementSection": "Pozycja tła",
+  "contactPhotoFullscreenPlacementFull": "Pełny ekran",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Zdjęcie wypełnia cały ekran za treścią",
+  "contactPhotoFullscreenPlacementCenter": "Środek",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Zdjęcie wyśrodkowane pionowo na ekranie",
+  "contactPhotoFullscreenPlacementTop": "Górny obszar",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Zdjęcie w górnej połowie, mniejsze przybliżenie, lepiej widoczna twarz",
+  "contactPhotoFullscreenPlacementBottom": "Dolny obszar",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Zdjęcie w dolnej połowie ekranu",
+  "dialpadDeleteButton": "Przycisk usuwania",
+  "dialpadDeleteColorDefault": "Kolor motywu",
+  "dialpadDeleteSize": "Rozmiar",
+  "customDialpadDeletePicker": "Kolor przycisku usuwania",
+  "incomingUi": "Połączenie przychodzące",
+  "incomingUiSubtitleDefault": "Pełny ekran przy zablokowanym i odblokowanym ekranie",
+  "incomingUiSheetTitle": "Połączenie przychodzące",
+  "incomingUiWhenLocked": "Gdy telefon jest zablokowany",
+  "incomingUiWhenUnlocked": "Na ekranie głównym lub w innych aplikacjach",
+  "incomingUiWhenUnlockedSubtitle": "Gdy jesteś w Nothing Dialer, połączenia przychodzące używają karty w aplikacji. Wyskakujące okno systemowe jest używane na ekranie głównym lub w innych aplikacjach.",
+  "incomingUiStyleFullscreen": "Pełny ekran",
+  "incomingUiStyleFullscreenSubtitle": "Odbierz nad ekranem blokady lub bieżącą aplikacją",
+  "incomingUiStylePopup": "Okno wyskakujące",
+  "incomingUiStylePopupSubtitle": "Górna karta z przyciskami odbierz i odrzuć",
+  "incomingUiFullScreenPermissionTitle": "Pełny ekran na ekranie blokady",
+  "incomingUiFullScreenPermissionBody": "Android musi zezwolić na powiadomienia pełnoekranowe dla Nothing Dialer, inaczej połączenia nie zakryją ekranu blokady.",
+  "incomingUiFullScreenPermissionAction": "Zezwól w Ustawieniach",
+  "launcherNothingBlue": "Nothing niebieski",
+  "launcherNothingGreen": "Nothing zielony",
+  "launcherSolidBlue": "Jednolity niebieski",
+  "launcherSolidGreen": "Jednolity zielony",
+  "showMailSyncedContacts": "Pokaż kontakty zsynchronizowane z pocztą",
+  "showMailSyncedContactsInfoBody": "Uwzględnij osoby dodane z poczty e-mail bez numeru telefonu.",
+  "defaultDialerTitle": "USTAW JAKO\nDOMYŚLNĄ",
+  "defaultDialerBody": "Aby używać Nothing Dialer, musisz ustawić ją jako domyślną aplikację telefonu. Pozwala to zarządzać połączeniami, przeglądać historię i korzystać z animacji Glyph.",
+  "defaultDialerButton": "USTAW JAKO DOMYŚLNĄ",
+  "appIconPickerTitle": "Ikona aplikacji",
+  "iconUpdatedApplied": "Ikona zaktualizowana. Odświeżenie ekranu głównego może chwilę potrwać.",
+  "iconUpdatedSaved": "Wybór zapisany. Ikona ekranu głównego aktualizuje się w wersjach produkcyjnych.",
+  "contactAvatarStyleNormal": "Normalny",
+  "contactAvatarStyleNothing": "Styl Nothing",
+  "contactsCount": "{count} kontaktów",
+  "callsInSelectedPeriod": "{count} połączeń w wybranym okresie",
+  "notifChannelOngoingCalls": "Trwające połączenia",
+  "notifChannelIncomingCalls": "Połączenia przychodzące",
+  "notifChannelMissedCalls": "Nieodebrane połączenia",
+  "notifIncomingCallFrom": "Połączenie przychodzące od {number}",
+  "notifTapToReturn": "Dotknij, aby wrócić do połączenia",
+  "inCallUnmute": "Wyłącz wyciszenie",
+  "inCallEnd": "Zakończ",
+  "missedCallSingle": "Nieodebrane połączenie",
+  "missedCallCount": "{count} nieodebranych połączeń",
+  "missedCallBack": "Oddzwoń",
+  "nativeGrantPhonePermissionCallback": "Przyznaj uprawnienie telefonu, aby oddzwonić",
+  "nativeCannotPlaceCall": "Nie można nawiązać połączenia",
+  "nativeCallFailedGeneric": "Połączenie nie powiodło się",
+  "quickReplyInClass": "Na zajęciach",
+  "quickReplyCallBack": "Oddzwonię do Ciebie.",
+  "quickReplyCallLater": "Zadzwonię później.",
+  "quickReplyInBus": "W autobusie",
+  "quickReplyWriteOwn": "Napisz własną...",
+  "nativeNoSpeechRecognizer": "Na tym urządzeniu nie zainstalowano rozpoznawania mowy. Zainstaluj aplikację Google lub włącz Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

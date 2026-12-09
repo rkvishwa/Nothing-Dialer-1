@@ -12,6 +12,7 @@
     <string name="in_call_answer">જવાબ આપો</string>
     <string name="in_call_message">સંદેશ</string>
     <string name="in_call_calling">કૉલ કરી રહ્યાં છીએ…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ઇનકમિંગ કૉલ</string>
     <string name="in_call_select_sim">સિમ પસંદ કરો...</string>
     <string name="in_call_switching_sim">સિમ સ્વિચ કરી રહ્યાં છીએ...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">કૉલ નિષ્ફળ થયો: %1$s</string>
     <string name="native_call_permission_denied">કૉલની પરવાનગી નકારી</string>
     <string name="native_already_default_dialer">પહેલેથી જ ડિફૉલ્ટ ડાયલર તરીકે સેટ કરેલ છે</string>
+    <string name="notif_channel_ongoing_calls">ચાલુ કૉલ્સ</string>
+    <string name="notif_channel_incoming_calls">ઇનકમિંગ કૉલ્સ</string>
+    <string name="notif_channel_missed_calls">મિસ્ડ કૉલ્સ</string>
+    <string name="notif_incoming_call_from">%1$s તરફથી ઇનકમિંગ કૉલ</string>
+    <string name="notif_tap_to_return">કૉલ પર પાછા જવા ટૅપ કરો</string>
+    <string name="in_call_unmute">અનમ્યૂટ</string>
+    <string name="in_call_end">સમાપ્ત</string>
+    <string name="missed_call_single">મિસ્ડ કૉલ</string>
+    <string name="missed_call_count">%1$d મિસ્ડ કૉલ્સ</string>
+    <string name="missed_call_back">પાછો કૉલ કરો</string>
+    <string name="native_grant_phone_permission_callback">પાછો કૉલ કરવા માટે ફોનની પરવાનગી આપો</string>
+    <string name="native_cannot_place_call">કૉલ કરી શકાયો નહીં</string>
+    <string name="native_call_failed_generic">કૉલ નિષ્ફળ ગયો</string>
+    <string name="quick_reply_in_class">ક્લાસમાં છું</string>
+    <string name="quick_reply_call_back">હું તમને પાછો કૉલ કરીશ.</string>
+    <string name="quick_reply_call_later">હું તમને પછી કૉલ કરીશ.</string>
+    <string name="quick_reply_in_bus">બસમાં છું</string>
+    <string name="quick_reply_write_own">તમારો સંદેશ લખો...</string>
+    <string name="native_no_speech_recognizer">આ ઉપકરણ પર કોઈ સ્પીચ રેકગ્નાઇઝર ઇન્સ્ટોલ કરેલું નથી. Google એપ ઇન્સ્ટોલ કરો અથવા Device Speech Services ચાલુ કરો.</string>
 </resources>

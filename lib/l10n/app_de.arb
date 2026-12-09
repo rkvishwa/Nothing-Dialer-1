@@ -32,12 +32,12 @@
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
   "fontNotoInfo": "Einige Schriftarten unterstützen nicht jedes Schriftsystem. Laden Sie dieses Paket herunter, damit alle Sprachen korrekt angezeigt werden.",
-  "fontNotoAlreadyDownloaded": "Diese Schriftarten sind bereits auf dieses Gerät heruntergeladen.",
+  "fontNotoAlreadyDownloaded": "Diese Schriftarten sind bereits auf diesem Gerät heruntergeladen.",
   "fontNotoDownload": "Mehrsprachige Schriftarten",
-  "fontNotoDownloading": "Herunterladen…",
+  "fontNotoDownloading": "Wird heruntergeladen…",
   "fontNotoReady": "Heruntergeladen",
   "fontNotoDownloadFailed": "Der Download der Schriftart ist fehlgeschlagen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-  "fontNotoUseAfterDownload": "Laden Sie mehrsprachige Schriftarten herunter, um vollständige Sprachunterstützung zu erhalten",
+  "fontNotoUseAfterDownload": "Laden Sie mehrsprachige Schriftarten für volle Sprachunterstützung herunter",
   "fontPickerTitle": "Schriftart",
   "fontPreviewSample": "Nichts Dialer",
   "fontAppWide": "App-Schriftart",
@@ -236,7 +236,7 @@
   "cancel": "Stornieren",
   "done": "Erledigt",
   "save": "Speichern",
-  "block": "Blockieren",
+  "block": "Block",
   "delete": "Löschen",
   "recents": "Zuletzt",
   "contacts": "Kontakte",
@@ -374,7 +374,7 @@
   "upToContacts": "Bis zu {count} Kontakte",
   "answerButtonTapSubtitle": "Tippen Sie auf die Schaltfläche, um zu antworten",
   "filterCalls": "Anrufe filtern",
-  "filterTooltip": "Filtern",
+  "filterTooltip": "Filter",
   "settingsTooltip": "Einstellungen",
   "filterAllSubtitle": "Gesamtes Anrufprotokoll",
   "filterMissedSubtitle": "Verpasst und abgelehnt",
@@ -412,7 +412,7 @@
   "simDontAskAgainSubtitle": "Diese SIM-Karte als Standard verwenden (Änderung in den Einstellungen)",
   "addContact": "Kontakt hinzufügen",
   "createContact": "Kontakt erstellen",
-  "paste": "Einfügen",
+  "paste": "Paste",
   "clear": "Klar",
   "returnToCall": "Zurück zum Anruf",
   "numberOfRecordsTitle": "Anzahl der Datensätze",
@@ -435,7 +435,7 @@
   "whatsapp": "WhatsApp",
   "sendMessage": "Senden Sie eine Nachricht",
   "addToExistingContactAction": "Zu einem Kontakt hinzufügen",
-  "mobileLabel": "Mobil",
+  "mobileLabel": "Mobile",
   "callingSimForContactTitle": "SIM-Karte für diesen Kontakt anrufen",
   "contactSettings": "Kontakteinstellungen",
   "setCallingSim": "Anruf-SIM einstellen",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Avatar-Größe bei „Zuletzt verwendet“",
   "recentsAvatarSizeSubtitle": "Größe der Avatare in der Liste „Zuletzt verwendet“",
   "openDialpadOnLaunch": "Wähltastatur beim Start öffnen",
-  "openDialpadOnLaunchSubtitle": "Wähltastatur beim Öffnen der App anzeigen"
+  "openDialpadOnLaunchSubtitle": "Wähltastatur beim Öffnen der App anzeigen",
+  "answerWithVolumeKey": "Annahmetaste",
+  "answerWithVolumeKeySubtitle": "Lautstärketasten nehmen einen eingehenden Anruf an",
+  "endCallWithPowerKey": "Auflegetaste",
+  "endCallWithPowerKeySubtitle": "Die Ein/Aus-Taste weist einen eingehenden Anruf ab oder beendet den aktuellen Anruf",
+  "contactPhotoFullscreenPlacementSection": "Hintergrundposition",
+  "contactPhotoFullscreenPlacementFull": "Vollbild",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Foto füllt den gesamten Bildschirm hinter dem Inhalt",
+  "contactPhotoFullscreenPlacementCenter": "Mitte",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto vertikal auf dem Bildschirm zentriert",
+  "contactPhotoFullscreenPlacementTop": "Oberer Bereich",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto in der oberen Hälfte, weniger Zoom, mehr vom Gesicht sichtbar",
+  "contactPhotoFullscreenPlacementBottom": "Unterer Bereich",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto in der unteren Hälfte des Bildschirms",
+  "dialpadDeleteButton": "Löschtaste",
+  "dialpadDeleteColorDefault": "Designfarbe",
+  "dialpadDeleteSize": "Größe",
+  "customDialpadDeletePicker": "Farbe der Löschtaste",
+  "incomingUi": "Eingehender Anruf",
+  "incomingUiSubtitleDefault": "Vollbild im gesperrten und entsperrten Zustand",
+  "incomingUiSheetTitle": "Eingehender Anruf",
+  "incomingUiWhenLocked": "Wenn das Telefon gesperrt ist",
+  "incomingUiWhenUnlocked": "Auf dem Startbildschirm oder in anderen Apps",
+  "incomingUiWhenUnlockedSubtitle": "Wenn Sie sich in Nothing Dialer befinden, verwenden eingehende Anrufe eine In-App-Karte. Das System-Popup wird auf dem Startbildschirm oder in anderen Apps verwendet.",
+  "incomingUiStyleFullscreen": "Vollbild",
+  "incomingUiStyleFullscreenSubtitle": "Über dem Sperrbildschirm oder der aktuellen App annehmen",
+  "incomingUiStylePopup": "Popup",
+  "incomingUiStylePopupSubtitle": "Obere Karte mit Annehmen und Ablehnen",
+  "incomingUiFullScreenPermissionTitle": "Vollbild auf dem Sperrbildschirm",
+  "incomingUiFullScreenPermissionBody": "Android muss Vollbildbenachrichtigungen für Nothing Dialer zulassen, sonst überdecken Anrufe den Sperrbildschirm nicht.",
+  "incomingUiFullScreenPermissionAction": "In Einstellungen zulassen",
+  "launcherNothingBlue": "Nothing Blau",
+  "launcherNothingGreen": "Nothing Grün",
+  "launcherSolidBlue": "Einfarbig Blau",
+  "launcherSolidGreen": "Einfarbig Grün",
+  "showMailSyncedContacts": "E-Mail-synchronisierte Kontakte anzeigen",
+  "showMailSyncedContactsInfoBody": "Personen einschließen, die ohne Telefonnummer per E-Mail hinzugefügt wurden.",
+  "defaultDialerTitle": "ALS STANDARD\nFESTLEGEN",
+  "defaultDialerBody": "Um Nothing Dialer zu verwenden, muss die App als Standard-Telefon-App festgelegt werden. So können Sie Anrufe verwalten, den Verlauf ansehen und Glyph-Animationen nutzen.",
+  "defaultDialerButton": "ALS STANDARD FESTLEGEN",
+  "appIconPickerTitle": "App-Symbol",
+  "iconUpdatedApplied": "Symbol aktualisiert. Ihr Startbildschirm benötigt möglicherweise einen Moment zur Aktualisierung.",
+  "iconUpdatedSaved": "Auswahl gespeichert. Das Startbildschirm-Symbol wird in Release-Builds aktualisiert.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Nothing-Stil",
+  "contactsCount": "{count} Kontakte",
+  "callsInSelectedPeriod": "{count} Anrufe im gewählten Zeitraum",
+  "notifChannelOngoingCalls": "Laufende Anrufe",
+  "notifChannelIncomingCalls": "Eingehende Anrufe",
+  "notifChannelMissedCalls": "Verpasste Anrufe",
+  "notifIncomingCallFrom": "Eingehender Anruf von {number}",
+  "notifTapToReturn": "Tippen, um zum Anruf zurückzukehren",
+  "inCallUnmute": "Stummschaltung aufheben",
+  "inCallEnd": "Beenden",
+  "missedCallSingle": "Verpasster Anruf",
+  "missedCallCount": "{count} verpasste Anrufe",
+  "missedCallBack": "Zurückrufen",
+  "nativeGrantPhonePermissionCallback": "Telefonberechtigung für Rückruf erteilen",
+  "nativeCannotPlaceCall": "Anruf kann nicht getätigt werden",
+  "nativeCallFailedGeneric": "Anruf fehlgeschlagen",
+  "quickReplyInClass": "Im Unterricht",
+  "quickReplyCallBack": "Ich rufe Sie zurück.",
+  "quickReplyCallLater": "Ich rufe Sie später an.",
+  "quickReplyInBus": "Im Bus",
+  "quickReplyWriteOwn": "Eigene Nachricht schreiben...",
+  "nativeNoSpeechRecognizer": "Auf diesem Gerät ist keine Spracherkennung installiert. Installieren Sie die Google-App oder aktivieren Sie Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

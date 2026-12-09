@@ -12,6 +12,7 @@
     <string name="in_call_answer">回答</string>
     <string name="in_call_message">訊息</string>
     <string name="in_call_calling">呼叫…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">來電</string>
     <string name="in_call_select_sim">選擇SIM卡...</string>
     <string name="in_call_switching_sim">切換 SIM 卡...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">通話失敗：%1$s</string>
     <string name="native_call_permission_denied">呼叫權限被拒絕</string>
     <string name="native_already_default_dialer">已設定為預設撥號器</string>
+    <string name="notif_channel_ongoing_calls">進行中的通話</string>
+    <string name="notif_channel_incoming_calls">來電</string>
+    <string name="notif_channel_missed_calls">未接來電</string>
+    <string name="notif_incoming_call_from">來自 %1$s 的來電</string>
+    <string name="notif_tap_to_return">輕觸以返回通話</string>
+    <string name="in_call_unmute">取消靜音</string>
+    <string name="in_call_end">結束</string>
+    <string name="missed_call_single">未接來電</string>
+    <string name="missed_call_count">%1$d 通未接來電</string>
+    <string name="missed_call_back">回撥</string>
+    <string name="native_grant_phone_permission_callback">請授予電話權限以回撥</string>
+    <string name="native_cannot_place_call">無法撥打電話</string>
+    <string name="native_call_failed_generic">通話失敗</string>
+    <string name="quick_reply_in_class">上課中</string>
+    <string name="quick_reply_call_back">我稍後回電給您。</string>
+    <string name="quick_reply_call_later">我晚點再打給您。</string>
+    <string name="quick_reply_in_bus">在公車上</string>
+    <string name="quick_reply_write_own">自訂回覆...</string>
+    <string name="native_no_speech_recognizer">此裝置未安裝語音辨識器。請安裝 Google 應用程式或啟用 Device Speech Services。</string>
 </resources>

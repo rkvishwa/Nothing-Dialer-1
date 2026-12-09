@@ -31,13 +31,13 @@
   "fontNdot": "کچھ نہیں (NDot)",
   "fontSerif": "روبوٹو سیرف",
   "fontNoto": "Noto",
-  "fontNotoInfo": "کچھ فونٹس میں ہر تحریری نظام شامل نہیں ہوتا ہے۔ اس پیک کو ڈاؤن لوڈ کریں تاکہ تمام زبانیں صحیح طریقے سے ظاہر ہوں۔",
-  "fontNotoAlreadyDownloaded": "یہ فونٹس پہلے ہی اس ڈیوائس پر ڈاؤن لوڈ ہو چکے ہیں۔",
+  "fontNotoInfo": "کچھ فونٹس میں ہر تحریری نظام شامل نہیں ہوتا۔ تمام زبانیں درست دکھانے کے لیے یہ پیک ڈاؤن لوڈ کریں۔",
+  "fontNotoAlreadyDownloaded": "یہ فونٹس اس آلے پر پہلے ہی ڈاؤن لوڈ ہو چکے ہیں۔",
   "fontNotoDownload": "کثیر لسانی فونٹس",
   "fontNotoDownloading": "ڈاؤن لوڈ ہو رہا ہے…",
-  "fontNotoReady": "ڈاؤن لوڈ کیا گیا۔",
+  "fontNotoReady": "ڈاؤن لوڈ ہو گیا",
   "fontNotoDownloadFailed": "فونٹ ڈاؤن لوڈ ناکام ہوگیا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
-  "fontNotoUseAfterDownload": "مکمل زبان کی مدد کے لیے کثیر لسانی فونٹس ڈاؤن لوڈ کریں۔",
+  "fontNotoUseAfterDownload": "مکمل زبان کی سپورٹ کے لیے کثیر لسانی فونٹس ڈاؤن لوڈ کریں",
   "fontPickerTitle": "فونٹ",
   "fontPreviewSample": "کچھ نہیں ڈائلر",
   "fontAppWide": "ایپ فونٹ",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "تاریخ کو کال کریں۔",
   "fontSurfaceSheets": "چادریں اور چننے والے",
   "fontSurfaceInCall": "ان کال اسکرین",
-  "fontSubtitleEntireApp": "{font} — پوری ایپ",
-  "fontSubtitleTitlesOnly": "{font} — صرف عنوانات",
+  "fontSubtitleEntireApp": "{font} - پوری ایپ",
+  "fontSubtitleTitlesOnly": "{font} - صرف عنوانات",
   "fontSubtitleCustomize": "اپنی مرضی کے مطابق فی اسکرین",
   "background": "پس منظر",
   "accent": "لہجہ",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "رابطے",
   "contactPhotoPreviewRecents": "حالیہ",
   "contactPhotoPreviewBothOn": "رابطوں اور حالیہ تصاویر میں دکھائی گئی تصاویر",
-  "contactPhotoPreviewRecentsOff": "صرف رابطوں میں تصویریں — حالیہ ابتدائی نام دکھاتا ہے۔",
+  "contactPhotoPreviewRecentsOff": "صرف رابطوں میں تصویریں - حالیہ ابتدائی نام دکھاتا ہے۔",
   "contactPhotoPickFromGallery": "گیلری سے انتخاب کریں۔",
   "contactPhotoRemove": "تصویر ہٹا دیں۔",
   "contactPhotoUpdated": "رابطہ تصویر اپ ڈیٹ ہو گئی۔",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "جواب یا انکار کے بٹن پر ٹیپ کریں۔",
   "answerHuawei": "ہواوے کا انداز",
   "answerHuaweiSubtitle": "جواب دینے کے لیے دائرے کو سبز فون پر گھسیٹیں۔",
-  "answerHuaweiTileSubtitle": "Huawei — سبز / سرخ پر گھسیٹیں۔",
+  "answerHuaweiTileSubtitle": "Huawei - سبز / سرخ پر گھسیٹیں۔",
   "calling": "کال کرنا",
   "callDisplay": "کال ڈسپلے",
   "callDisplaySubtitleDefault": "نام اور نمبر دکھائیں۔",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "حالیہ اوتار کا سائز",
   "recentsAvatarSizeSubtitle": "حالیہ فہرست میں اوتار کا سائز",
   "openDialpadOnLaunch": "شروع پر ڈائل پیڈ کھولیں",
-  "openDialpadOnLaunchSubtitle": "ایپ کھولنے پر ڈائل پیڈ دکھائیں"
+  "openDialpadOnLaunchSubtitle": "ایپ کھولنے پر ڈائل پیڈ دکھائیں",
+  "answerWithVolumeKey": "جواب دینے کی کلید",
+  "answerWithVolumeKeySubtitle": "والیوم کیز آنے والی کال کا جواب دیتی ہیں",
+  "endCallWithPowerKey": "کال ختم کرنے کی کلید",
+  "endCallWithPowerKeySubtitle": "پاور بٹن آنے والی کال کو مسترد کرتا ہے یا موجودہ کال ختم کرتا ہے",
+  "contactPhotoFullscreenPlacementSection": "پس منظر کی پوزیشن",
+  "contactPhotoFullscreenPlacementFull": "مکمل اسکرین",
+  "contactPhotoFullscreenPlacementFullSubtitle": "تصویر مواد کے پیچھے پوری اسکرین بھر دیتی ہے",
+  "contactPhotoFullscreenPlacementCenter": "درمیان",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "تصویر اسکرین پر عمودی طور پر درمیان میں",
+  "contactPhotoFullscreenPlacementTop": "اوپری حصہ",
+  "contactPhotoFullscreenPlacementTopSubtitle": "اوپری نصف میں تصویر، کم زوم، چہرہ زیادہ نظر آتا ہے",
+  "contactPhotoFullscreenPlacementBottom": "نچلا حصہ",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "اسکرین کے نچلے نصف میں تصویر",
+  "dialpadDeleteButton": "حذف کرنے کا بٹن",
+  "dialpadDeleteColorDefault": "تھیم کا رنگ",
+  "dialpadDeleteSize": "سائز",
+  "customDialpadDeletePicker": "حذف کرنے کے بٹن کا رنگ",
+  "incomingUi": "آنے والی کال",
+  "incomingUiSubtitleDefault": "لاک اور ان لاک ہونے پر مکمل اسکرین",
+  "incomingUiSheetTitle": "آنے والی کال",
+  "incomingUiWhenLocked": "جب فون لاک ہو",
+  "incomingUiWhenUnlocked": "ہوم اسکرین پر یا دیگر ایپس میں",
+  "incomingUiWhenUnlockedSubtitle": "جب آپ Nothing Dialer کے اندر ہوں، تو آنے والی کالز ان ایپ کارڈ استعمال کرتی ہیں۔ ہوم اسکرین یا دیگر ایپس میں سسٹم پاپ اپ استعمال ہوتا ہے۔",
+  "incomingUiStyleFullscreen": "مکمل اسکرین",
+  "incomingUiStyleFullscreenSubtitle": "لاک اسکرین یا موجودہ ایپ کے اوپر جواب دیں",
+  "incomingUiStylePopup": "پاپ اپ",
+  "incomingUiStylePopupSubtitle": "جواب اور مسترد بٹنوں کے ساتھ اوپری کارڈ",
+  "incomingUiFullScreenPermissionTitle": "لاک اسکرین مکمل اسکرین",
+  "incomingUiFullScreenPermissionBody": "Android کو Nothing Dialer کے لیے مکمل اسکرین اطلاعات کی اجازت دینی ہوگی ورنہ کالز لاک اسکرین کو نہیں ڈھانپیں گی۔",
+  "incomingUiFullScreenPermissionAction": "ترتیبات میں اجازت دیں",
+  "launcherNothingBlue": "Nothing نیلا",
+  "launcherNothingGreen": "Nothing سبز",
+  "launcherSolidBlue": "گہرا نیلا",
+  "launcherSolidGreen": "گہرا سبز",
+  "showMailSyncedContacts": "میل سے مطابقت پذیر رابطے دکھائیں",
+  "showMailSyncedContactsInfoBody": "فون نمبر کے بغیر ای میل سے شامل کیے گئے لوگوں کو شامل کریں۔",
+  "defaultDialerTitle": "بطور ڈیفالٹ\nسیٹ کریں",
+  "defaultDialerBody": "Nothing Dialer استعمال کرنے کے لیے، اسے آپ کی ڈیفالٹ فون ایپ کے طور پر سیٹ کرنا ضروری ہے۔ اس سے آپ کالز کا انتظام کر سکتے ہیں، تاریخ دیکھ سکتے ہیں اور Glyph اینیمیشنز استعمال کر سکتے ہیں۔",
+  "defaultDialerButton": "بطور ڈیفالٹ سیٹ کریں",
+  "appIconPickerTitle": "ایپ آئیکن",
+  "iconUpdatedApplied": "آئیکن اپ ڈیٹ ہو گیا۔ آپ کی ہوم اسکرین کو ریفریش ہونے میں ایک لمحہ لگ سکتا ہے۔",
+  "iconUpdatedSaved": "انتخاب محفوظ ہو گیا۔ ریلیز بلڈز میں ہوم اسکرین آئیکن اپ ڈیٹ ہوتا ہے۔",
+  "contactAvatarStyleNormal": "عام",
+  "contactAvatarStyleNothing": "Nothing انداز",
+  "contactsCount": "{count} رابطے",
+  "callsInSelectedPeriod": "منتخب مدت میں {count} کالز",
+  "notifChannelOngoingCalls": "جاری کالز",
+  "notifChannelIncomingCalls": "آنے والی کالز",
+  "notifChannelMissedCalls": "مسڈ کالز",
+  "notifIncomingCallFrom": "{number} سے آنے والی کال",
+  "notifTapToReturn": "کال پر واپس جانے کے لیے تھپتھپائیں",
+  "inCallUnmute": "ان میوٹ",
+  "inCallEnd": "ختم کریں",
+  "missedCallSingle": "مسڈ کال",
+  "missedCallCount": "{count} مسڈ کالز",
+  "missedCallBack": "واپس کال کریں",
+  "nativeGrantPhonePermissionCallback": "واپس کال کرنے کے لیے فون کی اجازت دیں",
+  "nativeCannotPlaceCall": "کال نہیں کی جا سکی",
+  "nativeCallFailedGeneric": "کال ناکام ہو گئی",
+  "quickReplyInClass": "کلاس میں ہوں",
+  "quickReplyCallBack": "میں آپ کو واپس کال کروں گا۔",
+  "quickReplyCallLater": "میں آپ کو بعد میں کال کروں گا۔",
+  "quickReplyInBus": "بس میں ہوں",
+  "quickReplyWriteOwn": "اپنا پیغام لکھیں...",
+  "nativeNoSpeechRecognizer": "اس آلے پر کوئی اسپیچ ریکگنائزر انسٹال نہیں ہے۔ Google ایپ انسٹال کریں یا Device Speech Services فعال کریں۔",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -291,7 +291,7 @@
     "inCallCallingVia": "Вызов через {sim}",
     "inCallCallingViaHtml": "Вызов через <b>{sim}</b>",
     "inCallChooseSim": "Выберите SIM для этого вызова",
-    "inCallDragAnswerDecline": "Вправо — ответить · влево — отклонить",
+    "inCallDragAnswerDecline": "Вправо - ответить · влево - отклонить",
     "inCallMobileNumber": "Мобильный {number}",
     "inCallAudioRouteCurrent": "{label}  (Текущий)",
     "inCallCallViaFrom": "Вызов через <b>{sim}</b> с",

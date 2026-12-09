@@ -26,19 +26,19 @@
   "languageDeviceDefault": "Impostazione predefinita del dispositivo",
   "languagePickerTitle": "Lingua",
   "languageSearchHint": "Cerca lingue",
-  "font": "Carattere",
+  "font": "Font",
   "fontSystem": "Predefinito del sistema",
   "fontNdot": "Niente (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Alcuni caratteri non includono tutti i sistemi di scrittura. Scarica questo pacchetto in modo che tutte le lingue vengano visualizzate correttamente.",
-  "fontNotoAlreadyDownloaded": "Questi caratteri sono già scaricati su questo dispositivo.",
-  "fontNotoDownload": "Caratteri multilingue",
-  "fontNotoDownloading": "Download in corso...",
+  "fontNotoInfo": "Alcuni font non includono tutti i sistemi di scrittura. Scarica questo pacchetto per visualizzare correttamente tutte le lingue.",
+  "fontNotoAlreadyDownloaded": "Questi font sono già scaricati su questo dispositivo.",
+  "fontNotoDownload": "Font multilingue",
+  "fontNotoDownloading": "Download…",
   "fontNotoReady": "Scaricato",
   "fontNotoDownloadFailed": "Download del carattere non riuscito. Controlla la connessione e riprova.",
-  "fontNotoUseAfterDownload": "Scarica font multilingue per il supporto linguistico completo",
-  "fontPickerTitle": "Carattere",
+  "fontNotoUseAfterDownload": "Scarica i font multilingue per il supporto completo delle lingue",
+  "fontPickerTitle": "Font",
   "fontPreviewSample": "Niente Dialer",
   "fontAppWide": "Carattere dell'app",
   "fontApplyTo": "Candidati a",
@@ -250,7 +250,7 @@
   "favourites": "Preferiti",
   "addFavourite": "Aggiungi preferito",
   "favouritesDrawerHint": "Utilizza il menu per aggiungere contatti. Tocca fuori dal cassetto o fallo scorrere per chiuderlo. Aggiungi a Speciali un contatto dai suoi dettagli o premi a lungo una chiamata in Recenti.",
-  "menu": "Menù",
+  "menu": "Menu",
   "noFavouritesYet": "Nessun preferito ancora\nApri il menu per aggiungerne uno o aggiungi un contatto a Speciali.",
   "contactsPermissionNeeded": "È necessaria l'autorizzazione per i contatti",
   "chooseContact": "Scegli contatto",
@@ -338,7 +338,7 @@
   "voiceSearchFailed": "Ricerca vocale fallita: {error}",
   "customColor": "Costume",
   "selectColor": "Seleziona il colore",
-  "reset": "Ripristina",
+  "reset": "Reset",
   "simPickerTitle": "Scegli la SIM",
   "simChooseForCall": "Scegli la SIM per questa chiamata",
   "defaultSimAsk": "Chiedi ogni volta",
@@ -435,7 +435,7 @@
   "whatsapp": "Whatsapp",
   "sendMessage": "Invia un messaggio",
   "addToExistingContactAction": "Aggiungi a un contatto",
-  "mobileLabel": "Cellulare",
+  "mobileLabel": "Mobile",
   "callingSimForContactTitle": "Chiamando la SIM per questo contatto",
   "contactSettings": "Impostazioni dei contatti",
   "setCallingSim": "Imposta la SIM di chiamata",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Dimensioni degli avatar nella sezione Recenti",
   "recentsAvatarSizeSubtitle": "Dimensioni degli avatar nell'elenco Recenti",
   "openDialpadOnLaunch": "Apri la tastiera numerica all'avvio",
-  "openDialpadOnLaunchSubtitle": "Mostra la tastiera numerica quando apri l'app"
+  "openDialpadOnLaunchSubtitle": "Mostra la tastiera numerica quando apri l'app",
+  "answerWithVolumeKey": "Tasto di risposta",
+  "answerWithVolumeKeySubtitle": "I tasti del volume rispondono a una chiamata in arrivo",
+  "endCallWithPowerKey": "Tasto di fine chiamata",
+  "endCallWithPowerKeySubtitle": "Il tasto di accensione rifiuta una chiamata in arrivo o termina quella in corso",
+  "contactPhotoFullscreenPlacementSection": "Posizione sfondo",
+  "contactPhotoFullscreenPlacementFull": "Schermo intero",
+  "contactPhotoFullscreenPlacementFullSubtitle": "La foto riempie tutto lo schermo dietro i contenuti",
+  "contactPhotoFullscreenPlacementCenter": "Centro",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Foto centrata verticalmente sullo schermo",
+  "contactPhotoFullscreenPlacementTop": "Area superiore",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Foto nella metà superiore, meno zoom, viso più visibile",
+  "contactPhotoFullscreenPlacementBottom": "Area inferiore",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Foto nella metà inferiore dello schermo",
+  "dialpadDeleteButton": "Pulsante elimina",
+  "dialpadDeleteColorDefault": "Colore del tema",
+  "dialpadDeleteSize": "Dimensione",
+  "customDialpadDeletePicker": "Colore pulsante elimina",
+  "incomingUi": "Chiamata in arrivo",
+  "incomingUiSubtitleDefault": "Schermo intero da bloccato e sbloccato",
+  "incomingUiSheetTitle": "Chiamata in arrivo",
+  "incomingUiWhenLocked": "Quando il telefono è bloccato",
+  "incomingUiWhenUnlocked": "Nella schermata Home o in altre app",
+  "incomingUiWhenUnlockedSubtitle": "Quando sei dentro Nothing Dialer, le chiamate in arrivo usano una scheda in-app. Il popup di sistema viene usato nella schermata Home o in altre app.",
+  "incomingUiStyleFullscreen": "Schermo intero",
+  "incomingUiStyleFullscreenSubtitle": "Rispondi sopra la schermata di blocco o l'app corrente",
+  "incomingUiStylePopup": "Popup",
+  "incomingUiStylePopupSubtitle": "Scheda in alto con rispondi e rifiuta",
+  "incomingUiFullScreenPermissionTitle": "Schermo intero su blocco schermo",
+  "incomingUiFullScreenPermissionBody": "Android deve consentire le notifiche a schermo intero per Nothing Dialer, altrimenti le chiamate non copriranno la schermata di blocco.",
+  "incomingUiFullScreenPermissionAction": "Consenti nelle Impostazioni",
+  "launcherNothingBlue": "Nothing blu",
+  "launcherNothingGreen": "Nothing verde",
+  "launcherSolidBlue": "Blu pieno",
+  "launcherSolidGreen": "Verde pieno",
+  "showMailSyncedContacts": "Mostra contatti sincronizzati dalla posta",
+  "showMailSyncedContactsInfoBody": "Includi persone aggiunte dall'email senza numero di telefono.",
+  "defaultDialerTitle": "IMPOSTA COME\nPREDEFINITA",
+  "defaultDialerBody": "Per utilizzare Nothing Dialer, deve essere impostato come app telefono predefinita. Ciò ti consente di gestire le chiamate, vedere la cronologia e usare le animazioni Glyph.",
+  "defaultDialerButton": "IMPOSTA COME PREDEFINITA",
+  "appIconPickerTitle": "Icona dell'app",
+  "iconUpdatedApplied": "Icona aggiornata. La schermata Home potrebbe impiegare un attimo ad aggiornarsi.",
+  "iconUpdatedSaved": "Scelta salvata. L'icona della schermata Home si aggiorna nelle build di rilascio.",
+  "contactAvatarStyleNormal": "Normale",
+  "contactAvatarStyleNothing": "Stile Nothing",
+  "contactsCount": "{count} contatti",
+  "callsInSelectedPeriod": "{count} chiamate nel periodo selezionato",
+  "notifChannelOngoingCalls": "Chiamate in corso",
+  "notifChannelIncomingCalls": "Chiamate in arrivo",
+  "notifChannelMissedCalls": "Chiamate perse",
+  "notifIncomingCallFrom": "Chiamata in arrivo da {number}",
+  "notifTapToReturn": "Tocca per tornare alla chiamata",
+  "inCallUnmute": "Riattiva microfono",
+  "inCallEnd": "Termina",
+  "missedCallSingle": "Chiamata persa",
+  "missedCallCount": "{count} chiamate perse",
+  "missedCallBack": "Richiama",
+  "nativeGrantPhonePermissionCallback": "Concedi l'autorizzazione telefono per richiamare",
+  "nativeCannotPlaceCall": "Impossibile effettuare la chiamata",
+  "nativeCallFailedGeneric": "Chiamata non riuscita",
+  "quickReplyInClass": "A lezione",
+  "quickReplyCallBack": "Ti richiamo.",
+  "quickReplyCallLater": "Ti chiamo più tardi.",
+  "quickReplyInBus": "In autobus",
+  "quickReplyWriteOwn": "Scrivi un messaggio...",
+  "nativeNoSpeechRecognizer": "Nessun riconoscimento vocale installato su questo dispositivo. Installa l'app Google o abilita Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

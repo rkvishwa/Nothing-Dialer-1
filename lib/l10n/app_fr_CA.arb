@@ -11,7 +11,7 @@
   "callListsSection": "Listes d'appels",
   "contactsAndRecentsSection": "Contacts et récents",
   "glyphCallingSection": "Glyphe : appel",
-  "glyphOngoingSection": "Glyphe — pendant un appel",
+  "glyphOngoingSection": "Glyphe - pendant un appel",
   "torchIncomingGroup": "Entrant",
   "torchOutgoingGroup": "Sortant",
   "torchDuringCallGroup": "Pendant l'appel",
@@ -31,13 +31,13 @@
   "fontNdot": "Rien (NDot)",
   "fontSerif": "Robot Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Certaines polices n’incluent pas tous les systèmes d’écriture. Téléchargez ce pack pour que toutes les langues s'affichent correctement.",
+  "fontNotoInfo": "Certaines polices ne prennent pas en charge tous les systèmes d'écriture. Téléchargez ce pack pour que toutes les langues s'affichent correctement.",
   "fontNotoAlreadyDownloaded": "Ces polices sont déjà téléchargées sur cet appareil.",
   "fontNotoDownload": "Polices multilingues",
   "fontNotoDownloading": "Téléchargement…",
   "fontNotoReady": "Téléchargé",
   "fontNotoDownloadFailed": "Le téléchargement de la police a échoué. Vérifiez votre connexion et réessayez.",
-  "fontNotoUseAfterDownload": "Téléchargez des polices multilingues pour une prise en charge linguistique complète",
+  "fontNotoUseAfterDownload": "Téléchargez les polices multilingues pour une prise en charge complète",
   "fontPickerTitle": "Fonte",
   "fontPreviewSample": "Rien du composeur",
   "fontAppWide": "Police de l'application",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Historique des appels",
   "fontSurfaceSheets": "Feuilles et cueilleurs",
   "fontSurfaceInCall": "Écran d'appel",
-  "fontSubtitleEntireApp": "{font} — application entière",
-  "fontSubtitleTitlesOnly": "{font} — titres uniquement",
+  "fontSubtitleEntireApp": "{font} - application entière",
+  "fontSubtitleTitlesOnly": "{font} - titres uniquement",
   "fontSubtitleCustomize": "Personnalisé par écran",
   "background": "Arrière-plan",
   "accent": "Accent",
@@ -250,7 +250,7 @@
   "favourites": "Favoris",
   "addFavourite": "Ajouter un favori",
   "favouritesDrawerHint": "Utilisez le menu pour ajouter des contacts. Appuyez à l'extérieur du tiroir ou faites-le glisser pour le fermer. Ajoutez un contact à partir de ses coordonnées ou appuyez longuement sur un appel dans Récents.",
-  "menu": "Menus",
+  "menu": "Menu",
   "noFavouritesYet": "Pas encore de favoris.\nOuvrez le menu pour en ajouter un ou marquer un contact.",
   "contactsPermissionNeeded": "Autorisation des contacts requise",
   "chooseContact": "Choisissez un contact",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Taille des avatars dans les récents",
   "recentsAvatarSizeSubtitle": "Taille des avatars dans la liste des récents",
   "openDialpadOnLaunch": "Ouvrir le pavé numérique au lancement",
-  "openDialpadOnLaunchSubtitle": "Afficher le pavé numérique lorsque vous ouvrez l'application"
+  "openDialpadOnLaunchSubtitle": "Afficher le pavé numérique lorsque vous ouvrez l'application",
+  "answerWithVolumeKey": "Touche pour répondre",
+  "answerWithVolumeKeySubtitle": "Les touches de volume répondent à un appel entrant",
+  "endCallWithPowerKey": "Touche pour raccrocher",
+  "endCallWithPowerKeySubtitle": "Le bouton d'alimentation refuse un appel entrant ou met fin à l'appel en cours",
+  "contactPhotoFullscreenPlacementSection": "Position de l'arrière-plan",
+  "contactPhotoFullscreenPlacementFull": "Plein écran",
+  "contactPhotoFullscreenPlacementFullSubtitle": "La photo remplit tout l'écran derrière le contenu",
+  "contactPhotoFullscreenPlacementCenter": "Milieu",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Photo centrée verticalement à l'écran",
+  "contactPhotoFullscreenPlacementTop": "Zone supérieure",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Photo dans la moitié supérieure, moins de zoom, visage plus visible",
+  "contactPhotoFullscreenPlacementBottom": "Zone inférieure",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Photo dans la moitié inférieure de l'écran",
+  "dialpadDeleteButton": "Bouton de suppression",
+  "dialpadDeleteColorDefault": "Couleur du thème",
+  "dialpadDeleteSize": "Taille",
+  "customDialpadDeletePicker": "Couleur du bouton de suppression",
+  "incomingUi": "Appel entrant",
+  "incomingUiSubtitleDefault": "Plein écran lorsque verrouillé et déverrouillé",
+  "incomingUiSheetTitle": "Appel entrant",
+  "incomingUiWhenLocked": "Lorsque le téléphone est verrouillé",
+  "incomingUiWhenUnlocked": "Sur l'écran d'accueil ou dans d'autres applications",
+  "incomingUiWhenUnlockedSubtitle": "Lorsque vous êtes dans Nothing Dialer, les appels entrants utilisent une carte intégrée. La fenêtre contextuelle système est utilisée sur l'écran d'accueil ou dans d'autres applications.",
+  "incomingUiStyleFullscreen": "Plein écran",
+  "incomingUiStyleFullscreenSubtitle": "Répondre par-dessus l'écran de verrouillage ou l'application actuelle",
+  "incomingUiStylePopup": "Fenêtre contextuelle",
+  "incomingUiStylePopupSubtitle": "Carte en haut avec répondre et refuser",
+  "incomingUiFullScreenPermissionTitle": "Plein écran sur l'écran de verrouillage",
+  "incomingUiFullScreenPermissionBody": "Android doit autoriser les notifications en plein écran pour Nothing Dialer, sinon les appels ne couvriront pas l'écran de verrouillage.",
+  "incomingUiFullScreenPermissionAction": "Autoriser dans les Paramètres",
+  "launcherNothingBlue": "Nothing bleu",
+  "launcherNothingGreen": "Nothing vert",
+  "launcherSolidBlue": "Bleu uni",
+  "launcherSolidGreen": "Vert uni",
+  "showMailSyncedContacts": "Afficher les contacts synchronisés par courriel",
+  "showMailSyncedContactsInfoBody": "Inclure les personnes ajoutées depuis les courriels sans numéro de téléphone.",
+  "defaultDialerTitle": "DÉFINIR PAR\nDÉFAUT",
+  "defaultDialerBody": "Pour utiliser Nothing Dialer, vous devez le définir comme application de téléphone par défaut. Cela vous permet de gérer les appels, consulter l'historique et utiliser les animations Glyph.",
+  "defaultDialerButton": "DÉFINIR PAR DÉFAUT",
+  "appIconPickerTitle": "Icône de l'application",
+  "iconUpdatedApplied": "Icône mise à jour. Votre écran d'accueil peut prendre un moment pour s'actualiser.",
+  "iconUpdatedSaved": "Choix enregistré. L'icône de l'écran d'accueil est mise à jour dans les versions finales.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Style Nothing",
+  "contactsCount": "{count} contacts",
+  "callsInSelectedPeriod": "{count} appels dans la période sélectionnée",
+  "notifChannelOngoingCalls": "Appels en cours",
+  "notifChannelIncomingCalls": "Appels entrants",
+  "notifChannelMissedCalls": "Appels manqués",
+  "notifIncomingCallFrom": "Appel entrant de {number}",
+  "notifTapToReturn": "Appuyez pour revenir à l'appel",
+  "inCallUnmute": "Réactiver le micro",
+  "inCallEnd": "Raccrocher",
+  "missedCallSingle": "Appel manqué",
+  "missedCallCount": "{count} appels manqués",
+  "missedCallBack": "Rappeler",
+  "nativeGrantPhonePermissionCallback": "Accordez l'autorisation téléphone pour rappeler",
+  "nativeCannotPlaceCall": "Impossible de faire l'appel",
+  "nativeCallFailedGeneric": "Échec de l'appel",
+  "quickReplyInClass": "En classe",
+  "quickReplyCallBack": "Je vous rappelle.",
+  "quickReplyCallLater": "Je vous appelle plus tard.",
+  "quickReplyInBus": "Dans l'autobus",
+  "quickReplyWriteOwn": "Écrire votre message...",
+  "nativeNoSpeechRecognizer": "Aucune reconnaissance vocale installée sur cet appareil. Installez l'application Google ou activez Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

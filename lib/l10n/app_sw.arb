@@ -31,10 +31,10 @@
   "fontNdot": "Hakuna (NDT)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Fonti zingine hazijumuishi kila mfumo wa uandishi. Pakua kifurushi hiki ili lugha zote zionyeshwe ipasavyo.",
+  "fontNotoInfo": "Baadhi ya fonti hazijumuishi kila mfumo wa uandishi. Pakua kifurushi hiki ili lugha zote zionekane ipasavyo.",
   "fontNotoAlreadyDownloaded": "Fonti hizi tayari zimepakuliwa kwenye kifaa hiki.",
   "fontNotoDownload": "Fonti za lugha nyingi",
-  "fontNotoDownloading": "Inapakua...",
+  "fontNotoDownloading": "Inapakua…",
   "fontNotoReady": "Imepakuliwa",
   "fontNotoDownloadFailed": "Upakuaji wa fonti haukufaulu. Angalia muunganisho wako na ujaribu tena.",
   "fontNotoUseAfterDownload": "Pakua fonti za lugha nyingi kwa usaidizi kamili wa lugha",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Historia ya simu",
   "fontSurfaceSheets": "Laha na wachukuaji",
   "fontSurfaceInCall": "Skrini ya simu",
-  "fontSubtitleEntireApp": "{font} — programu nzima",
-  "fontSubtitleTitlesOnly": "{font} — majina pekee",
+  "fontSubtitleEntireApp": "{font} - programu nzima",
+  "fontSubtitleTitlesOnly": "{font} - majina pekee",
   "fontSubtitleCustomize": "Maalum kwa kila skrini",
   "background": "Usuli",
   "accent": "Lafudhi",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Ukubwa wa avatar ya hivi karibuni",
   "recentsAvatarSizeSubtitle": "Ukubwa wa avatar katika orodha ya hivi karibuni",
   "openDialpadOnLaunch": "Fungua kitufe cha kupiga simu unapoanzisha",
-  "openDialpadOnLaunchSubtitle": "Onyesha kitufe cha kupiga simu unapofungua programu"
+  "openDialpadOnLaunchSubtitle": "Onyesha kitufe cha kupiga simu unapofungua programu",
+  "answerWithVolumeKey": "Kitufe cha kujibu",
+  "answerWithVolumeKeySubtitle": "Vitufe vya sauti hujibu simu inayoingia",
+  "endCallWithPowerKey": "Kitufe cha kukata simu",
+  "endCallWithPowerKeySubtitle": "Kitufe cha kuwasha hukataa simu inayoingia au hukata simu ya sasa",
+  "contactPhotoFullscreenPlacementSection": "Nafasi ya mandharinyuma",
+  "contactPhotoFullscreenPlacementFull": "Skrini nzima",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Picha inajaza skrini nzima nyuma ya maudhui",
+  "contactPhotoFullscreenPlacementCenter": "Katikati",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Picha imewekwa katikati wima kwenye skrini",
+  "contactPhotoFullscreenPlacementTop": "Eneo la juu",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Picha katika nusu ya juu, kukuza kidogo, uso unaonekana zaidi",
+  "contactPhotoFullscreenPlacementBottom": "Eneo la chini",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Picha katika nusu ya chini ya skrini",
+  "dialpadDeleteButton": "Kitufe cha kufuta",
+  "dialpadDeleteColorDefault": "Rangi ya mandhari",
+  "dialpadDeleteSize": "Ukubwa",
+  "customDialpadDeletePicker": "Rangi ya kitufe cha kufuta",
+  "incomingUi": "Simu inayoingia",
+  "incomingUiSubtitleDefault": "Skrini nzima ikiwa imefungwa na kufunguliwa",
+  "incomingUiSheetTitle": "Simu inayoingia",
+  "incomingUiWhenLocked": "Wakati simu imefungwa",
+  "incomingUiWhenUnlocked": "Kwenye skrini ya kwanza au katika programu zingine",
+  "incomingUiWhenUnlockedSubtitle": "Ukiwa ndani ya Nothing Dialer, simu zinazoingia hutumia kadi ya ndani ya programu. Dirisha ibukizi la mfumo hutumika kwenye skrini ya kwanza au katika programu zingine.",
+  "incomingUiStyleFullscreen": "Skrini nzima",
+  "incomingUiStyleFullscreenSubtitle": "Jibu juu ya skrini iliyofungwa au programu ya sasa",
+  "incomingUiStylePopup": "Dirisha ibukizi",
+  "incomingUiStylePopupSubtitle": "Kadi ya juu yenye jibu na kataa",
+  "incomingUiFullScreenPermissionTitle": "Skrini iliyofungwa skrini nzima",
+  "incomingUiFullScreenPermissionBody": "Android lazima iruhusu arifa za skrini nzima kwa Nothing Dialer la sivyo simu hazitafunika skrini iliyofungwa.",
+  "incomingUiFullScreenPermissionAction": "Ruhusu katika Mipangilio",
+  "launcherNothingBlue": "Nothing bluu",
+  "launcherNothingGreen": "Nothing kijani",
+  "launcherSolidBlue": "Bluu tupu",
+  "launcherSolidGreen": "Kijani tupu",
+  "showMailSyncedContacts": "Onyesha anwani zilizosawazishwa na barua pepe",
+  "showMailSyncedContactsInfoBody": "Jumuisha watu walioongezwa kutoka barua pepe bila nambari ya simu.",
+  "defaultDialerTitle": "WEKA KUWA\nCHAGUO-MSINGI",
+  "defaultDialerBody": "Ili kutumia Nothing Dialer, lazima iwekwe kuwa programu yako ya simu chaguo-msingi. Hii hukuruhusu kudhibiti simu, kuona historia, na kutumia uhuishaji wa Glyph.",
+  "defaultDialerButton": "WEKA KUWA CHAGUO-MSINGI",
+  "appIconPickerTitle": "Ikoni ya programu",
+  "iconUpdatedApplied": "Ikoni imesasishwa. Skrini yako ya kwanza inaweza kuchukua muda mfupi kuonyesha upya.",
+  "iconUpdatedSaved": "Chaguo limehifadhiwa. Ikoni ya skrini ya kwanza husasishwa katika matoleo ya mwisho.",
+  "contactAvatarStyleNormal": "Kawaida",
+  "contactAvatarStyleNothing": "Mtindo wa Nothing",
+  "contactsCount": "Anwani {count}",
+  "callsInSelectedPeriod": "Simu {count} katika kipindi kilichochaguliwa",
+  "notifChannelOngoingCalls": "Simu zinazoendelea",
+  "notifChannelIncomingCalls": "Simu zinazoingia",
+  "notifChannelMissedCalls": "Simu ambazo hazikujibiwa",
+  "notifIncomingCallFrom": "Simu inayoingia kutoka {number}",
+  "notifTapToReturn": "Gusa ili kurudi kwenye simu",
+  "inCallUnmute": "Washa sauti",
+  "inCallEnd": "Kata",
+  "missedCallSingle": "Simu iliyokosa",
+  "missedCallCount": "Simu {count} ambazo hazikujibiwa",
+  "missedCallBack": "Piga tena",
+  "nativeGrantPhonePermissionCallback": "Toa ruhusa ya simu ili kupiga tena",
+  "nativeCannotPlaceCall": "Imeshindwa kupiga simu",
+  "nativeCallFailedGeneric": "Simu imeshindwa",
+  "quickReplyInClass": "Niko darasani",
+  "quickReplyCallBack": "Nitakupigia simu tena.",
+  "quickReplyCallLater": "Nitakupigia simu baadaye.",
+  "quickReplyInBus": "Niko kwenye basi",
+  "quickReplyWriteOwn": "Andika yako...",
+  "nativeNoSpeechRecognizer": "Hakuna kitambua sauti kilichosakinishwa kwenye kifaa hiki. Sakinisha programu ya Google au washa Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

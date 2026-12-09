@@ -12,6 +12,7 @@
     <string name="in_call_answer">Antwoord</string>
     <string name="in_call_message">Boodskap</string>
     <string name="in_call_calling">Bel tans …</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Inkomende oproep</string>
     <string name="in_call_select_sim">Kies SIM...</string>
     <string name="in_call_switching_sim">Wissel tans SIM …</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Oproep het misluk: %1$s</string>
     <string name="native_call_permission_denied">Oproeptoestemming geweier</string>
     <string name="native_already_default_dialer">Reeds gestel as verstekbeller</string>
+    <string name="notif_channel_ongoing_calls">Deurlopende oproepe</string>
+    <string name="notif_channel_incoming_calls">Inkomende oproepe</string>
+    <string name="notif_channel_missed_calls">Gemiste oproepe</string>
+    <string name="notif_incoming_call_from">Inkomende oproep vanaf %1$s</string>
+    <string name="notif_tap_to_return">Tik om terug te keer na oproep</string>
+    <string name="in_call_unmute">Ontdemp</string>
+    <string name="in_call_end">Beëindig</string>
+    <string name="missed_call_single">Gemiste oproep</string>
+    <string name="missed_call_count">%1$d gemiste oproepe</string>
+    <string name="missed_call_back">Bel terug</string>
+    <string name="native_grant_phone_permission_callback">Gee foontoestemming om terug te bel</string>
+    <string name="native_cannot_place_call">Kan nie oproep plaas nie</string>
+    <string name="native_call_failed_generic">Oproep het misluk</string>
+    <string name="quick_reply_in_class">In die klas</string>
+    <string name="quick_reply_call_back">Ek bel jou terug.</string>
+    <string name="quick_reply_call_later">Ek bel jou later.</string>
+    <string name="quick_reply_in_bus">Op die bus</string>
+    <string name="quick_reply_write_own">Skryf jou eie...</string>
+    <string name="native_no_speech_recognizer">Geen spraakherkenner op hierdie toestel geïnstalleer nie. Installeer Google-toepassing of aktiveer Device Speech Services.</string>
 </resources>

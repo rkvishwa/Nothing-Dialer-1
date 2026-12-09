@@ -4,14 +4,14 @@
   "settings": "Setări",
   "settingsSearchHint": "Setări de căutare",
   "settingsSearchNoResults": "Nu s-au găsit setări",
-  "general": "general",
+  "general": "General",
   "appearanceSection": "Aspectul",
   "inCallScreenSection": "Ecran pentru apeluri",
   "simAndCallsSection": "SIM și apeluri",
   "callListsSection": "Liste de apeluri",
   "contactsAndRecentsSection": "Contacte și recente",
   "glyphCallingSection": "Glyph - chemare",
-  "glyphOngoingSection": "Glifă — în timpul apelului",
+  "glyphOngoingSection": "Glifă - în timpul apelului",
   "torchIncomingGroup": "Sosire",
   "torchOutgoingGroup": "Ieșire",
   "torchDuringCallGroup": "În timpul apelului",
@@ -31,13 +31,13 @@
   "fontNdot": "Nimic (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Unele fonturi nu includ fiecare sistem de scriere. Descărcați acest pachet pentru a se afișa corect toate limbile.",
+  "fontNotoInfo": "Unele fonturi nu includ toate sistemele de scriere. Descărcați acest pachet pentru ca toate limbile să se afișeze corect.",
   "fontNotoAlreadyDownloaded": "Aceste fonturi sunt deja descărcate pe acest dispozitiv.",
   "fontNotoDownload": "Fonturi multilingve",
-  "fontNotoDownloading": "Se descarcă...",
+  "fontNotoDownloading": "Se descarcă…",
   "fontNotoReady": "Descărcat",
   "fontNotoDownloadFailed": "Descărcarea fontului a eșuat. Verificați conexiunea și încercați din nou.",
-  "fontNotoUseAfterDownload": "Descărcați fonturi multilingve pentru suport complet pentru limbi",
+  "fontNotoUseAfterDownload": "Descărcați fonturile multilingve pentru suport complet de limbă",
   "fontPickerTitle": "Font",
   "fontPreviewSample": "Nimic Dialer",
   "fontAppWide": "Fontul aplicației",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Istoricul apelurilor",
   "fontSurfaceSheets": "Foi și culegători",
   "fontSurfaceInCall": "Ecran pentru apeluri",
-  "fontSubtitleEntireApp": "{font} — întreaga aplicație",
-  "fontSubtitleTitlesOnly": "{font} — numai titluri",
+  "fontSubtitleEntireApp": "{font} - întreaga aplicație",
+  "fontSubtitleTitlesOnly": "{font} - numai titluri",
   "fontSubtitleCustomize": "Personalizat pe ecran",
   "background": "Fundal",
   "accent": "Accent",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Contacte",
   "contactPhotoPreviewRecents": "Recente",
   "contactPhotoPreviewBothOn": "Fotografii afișate în Contacte și Recente",
-  "contactPhotoPreviewRecentsOff": "Fotografii numai în contacte — Recente arată inițialele",
+  "contactPhotoPreviewRecentsOff": "Fotografii numai în contacte - Recente arată inițialele",
   "contactPhotoPickFromGallery": "Alegeți din galerie",
   "contactPhotoRemove": "Eliminați fotografia",
   "contactPhotoUpdated": "Fotografia de contact a fost actualizată",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Dimensiunea avatarului în Recente",
   "recentsAvatarSizeSubtitle": "Dimensiunea avatarelor din lista Recente",
   "openDialpadOnLaunch": "Deschide tastatura la pornire",
-  "openDialpadOnLaunchSubtitle": "Afișează tastatura când deschizi aplicația"
+  "openDialpadOnLaunchSubtitle": "Afișează tastatura când deschizi aplicația",
+  "answerWithVolumeKey": "Tastă de răspuns",
+  "answerWithVolumeKeySubtitle": "Tastele de volum răspund la un apel primit",
+  "endCallWithPowerKey": "Tastă de închidere apel",
+  "endCallWithPowerKeySubtitle": "Butonul de pornire respinge un apel primit sau încheie apelul curent",
+  "contactPhotoFullscreenPlacementSection": "Poziția fundalului",
+  "contactPhotoFullscreenPlacementFull": "Ecran complet",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Fotografia umple tot ecranul în spatele conținutului",
+  "contactPhotoFullscreenPlacementCenter": "Centru",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Fotografie centrată vertical pe ecran",
+  "contactPhotoFullscreenPlacementTop": "Zona superioară",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Fotografie în jumătatea superioară, zoom mai mic, se vede mai mult din față",
+  "contactPhotoFullscreenPlacementBottom": "Zona inferioară",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Fotografie în jumătatea inferioară a ecranului",
+  "dialpadDeleteButton": "Buton de ștergere",
+  "dialpadDeleteColorDefault": "Culoarea temei",
+  "dialpadDeleteSize": "Dimensiune",
+  "customDialpadDeletePicker": "Culoarea butonului de ștergere",
+  "incomingUi": "Apel primit",
+  "incomingUiSubtitleDefault": "Ecran complet când telefonul este blocat și deblocat",
+  "incomingUiSheetTitle": "Apel primit",
+  "incomingUiWhenLocked": "Când telefonul este blocat",
+  "incomingUiWhenUnlocked": "Pe ecranul de pornire sau în alte aplicații",
+  "incomingUiWhenUnlockedSubtitle": "Când sunteți în Nothing Dialer, apelurile primite folosesc un card în aplicație. Fereastra pop-up de sistem este folosită pe ecranul de pornire sau în alte aplicații.",
+  "incomingUiStyleFullscreen": "Ecran complet",
+  "incomingUiStyleFullscreenSubtitle": "Răspundeți peste ecranul de blocare sau aplicația curentă",
+  "incomingUiStylePopup": "Pop-up",
+  "incomingUiStylePopupSubtitle": "Card superior cu răspunde și respinge",
+  "incomingUiFullScreenPermissionTitle": "Ecran complet pe ecranul de blocare",
+  "incomingUiFullScreenPermissionBody": "Android trebuie să permită notificările pe ecran complet pentru Nothing Dialer, altfel apelurile nu vor acoperi ecranul de blocare.",
+  "incomingUiFullScreenPermissionAction": "Permite în Setări",
+  "launcherNothingBlue": "Nothing albastru",
+  "launcherNothingGreen": "Nothing verde",
+  "launcherSolidBlue": "Albastru simplu",
+  "launcherSolidGreen": "Verde simplu",
+  "showMailSyncedContacts": "Afișează contactele sincronizate cu e-mailul",
+  "showMailSyncedContactsInfoBody": "Include persoanele adăugate din e-mail fără număr de telefon.",
+  "defaultDialerTitle": "SETEAZĂ CA\nIMPLICIT",
+  "defaultDialerBody": "Pentru a folosi Nothing Dialer, trebuie setată ca aplicație de telefon implicită. Acest lucru vă permite să gestionați apelurile, să vedeți istoricul și să folosiți animațiile Glyph.",
+  "defaultDialerButton": "SETEAZĂ CA IMPLICIT",
+  "appIconPickerTitle": "Pictograma aplicației",
+  "iconUpdatedApplied": "Pictogramă actualizată. Ecranul de pornire poate dura un moment să se reîmprospăteze.",
+  "iconUpdatedSaved": "Alegere salvată. Pictograma de pe ecranul de pornire se actualizează în versiunile finale.",
+  "contactAvatarStyleNormal": "Normal",
+  "contactAvatarStyleNothing": "Stil Nothing",
+  "contactsCount": "{count} contacte",
+  "callsInSelectedPeriod": "{count} apeluri în perioada selectată",
+  "notifChannelOngoingCalls": "Apeluri în curs",
+  "notifChannelIncomingCalls": "Apeluri primite",
+  "notifChannelMissedCalls": "Apeluri pierdute",
+  "notifIncomingCallFrom": "Apel primit de la {number}",
+  "notifTapToReturn": "Atingeți pentru a reveni la apel",
+  "inCallUnmute": "Activează microfonul",
+  "inCallEnd": "Încheie",
+  "missedCallSingle": "Apel pierdut",
+  "missedCallCount": "{count} apeluri pierdute",
+  "missedCallBack": "Apelează înapoi",
+  "nativeGrantPhonePermissionCallback": "Acordați permisiunea de telefon pentru a apela înapoi",
+  "nativeCannotPlaceCall": "Nu se poate efectua apelul",
+  "nativeCallFailedGeneric": "Apel eșuat",
+  "quickReplyInClass": "La curs",
+  "quickReplyCallBack": "Vă sun înapoi.",
+  "quickReplyCallLater": "Vă sun mai târziu.",
+  "quickReplyInBus": "În autobuz",
+  "quickReplyWriteOwn": "Scrieți propriul mesaj...",
+  "nativeNoSpeechRecognizer": "Nu există niciun recunoscător vocal instalat pe acest dispozitiv. Instalați aplicația Google sau activați Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

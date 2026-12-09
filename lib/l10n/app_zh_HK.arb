@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM 卡和通話",
   "callListsSection": "通話清單",
   "contactsAndRecentsSection": "聯絡人和最近記錄",
-  "glyphCallingSection": "字形 — 呼叫",
-  "glyphOngoingSection": "字形 — 通話期間",
+  "glyphCallingSection": "字形 - 呼叫",
+  "glyphOngoingSection": "字形 - 通話期間",
   "torchIncomingGroup": "傳入",
   "torchOutgoingGroup": "傳出",
   "torchDuringCallGroup": "通話期間",
@@ -31,13 +31,13 @@
   "fontNdot": "什麼都沒有（ND點）",
   "fontSerif": "機器人襯線",
   "fontNoto": "Noto",
-  "fontNotoInfo": "有些字體並不包含所有書寫系統。下載此套件以便所有語言都能正確顯示。",
-  "fontNotoAlreadyDownloaded": "這些字體已下載到該裝置上。",
+  "fontNotoInfo": "部分字體不包含所有書寫系統。下載此套件以正確顯示所有語言。",
+  "fontNotoAlreadyDownloaded": "此裝置已下載這些字體。",
   "fontNotoDownload": "多語言字體",
-  "fontNotoDownloading": "正在下載...",
+  "fontNotoDownloading": "正在下載…",
   "fontNotoReady": "已下載",
   "fontNotoDownloadFailed": "字型下載失敗。檢查您的連線並重試。",
-  "fontNotoUseAfterDownload": "下載多語言字體以獲得完整的語言支持",
+  "fontNotoUseAfterDownload": "下載多語言字體以獲得完整語言支援",
   "fontPickerTitle": "字體",
   "fontPreviewSample": "無撥號器",
   "fontAppWide": "應用程式字體",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "通話記錄",
   "fontSurfaceSheets": "床單和拾取器",
   "fontSurfaceInCall": "通話中螢幕",
-  "fontSubtitleEntireApp": "{font} — 整個應用程式",
-  "fontSubtitleTitlesOnly": "{font} — 僅標題",
+  "fontSubtitleEntireApp": "{font} - 整個應用程式",
+  "fontSubtitleTitlesOnly": "{font} - 僅標題",
   "fontSubtitleCustomize": "每個螢幕自訂",
   "background": "背景",
   "accent": "口音",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "聯絡方式",
   "contactPhotoPreviewRecents": "最近的內容",
   "contactPhotoPreviewBothOn": "聯絡人和最近通話中顯示的照片",
-  "contactPhotoPreviewRecentsOff": "僅聯絡人中的照片 — 最近顯示姓名縮寫",
+  "contactPhotoPreviewRecentsOff": "僅聯絡人中的照片 - 最近顯示姓名縮寫",
   "contactPhotoPickFromGallery": "從畫廊中選擇",
   "contactPhotoRemove": "刪除照片",
   "contactPhotoUpdated": "聯絡照片已更新",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "點擊接聽或拒絕按鈕",
   "answerHuawei": "華為風格",
   "answerHuaweiSubtitle": "將圓圈拖至綠色電話即可接聽",
-  "answerHuaweiTileSubtitle": "華為 — 拖曳至綠色/紅色",
+  "answerHuaweiTileSubtitle": "華為 - 拖曳至綠色/紅色",
   "calling": "呼喚",
   "callDisplay": "來電顯示",
   "callDisplaySubtitleDefault": "顯示姓名和號碼",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "最近通話頭像大小",
   "recentsAvatarSizeSubtitle": "最近通話清單中頭像的大小",
   "openDialpadOnLaunch": "啟動時開啟撥號鍵盤",
-  "openDialpadOnLaunchSubtitle": "開啟應用程式時顯示撥號鍵盤"
+  "openDialpadOnLaunchSubtitle": "開啟應用程式時顯示撥號鍵盤",
+  "answerWithVolumeKey": "接聽鍵",
+  "answerWithVolumeKeySubtitle": "使用音量鍵接聽來電",
+  "endCallWithPowerKey": "結束通話鍵",
+  "endCallWithPowerKeySubtitle": "電源鍵拒接來電或結束目前通話",
+  "contactPhotoFullscreenPlacementSection": "背景位置",
+  "contactPhotoFullscreenPlacementFull": "全螢幕",
+  "contactPhotoFullscreenPlacementFullSubtitle": "相片在內容後方填滿整個螢幕",
+  "contactPhotoFullscreenPlacementCenter": "置中",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "相片在螢幕上垂直置中",
+  "contactPhotoFullscreenPlacementTop": "上方區域",
+  "contactPhotoFullscreenPlacementTopSubtitle": "相片顯示在上半部，減少縮放，臉部更清晰",
+  "contactPhotoFullscreenPlacementBottom": "下方區域",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "相片顯示在螢幕下半部",
+  "dialpadDeleteButton": "刪除按鈕",
+  "dialpadDeleteColorDefault": "主題顏色",
+  "dialpadDeleteSize": "大小",
+  "customDialpadDeletePicker": "刪除按鈕顏色",
+  "incomingUi": "來電",
+  "incomingUiSubtitleDefault": "鎖定及解鎖時均全螢幕顯示",
+  "incomingUiSheetTitle": "來電",
+  "incomingUiWhenLocked": "手機鎖定時",
+  "incomingUiWhenUnlocked": "在主畫面或其他應用程式中",
+  "incomingUiWhenUnlockedSubtitle": "在 Nothing Dialer 應用程式內時，來電會使用應用程式內卡片；在主畫面或其他應用程式中時，則使用系統彈出視窗。",
+  "incomingUiStyleFullscreen": "全螢幕",
+  "incomingUiStyleFullscreenSubtitle": "在鎖定畫面或目前應用程式上方接聽",
+  "incomingUiStylePopup": "彈出視窗",
+  "incomingUiStylePopupSubtitle": "頂部卡片，包含接聽及拒接按鈕",
+  "incomingUiFullScreenPermissionTitle": "鎖定畫面全螢幕顯示",
+  "incomingUiFullScreenPermissionBody": "Android 必須允許 Nothing Dialer 使用全螢幕通知，否則來電將無法覆蓋鎖定畫面。",
+  "incomingUiFullScreenPermissionAction": "在設定中允許",
+  "launcherNothingBlue": "Nothing 藍",
+  "launcherNothingGreen": "Nothing 綠",
+  "launcherSolidBlue": "純藍色",
+  "launcherSolidGreen": "純綠色",
+  "showMailSyncedContacts": "顯示電郵同步的聯絡人",
+  "showMailSyncedContactsInfoBody": "包括從電子郵件新增但沒有電話號碼的聯絡人。",
+  "defaultDialerTitle": "設為\n預設應用程式",
+  "defaultDialerBody": "要使用 Nothing Dialer，必須將其設為預設電話應用程式。這可讓您管理通話、查看紀錄及使用 Glyph 動畫。",
+  "defaultDialerButton": "設為預設應用程式",
+  "appIconPickerTitle": "應用程式圖示",
+  "iconUpdatedApplied": "圖示已更新。主畫面可能需要片刻才能重新整理。",
+  "iconUpdatedSaved": "選擇已儲存。主畫面圖示會在正式版本中更新。",
+  "contactAvatarStyleNormal": "普通",
+  "contactAvatarStyleNothing": "Nothing 風格",
+  "contactsCount": "{count} 位聯絡人",
+  "callsInSelectedPeriod": "所選期間內有 {count} 次通話",
+  "notifChannelOngoingCalls": "進行中的通話",
+  "notifChannelIncomingCalls": "來電",
+  "notifChannelMissedCalls": "未接來電",
+  "notifIncomingCallFrom": "來自 {number} 的來電",
+  "notifTapToReturn": "輕觸以返回通話",
+  "inCallUnmute": "取消靜音",
+  "inCallEnd": "結束",
+  "missedCallSingle": "未接來電",
+  "missedCallCount": "{count} 個未接來電",
+  "missedCallBack": "回電",
+  "nativeGrantPhonePermissionCallback": "請授予電話權限以回電",
+  "nativeCannotPlaceCall": "無法撥打電話",
+  "nativeCallFailedGeneric": "通話失敗",
+  "quickReplyInClass": "上課中",
+  "quickReplyCallBack": "我稍後回電給您。",
+  "quickReplyCallLater": "我遲些再致電給您。",
+  "quickReplyInBus": "在巴士上",
+  "quickReplyWriteOwn": "自訂回覆...",
+  "nativeNoSpeechRecognizer": "此裝置未安裝語音辨識器。請安裝 Google 應用程式或啟用 Device Speech Services。",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

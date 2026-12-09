@@ -21,7 +21,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsSearchNoResults => 'Nu s-au găsit setări';
 
   @override
-  String get general => 'general';
+  String get general => 'General';
 
   @override
   String get appearanceSection => 'Aspectul';
@@ -42,7 +42,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get glyphCallingSection => 'Glyph - chemare';
 
   @override
-  String get glyphOngoingSection => 'Glifă — în timpul apelului';
+  String get glyphOngoingSection => 'Glifă - în timpul apelului';
 
   @override
   String get torchIncomingGroup => 'Sosire';
@@ -103,7 +103,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Unele fonturi nu includ fiecare sistem de scriere. Descărcați acest pachet pentru a se afișa corect toate limbile.';
+      'Unele fonturi nu includ toate sistemele de scriere. Descărcați acest pachet pentru ca toate limbile să se afișeze corect.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get fontNotoDownload => 'Fonturi multilingve';
 
   @override
-  String get fontNotoDownloading => 'Se descarcă...';
+  String get fontNotoDownloading => 'Se descarcă…';
 
   @override
   String get fontNotoReady => 'Descărcat';
@@ -124,7 +124,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Descărcați fonturi multilingve pentru suport complet pentru limbi';
+      'Descărcați fonturile multilingve pentru suport complet de limbă';
 
   @override
   String get fontPickerTitle => 'Font';
@@ -271,12 +271,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — întreaga aplicație';
+    return '$font - întreaga aplicație';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — numai titluri';
+    return '$font - numai titluri';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsRo extends AppLocalizations {
       'Utilizați fotografia de contact ca fundal pe ecranele de detalii și în apeluri';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Poziția fundalului';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Ecran complet';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Fotografia umple tot ecranul în spatele conținutului';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Zona superioară';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Fotografie în jumătatea superioară, zoom mai mic, se vede mai mult din față';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Centru';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Fotografie centrată vertical pe ecran';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Zona inferioară';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Fotografie în jumătatea inferioară a ecranului';
 
   @override
   String get contactAvatarShape => 'Forma avatarului';
@@ -462,16 +462,16 @@ class AppLocalizationsRo extends AppLocalizations {
       'Afișează tastatura când deschizi aplicația';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Buton de ștergere';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Culoarea temei';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Dimensiune';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Culoarea butonului de ștergere';
 
   @override
   String get contactPhotoPreviewContacts => 'Contacte';
@@ -485,7 +485,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Fotografii numai în contacte — Recente arată inițialele';
+      'Fotografii numai în contacte - Recente arată inițialele';
 
   @override
   String get contactPhotoPickFromGallery => 'Alegeți din galerie';
@@ -543,18 +543,18 @@ class AppLocalizationsRo extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei - trageți la verde / roșu';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Tastă de răspuns';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Tastele de volum răspund la un apel primit';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Tastă de închidere apel';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Butonul de pornire respinge un apel primit sau încheie apelul curent';
 
   @override
   String get calling => 'Apel';
@@ -586,47 +586,50 @@ class AppLocalizationsRo extends AppLocalizations {
       'SIM ascuns în timpul apelului';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Apel primit';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Ecran complet când telefonul este blocat și deblocat';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Apel primit';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Când telefonul este blocat';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'Pe ecranul de pornire sau în alte aplicații';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Când sunteți în Nothing Dialer, apelurile primite folosesc un card în aplicație. Fereastra pop-up de sistem este folosită pe ecranul de pornire sau în alte aplicații.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Ecran complet';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Răspundeți peste ecranul de blocare sau aplicația curentă';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Pop-up';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Card superior cu răspunde și respinge';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Ecran complet pe ecranul de blocare';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android trebuie să permită notificările pe ecran complet pentru Nothing Dialer, altfel apelurile nu vor acoperi ecranul de blocare.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Permite în Setări';
 
   @override
   String get callDisplaySheetTitle => 'Afișaj apel';
@@ -1077,11 +1080,12 @@ class AppLocalizationsRo extends AppLocalizations {
       'În timp ce căutați Recente, afișați și persoanele care se potrivesc din agenda dvs. sub rezultatele istoricului apelurilor.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Afișează contactele sincronizate cu e-mailul';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Include persoanele adăugate din e-mail fără număr de telefon.';
 
   @override
   String get voiceSearch => 'Căutare vocală';
@@ -1248,16 +1252,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get launcherNothingRed => 'Nimic roșu';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing albastru';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing verde';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Verde simplu';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Albastru simplu';
 
   @override
   String get launcherDarkGrey => 'Gri închis';
@@ -1854,4 +1858,104 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Setările revin la valorile implicite';
+
+  @override
+  String get defaultDialerTitle => 'SETEAZĂ CA\nIMPLICIT';
+
+  @override
+  String get defaultDialerBody =>
+      'Pentru a folosi Nothing Dialer, trebuie setată ca aplicație de telefon implicită. Acest lucru vă permite să gestionați apelurile, să vedeți istoricul și să folosiți animațiile Glyph.';
+
+  @override
+  String get defaultDialerButton => 'SETEAZĂ CA IMPLICIT';
+
+  @override
+  String get appIconPickerTitle => 'Pictograma aplicației';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Pictogramă actualizată. Ecranul de pornire poate dura un moment să se reîmprospăteze.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Alegere salvată. Pictograma de pe ecranul de pornire se actualizează în versiunile finale.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Stil Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count contacte';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count apeluri în perioada selectată';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Apeluri în curs';
+
+  @override
+  String get notifChannelIncomingCalls => 'Apeluri primite';
+
+  @override
+  String get notifChannelMissedCalls => 'Apeluri pierdute';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Apel primit de la $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Atingeți pentru a reveni la apel';
+
+  @override
+  String get inCallUnmute => 'Activează microfonul';
+
+  @override
+  String get inCallEnd => 'Încheie';
+
+  @override
+  String get missedCallSingle => 'Apel pierdut';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count apeluri pierdute';
+  }
+
+  @override
+  String get missedCallBack => 'Apelează înapoi';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Acordați permisiunea de telefon pentru a apela înapoi';
+
+  @override
+  String get nativeCannotPlaceCall => 'Nu se poate efectua apelul';
+
+  @override
+  String get nativeCallFailedGeneric => 'Apel eșuat';
+
+  @override
+  String get quickReplyInClass => 'La curs';
+
+  @override
+  String get quickReplyCallBack => 'Vă sun înapoi.';
+
+  @override
+  String get quickReplyCallLater => 'Vă sun mai târziu.';
+
+  @override
+  String get quickReplyInBus => 'În autobuz';
+
+  @override
+  String get quickReplyWriteOwn => 'Scrieți propriul mesaj...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Nu există niciun recunoscător vocal instalat pe acest dispozitiv. Instalați aplicația Google sau activați Device Speech Services.';
 }

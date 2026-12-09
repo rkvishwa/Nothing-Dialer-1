@@ -12,6 +12,7 @@
     <string name="in_call_answer">답변</string>
     <string name="in_call_message">메시지</string>
     <string name="in_call_calling">부름…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">전화 수신</string>
     <string name="in_call_select_sim">SIM을 선택하세요…</string>
     <string name="in_call_switching_sim">SIM 전환 중…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">통화 실패: %1$s</string>
     <string name="native_call_permission_denied">통화 권한이 거부되었습니다.</string>
     <string name="native_already_default_dialer">이미 기본 다이얼러로 설정되어 있습니다.</string>
+    <string name="notif_channel_ongoing_calls">진행 중인 통화</string>
+    <string name="notif_channel_incoming_calls">수신 전화</string>
+    <string name="notif_channel_missed_calls">부재중 전화</string>
+    <string name="notif_incoming_call_from">%1$s에서 걸려온 전화</string>
+    <string name="notif_tap_to_return">통화로 돌아가려면 탭하세요</string>
+    <string name="in_call_unmute">음소거 해제</string>
+    <string name="in_call_end">종료</string>
+    <string name="missed_call_single">부재중 전화</string>
+    <string name="missed_call_count">부재중 전화 %1$d건</string>
+    <string name="missed_call_back">다시 걸기</string>
+    <string name="native_grant_phone_permission_callback">다시 전화를 걸려면 전화 권한을 허용하세요</string>
+    <string name="native_cannot_place_call">전화를 걸 수 없습니다</string>
+    <string name="native_call_failed_generic">통화 실패</string>
+    <string name="quick_reply_in_class">수업 중입니다</string>
+    <string name="quick_reply_call_back">다시 전화드리겠습니다.</string>
+    <string name="quick_reply_call_later">나중에 전화드리겠습니다.</string>
+    <string name="quick_reply_in_bus">버스 안입니다</string>
+    <string name="quick_reply_write_own">직접 입력...</string>
+    <string name="native_no_speech_recognizer">이 기기에 음성 인식기가 설치되어 있지 않습니다. Google 앱을 설치하거나 Device Speech Services를 활성화하세요.</string>
 </resources>

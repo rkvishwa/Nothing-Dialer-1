@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM і дзвінки",
   "callListsSection": "Списки викликів",
   "contactsAndRecentsSection": "Контакти та останні",
-  "glyphCallingSection": "Гліф — закликає",
-  "glyphOngoingSection": "Гліф — під час виклику",
+  "glyphCallingSection": "Гліф - закликає",
+  "glyphOngoingSection": "Гліф - під час виклику",
   "torchIncomingGroup": "Вхідні",
   "torchOutgoingGroup": "Вихідний",
   "torchDuringCallGroup": "Під час дзвінка",
@@ -31,8 +31,8 @@
   "fontNdot": "Нічого (NDot)",
   "fontSerif": "Roboto Serif",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Деякі шрифти не включають усі системи письма. Завантажте цей пакет, щоб усі мови відображалися правильно.",
-  "fontNotoAlreadyDownloaded": "Ці шрифти вже завантажено на цей пристрій.",
+  "fontNotoInfo": "Деякі шрифти підтримують не всі писемності. Завантажте цей пакет, щоб усі мови відображалися правильно.",
+  "fontNotoAlreadyDownloaded": "Ці шрифти вже завантажено на цьому пристрої.",
   "fontNotoDownload": "Багатомовні шрифти",
   "fontNotoDownloading": "Завантаження…",
   "fontNotoReady": "Завантажено",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Історія викликів",
   "fontSurfaceSheets": "Листи та збирачі",
   "fontSurfaceInCall": "Екран під час виклику",
-  "fontSubtitleEntireApp": "{font} — весь додаток",
-  "fontSubtitleTitlesOnly": "{font} — лише заголовки",
+  "fontSubtitleEntireApp": "{font} - весь додаток",
+  "fontSubtitleTitlesOnly": "{font} - лише заголовки",
   "fontSubtitleCustomize": "Спеціальний для кожного екрана",
   "background": "Фон",
   "accent": "Акцент",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Контакти",
   "contactPhotoPreviewRecents": "Останні",
   "contactPhotoPreviewBothOn": "Фотографії відображаються в контактах і останніх",
-  "contactPhotoPreviewRecentsOff": "Лише фотографії в контактах — Недавні показують ініціали",
+  "contactPhotoPreviewRecentsOff": "Лише фотографії в контактах - Недавні показують ініціали",
   "contactPhotoPickFromGallery": "Виберіть із галереї",
   "contactPhotoRemove": "Видалити фото",
   "contactPhotoUpdated": "Фото контакта оновлено",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Торкніться кнопок відповісти або відхилити",
   "answerHuawei": "Стиль Huawei",
   "answerHuaweiSubtitle": "Щоб відповісти, перетягніть кружечок до зеленого телефону",
-  "answerHuaweiTileSubtitle": "Huawei — перетягніть до зеленого/червоного",
+  "answerHuaweiTileSubtitle": "Huawei - перетягніть до зеленого/червоного",
   "calling": "Дзвінок",
   "callDisplay": "Відображення виклику",
   "callDisplaySubtitleDefault": "Показати ім'я та номер",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Розмір аватара в недавніх",
   "recentsAvatarSizeSubtitle": "Розмір аватарів у списку недавніх",
   "openDialpadOnLaunch": "Відкривати набір при запуску",
-  "openDialpadOnLaunchSubtitle": "Показувати клавіатуру набору при відкритті застосунку"
+  "openDialpadOnLaunchSubtitle": "Показувати клавіатуру набору при відкритті застосунку",
+  "answerWithVolumeKey": "Кнопка відповіді",
+  "answerWithVolumeKeySubtitle": "Кнопки гучності відповідають на вхідний виклик",
+  "endCallWithPowerKey": "Кнопка завершення виклику",
+  "endCallWithPowerKeySubtitle": "Кнопка живлення відхиляє вхідний виклик або завершує поточний",
+  "contactPhotoFullscreenPlacementSection": "Позиція фону",
+  "contactPhotoFullscreenPlacementFull": "На весь екран",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Фото заповнює весь екран позаду вмісту",
+  "contactPhotoFullscreenPlacementCenter": "По центру",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Фото вертикально відцентровано на екрані",
+  "contactPhotoFullscreenPlacementTop": "Верхня область",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Фото у верхній половині, менше масштабу, краще видно обличчя",
+  "contactPhotoFullscreenPlacementBottom": "Нижня область",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Фото у нижній половині екрана",
+  "dialpadDeleteButton": "Кнопка видалення",
+  "dialpadDeleteColorDefault": "Колір теми",
+  "dialpadDeleteSize": "Розмір",
+  "customDialpadDeletePicker": "Колір кнопки видалення",
+  "incomingUi": "Вхідний виклик",
+  "incomingUiSubtitleDefault": "На весь екран при блокуванні та розблокуванні",
+  "incomingUiSheetTitle": "Вхідний виклик",
+  "incomingUiWhenLocked": "Коли телефон заблоковано",
+  "incomingUiWhenUnlocked": "На головному екрані або в інших програмах",
+  "incomingUiWhenUnlockedSubtitle": "Поки ви в Nothing Dialer, вхідні виклики використовують картку в програмі. Системне спливаюче вікно використовується на головному екрані або в інших програмах.",
+  "incomingUiStyleFullscreen": "На весь екран",
+  "incomingUiStyleFullscreenSubtitle": "Відповідати поверх екрана блокування або поточної програми",
+  "incomingUiStylePopup": "Спливаюче вікно",
+  "incomingUiStylePopupSubtitle": "Верхня картка з кнопками відповіді та відхилення",
+  "incomingUiFullScreenPermissionTitle": "На весь екран при блокуванні",
+  "incomingUiFullScreenPermissionBody": "Android має дозволити повноекранні сповіщення для Nothing Dialer, інакше виклики не перекриватимуть екран блокування.",
+  "incomingUiFullScreenPermissionAction": "Дозволити в Налаштуваннях",
+  "launcherNothingBlue": "Nothing синій",
+  "launcherNothingGreen": "Nothing зелений",
+  "launcherSolidBlue": "Суцільний синій",
+  "launcherSolidGreen": "Суцільний зелений",
+  "showMailSyncedContacts": "Показувати контакти з пошти",
+  "showMailSyncedContactsInfoBody": "Включати людей, доданих з електронної пошти без номера телефону.",
+  "defaultDialerTitle": "ЗРОБИТИ\nОСНОВНИМ",
+  "defaultDialerBody": "Щоб використовувати Nothing Dialer, призначте його основною програмою телефону. Це дозволить керувати викликами, переглядати історію та використовувати анімації Glyph.",
+  "defaultDialerButton": "ЗРОБИТИ ОСНОВНИМ",
+  "appIconPickerTitle": "Значок програми",
+  "iconUpdatedApplied": "Значок оновлено. Головному екрану може знадобитися мить для оновлення.",
+  "iconUpdatedSaved": "Вибір збережено. Значок головного екрана оновлюється в релізних збірках.",
+  "contactAvatarStyleNormal": "Звичайний",
+  "contactAvatarStyleNothing": "Стиль Nothing",
+  "contactsCount": "{count} контактів",
+  "callsInSelectedPeriod": "{count} викликів за вибраний період",
+  "notifChannelOngoingCalls": "Поточні виклики",
+  "notifChannelIncomingCalls": "Вхідні виклики",
+  "notifChannelMissedCalls": "Пропущені виклики",
+  "notifIncomingCallFrom": "Вхідний виклик від {number}",
+  "notifTapToReturn": "Торкніться, щоб повернутися до виклику",
+  "inCallUnmute": "Увімкнути звук",
+  "inCallEnd": "Завершити",
+  "missedCallSingle": "Пропущений виклик",
+  "missedCallCount": "{count} пропущених викликів",
+  "missedCallBack": "Передзвонити",
+  "nativeGrantPhonePermissionCallback": "Надайте дозвіл телефону, щоб передзвонити",
+  "nativeCannotPlaceCall": "Не вдалося здійснити виклик",
+  "nativeCallFailedGeneric": "Помилка виклику",
+  "quickReplyInClass": "На занятті",
+  "quickReplyCallBack": "Я передзвоню вам.",
+  "quickReplyCallLater": "Я зателефоную вам пізніше.",
+  "quickReplyInBus": "В автобусі",
+  "quickReplyWriteOwn": "Написати своє...",
+  "nativeNoSpeechRecognizer": "На цьому пристрої не встановлено розпізнавач мовлення. Встановіть програму Google або увімкніть Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

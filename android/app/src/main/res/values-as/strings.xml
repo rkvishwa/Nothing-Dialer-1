@@ -12,6 +12,7 @@
     <string name="in_call_answer">উত্তৰ</string>
     <string name="in_call_message">বাৰ্তা</string>
     <string name="in_call_calling">কলিং...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ইনকামিং কল</string>
     <string name="in_call_select_sim">SIM নির্বাচন করুন...</string>
     <string name="in_call_switching_sim">SIM চুইচিং...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">কল বিফল: %1$s</string>
     <string name="native_call_permission_denied">কলৰ অনুমতি নাকচ কৰা হৈছে</string>
     <string name="native_already_default_dialer">ইতিমধ্যে অবিকল্পিত ডায়েলাৰ হিচাপে সংহতি কৰা হৈছে</string>
+    <string name="notif_channel_ongoing_calls">চলি থকা কল</string>
+    <string name="notif_channel_incoming_calls">অহা কল</string>
+    <string name="notif_channel_missed_calls">মিছ কল</string>
+    <string name="notif_incoming_call_from">%1$s ৰ পৰা অহা কল</string>
+    <string name="notif_tap_to_return">কললৈ উভতি যাবলৈ টেপ কৰক</string>
+    <string name="in_call_unmute">আনমিউট</string>
+    <string name="in_call_end">শেষ কৰক</string>
+    <string name="missed_call_single">মিছ কল</string>
+    <string name="missed_call_count">%1$d টা মিছ কল</string>
+    <string name="missed_call_back">ঘূৰাই কল কৰক</string>
+    <string name="native_grant_phone_permission_callback">ঘূৰাই কল কৰিবলৈ ফোনৰ অনুমতি দিয়ক</string>
+    <string name="native_cannot_place_call">কল কৰিব পৰা নগ\'ল</string>
+    <string name="native_call_failed_generic">কল বিফল হ\'ল</string>
+    <string name="quick_reply_in_class">শ্ৰেণীত আছোঁ</string>
+    <string name="quick_reply_call_back">মই আপোনাক ঘূৰাই কল কৰিম।</string>
+    <string name="quick_reply_call_later">মই আপোনাক পিছত কল কৰিম।</string>
+    <string name="quick_reply_in_bus">বাছত আছোঁ</string>
+    <string name="quick_reply_write_own">নিজে লিখক...</string>
+    <string name="native_no_speech_recognizer">এই ডিভাইচত কোনো বাক চিনাক্তকাৰী ইনষ্টল কৰা নাই। Google এপ ইনষ্টল কৰক বা Device Speech Services সক্ষম কৰক।</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Răspuns</string>
     <string name="in_call_message">Mesaj</string>
     <string name="in_call_calling">Apelând…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Apel primit</string>
     <string name="in_call_select_sim">Selectați SIM...</string>
     <string name="in_call_switching_sim">Se comută SIM-ul...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Apel eșuat: %1$s</string>
     <string name="native_call_permission_denied">Permisiunea de apel a fost refuzată</string>
     <string name="native_already_default_dialer">Deja setat ca dialer implicit</string>
+    <string name="notif_channel_ongoing_calls">Apeluri în curs</string>
+    <string name="notif_channel_incoming_calls">Apeluri primite</string>
+    <string name="notif_channel_missed_calls">Apeluri pierdute</string>
+    <string name="notif_incoming_call_from">Apel primit de la %1$s</string>
+    <string name="notif_tap_to_return">Atingeți pentru a reveni la apel</string>
+    <string name="in_call_unmute">Activează microfonul</string>
+    <string name="in_call_end">Încheie</string>
+    <string name="missed_call_single">Apel pierdut</string>
+    <string name="missed_call_count">%1$d apeluri pierdute</string>
+    <string name="missed_call_back">Apelează înapoi</string>
+    <string name="native_grant_phone_permission_callback">Acordați permisiunea de telefon pentru a apela înapoi</string>
+    <string name="native_cannot_place_call">Nu se poate efectua apelul</string>
+    <string name="native_call_failed_generic">Apel eșuat</string>
+    <string name="quick_reply_in_class">La curs</string>
+    <string name="quick_reply_call_back">Vă sun înapoi.</string>
+    <string name="quick_reply_call_later">Vă sun mai târziu.</string>
+    <string name="quick_reply_in_bus">În autobuz</string>
+    <string name="quick_reply_write_own">Scrieți propriul mesaj...</string>
+    <string name="native_no_speech_recognizer">Nu există niciun recunoscător vocal instalat pe acest dispozitiv. Instalați aplicația Google sau activați Device Speech Services.</string>
 </resources>

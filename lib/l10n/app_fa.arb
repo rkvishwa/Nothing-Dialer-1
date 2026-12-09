@@ -31,13 +31,13 @@
   "fontNdot": "هیچی (نه)",
   "fontSerif": "ربات سریف",
   "fontNoto": "Noto",
-  "fontNotoInfo": "برخی از فونت ها شامل هر سیستم نوشتاری نمی شوند. این بسته را دانلود کنید تا همه زبان ها به درستی نمایش داده شوند.",
+  "fontNotoInfo": "برخی فونت‌ها همه سیستم‌های نوشتاری را پشتیبانی نمی‌کنند. این بسته را دانلود کنید تا همه زبان‌ها درست نمایش داده شوند.",
   "fontNotoAlreadyDownloaded": "این فونت‌ها قبلاً در این دستگاه دانلود شده‌اند.",
-  "fontNotoDownload": "فونت های چند زبانه",
+  "fontNotoDownload": "فونت‌های چندزبانه",
   "fontNotoDownloading": "در حال دانلود…",
   "fontNotoReady": "دانلود شد",
   "fontNotoDownloadFailed": "دانلود فونت انجام نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
-  "fontNotoUseAfterDownload": "فونت های چند زبانه را برای پشتیبانی کامل از زبان دانلود کنید",
+  "fontNotoUseAfterDownload": "فونت‌های چندزبانه را برای پشتیبانی کامل زبان دانلود کنید",
   "fontPickerTitle": "فونت",
   "fontPreviewSample": "هیچی شماره گیر",
   "fontAppWide": "فونت برنامه",
@@ -83,7 +83,7 @@
   "fontSurfaceSheets": "برگه ها و جمع کننده ها",
   "fontSurfaceInCall": "صفحه نمایش در تماس",
   "fontSubtitleEntireApp": "{font} - کل برنامه",
-  "fontSubtitleTitlesOnly": "{font} — فقط عنوان",
+  "fontSubtitleTitlesOnly": "{font} - فقط عنوان",
   "fontSubtitleCustomize": "سفارشی در هر صفحه نمایش",
   "background": "پس زمینه",
   "accent": "لهجه",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "اندازه آواتار در موارد اخیر",
   "recentsAvatarSizeSubtitle": "اندازه آواتارها در لیست موارد اخیر",
   "openDialpadOnLaunch": "باز کردن صفحه شماره‌گیر هنگام راه‌اندازی",
-  "openDialpadOnLaunchSubtitle": "هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید"
+  "openDialpadOnLaunchSubtitle": "هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید",
+  "answerWithVolumeKey": "کلید پاسخ",
+  "answerWithVolumeKeySubtitle": "دکمه‌های صدا به تماس ورودی پاسخ می‌دهند",
+  "endCallWithPowerKey": "کلید پایان تماس",
+  "endCallWithPowerKeySubtitle": "دکمه روشن/خاموش تماس ورودی را رد می‌کند یا تماس فعلی را پایان می‌دهد",
+  "contactPhotoFullscreenPlacementSection": "موقعیت پس‌زمینه",
+  "contactPhotoFullscreenPlacementFull": "تمام‌صفحه",
+  "contactPhotoFullscreenPlacementFullSubtitle": "عکس کل صفحه را در پشت محتوا پر می‌کند",
+  "contactPhotoFullscreenPlacementCenter": "وسط",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "عکس به صورت عمودی در مرکز صفحه",
+  "contactPhotoFullscreenPlacementTop": "بخش بالایی",
+  "contactPhotoFullscreenPlacementTopSubtitle": "عکس در نیمه بالایی، بزرگ‌نمایی کمتر، چهره بیشتر دیده می‌شود",
+  "contactPhotoFullscreenPlacementBottom": "بخش پایینی",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "عکس در نیمه پایینی صفحه",
+  "dialpadDeleteButton": "دکمه حذف",
+  "dialpadDeleteColorDefault": "رنگ پوسته",
+  "dialpadDeleteSize": "اندازه",
+  "customDialpadDeletePicker": "رنگ دکمه حذف",
+  "incomingUi": "تماس ورودی",
+  "incomingUiSubtitleDefault": "تمام‌صفحه در حالت قفل و باز",
+  "incomingUiSheetTitle": "تماس ورودی",
+  "incomingUiWhenLocked": "وقتی گوشی قفل است",
+  "incomingUiWhenUnlocked": "در صفحه اصلی یا برنامه‌های دیگر",
+  "incomingUiWhenUnlockedSubtitle": "وقتی داخل Nothing Dialer هستید، تماس‌های ورودی از کارت درون‌برنامه استفاده می‌کنند. در صفحه اصلی یا برنامه‌های دیگر از پنجره بازشوی سیستم استفاده می‌شود.",
+  "incomingUiStyleFullscreen": "تمام‌صفحه",
+  "incomingUiStyleFullscreenSubtitle": "پاسخ روی صفحه قفل یا برنامه فعلی",
+  "incomingUiStylePopup": "پنجره بازشو",
+  "incomingUiStylePopupSubtitle": "کارت بالایی با گزینه‌های پاسخ و رد",
+  "incomingUiFullScreenPermissionTitle": "تمام‌صفحه در صفحه قفل",
+  "incomingUiFullScreenPermissionBody": "Android باید اعلان‌های تمام‌صفحه را برای Nothing Dialer مجاز کند، وگرنه تماس‌ها صفحه قفل را نمی‌پوشانند.",
+  "incomingUiFullScreenPermissionAction": "اجازه در تنظیمات",
+  "launcherNothingBlue": "Nothing آبی",
+  "launcherNothingGreen": "Nothing سبز",
+  "launcherSolidBlue": "آبی یکدست",
+  "launcherSolidGreen": "سبز یکدست",
+  "showMailSyncedContacts": "نمایش مخاطبین همگام‌سازی‌شده با ایمیل",
+  "showMailSyncedContactsInfoBody": "افرادی را که بدون شماره تلفن از ایمیل اضافه شده‌اند شامل شود.",
+  "defaultDialerTitle": "تنظیم به عنوان\nپیش‌فرض",
+  "defaultDialerBody": "برای استفاده از Nothing Dialer، باید به عنوان برنامه تلفن پیش‌فرض شما تنظیم شود. این به شما امکان مدیریت تماس‌ها، مشاهده تاریخچه و استفاده از انیمیشن‌های Glyph را می‌دهد.",
+  "defaultDialerButton": "تنظیم به عنوان پیش‌فرض",
+  "appIconPickerTitle": "آیکون برنامه",
+  "iconUpdatedApplied": "آیکون به‌روزرسانی شد. ممکن است تازه‌سازی صفحه اصلی لحظه‌ای طول بکشد.",
+  "iconUpdatedSaved": "انتخاب ذخیره شد. آیکون صفحه اصلی در نسخه‌های نهایی به‌روزرسانی می‌شود.",
+  "contactAvatarStyleNormal": "عادی",
+  "contactAvatarStyleNothing": "سبک Nothing",
+  "contactsCount": "{count} مخاطب",
+  "callsInSelectedPeriod": "{count} تماس در بازه انتخاب‌شده",
+  "notifChannelOngoingCalls": "تماس‌های در حال انجام",
+  "notifChannelIncomingCalls": "تماس‌های ورودی",
+  "notifChannelMissedCalls": "تماس‌های ازدست‌رفته",
+  "notifIncomingCallFrom": "تماس ورودی از {number}",
+  "notifTapToReturn": "برای بازگشت به تماس ضربه بزنید",
+  "inCallUnmute": "لغو بی‌صدا",
+  "inCallEnd": "پایان",
+  "missedCallSingle": "تماس ازدست‌رفته",
+  "missedCallCount": "{count} تماس ازدست‌رفته",
+  "missedCallBack": "تماس مجدد",
+  "nativeGrantPhonePermissionCallback": "برای تماس مجدد اجازه تلفن بدهید",
+  "nativeCannotPlaceCall": "برقراری تماس ممکن نیست",
+  "nativeCallFailedGeneric": "تماس ناموفق بود",
+  "quickReplyInClass": "سر کلاس هستم",
+  "quickReplyCallBack": "دوباره با شما تماس می‌گیرم.",
+  "quickReplyCallLater": "بعداً با شما تماس می‌گیرم.",
+  "quickReplyInBus": "در اتوبوس هستم",
+  "quickReplyWriteOwn": "پیام خود را بنویسید...",
+  "nativeNoSpeechRecognizer": "تشخیص گفتار روی این دستگاه نصب نیست. برنامه Google را نصب کنید یا Device Speech Services را فعال کنید.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

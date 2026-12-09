@@ -103,16 +103,16 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'גופנים מסוימים אינם כוללים כל מערכת כתיבה. הורד את החבילה הזו כדי שכל השפות יוצגו כהלכה.';
+      'חלק מהגופנים אינם כוללים כל מערכת כתב. הורד חבילה זו כדי שכל השפות יוצגו כראוי.';
 
   @override
-  String get fontNotoAlreadyDownloaded => 'הגופנים האלה כבר הורדו במכשיר הזה.';
+  String get fontNotoAlreadyDownloaded => 'גופנים אלה כבר הורדו במכשיר זה.';
 
   @override
-  String get fontNotoDownload => 'גופנים רב לשוניים';
+  String get fontNotoDownload => 'גופנים רב-לשוניים';
 
   @override
-  String get fontNotoDownloading => 'מוריד...';
+  String get fontNotoDownloading => 'מוריד…';
 
   @override
   String get fontNotoReady => 'הורד';
@@ -123,7 +123,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'הורד גופנים רב לשוניים לתמיכה מלאה בשפה';
+      'הורד גופנים רב-לשוניים לתמיכה מלאה בשפות';
 
   @override
   String get fontPickerTitle => 'גוֹפָן';
@@ -355,35 +355,35 @@ class AppLocalizationsHe extends AppLocalizations {
       'השתמש בתמונת איש קשר כרקע בפרטים ובמסכי שיחה';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'מיקום הרקע';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'מסך מלא';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'התמונה ממלאת את כל המסך מאחורי התוכן';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'אזור עליון';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'תמונה בחצי העליון, פחות תקריב, יותר מהפנים גלויים';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'מרכז';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'התמונה ממורכזת אנכית במסך';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'אזור תחתון';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'תמונה בחצי התחתון של המסך';
 
   @override
   String get contactAvatarShape => 'צורת אווטאר';
@@ -457,16 +457,16 @@ class AppLocalizationsHe extends AppLocalizations {
       'הצגת לוח החיוג בעת פתיחת האפליקציה';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'כפתור מחיקה';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'צבע ערכת הנושא';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'גודל';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'צבע כפתור המחיקה';
 
   @override
   String get contactPhotoPreviewContacts => 'אנשי קשר';
@@ -479,7 +479,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'תמונות באנשי קשר בלבד — \'אחרונים\' מציג ראשי תיבות';
+      'תמונות באנשי קשר בלבד - \'אחרונים\' מציג ראשי תיבות';
 
   @override
   String get contactPhotoPickFromGallery => 'בחר מתוך הגלריה';
@@ -530,21 +530,20 @@ class AppLocalizationsHe extends AppLocalizations {
   String get answerHuaweiSubtitle => 'גרור את העיגול לטלפון הירוק כדי לענות';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — גרור לירוק/אדום';
+  String get answerHuaweiTileSubtitle => 'Huawei - גרור לירוק/אדום';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'מקש מענה';
 
   @override
-  String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+  String get answerWithVolumeKeySubtitle => 'מקשי עוצמת השמע עונים לשיחה נכנסת';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'מקש סיום שיחה';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'כפתור ההפעלה דוחה שיחה נכנסת או מסיים את השיחה הנוכחית';
 
   @override
   String get calling => 'יִעוּד';
@@ -574,47 +573,46 @@ class AppLocalizationsHe extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'SIM מוסתר במהלך שיחה';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'שיחה נכנסת';
 
   @override
-  String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+  String get incomingUiSubtitleDefault => 'מסך מלא כשהטלפון נעול ופתוח';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'שיחה נכנסת';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'כשהטלפון נעול';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'במסך הבית או באפליקציות אחרות';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'כשאתה בתוך Nothing Dialer, שיחות נכנסות משתמשות בכרטיס בתוך האפליקציה. החלון הקופץ של המערכת משמש במסך הבית או באפליקציות אחרות.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'מסך מלא';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'ענה מעל מסך הנעילה או האפליקציה הנוכחית';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'חלון קופץ';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle => 'כרטיס עליון עם מענה ודחייה';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'מסך מלא במסך הנעילה';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android חייב לאפשר התראות מסך מלא עבור Nothing Dialer אחרת שיחות לא יכסו את מסך הנעילה.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'אפשר בהגדרות';
 
   @override
   String get callDisplaySheetTitle => 'תצוגת שיחות';
@@ -1052,11 +1050,11 @@ class AppLocalizationsHe extends AppLocalizations {
       'בזמן חיפוש אחרונים, הצג גם אנשים תואמים מפנקס הכתובות שלך מתחת לתוצאות היסטוריית השיחות.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'הצג אנשי קשר מסונכרני דואר';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'כלול אנשים שנוספו מהאימייל ללא מספר טלפון.';
 
   @override
   String get voiceSearch => 'חיפוש קולי';
@@ -1221,16 +1219,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get launcherNothingRed => 'שום דבר אדום';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing כחול';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing ירוק';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'ירוק מלא';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'כחול מלא';
 
   @override
   String get launcherDarkGrey => 'אפור כהה';
@@ -1820,4 +1818,104 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'ההגדרות אופסו לברירות המחדל';
+
+  @override
+  String get defaultDialerTitle => 'הגדר\nכברירת מחדל';
+
+  @override
+  String get defaultDialerBody =>
+      'כדי להשתמש ב-Nothing Dialer, יש להגדיר אותו כאפליקציית הטלפון כברירת מחדל. זה מאפשר לך לנהל שיחות, לצפות בהיסטוריה ולהשתמש בהנפשות Glyph.';
+
+  @override
+  String get defaultDialerButton => 'הגדר כברירת מחדל';
+
+  @override
+  String get appIconPickerTitle => 'סמל אפליקציה';
+
+  @override
+  String get iconUpdatedApplied =>
+      'הסמל עודכן. ייתכן שייקח רגע למסך הבית להתרענן.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'הבחירה נשמרה. סמל מסך הבית מתעדכן בגרסאות שחרור.';
+
+  @override
+  String get contactAvatarStyleNormal => 'רגיל';
+
+  @override
+  String get contactAvatarStyleNothing => 'סגנון Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count אנשי קשר';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count שיחות בתקופה שנבחרה';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'שיחות פעילות';
+
+  @override
+  String get notifChannelIncomingCalls => 'שיחות נכנסות';
+
+  @override
+  String get notifChannelMissedCalls => 'שיחות שלא נענו';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'שיחה נכנסת מ-$number';
+  }
+
+  @override
+  String get notifTapToReturn => 'הקש כדי לחזור לשיחה';
+
+  @override
+  String get inCallUnmute => 'בטל השתקה';
+
+  @override
+  String get inCallEnd => 'סיום';
+
+  @override
+  String get missedCallSingle => 'שיחה שלא נענתה';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count שיחות שלא נענו';
+  }
+
+  @override
+  String get missedCallBack => 'חזור לשיחה';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'הענק הרשאת טלפון כדי לחזור לשיחה';
+
+  @override
+  String get nativeCannotPlaceCall => 'לא ניתן לבצע שיחה';
+
+  @override
+  String get nativeCallFailedGeneric => 'השיחה נכשלה';
+
+  @override
+  String get quickReplyInClass => 'בשיעור';
+
+  @override
+  String get quickReplyCallBack => 'אחזור אליך.';
+
+  @override
+  String get quickReplyCallLater => 'אתקשר אליך מאוחר יותר.';
+
+  @override
+  String get quickReplyInBus => 'באוטובוס';
+
+  @override
+  String get quickReplyWriteOwn => 'כתוב הודעה משלך...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'לא מותקן מזהה דיבור במכשיר זה. התקן את אפליקציית Google או הפעל את Device Speech Services.';
 }

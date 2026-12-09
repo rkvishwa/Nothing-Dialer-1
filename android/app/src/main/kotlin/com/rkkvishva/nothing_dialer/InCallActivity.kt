@@ -195,6 +195,7 @@ class InCallActivity : Activity() {
     private var loadedContactPhotoKey: String? = null
     private var loadedContactPhoto: Bitmap? = null
     private var loadedContactPhotoSyncGeneration: Long = -1L
+    private var globalLayoutListener: android.view.ViewTreeObserver.OnGlobalLayoutListener? = null
 
     private val audioStateListener: (CallAudioState) -> Unit = { audioState ->
         runOnUiThread {
@@ -320,9 +321,11 @@ class InCallActivity : Activity() {
         applyCallScreenInsets()
         applyEdgeToEdge(themeColors)
         ViewCompat.requestApplyInsets(rootLayout)
-        rootLayout.viewTreeObserver.addOnGlobalLayoutListener {
+        val layoutListener = android.view.ViewTreeObserver.OnGlobalLayoutListener {
             refreshFullscreenBackgroundLayouts()
         }
+        globalLayoutListener = layoutListener
+        rootLayout.viewTreeObserver.addOnGlobalLayoutListener(layoutListener)
         initProximitySensor()
 
         val call = GlyphInCallService.currentCall
@@ -412,7 +415,7 @@ class InCallActivity : Activity() {
         val number = call?.details?.handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
         val contactName = getContactName(number)
 
-        if (contactName != null) {
+        if (!contactName.isNullOrEmpty()) {
             nameText.text = contactName
             numberText.text = number
             numberText.visibility =
@@ -473,12 +476,13 @@ class InCallActivity : Activity() {
         showContactPhotoFallback()
         loadingContactPhotoKey = key
         val generation = ++contactPhotoLoadGeneration
+        val appCtx = applicationContext
         Thread {
-            val bitmap = ContactLookup.getContactPhotoUri(this, number)?.let {
-                ContactPhotoHelper.loadBitmap(this, it)
+            val bitmap = ContactLookup.getContactPhotoUri(appCtx, number)?.let {
+                ContactPhotoHelper.loadBitmap(appCtx, it)
             }
             runOnUiThread {
-                if (isDestroyed || generation != contactPhotoLoadGeneration) {
+                if (isDestroyed || isFinishing || generation != contactPhotoLoadGeneration) {
                     return@runOnUiThread
                 }
                 loadingContactPhotoKey = null
@@ -487,7 +491,7 @@ class InCallActivity : Activity() {
                 loadedContactPhotoSyncGeneration = syncGeneration
                 applyLoadedContactPhoto(bitmap, mode, shape, style)
             }
-        }.start()
+        }.apply { isDaemon = true }.start()
 
     }
 
@@ -1129,7 +1133,9 @@ class InCallActivity : Activity() {
                 finish()
             }
         }
-        dialog.show()
+        if (!isFinishing && !isDestroyed) {
+            dialog.show()
+        }
     }
 
     // ── Call Controls ─────────────────────────────────────────────────────────
@@ -1193,7 +1199,9 @@ class InCallActivity : Activity() {
             setGravity(Gravity.BOTTOM); setBackgroundDrawableResource(android.R.color.transparent)
             attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
         }
-        dialog.show()
+        if (!isFinishing && !isDestroyed) {
+            dialog.show()
+        }
     }
 
     private fun applyAudioRoute(route: Int) {
@@ -1239,6 +1247,12 @@ class InCallActivity : Activity() {
 
     override fun onDestroy() {
         unregisterHardwareCallKeys()
+        globalLayoutListener?.let { listener ->
+            if (::rootLayout.isInitialized && rootLayout.viewTreeObserver.isAlive) {
+                rootLayout.viewTreeObserver.removeOnGlobalLayoutListener(listener)
+            }
+        }
+        globalLayoutListener = null
         contactPhotoLoadGeneration++
         loadingContactPhotoKey = null
         loadedContactPhotoKey = null
@@ -1651,7 +1665,13 @@ class InCallActivity : Activity() {
                     cornerRadius = dp(16).toFloat()
                 }
                 
-                val msgs = arrayOf("In class", "I'll call you back.", "I'll call you later.", "In bus", "Write your own...")
+                val msgs = arrayOf(
+                    getString(R.string.quick_reply_in_class),
+                    getString(R.string.quick_reply_call_back),
+                    getString(R.string.quick_reply_call_later),
+                    getString(R.string.quick_reply_in_bus),
+                    getString(R.string.quick_reply_write_own),
+                )
                 msgs.forEachIndexed { index, msg ->
                     addView(TextView(context).apply {
                         text = msg
@@ -2529,7 +2549,9 @@ class InCallActivity : Activity() {
             setGravity(Gravity.BOTTOM); setBackgroundDrawableResource(android.R.color.transparent)
             attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
         }
-        dialog.show()
+        if (!isFinishing && !isDestroyed) {
+            dialog.show()
+        }
     }
 
     private fun launchAddCallDialpad() {

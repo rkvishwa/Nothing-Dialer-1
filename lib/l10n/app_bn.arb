@@ -31,13 +31,13 @@
   "fontNdot": "কিছুই নয় (NDot)",
   "fontSerif": "রোবোটো সেরিফ",
   "fontNoto": "Noto",
-  "fontNotoInfo": "কিছু ফন্ট প্রতিটি লেখার সিস্টেম অন্তর্ভুক্ত করে না। এই প্যাকটি ডাউনলোড করুন যাতে সমস্ত ভাষা সঠিকভাবে প্রদর্শিত হয়।",
-  "fontNotoAlreadyDownloaded": "এই ফন্টগুলি ইতিমধ্যেই এই ডিভাইসে ডাউনলোড করা হয়েছে৷",
-  "fontNotoDownload": "বহুভাষিক হরফ",
-  "fontNotoDownloading": "ডাউনলোড হচ্ছে...",
-  "fontNotoReady": "ডাউনলোড করা হয়েছে",
+  "fontNotoInfo": "কিছু ফন্টে সব লিপি থাকে না। সব ভাষা সঠিকভাবে দেখাতে এই প্যাকটি ডাউনলোড করুন।",
+  "fontNotoAlreadyDownloaded": "এই ডিভাইসে এই ফন্টগুলো ইতিমধ্যেই ডাউনলোড করা আছে।",
+  "fontNotoDownload": "বহুভাষিক ফন্ট",
+  "fontNotoDownloading": "ডাউনলোড হচ্ছে…",
+  "fontNotoReady": "ডাউনলোড হয়েছে",
   "fontNotoDownloadFailed": "ফন্ট ডাউনলোড ব্যর্থ হয়েছে. আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.",
-  "fontNotoUseAfterDownload": "সম্পূর্ণ ভাষা সমর্থনের জন্য বহুভাষিক ফন্ট ডাউনলোড করুন",
+  "fontNotoUseAfterDownload": "সম্পূর্ণ ভাষা সহায়তার জন্য বহুভাষিক ফন্ট ডাউনলোড করুন",
   "fontPickerTitle": "হরফ",
   "fontPreviewSample": "কিছুই ডায়লার",
   "fontAppWide": "অ্যাপ ফন্ট",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "কল ইতিহাস",
   "fontSurfaceSheets": "শীট এবং পিকার",
   "fontSurfaceInCall": "ইন-কল স্ক্রীন",
-  "fontSubtitleEntireApp": "{font} — সম্পূর্ণ অ্যাপ",
-  "fontSubtitleTitlesOnly": "{font} — শুধুমাত্র শিরোনাম",
+  "fontSubtitleEntireApp": "{font} - সম্পূর্ণ অ্যাপ",
+  "fontSubtitleTitlesOnly": "{font} - শুধুমাত্র শিরোনাম",
   "fontSubtitleCustomize": "পর্দা প্রতি কাস্টম",
   "background": "পটভূমি",
   "accent": "উচ্চারণ",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "পরিচিতি",
   "contactPhotoPreviewRecents": "সাম্প্রতিক",
   "contactPhotoPreviewBothOn": "পরিচিতি এবং সাম্প্রতিক ছবি দেখানো হয়েছে",
-  "contactPhotoPreviewRecentsOff": "শুধুমাত্র পরিচিতির ফটোগুলি — সাম্প্রতিকগুলি আদ্যক্ষর দেখায়৷",
+  "contactPhotoPreviewRecentsOff": "শুধুমাত্র পরিচিতির ফটোগুলি - সাম্প্রতিকগুলি আদ্যক্ষর দেখায়৷",
   "contactPhotoPickFromGallery": "গ্যালারি থেকে চয়ন করুন",
   "contactPhotoRemove": "ছবি সরান",
   "contactPhotoUpdated": "যোগাযোগের ছবি আপডেট করা হয়েছে",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "উত্তর বা প্রত্যাখ্যান বোতামে আলতো চাপুন",
   "answerHuawei": "হুয়াওয়ে স্টাইল",
   "answerHuaweiSubtitle": "উত্তর দিতে বৃত্তটিকে সবুজ ফোনে টেনে আনুন",
-  "answerHuaweiTileSubtitle": "Huawei — সবুজ/লাল টেনে আনুন",
+  "answerHuaweiTileSubtitle": "Huawei - সবুজ/লাল টেনে আনুন",
   "calling": "কলিং",
   "callDisplay": "কল ডিসপ্লে",
   "callDisplaySubtitleDefault": "নাম এবং নম্বর দেখান",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "সাম্প্রতিক তালিকায় অবতারের আকার",
   "recentsAvatarSizeSubtitle": "সাম্প্রতিক তালিকায় অবতারের আকার",
   "openDialpadOnLaunch": "চালু করলে ডায়ালপ্যাড খুলুন",
-  "openDialpadOnLaunchSubtitle": "অ্যাপ খুললে ডায়ালপ্যাড দেখান"
+  "openDialpadOnLaunchSubtitle": "অ্যাপ খুললে ডায়ালপ্যাড দেখান",
+  "answerWithVolumeKey": "উত্তর দেওয়ার বোতাম",
+  "answerWithVolumeKeySubtitle": "ভলিউম বোতাম দিয়ে ইনকামিং কল রিসিভ করুন",
+  "endCallWithPowerKey": "কল কাটার বোতাম",
+  "endCallWithPowerKeySubtitle": "পাওয়ার বোতাম ইনকামিং কল প্রত্যাখ্যান করে বা চলমান কল কেটে দেয়",
+  "contactPhotoFullscreenPlacementSection": "পটভূমির অবস্থান",
+  "contactPhotoFullscreenPlacementFull": "পূর্ণ স্ক্রিন",
+  "contactPhotoFullscreenPlacementFullSubtitle": "কনটেন্টের পেছনে ছবি পুরো স্ক্রিন জুড়ে থাকে",
+  "contactPhotoFullscreenPlacementCenter": "মাঝখানে",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "স্ক্রিনের মাঝামাঝি উল্লম্বভাবে ছবি",
+  "contactPhotoFullscreenPlacementTop": "উপরের অংশ",
+  "contactPhotoFullscreenPlacementTopSubtitle": "উপরের অর্ধেকে ছবি, কম জুম, মুখ বেশি দেখা যায়",
+  "contactPhotoFullscreenPlacementBottom": "নিচের অংশ",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "স্ক্রিনের নিচের অর্ধেকে ছবি",
+  "dialpadDeleteButton": "মোছার বোতাম",
+  "dialpadDeleteColorDefault": "থিমের রঙ",
+  "dialpadDeleteSize": "আকার",
+  "customDialpadDeletePicker": "মোছার বোতামের রঙ",
+  "incomingUi": "ইনকামিং কল",
+  "incomingUiSubtitleDefault": "লক এবং আনলক অবস্থায় পূর্ণ স্ক্রিন",
+  "incomingUiSheetTitle": "ইনকামিং কল",
+  "incomingUiWhenLocked": "ফোন লক থাকলে",
+  "incomingUiWhenUnlocked": "হোম স্ক্রিনে বা অন্য অ্যাপে",
+  "incomingUiWhenUnlockedSubtitle": "আপনি Nothing Dialer-এর ভেতরে থাকলে ইনকামিং কল অ্যাপের ভেতরের কার্ড ব্যবহার করে। হোম স্ক্রিন বা অন্য অ্যাপে সিস্টেম পপ-আপ ব্যবহার হয়।",
+  "incomingUiStyleFullscreen": "পূর্ণ স্ক্রিন",
+  "incomingUiStyleFullscreenSubtitle": "লক স্ক্রিন বা বর্তমান অ্যাপের উপরে উত্তর দিন",
+  "incomingUiStylePopup": "পপ-আপ",
+  "incomingUiStylePopupSubtitle": "উত্তর ও প্রত্যাখ্যান বোতামসহ উপরের কার্ড",
+  "incomingUiFullScreenPermissionTitle": "লক স্ক্রিন পূর্ণ স্ক্রিন",
+  "incomingUiFullScreenPermissionBody": "Android-এ Nothing Dialer-এর জন্য পূর্ণ স্ক্রিন বিজ্ঞপ্তির অনুমতি দিতে হবে, নাহলে কল লক স্ক্রিন ঢাকবে না।",
+  "incomingUiFullScreenPermissionAction": "সেটিংসে অনুমতি দিন",
+  "launcherNothingBlue": "Nothing নীল",
+  "launcherNothingGreen": "Nothing সবুজ",
+  "launcherSolidBlue": "গাঢ় নীল",
+  "launcherSolidGreen": "গাঢ় সবুজ",
+  "showMailSyncedContacts": "মেইল-সিঙ্ক করা যোগাযোগ দেখান",
+  "showMailSyncedContactsInfoBody": "ফোন নম্বর ছাড়া ইমেইল থেকে যোগ করা ব্যক্তিদের অন্তর্ভুক্ত করুন।",
+  "defaultDialerTitle": "ডিফল্ট হিসেবে\nসেট করুন",
+  "defaultDialerBody": "Nothing Dialer ব্যবহার করতে এটিকে আপনার ডিফল্ট ফোন অ্যাপ হিসেবে সেট করতে হবে। এতে আপনি কল পরিচালনা, ইতিহাস দেখা এবং Glyph অ্যানিমেশন ব্যবহার করতে পারবেন।",
+  "defaultDialerButton": "ডিফল্ট হিসেবে সেট করুন",
+  "appIconPickerTitle": "অ্যাপ আইকন",
+  "iconUpdatedApplied": "আইকন আপডেট হয়েছে। আপনার হোম স্ক্রিন রিফ্রেশ হতে একটু সময় লাগতে পারে।",
+  "iconUpdatedSaved": "পছন্দ সংরক্ষিত হয়েছে। রিলিজ বিল্ডে হোম স্ক্রিন আইকন আপডেট হয়।",
+  "contactAvatarStyleNormal": "সাধারণ",
+  "contactAvatarStyleNothing": "Nothing শৈলী",
+  "contactsCount": "{count}টি যোগাযোগ",
+  "callsInSelectedPeriod": "নির্বাচিত সময়ে {count}টি কল",
+  "notifChannelOngoingCalls": "চলমান কল",
+  "notifChannelIncomingCalls": "ইনকামিং কল",
+  "notifChannelMissedCalls": "মিসড কল",
+  "notifIncomingCallFrom": "{number} থেকে ইনকামিং কল",
+  "notifTapToReturn": "কলে ফিরে যেতে ট্যাপ করুন",
+  "inCallUnmute": "আনমিউট",
+  "inCallEnd": "শেষ করুন",
+  "missedCallSingle": "মিসড কল",
+  "missedCallCount": "{count}টি মিসড কল",
+  "missedCallBack": "ফিরে কল করুন",
+  "nativeGrantPhonePermissionCallback": "ফিরে কল করতে ফোনের অনুমতি দিন",
+  "nativeCannotPlaceCall": "কল করা যাচ্ছে না",
+  "nativeCallFailedGeneric": "কল ব্যর্থ হয়েছে",
+  "quickReplyInClass": "ক্লাসে আছি",
+  "quickReplyCallBack": "আমি আপনাকে ফিরে কল করব।",
+  "quickReplyCallLater": "আমি আপনাকে পরে কল করব।",
+  "quickReplyInBus": "বাসে আছি",
+  "quickReplyWriteOwn": "নিজে লিখুন...",
+  "nativeNoSpeechRecognizer": "এই ডিভাইসে কোনো স্পিচ রিকগনাইজার ইনস্টল করা নেই। Google অ্যাপ ইনস্টল করুন বা Device Speech Services চালু করুন।",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

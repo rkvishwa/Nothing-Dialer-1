@@ -12,6 +12,7 @@
     <string name="in_call_answer">ຄໍາຕອບ</string>
     <string name="in_call_message">ຂໍ້ຄວາມ</string>
     <string name="in_call_calling">ກຳລັງໂທ…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ສາຍໂທເຂົ້າ</string>
     <string name="in_call_select_sim">ເລືອກ SIM…</string>
     <string name="in_call_switching_sim">ກຳລັງສະຫຼັບຊິມ…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ການໂທລົ້ມເຫລວ: %1$s</string>
     <string name="native_call_permission_denied">ປະຕິເສດການອະນຸຍາດການໂທ</string>
     <string name="native_already_default_dialer">ຕັ້ງເປັນຕົວໂທເລີ່ມຕົ້ນແລ້ວ</string>
+    <string name="notif_channel_ongoing_calls">ສາຍທີ່ກຳລັງດຳເນີນ</string>
+    <string name="notif_channel_incoming_calls">ສາຍໂທເຂົ້າ</string>
+    <string name="notif_channel_missed_calls">ສາຍທີ່ບໍ່ໄດ້ຮັບ</string>
+    <string name="notif_incoming_call_from">ສາຍໂທເຂົ້າຈາກ %1$s</string>
+    <string name="notif_tap_to_return">ແຕະເພື່ອກັບຄືນໄປຫາສາຍ</string>
+    <string name="in_call_unmute">ເປີດໄມ</string>
+    <string name="in_call_end">ວາງສາຍ</string>
+    <string name="missed_call_single">ສາຍທີ່ບໍ່ໄດ້ຮັບ</string>
+    <string name="missed_call_count">%1$d ສາຍທີ່ບໍ່ໄດ້ຮັບ</string>
+    <string name="missed_call_back">ໂທກັບ</string>
+    <string name="native_grant_phone_permission_callback">ອະນຸຍາດສິດໂທລະສັບເພື່ອໂທກັບ</string>
+    <string name="native_cannot_place_call">ບໍ່ສາມາດໂທອອກໄດ້</string>
+    <string name="native_call_failed_generic">ການໂທລົ້ມເຫຼວ</string>
+    <string name="quick_reply_in_class">ຢູ່ໃນຫ້ອງຮຽນ</string>
+    <string name="quick_reply_call_back">ຂ້ອຍຈະໂທກັບຫາທ່ານ.</string>
+    <string name="quick_reply_call_later">ຂ້ອຍຈະໂທຫາທ່ານພາຍຫຼັງ.</string>
+    <string name="quick_reply_in_bus">ຢູ່ເທິງລົດເມ</string>
+    <string name="quick_reply_write_own">ຂຽນຂໍ້ຄວາມຂອງທ່ານ...</string>
+    <string name="native_no_speech_recognizer">ບໍ່ມີຕົວຮູ້ຈຳສຽງຕິດຕັ້ງໃນອຸປະກອນນີ້. ຕິດຕັ້ງແອັບ Google ຫຼື ເປີດໃຊ້ Device Speech Services.</string>
 </resources>

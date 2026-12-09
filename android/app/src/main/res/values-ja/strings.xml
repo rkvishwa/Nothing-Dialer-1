@@ -12,6 +12,7 @@
     <string name="in_call_answer">応答</string>
     <string name="in_call_message">メッセージ</string>
     <string name="in_call_calling">発信中…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">着信</string>
     <string name="in_call_select_sim">SIMを選択…</string>
     <string name="in_call_switching_sim">SIMを切り替え中…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">通話に失敗しました: %1$s</string>
     <string name="native_call_permission_denied">通話の権限が拒否されました</string>
     <string name="native_already_default_dialer">すでにデフォルトの電話アプリです</string>
+    <string name="notif_channel_ongoing_calls">通話中</string>
+    <string name="notif_channel_incoming_calls">着信</string>
+    <string name="notif_channel_missed_calls">不在着信</string>
+    <string name="notif_incoming_call_from">%1$s からの着信</string>
+    <string name="notif_tap_to_return">タップして通話に戻る</string>
+    <string name="in_call_unmute">ミュート解除</string>
+    <string name="in_call_end">終了</string>
+    <string name="missed_call_single">不在着信</string>
+    <string name="missed_call_count">不在着信 %1$d 件</string>
+    <string name="missed_call_back">折り返す</string>
+    <string name="native_grant_phone_permission_callback">折り返すには電話の権限を許可してください</string>
+    <string name="native_cannot_place_call">発信できません</string>
+    <string name="native_call_failed_generic">通話に失敗しました</string>
+    <string name="quick_reply_in_class">授業中です</string>
+    <string name="quick_reply_call_back">折り返しお電話します。</string>
+    <string name="quick_reply_call_later">後ほどお電話します。</string>
+    <string name="quick_reply_in_bus">バスに乗っています</string>
+    <string name="quick_reply_write_own">メッセージを入力...</string>
+    <string name="native_no_speech_recognizer">この端末に音声認識機能がインストールされていません。Google アプリをインストールするか、Device Speech Services を有効にしてください。</string>
 </resources>

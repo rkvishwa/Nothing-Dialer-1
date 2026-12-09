@@ -12,6 +12,7 @@
     <string name="in_call_answer">ಉತ್ತರ</string>
     <string name="in_call_message">ಸಂದೇಶ</string>
     <string name="in_call_calling">ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ಒಳಬರುವ ಕರೆ</string>
     <string name="in_call_select_sim">ಸಿಮ್ ಆಯ್ಕೆಮಾಡಿ...</string>
     <string name="in_call_switching_sim">ಸಿಮ್ ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ಕರೆ ವಿಫಲವಾಗಿದೆ: %1$s</string>
     <string name="native_call_permission_denied">ಕರೆ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ</string>
     <string name="native_already_default_dialer">ಈಗಾಗಲೇ ಡೀಫಾಲ್ಟ್ ಡಯಲರ್ ಆಗಿ ಹೊಂದಿಸಲಾಗಿದೆ</string>
+    <string name="notif_channel_ongoing_calls">ನಡೆಯುತ್ತಿರುವ ಕರೆಗಳು</string>
+    <string name="notif_channel_incoming_calls">ಒಳಬರುವ ಕರೆಗಳು</string>
+    <string name="notif_channel_missed_calls">ಮಿಸ್ಡ್ ಕರೆಗಳು</string>
+    <string name="notif_incoming_call_from">%1$s ನಿಂದ ಒಳಬರುವ ಕರೆ</string>
+    <string name="notif_tap_to_return">ಕರೆಗೆ ಹಿಂತಿರುಗಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="in_call_unmute">ಅನ್‌ಮ್ಯೂಟ್</string>
+    <string name="in_call_end">ಮುಗಿಸಿ</string>
+    <string name="missed_call_single">ಮಿಸ್ಡ್ ಕರೆ</string>
+    <string name="missed_call_count">%1$d ಮಿಸ್ಡ್ ಕರೆಗಳು</string>
+    <string name="missed_call_back">ಮರಳಿ ಕರೆ ಮಾಡಿ</string>
+    <string name="native_grant_phone_permission_callback">ಮರಳಿ ಕರೆ ಮಾಡಲು ಫೋನ್ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="native_cannot_place_call">ಕರೆ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ</string>
+    <string name="native_call_failed_generic">ಕರೆ ವಿಫಲವಾಗಿದೆ</string>
+    <string name="quick_reply_in_class">ತರಗತಿಯಲ್ಲಿದ್ದೇನೆ</string>
+    <string name="quick_reply_call_back">ನಾನು ನಿಮಗೆ ಮರಳಿ ಕರೆ ಮಾಡುತ್ತೇನೆ.</string>
+    <string name="quick_reply_call_later">ನಾನು ನಿಮಗೆ ನಂತರ ಕರೆ ಮಾಡುತ್ತೇನೆ.</string>
+    <string name="quick_reply_in_bus">ಬಸ್‌ನಲ್ಲಿದ್ದೇನೆ</string>
+    <string name="quick_reply_write_own">ನಿಮ್ಮದೇ ಬರೆಯಿರಿ...</string>
+    <string name="native_no_speech_recognizer">ಈ ಸಾಧನದಲ್ಲಿ ಯಾವುದೇ ಸ್ಪೀಚ್ ರೆಕಗ್ನೈಸರ್ ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ. Google ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ ಅಥವಾ Device Speech Services ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
 </resources>

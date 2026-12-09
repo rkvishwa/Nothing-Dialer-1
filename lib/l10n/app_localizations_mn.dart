@@ -43,7 +43,7 @@ class AppLocalizationsMn extends AppLocalizations {
   String get glyphCallingSection => 'Глиф - дуудаж байна';
 
   @override
-  String get glyphOngoingSection => 'Глиф — дуудлагын үеэр';
+  String get glyphOngoingSection => 'Глиф - дуудлагын үеэр';
 
   @override
   String get torchIncomingGroup => 'Ирж байна';
@@ -104,20 +104,20 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Зарим фонтууд бичих систем бүрийг агуулдаггүй. Бүх хэлийг зөв харуулахын тулд энэ багцыг татаж аваарай.';
+      'Зарим фонт бүх бичгийн системийг дэмждэггүй. Бүх хэлийг зөв харуулахын тулд энэ багцыг татаж авна уу.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Эдгээр фонтууд аль хэдийн энэ төхөөрөмж дээр татагдсан байна.';
+      'Эдгээр фонтыг энэ төхөөрөмжид аль хэдийн татсан байна.';
 
   @override
-  String get fontNotoDownload => 'Олон хэлний фонтууд';
+  String get fontNotoDownload => 'Олон хэлний фонт';
 
   @override
-  String get fontNotoDownloading => 'Татаж авч байна…';
+  String get fontNotoDownloading => 'Татаж байна…';
 
   @override
-  String get fontNotoReady => 'Татаж авсан';
+  String get fontNotoReady => 'Татсан';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -125,7 +125,7 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Хэлний бүрэн дэмжлэг авахын тулд олон хэлний фонтуудыг татаж аваарай';
+      'Бүрэн хэлний дэмжлэгт олон хэлний фонт татна уу';
 
   @override
   String get fontPickerTitle => 'Фонт';
@@ -271,12 +271,12 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — бүх програм';
+    return '$font - бүх програм';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — зөвхөн гарчиг';
+    return '$font - зөвхөн гарчиг';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsMn extends AppLocalizations {
       'Дэлгэрэнгүй мэдээлэл болон дуудлагын дэлгэц дээр харилцагчийн зургийг дэвсгэр болгон ашиглаарай';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Дэвсгэрийн байрлал';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Бүтэн дэлгэц';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Зураг агуулгын ард дэлгэцийг бүхэлд нь дүүргэнэ';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Дээд хэсэг';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Зураг дээд хагаст, бага томруулна, царай илүү харагдана';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Голд';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Зураг дэлгэцийн босоо голд байрлана';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Доод хэсэг';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Зураг дэлгэцийн доод хагаст';
 
   @override
   String get contactAvatarShape => 'Аватар хэлбэр';
@@ -461,16 +461,16 @@ class AppLocalizationsMn extends AppLocalizations {
       'Аппыг нээхэд залгах товчлуурыг харуулах';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Устгах товч';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Загварын өнгө';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Хэмжээ';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Устгах товчны өнгө';
 
   @override
   String get contactPhotoPreviewContacts => 'Харилцагчид';
@@ -484,7 +484,7 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Зөвхөн харилцагчид доторх зураг — Сүүлийн үед эхний үсгийг харуулдаг';
+      'Зөвхөн харилцагчид доторх зураг - Сүүлийн үед эхний үсгийг харуулдаг';
 
   @override
   String get contactPhotoPickFromGallery => 'Галерейгаас сонгоно уу';
@@ -538,21 +538,21 @@ class AppLocalizationsMn extends AppLocalizations {
       'Хариулахын тулд дугуйг ногоон утас руу чирнэ үү';
 
   @override
-  String get answerHuaweiTileSubtitle => 'Huawei — ногоон / улаан руу чирнэ үү';
+  String get answerHuaweiTileSubtitle => 'Huawei - ногоон / улаан руу чирнэ үү';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Хариулах товч';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Дууны товчлуураар ирж буй дуудлагад хариулна';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Дуудлага дуусгах товч';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Асаах товч ирж буй дуудлагаас татгалзах эсвэл одоогийн дуудлагыг дуусгана';
 
   @override
   String get calling => 'Дуудаж байна';
@@ -587,47 +587,49 @@ class AppLocalizationsMn extends AppLocalizations {
       'Дуудлагын үеэр SIM нуугдсан';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Ирж буй дуудлага';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Түгжээтэй болон түгжээгүй үед бүтэн дэлгэц';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Ирж буй дуудлага';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Утас түгжээтэй үед';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Үндсэн дэлгэц эсвэл бусад апп дээр';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer дотор байх үед ирж буй дуудлага апп доторх картыг ашиглана. Үндсэн дэлгэц эсвэл бусад апп дээр системийн цонхыг ашиглана.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Бүтэн дэлгэц';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Түгжээний дэлгэц эсвэл одоогийн апп дээр хариулах';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Жижиг цонх';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Хариулах ба татгалзах товчтой дээд карт';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Түгжээний дэлгэц бүтэн дэлгэцээр';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android нь Nothing Dialer-ийн бүтэн дэлгэцийн мэдэгдлийг зөвшөөрөх ёстой, эс бөгөөс дуудлага түгжээний дэлгэцийг бүрхэхгүй.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Тохиргооноос зөвшөөрөх';
 
   @override
   String get callDisplaySheetTitle => 'Дуудлагын дэлгэц';
@@ -1074,11 +1076,12 @@ class AppLocalizationsMn extends AppLocalizations {
       'Саяхныг хайж байхдаа мөн дуудлагын түүхийн үр дүнгийн доор хаягийн дэвтэртээ тохирох хүмүүсийг харуул.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Имэйлээр синк хийсэн харилцагчдыг харуулах';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Утасны дугааргүй имэйлээс нэмсэн хүмүүсийг оруулах.';
 
   @override
   String get voiceSearch => 'Дуут хайлт';
@@ -1243,16 +1246,16 @@ class AppLocalizationsMn extends AppLocalizations {
   String get launcherNothingRed => 'Улаан юу ч биш';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing цэнхэр';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing ногоон';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Цул ногоон';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Цул цэнхэр';
 
   @override
   String get launcherDarkGrey => 'Хар саарал';
@@ -1851,4 +1854,104 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Тохиргоог өгөгдмөл рүү буцаана';
+
+  @override
+  String get defaultDialerTitle => 'ҮНДСЭН БОЛГОЖ\nТОХИРУУЛАХ';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer ашиглахын тулд үүнийг үндсэн утасны апп болгон тохируулах шаардлагатай. Ингэснээр дуудлага удирдах, түүх харах, Glyph хөдөлгөөн ашиглах боломжтой болно.';
+
+  @override
+  String get defaultDialerButton => 'ҮНДСЭН БОЛГОЖ ТОХИРУУЛАХ';
+
+  @override
+  String get appIconPickerTitle => 'Аппын дүрс';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Дүрс шинэчлэгдлээ. Үндсэн дэлгэц шинэчлэгдэхэд хэсэг хугацаа шаардагдаж магадгүй.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Сонголт хадгалагдлаа. Үндсэн дэлгэцийн дүрс эцсийн хувилбарт шинэчлэгдэнэ.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Энгийн';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing загвар';
+
+  @override
+  String contactsCount(int count) {
+    return '$count харилцагч';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Сонгосон хугацаанд $count дуудлага';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Явагдаж буй дуудлагууд';
+
+  @override
+  String get notifChannelIncomingCalls => 'Ирж буй дуудлагууд';
+
+  @override
+  String get notifChannelMissedCalls => 'Аваагүй дуудлагууд';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number-с ирж буй дуудлага';
+  }
+
+  @override
+  String get notifTapToReturn => 'Дуудлага руу буцахын тулд товшино уу';
+
+  @override
+  String get inCallUnmute => 'Дууг нээх';
+
+  @override
+  String get inCallEnd => 'Дуусгах';
+
+  @override
+  String get missedCallSingle => 'Аваагүй дуудлага';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count аваагүй дуудлага';
+  }
+
+  @override
+  String get missedCallBack => 'Буцааж залгах';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Буцааж залгахын тулд утасны зөвшөөрөл олгоно уу';
+
+  @override
+  String get nativeCannotPlaceCall => 'Дуудлага хийх боломжгүй';
+
+  @override
+  String get nativeCallFailedGeneric => 'Дуудлага амжилтгүй боллоо';
+
+  @override
+  String get quickReplyInClass => 'Хичээл дээр байна';
+
+  @override
+  String get quickReplyCallBack => 'Би буцаагаад залгая.';
+
+  @override
+  String get quickReplyCallLater => 'Би дараа залгая.';
+
+  @override
+  String get quickReplyInBus => 'Автобусанд байна';
+
+  @override
+  String get quickReplyWriteOwn => 'Өөрөө бичих...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Энэ төхөөрөмжид яриа танигч суулгаагүй байна. Google апп суулгах эсвэл Device Speech Services-г идэвхжүүлнэ үү.';
 }

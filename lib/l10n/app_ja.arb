@@ -10,7 +10,7 @@
   "simAndCallsSection": "SIMと通話",
   "callListsSection": "通話リスト",
   "contactsAndRecentsSection": "連絡先と最近のこと",
-  "glyphCallingSection": "グリフ — 呼び出し",
+  "glyphCallingSection": "グリフ - 呼び出し",
   "glyphOngoingSection": "グリフ - 通話中",
   "torchIncomingGroup": "着信",
   "torchOutgoingGroup": "発信",
@@ -31,13 +31,13 @@
   "fontNdot": "何もありません (NDot)",
   "fontSerif": "ロボットセリフ",
   "fontNoto": "Noto",
-  "fontNotoInfo": "一部のフォントにはすべての書記体系が含まれていません。このパックをダウンロードすると、すべての言語が正しく表示されます。",
-  "fontNotoAlreadyDownloaded": "これらのフォントはすでにこのデバイスにダウンロードされています。",
+  "fontNotoInfo": "一部のフォントはすべての文字体系に対応していません。すべての言語を正しく表示するにはこのパックをダウンロードしてください。",
+  "fontNotoAlreadyDownloaded": "このフォントはすでにこの端末にダウンロードされています。",
   "fontNotoDownload": "多言語フォント",
   "fontNotoDownloading": "ダウンロード中…",
   "fontNotoReady": "ダウンロード済み",
   "fontNotoDownloadFailed": "フォントのダウンロードに失敗しました。接続を確認して、もう一度試してください。",
-  "fontNotoUseAfterDownload": "多言語フォントをダウンロードして完全な言語をサポート",
+  "fontNotoUseAfterDownload": "すべての言語を表示するには多言語フォントをダウンロードしてください",
   "fontPickerTitle": "フォント",
   "fontPreviewSample": "何もないダイヤラ",
   "fontAppWide": "アプリのフォント",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "通話履歴",
   "fontSurfaceSheets": "シートとピッカー",
   "fontSurfaceInCall": "通話中画面",
-  "fontSubtitleEntireApp": "{font} — アプリ全体",
-  "fontSubtitleTitlesOnly": "{font} — タイトルのみ",
+  "fontSubtitleEntireApp": "{font} - アプリ全体",
+  "fontSubtitleTitlesOnly": "{font} - タイトルのみ",
   "fontSubtitleCustomize": "画面ごとのカスタム",
   "background": "背景",
   "accent": "アクセント",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "応答または拒否ボタンをタップします",
   "answerHuawei": "ファーウェイスタイル",
   "answerHuaweiSubtitle": "応答するには、円を緑色の電話にドラッグします。",
-  "answerHuaweiTileSubtitle": "Huawei — 緑/赤にドラッグします",
+  "answerHuaweiTileSubtitle": "Huawei - 緑/赤にドラッグします",
   "calling": "電話をかける",
   "callDisplay": "通話表示",
   "callDisplaySubtitleDefault": "名前と番号を表示します",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "最近のアバターのサイズ",
   "recentsAvatarSizeSubtitle": "最近使用した連絡先のリストのアバターのサイズ",
   "openDialpadOnLaunch": "起動時にダイヤルパッドを開く",
-  "openDialpadOnLaunchSubtitle": "アプリを開いたときにダイヤルパッドを表示する"
+  "openDialpadOnLaunchSubtitle": "アプリを開いたときにダイヤルパッドを表示する",
+  "answerWithVolumeKey": "応答キー",
+  "answerWithVolumeKeySubtitle": "音量キーで着信に応答します",
+  "endCallWithPowerKey": "通話終了キー",
+  "endCallWithPowerKeySubtitle": "電源ボタンで着信を拒否、または現在の通話を終了します",
+  "contactPhotoFullscreenPlacementSection": "背景の位置",
+  "contactPhotoFullscreenPlacementFull": "全画面",
+  "contactPhotoFullscreenPlacementFullSubtitle": "コンテンツの背後に画面いっぱいで写真を表示します",
+  "contactPhotoFullscreenPlacementCenter": "中央",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "画面の縦方向中央に写真を配置します",
+  "contactPhotoFullscreenPlacementTop": "上部エリア",
+  "contactPhotoFullscreenPlacementTopSubtitle": "上半分に写真を表示し、拡大を抑えて顔が見えやすくなります",
+  "contactPhotoFullscreenPlacementBottom": "下部エリア",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "画面の下半分に写真を配置します",
+  "dialpadDeleteButton": "削除ボタン",
+  "dialpadDeleteColorDefault": "テーマカラー",
+  "dialpadDeleteSize": "サイズ",
+  "customDialpadDeletePicker": "削除ボタンの色",
+  "incomingUi": "着信",
+  "incomingUiSubtitleDefault": "ロック時・ロック解除時ともに全画面",
+  "incomingUiSheetTitle": "着信",
+  "incomingUiWhenLocked": "端末がロックされているとき",
+  "incomingUiWhenUnlocked": "ホーム画面または他のアプリ使用時",
+  "incomingUiWhenUnlockedSubtitle": "Nothing Dialer を開いている間の着信はアプリ内カードを表示します。ホーム画面や他のアプリではシステムのポップアップを使用します。",
+  "incomingUiStyleFullscreen": "全画面",
+  "incomingUiStyleFullscreenSubtitle": "ロック画面や現在のアプリの上に表示して応答",
+  "incomingUiStylePopup": "ポップアップ",
+  "incomingUiStylePopupSubtitle": "応答と拒否ボタンのある上部カード",
+  "incomingUiFullScreenPermissionTitle": "ロック画面での全画面表示",
+  "incomingUiFullScreenPermissionBody": "Android で Nothing Dialer の全画面通知を許可する必要があります。許可しない場合、通話がロック画面を覆いません。",
+  "incomingUiFullScreenPermissionAction": "設定で許可",
+  "launcherNothingBlue": "Nothing ブルー",
+  "launcherNothingGreen": "Nothing グリーン",
+  "launcherSolidBlue": "ソリッドブルー",
+  "launcherSolidGreen": "ソリッドグリーン",
+  "showMailSyncedContacts": "メール同期の連絡先を表示",
+  "showMailSyncedContactsInfoBody": "電話番号なしでメールから追加された連絡先も含めます。",
+  "defaultDialerTitle": "デフォルトに\n設定",
+  "defaultDialerBody": "Nothing Dialer を使用するには、デフォルトの電話アプリに設定する必要があります。これにより、通話の管理、履歴の表示、Glyph アニメーションの利用が可能になります。",
+  "defaultDialerButton": "デフォルトに設定",
+  "appIconPickerTitle": "アプリアイコン",
+  "iconUpdatedApplied": "アイコンを更新しました。ホーム画面の更新に少し時間がかかる場合があります。",
+  "iconUpdatedSaved": "選択を保存しました。リリースビルドでホーム画面のアイコンが更新されます。",
+  "contactAvatarStyleNormal": "通常",
+  "contactAvatarStyleNothing": "Nothing スタイル",
+  "contactsCount": "{count} 件の連絡先",
+  "callsInSelectedPeriod": "選択期間の通話 {count} 件",
+  "notifChannelOngoingCalls": "通話中",
+  "notifChannelIncomingCalls": "着信",
+  "notifChannelMissedCalls": "不在着信",
+  "notifIncomingCallFrom": "{number} からの着信",
+  "notifTapToReturn": "タップして通話に戻る",
+  "inCallUnmute": "ミュート解除",
+  "inCallEnd": "終了",
+  "missedCallSingle": "不在着信",
+  "missedCallCount": "不在着信 {count} 件",
+  "missedCallBack": "折り返す",
+  "nativeGrantPhonePermissionCallback": "折り返すには電話の権限を許可してください",
+  "nativeCannotPlaceCall": "発信できません",
+  "nativeCallFailedGeneric": "通話に失敗しました",
+  "quickReplyInClass": "授業中です",
+  "quickReplyCallBack": "折り返しお電話します。",
+  "quickReplyCallLater": "後ほどお電話します。",
+  "quickReplyInBus": "バスに乗っています",
+  "quickReplyWriteOwn": "メッセージを入力...",
+  "nativeNoSpeechRecognizer": "この端末に音声認識機能がインストールされていません。Google アプリをインストールするか、Device Speech Services を有効にしてください。",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

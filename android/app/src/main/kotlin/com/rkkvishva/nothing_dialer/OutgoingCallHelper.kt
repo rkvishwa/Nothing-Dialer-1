@@ -25,7 +25,7 @@ object OutgoingCallHelper {
             Log.w(TAG, "CALL_PHONE not granted; opening app")
             Toast.makeText(
                 app,
-                "Grant phone permission to call back",
+                app.getString(R.string.native_grant_phone_permission_callback),
                 Toast.LENGTH_SHORT,
             ).show()
             val launch = Intent(app, MainActivity::class.java).apply {
@@ -52,10 +52,10 @@ object OutgoingCallHelper {
             tm.placeCall(uri, extras)
         } catch (e: SecurityException) {
             Log.e(TAG, "placeCall SecurityException: ${e.message}")
-            Toast.makeText(app, "Cannot place call", Toast.LENGTH_SHORT).show()
+            Toast.makeText(app, app.getString(R.string.native_cannot_place_call), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Log.e(TAG, "placeCall error: ${e.message}")
-            Toast.makeText(app, "Call failed", Toast.LENGTH_SHORT).show()
+            Toast.makeText(app, app.getString(R.string.native_call_failed_generic), Toast.LENGTH_SHORT).show()
         }
     }
 }

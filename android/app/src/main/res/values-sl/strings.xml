@@ -12,6 +12,7 @@
     <string name="in_call_answer">Odgovori</string>
     <string name="in_call_message">Sporočilo</string>
     <string name="in_call_calling">Klicanje ...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Dohodni klic</string>
     <string name="in_call_select_sim">Izberite SIM ...</string>
     <string name="in_call_switching_sim">Preklop kartice SIM ...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Klic ni uspel: %1$s</string>
     <string name="native_call_permission_denied">Dovoljenje za klic zavrnjeno</string>
     <string name="native_already_default_dialer">Že nastavljen kot privzeti klicalnik</string>
+    <string name="notif_channel_ongoing_calls">Potekajoči klici</string>
+    <string name="notif_channel_incoming_calls">Dohodni klici</string>
+    <string name="notif_channel_missed_calls">Zgrešeni klici</string>
+    <string name="notif_incoming_call_from">Dohodni klic od %1$s</string>
+    <string name="notif_tap_to_return">Tapnite za vrnitev na klic</string>
+    <string name="in_call_unmute">Vklopi zvok</string>
+    <string name="in_call_end">Končaj</string>
+    <string name="missed_call_single">Zgrešen klic</string>
+    <string name="missed_call_count">%1$d zgrešenih klicev</string>
+    <string name="missed_call_back">Pokliči nazaj</string>
+    <string name="native_grant_phone_permission_callback">Dovolite dostop do telefona za povratni klic</string>
+    <string name="native_cannot_place_call">Klica ni mogoče opraviti</string>
+    <string name="native_call_failed_generic">Klic ni uspel</string>
+    <string name="quick_reply_in_class">Pri pouku</string>
+    <string name="quick_reply_call_back">Pokličem vas nazaj.</string>
+    <string name="quick_reply_call_later">Pokličem vas pozneje.</string>
+    <string name="quick_reply_in_bus">Na avtobusu</string>
+    <string name="quick_reply_write_own">Napišite svoje...</string>
+    <string name="native_no_speech_recognizer">V tej napravi ni nameščen prepoznalnik govora. Namestite aplikacijo Google ali omogočite Device Speech Services.</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="in_call_answer">උත්තර දෙන්න</string>
     <string name="in_call_message">පණිවිඩය</string>
     <string name="in_call_calling">අමතමින්...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">එන ඇමතුම</string>
     <string name="in_call_select_sim">SIM තෝරන්න...</string>
     <string name="in_call_switching_sim">SIM මාරු කරමින්...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ඇමතුම අසාර්ථක විය: %1$s</string>
     <string name="native_call_permission_denied">ඇමතුම් අවසරය ප්‍රතික්ෂේප විය</string>
     <string name="native_already_default_dialer">දැනටමත් පෙරනිමි ඩයලර් ලෙස සකසා ඇත</string>
+    <string name="notif_channel_ongoing_calls">පවතින ඇමතුම්</string>
+    <string name="notif_channel_incoming_calls">පැමිණෙන ඇමතුම්</string>
+    <string name="notif_channel_missed_calls">මඟහැරුණු ඇමතුම්</string>
+    <string name="notif_incoming_call_from">%1$s වෙතින් පැමිණෙන ඇමතුම</string>
+    <string name="notif_tap_to_return">ඇමතුමට ආපසු යාමට තට්ටු කරන්න</string>
+    <string name="in_call_unmute">නිහඬ ඉවත් කරන්න</string>
+    <string name="in_call_end">අවසන් කරන්න</string>
+    <string name="missed_call_single">මඟහැරුණු ඇමතුම</string>
+    <string name="missed_call_count">මඟහැරුණු ඇමතුම් %1$d</string>
+    <string name="missed_call_back">ආපසු අමතන්න</string>
+    <string name="native_grant_phone_permission_callback">ආපසු ඇමතීමට දුරකථන අවසරය දෙන්න</string>
+    <string name="native_cannot_place_call">ඇමතුම ගැනීමට නොහැක</string>
+    <string name="native_call_failed_generic">ඇමතුම අසාර්ථක විය</string>
+    <string name="quick_reply_in_class">පන්තියේ ඉන්නේ</string>
+    <string name="quick_reply_call_back">මම ඔබට ආපසු අමතන්නම්.</string>
+    <string name="quick_reply_call_later">මම ඔබට පසුව අමතන්නම්.</string>
+    <string name="quick_reply_in_bus">බස් එකේ ඉන්නේ</string>
+    <string name="quick_reply_write_own">ඔබේම පණිවිඩයක් ලියන්න...</string>
+    <string name="native_no_speech_recognizer">මෙම උපාංගයේ කථන හඳුනාගැනීමක් ස්ථාපනය කර නැත. Google යෙදුම ස්ථාපනය කරන්න හෝ Device Speech Services සක්‍රීය කරන්න.</string>
 </resources>

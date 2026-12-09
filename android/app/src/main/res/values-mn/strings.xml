@@ -12,6 +12,7 @@
     <string name="in_call_answer">Хариулах</string>
     <string name="in_call_message">Мессеж</string>
     <string name="in_call_calling">Дуудаж байна...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Ирж буй дуудлага</string>
     <string name="in_call_select_sim">SIM сонгох...</string>
     <string name="in_call_switching_sim">SIM-г сольж байна...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Дуудлага амжилтгүй болсон: %1$s</string>
     <string name="native_call_permission_denied">Дуудлагын зөвшөөрлийг үгүйсгэв</string>
     <string name="native_already_default_dialer">Өгөгдмөл залгагчаар аль хэдийн тохируулсан</string>
+    <string name="notif_channel_ongoing_calls">Явагдаж буй дуудлагууд</string>
+    <string name="notif_channel_incoming_calls">Ирж буй дуудлагууд</string>
+    <string name="notif_channel_missed_calls">Аваагүй дуудлагууд</string>
+    <string name="notif_incoming_call_from">%1$s-с ирж буй дуудлага</string>
+    <string name="notif_tap_to_return">Дуудлага руу буцахын тулд товшино уу</string>
+    <string name="in_call_unmute">Дууг нээх</string>
+    <string name="in_call_end">Дуусгах</string>
+    <string name="missed_call_single">Аваагүй дуудлага</string>
+    <string name="missed_call_count">%1$d аваагүй дуудлага</string>
+    <string name="missed_call_back">Буцааж залгах</string>
+    <string name="native_grant_phone_permission_callback">Буцааж залгахын тулд утасны зөвшөөрөл олгоно уу</string>
+    <string name="native_cannot_place_call">Дуудлага хийх боломжгүй</string>
+    <string name="native_call_failed_generic">Дуудлага амжилтгүй боллоо</string>
+    <string name="quick_reply_in_class">Хичээл дээр байна</string>
+    <string name="quick_reply_call_back">Би буцаагаад залгая.</string>
+    <string name="quick_reply_call_later">Би дараа залгая.</string>
+    <string name="quick_reply_in_bus">Автобусанд байна</string>
+    <string name="quick_reply_write_own">Өөрөө бичих...</string>
+    <string name="native_no_speech_recognizer">Энэ төхөөрөмжид яриа танигч суулгаагүй байна. Google апп суулгах эсвэл Device Speech Services-г идэвхжүүлнэ үү.</string>
 </resources>

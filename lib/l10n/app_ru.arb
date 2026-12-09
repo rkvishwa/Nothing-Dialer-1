@@ -10,8 +10,8 @@
   "simAndCallsSection": "SIM и звонки",
   "callListsSection": "Списки звонков",
   "contactsAndRecentsSection": "Контакты и недавние",
-  "glyphCallingSection": "Glyph — исходящий вызов",
-  "glyphOngoingSection": "Glyph — во время звонка",
+  "glyphCallingSection": "Glyph - исходящий вызов",
+  "glyphOngoingSection": "Glyph - во время звонка",
   "torchIncomingGroup": "Входящие",
   "torchOutgoingGroup": "Исходящие",
   "torchDuringCallGroup": "Во время звонка",
@@ -31,7 +31,7 @@
   "fontNdot": "Ничего (NDot)",
   "fontSerif": "Робото с засечками",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Некоторые шрифты поддерживают не все письменности. Загрузите этот пакет, чтобы все языки отображались корректно.",
+  "fontNotoInfo": "Некоторые шрифты поддерживают не все письменности. Загрузите этот пакет, чтобы все языки отображались правильно.",
   "fontNotoAlreadyDownloaded": "Эти шрифты уже загружены на этом устройстве.",
   "fontNotoDownload": "Многоязычные шрифты",
   "fontNotoDownloading": "Загрузка…",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "История звонков",
   "fontSurfaceSheets": "Листы и сборщики",
   "fontSurfaceInCall": "Экран вызова",
-  "fontSubtitleEntireApp": "{font} — всё приложение",
-  "fontSubtitleTitlesOnly": "{font} — только заголовки",
+  "fontSubtitleEntireApp": "{font} - всё приложение",
+  "fontSubtitleTitlesOnly": "{font} - только заголовки",
   "fontSubtitleCustomize": "Пользовательский для каждого экрана",
   "background": "Фон",
   "accent": "Акцент",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Контакты",
   "contactPhotoPreviewRecents": "Недавние",
   "contactPhotoPreviewBothOn": "Фото в контактах и в «Недавних»",
-  "contactPhotoPreviewRecentsOff": "Фото только в контактах — в «Недавних» инициалы",
+  "contactPhotoPreviewRecentsOff": "Фото только в контактах - в «Недавних» инициалы",
   "contactPhotoPickFromGallery": "Выбрать из галереи",
   "contactPhotoRemove": "Удалить фото",
   "contactPhotoUpdated": "Фото контакта обновлено",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Нажмите кнопки ответа или отклонения.",
   "answerHuawei": "стиль Хуавей",
   "answerHuaweiSubtitle": "Чтобы ответить, перетащите кружок на зеленый телефон.",
-  "answerHuaweiTileSubtitle": "Huawei — перетащите на зеленый/красный",
+  "answerHuaweiTileSubtitle": "Huawei - перетащите на зеленый/красный",
   "calling": "Вызов",
   "callDisplay": "Отображение вызова",
   "callDisplaySubtitleDefault": "Показывать имя и номер",
@@ -449,7 +449,7 @@
   "customRingtone": "Обычай",
   "aboutSection": "О приложении",
   "aboutFeedbackSection": "О компании и отзывы",
-  "aboutDescription": "Nothing Dialer — проект с открытым исходным кодом. Разработчикам можно изучать код и вносить вклад.",
+  "aboutDescription": "Nothing Dialer - проект с открытым исходным кодом. Разработчикам можно изучать код и вносить вклад.",
   "aboutViewSource": "Открыть на GitHub",
   "aboutRepositoryHost": "github.com/rkvishwa/Nothing-Dialer-1",
   "aboutCouldNotOpenLink": "Не удалось открыть ссылку",
@@ -489,7 +489,7 @@
   "inCallCallingVia": "Вызов через {sim}",
   "inCallCallingViaHtml": "Вызов через <b>{sim}</b>",
   "inCallChooseSim": "Выберите SIM для этого вызова",
-  "inCallDragAnswerDecline": "Вправо — ответить · влево — отклонить",
+  "inCallDragAnswerDecline": "Вправо - ответить · влево - отклонить",
   "inCallMobileNumber": "Мобильный {number}",
   "inCallAudioRouteCurrent": "{label}  (Текущий)",
   "inCallCallViaFrom": "Вызов через <b>{sim}</b> с",
@@ -825,7 +825,7 @@
   "fontTextSizeTitle": "Заголовки",
   "fontTextSizeSubtitle": "Подзаголовки",
   "fontTextSizeContent": "Основной текст",
-  "fontTextSizeHint": "Текущий размер — посередине. Можно слегка уменьшить или увеличить.",
+  "fontTextSizeHint": "Текущий размер - посередине. Можно слегка уменьшить или увеличить.",
   "fontTextSizeDefault": "По умолчанию",
   "fontTextSizeCustom": "Свои размеры",
   "fontTextSizeReset": "Сбросить по умолчанию",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Размер аватара в недавних",
   "recentsAvatarSizeSubtitle": "Размер аватаров в списке недавних",
   "openDialpadOnLaunch": "Открывать набор при запуске",
-  "openDialpadOnLaunchSubtitle": "Показывать клавиатуру набора при открытии приложения"
+  "openDialpadOnLaunchSubtitle": "Показывать клавиатуру набора при открытии приложения",
+  "answerWithVolumeKey": "Кнопка ответа",
+  "answerWithVolumeKeySubtitle": "Кнопки громкости отвечают на входящий вызов",
+  "endCallWithPowerKey": "Кнопка завершения вызова",
+  "endCallWithPowerKeySubtitle": "Кнопка питания отклоняет входящий вызов или завершает текущий",
+  "contactPhotoFullscreenPlacementSection": "Позиция фона",
+  "contactPhotoFullscreenPlacementFull": "Весь экран",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Фото заполняет весь экран за содержимым",
+  "contactPhotoFullscreenPlacementCenter": "По центру",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Фото выровнено по вертикальному центру экрана",
+  "contactPhotoFullscreenPlacementTop": "Верхняя область",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Фото в верхней половине, меньше масштаб, лучше видно лицо",
+  "contactPhotoFullscreenPlacementBottom": "Нижняя область",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Фото в нижней половине экрана",
+  "dialpadDeleteButton": "Кнопка удаления",
+  "dialpadDeleteColorDefault": "Цвет темы",
+  "dialpadDeleteSize": "Размер",
+  "customDialpadDeletePicker": "Цвет кнопки удаления",
+  "incomingUi": "Входящий вызов",
+  "incomingUiSubtitleDefault": "На весь экран при блокировке и разблокировке",
+  "incomingUiSheetTitle": "Входящий вызов",
+  "incomingUiWhenLocked": "Когда телефон заблокирован",
+  "incomingUiWhenUnlocked": "На главном экране или в других приложениях",
+  "incomingUiWhenUnlockedSubtitle": "Пока вы в Nothing Dialer, входящие вызовы используют карточку в приложении. Системное всплывающее окно используется на главном экране или в других приложениях.",
+  "incomingUiStyleFullscreen": "Весь экран",
+  "incomingUiStyleFullscreenSubtitle": "Отвечать поверх экрана блокировки или текущего приложения",
+  "incomingUiStylePopup": "Всплывающее окно",
+  "incomingUiStylePopupSubtitle": "Верхняя карточка с кнопками ответа и отклонения",
+  "incomingUiFullScreenPermissionTitle": "Полный экран на экране блокировки",
+  "incomingUiFullScreenPermissionBody": "Android должен разрешить полноэкранные уведомления для Nothing Dialer, иначе вызовы не закроют экран блокировки.",
+  "incomingUiFullScreenPermissionAction": "Разрешить в Настройках",
+  "launcherNothingBlue": "Nothing синий",
+  "launcherNothingGreen": "Nothing зелёный",
+  "launcherSolidBlue": "Сплошной синий",
+  "launcherSolidGreen": "Сплошной зелёный",
+  "showMailSyncedContacts": "Показывать контакты из почты",
+  "showMailSyncedContactsInfoBody": "Включать людей, добавленных из электронной почты без номера телефона.",
+  "defaultDialerTitle": "СДЕЛАТЬ\nОСНОВНЫМ",
+  "defaultDialerBody": "Чтобы использовать Nothing Dialer, назначьте его приложением для звонков по умолчанию. Это позволит управлять вызовами, просматривать историю и использовать анимации Glyph.",
+  "defaultDialerButton": "СДЕЛАТЬ ОСНОВНЫМ",
+  "appIconPickerTitle": "Значок приложения",
+  "iconUpdatedApplied": "Значок обновлён. Обновление главного экрана может занять мгновение.",
+  "iconUpdatedSaved": "Выбор сохранён. Значок на главном экране обновляется в релизных сборках.",
+  "contactAvatarStyleNormal": "Обычный",
+  "contactAvatarStyleNothing": "Стиль Nothing",
+  "contactsCount": "{count} контактов",
+  "callsInSelectedPeriod": "{count} вызовов за выбранный период",
+  "notifChannelOngoingCalls": "Текущие вызовы",
+  "notifChannelIncomingCalls": "Входящие вызовы",
+  "notifChannelMissedCalls": "Пропущенные вызовы",
+  "notifIncomingCallFrom": "Входящий вызов от {number}",
+  "notifTapToReturn": "Нажмите, чтобы вернуться к вызову",
+  "inCallUnmute": "Включить звук",
+  "inCallEnd": "Завершить",
+  "missedCallSingle": "Пропущенный вызов",
+  "missedCallCount": "{count} пропущенных вызовов",
+  "missedCallBack": "Перезвонить",
+  "nativeGrantPhonePermissionCallback": "Предоставьте разрешение телефону, чтобы перезвонить",
+  "nativeCannotPlaceCall": "Не удалось выполнить вызов",
+  "nativeCallFailedGeneric": "Ошибка вызова",
+  "quickReplyInClass": "На занятии",
+  "quickReplyCallBack": "Я перезвоню вам.",
+  "quickReplyCallLater": "Я позвоню вам позже.",
+  "quickReplyInBus": "В автобусе",
+  "quickReplyWriteOwn": "Написать свой ответ...",
+  "nativeNoSpeechRecognizer": "На этом устройстве не установлен распознаватель речи. Установите приложение Google или включите Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -39,10 +39,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get contactsAndRecentsSection => 'Кантакты і апошнія';
 
   @override
-  String get glyphCallingSection => 'Гліф — заклікаючы';
+  String get glyphCallingSection => 'Гліф - заклікаючы';
 
   @override
-  String get glyphOngoingSection => 'Гліф — падчас размовы';
+  String get glyphOngoingSection => 'Гліф - падчас размовы';
 
   @override
   String get torchIncomingGroup => 'Паступае';
@@ -103,7 +103,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Некаторыя шрыфты не ўключаюць усе сістэмы пісьма. Спампуйце гэты пакет, каб усе мовы адлюстроўваліся правільна.';
+      'Некаторыя шрыфты не ўтрымліваюць усе сістэмы пісьма. Спампуйце гэты пакет, каб усе мовы адлюстроўваліся правільна.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
@@ -113,7 +113,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get fontNotoDownload => 'Шматмоўныя шрыфты';
 
   @override
-  String get fontNotoDownloading => 'Спампоўка...';
+  String get fontNotoDownloading => 'Спампоўка…';
 
   @override
   String get fontNotoReady => 'Спампавана';
@@ -271,12 +271,12 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — уся праграма';
+    return '$font - уся праграма';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — толькі загалоўкі';
+    return '$font - толькі загалоўкі';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsBe extends AppLocalizations {
       'Выкарыстоўвайце фатаграфію кантакту ў якасці фону на дэталях і экранах падчас выкліку';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Пазіцыя фону';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'На ўвесь экран';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Фота запаўняе ўвесь экран за змесцівам';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Верхняя вобласць';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Фота ў верхняй палове, менш маштабу, лепш бачны твар';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Па цэнтры';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Фота вертыкальна па цэнтры экрана';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Ніжняя вобласць';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Фота ў ніжняй палове экрана';
 
   @override
   String get contactAvatarShape => 'Форма аватара';
@@ -462,16 +462,16 @@ class AppLocalizationsBe extends AppLocalizations {
       'Паказваць клавіятуру набору нумароў пры адкрыцці праграмы';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Кнопка выдалення';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Колер тэмы';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Памер';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Колер кнопкі выдалення';
 
   @override
   String get contactPhotoPreviewContacts => 'Кантакты';
@@ -484,7 +484,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Фота толькі ў кантактах — Апошнія паказваюць ініцыялы';
+      'Фота толькі ў кантактах - Апошнія паказваюць ініцыялы';
 
   @override
   String get contactPhotoPickFromGallery => 'Абярыце з галерэі';
@@ -538,21 +538,21 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — перацягнуць на зялёны / чырвоны';
+      'Huawei - перацягнуць на зялёны / чырвоны';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Кнопка адказу';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Кнопкі гучнасці адказваюць на ўваходны выклік';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Кнопка завяршэння выкліку';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Кнопка сілкавання адхіляе ўваходны выклік або завяршае бягучы';
 
   @override
   String get calling => 'Тэлефанаванне';
@@ -585,47 +585,50 @@ class AppLocalizationsBe extends AppLocalizations {
       'SIM-карта схавана падчас выкліку';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Уваходны выклік';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'На ўвесь экран пры блакіроўцы і разблакіроўцы';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Уваходны выклік';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Калі тэлефон заблакіраваны';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked =>
+      'На галоўным экране або ў іншых праграмах';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Пакуль вы ў Nothing Dialer, уваходныя выклікі выкарыстоўваюць картку ў праграме. Сістэмнае ўсплывальнае акно выкарыстоўваецца на галоўным экране або ў іншых праграмах.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'На ўвесь экран';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Адказваць паверх экрана блакіроўкі або бягучай праграмы';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Усплывальнае акно';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Верхняя картка з кнопкамі адказу і адхілення';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Поўны экран пры блакіроўцы';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android павінен дазволіць поўнаэкранныя апавяшчэнні для Nothing Dialer, інакш выклікі не будуць перакрываць экран блакіроўкі.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Дазволіць у наладах';
 
   @override
   String get callDisplaySheetTitle => 'Дысплей выкліку';
@@ -1068,11 +1071,11 @@ class AppLocalizationsBe extends AppLocalizations {
       'Падчас пошуку \"Нядаўнія\" таксама паказвайце адпаведных людзей з вашай адраснай кнігі пад вынікамі гісторыі выклікаў.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts => 'Паказваць кантакты з пошты';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Уключаць людзей, дададзеных з электроннай пошты без нумара тэлефона.';
 
   @override
   String get voiceSearch => 'Галасавы пошук';
@@ -1238,16 +1241,16 @@ class AppLocalizationsBe extends AppLocalizations {
   String get launcherNothingRed => 'Нічога чырвонага';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing сіні';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing зялёны';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Суцэльны зялёны';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Суцэльны сіні';
 
   @override
   String get launcherDarkGrey => 'Цёмна-шэры';
@@ -1845,4 +1848,104 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Налады скінуты да стандартных';
+
+  @override
+  String get defaultDialerTitle => 'ЗРАБІЦЬ\nАСНОЎНЫМ';
+
+  @override
+  String get defaultDialerBody =>
+      'Каб выкарыстоўваць Nothing Dialer, трэба прызначыць яго асноўнай праграмай для выклікаў. Гэта дазволіць кіраваць званкамі, праглядаць гісторыю і выкарыстоўваць анімацыі Glyph.';
+
+  @override
+  String get defaultDialerButton => 'ЗРАБІЦЬ АСНОЎНЫМ';
+
+  @override
+  String get appIconPickerTitle => 'Значок праграмы';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Значок абноўлены. Абнаўленне галоўнага экрана можа заняць імгненне.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Выбар захаваны. Значок галоўнага экрана абнаўляецца ў рэлізных зборках.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Звычайны';
+
+  @override
+  String get contactAvatarStyleNothing => 'Стыль Nothing';
+
+  @override
+  String contactsCount(int count) {
+    return '$count кантактаў';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return '$count выклікаў за выбраны перыяд';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Бягучыя выклікі';
+
+  @override
+  String get notifChannelIncomingCalls => 'Уваходныя выклікі';
+
+  @override
+  String get notifChannelMissedCalls => 'Прапушчаныя выклікі';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return 'Уваходны выклік ад $number';
+  }
+
+  @override
+  String get notifTapToReturn => 'Націсніце, каб вярнуцца да выкліку';
+
+  @override
+  String get inCallUnmute => 'Уключыць мікрафон';
+
+  @override
+  String get inCallEnd => 'Завяршыць';
+
+  @override
+  String get missedCallSingle => 'Прапушчаны выклік';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count прапушчаных выклікаў';
+  }
+
+  @override
+  String get missedCallBack => 'Ператэлефанаваць';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Дайце дазвол тэлефона, каб ператэлефанаваць';
+
+  @override
+  String get nativeCannotPlaceCall => 'Не атрымалася выканаць выклік';
+
+  @override
+  String get nativeCallFailedGeneric => 'Памылка выкліку';
+
+  @override
+  String get quickReplyInClass => 'На занятках';
+
+  @override
+  String get quickReplyCallBack => 'Я ператэлефаную вам.';
+
+  @override
+  String get quickReplyCallLater => 'Я патэлефаную вам пазней.';
+
+  @override
+  String get quickReplyInBus => 'У аўтобусе';
+
+  @override
+  String get quickReplyWriteOwn => 'Напісаць свой...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'На гэтай прыладзе не ўсталяваны распазнавальнік маўлення. Усталюйце праграму Google або ўключыце Device Speech Services.';
 }

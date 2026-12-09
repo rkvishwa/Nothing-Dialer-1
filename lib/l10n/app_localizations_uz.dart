@@ -103,11 +103,11 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Ba\'zi shriftlar har bir yozuv tizimini o\'z ichiga olmaydi. Barcha tillar toʻgʻri koʻrsatilishi uchun ushbu paketni yuklab oling.';
+      'Ba\'zi shriftlar barcha yozuv tizimlarini o\'z ichiga olmaydi. Barcha tillar to\'g\'ri ko\'rinishi uchun ushbu to\'plamni yuklab oling.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Bu shriftlar allaqachon ushbu qurilmaga yuklab olingan.';
+      'Ushbu shriftlar bu qurilmada allaqachon yuklab olingan.';
 
   @override
   String get fontNotoDownload => 'Ko\'p tilli shriftlar';
@@ -116,7 +116,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get fontNotoDownloading => 'Yuklab olinmoqda…';
 
   @override
-  String get fontNotoReady => 'Yuklab olingan';
+  String get fontNotoReady => 'Yuklab olindi';
 
   @override
   String get fontNotoDownloadFailed =>
@@ -124,7 +124,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get fontNotoUseAfterDownload =>
-      'Tilni toʻliq qoʻllab-quvvatlash uchun koʻp tilli shriftlarni yuklab oling';
+      'To\'liq til qo\'llab-quvvatlashi uchun ko\'p tilli shriftlarni yuklab oling';
 
   @override
   String get fontPickerTitle => 'Shrift';
@@ -277,7 +277,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — faqat sarlavhalar';
+    return '$font - faqat sarlavhalar';
   }
 
   @override
@@ -360,35 +360,35 @@ class AppLocalizationsUz extends AppLocalizations {
       'Tafsilotlar va qo\'ng\'iroq ekranlarida fon sifatida kontakt fotosuratidan foydalaning';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Fon joylashuvi';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'To\'liq ekran';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Rasm kontent ortida butun ekranni to\'ldiradi';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Yuqori qism';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Rasm yuqori yarmida, kamroq yaqinlashtirish, yuz ko\'proq ko\'rinadi';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Markaz';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Rasm ekranda vertikal markazlashtirilgan';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Pastki qism';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Rasm ekranning pastki yarmida';
 
   @override
   String get contactAvatarShape => 'Avatar shakli';
@@ -464,16 +464,16 @@ class AppLocalizationsUz extends AppLocalizations {
       'Ilovani ochganda terish tugmalarini koʻrsatish';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'O\'chirish tugmasi';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Mavzu rangi';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'O\'lcham';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'O\'chirish tugmasi rangi';
 
   @override
   String get contactPhotoPreviewContacts => 'Kontaktlar';
@@ -487,7 +487,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Faqat kontaktlardagi rasmlar — Oxirgilar bosh harflarni ko\'rsatadi';
+      'Faqat kontaktlardagi rasmlar - Oxirgilar bosh harflarni ko\'rsatadi';
 
   @override
   String get contactPhotoPickFromGallery => 'Galereyadan tanlang';
@@ -542,21 +542,21 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — yashil / qizil rangga torting';
+      'Huawei - yashil / qizil rangga torting';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Javob berish tugmasi';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Ovoz tugmalari kiruvchi qo\'ng\'iroqqa javob beradi';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Qo\'ng\'iroqni tugatish tugmasi';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Quvvat tugmasi kiruvchi qo\'ng\'iroqni rad etadi yoki joriy qo\'ng\'iroqni tugatadi';
 
   @override
   String get calling => 'Qo\'ng\'iroq qilish';
@@ -590,47 +590,50 @@ class AppLocalizationsUz extends AppLocalizations {
       'SIM karta qo\'ng\'iroq paytida yashiringan';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Kiruvchi qo\'ng\'iroq';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Qulflangan va qulfdan chiqarilganda to\'liq ekran';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Kiruvchi qo\'ng\'iroq';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Telefon qulflangan bo\'lganda';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Bosh ekranda yoki boshqa ilovalarda';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer ichida bo\'lganingizda kiruvchi qo\'ng\'iroqlar ilova ichidagi kartadan foydalanadi. Bosh ekranda yoki boshqa ilovalarda tizim qalqib chiquvchi oynasi ishlatiladi.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'To\'liq ekran';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Qulf ekrani yoki joriy ilova ustida javob berish';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Qalqib chiquvchi oyna';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Javob berish va rad etish tugmali yuqori karta';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle =>
+      'Qulf ekranida to\'liq ekran';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android Nothing Dialer uchun to\'liq ekranli bildirishnomalarga ruxsat berishi kerak, aks holda qo\'ng\'iroqlar qulf ekranini qoplamaydi.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction =>
+      'Sozlamalarda ruxsat berish';
 
   @override
   String get callDisplaySheetTitle => 'Qo\'ng\'iroqni ko\'rsatish';
@@ -1083,11 +1086,12 @@ class AppLocalizationsUz extends AppLocalizations {
       'Oxirgilarni qidirayotganda, shuningdek, qo\'ng\'iroqlar tarixi natijalari ostida manzillar kitobingizdan mos keladigan odamlarni ko\'rsating.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Pochta bilan sinxronlangan kontaktlarni ko\'rsatish';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Telefon raqamisiz elektron pochtadan qo\'shilgan odamlarni kiritish.';
 
   @override
   String get voiceSearch => 'Ovozli qidiruv';
@@ -1256,16 +1260,16 @@ class AppLocalizationsUz extends AppLocalizations {
   String get launcherNothingRed => 'Qizil narsa yo\'q';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing ko\'k';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing yashil';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Yaxlit yashil';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Yaxlit ko\'k';
 
   @override
   String get launcherDarkGrey => 'Toʻq kulrang';
@@ -1867,4 +1871,104 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Sozlamalar asl holatiga qaytariladi';
+
+  @override
+  String get defaultDialerTitle => 'STANDART QILIB\nBELGILASH';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer dan foydalanish uchun uni standart telefon ilovangiz qilib belgilashingiz kerak. Bu qo\'ng\'iroqlarni boshqarish, tarixni ko\'rish va Glyph animatsiyalaridan foydalanish imkonini beradi.';
+
+  @override
+  String get defaultDialerButton => 'STANDART QILIB BELGILASH';
+
+  @override
+  String get appIconPickerTitle => 'Ilova belgisi';
+
+  @override
+  String get iconUpdatedApplied =>
+      'Belgi yangilandi. Bosh ekraningiz yangilanishi biroz vaqt olishi mumkin.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Tanlov saqlandi. Bosh ekran belgisi reliz versiyalarida yangilanadi.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Oddiy';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing uslubi';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakt';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Tanlangan davrda $count qo\'ng\'iroq';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Davom etayotgan qo\'ng\'iroqlar';
+
+  @override
+  String get notifChannelIncomingCalls => 'Kiruvchi qo\'ng\'iroqlar';
+
+  @override
+  String get notifChannelMissedCalls => 'O\'tkazib yuborilgan qo\'ng\'iroqlar';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number dan kiruvchi qo\'ng\'iroq';
+  }
+
+  @override
+  String get notifTapToReturn => 'Qo\'ng\'iroqqa qaytish uchun bosing';
+
+  @override
+  String get inCallUnmute => 'Ovozni yoqish';
+
+  @override
+  String get inCallEnd => 'Tugatish';
+
+  @override
+  String get missedCallSingle => 'O\'tkazib yuborilgan qo\'ng\'iroq';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count o\'tkazib yuborilgan qo\'ng\'iroq';
+  }
+
+  @override
+  String get missedCallBack => 'Qayta qo\'ng\'iroq qilish';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Qayta qo\'ng\'iroq qilish uchun telefon ruxsatini bering';
+
+  @override
+  String get nativeCannotPlaceCall => 'Qo\'ng\'iroq qilib bo\'lmadi';
+
+  @override
+  String get nativeCallFailedGeneric => 'Qo\'ng\'iroq amalga oshmadi';
+
+  @override
+  String get quickReplyInClass => 'Darsdaman';
+
+  @override
+  String get quickReplyCallBack => 'Sizga qayta qo\'ng\'iroq qilaman.';
+
+  @override
+  String get quickReplyCallLater => 'Sizga keyinroq qo\'ng\'iroq qilaman.';
+
+  @override
+  String get quickReplyInBus => 'Avtobusdaman';
+
+  @override
+  String get quickReplyWriteOwn => 'O\'zingiznikini yozing...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Bu qurilmada nutqni aniqlash o\'rnatilmagan. Google ilovasini o\'rnating yoki Device Speech Services ni yoqing.';
 }

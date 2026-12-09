@@ -42,7 +42,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get glyphCallingSection => 'Qlif - çağırış';
 
   @override
-  String get glyphOngoingSection => 'Qlif — zəng zamanı';
+  String get glyphOngoingSection => 'Qlif - zəng zamanı';
 
   @override
   String get torchIncomingGroup => 'Gələn';
@@ -103,17 +103,17 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get fontNotoInfo =>
-      'Bəzi şriftlərə hər yazı sistemi daxil deyil. Bütün dillərin düzgün göstərilməsi üçün bu paketi endirin.';
+      'Bəzi şriftlər bütün yazı sistemlərini əhatə etmir. Bütün dillərin düzgün görünməsi üçün bu paketi endirin.';
 
   @override
   String get fontNotoAlreadyDownloaded =>
-      'Bu şriftlər artıq bu cihaza endirilib.';
+      'Bu şriftlər artıq bu cihazda endirilib.';
 
   @override
   String get fontNotoDownload => 'Çoxdilli şriftlər';
 
   @override
-  String get fontNotoDownloading => 'Endirilir...';
+  String get fontNotoDownloading => 'Endirilir…';
 
   @override
   String get fontNotoReady => 'Endirildi';
@@ -271,12 +271,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String fontSubtitleEntireApp(String font) {
-    return '$font — bütün proqram';
+    return '$font - bütün proqram';
   }
 
   @override
   String fontSubtitleTitlesOnly(String font) {
-    return '$font — yalnız başlıqlar';
+    return '$font - yalnız başlıqlar';
   }
 
   @override
@@ -359,35 +359,35 @@ class AppLocalizationsAz extends AppLocalizations {
       'Əlaqə şəklini təfərrüatlarda və zəng ekranlarında fon kimi istifadə edin';
 
   @override
-  String get contactPhotoFullscreenPlacementSection => 'Background position';
+  String get contactPhotoFullscreenPlacementSection => 'Fon mövqeyi';
 
   @override
-  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+  String get contactPhotoFullscreenPlacementFull => 'Tam ekran';
 
   @override
   String get contactPhotoFullscreenPlacementFullSubtitle =>
-      'Photo fills the entire screen behind content';
+      'Şəkil məzmunun arxasında bütün ekranı doldurur';
 
   @override
-  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+  String get contactPhotoFullscreenPlacementTop => 'Yuxarı sahə';
 
   @override
   String get contactPhotoFullscreenPlacementTopSubtitle =>
-      'Photo in the top half — less zoom, more of the face visible';
+      'Şəkil yuxarı yarıda, az yaxınlaşdırma, üz daha çox görünür';
 
   @override
-  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+  String get contactPhotoFullscreenPlacementCenter => 'Orta';
 
   @override
   String get contactPhotoFullscreenPlacementCenterSubtitle =>
-      'Photo centered vertically on the screen';
+      'Şəkil ekranda şaquli olaraq mərkəzləşdirilib';
 
   @override
-  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+  String get contactPhotoFullscreenPlacementBottom => 'Aşağı sahə';
 
   @override
   String get contactPhotoFullscreenPlacementBottomSubtitle =>
-      'Photo in the bottom half of the screen';
+      'Şəkil ekranın aşağı yarısında';
 
   @override
   String get contactAvatarShape => 'Avatar forması';
@@ -462,16 +462,16 @@ class AppLocalizationsAz extends AppLocalizations {
       'Tətbiqi açdığınız zaman nömrə yığma panelini göstərin';
 
   @override
-  String get dialpadDeleteButton => 'Delete button';
+  String get dialpadDeleteButton => 'Silmə düyməsi';
 
   @override
-  String get dialpadDeleteColorDefault => 'Theme color';
+  String get dialpadDeleteColorDefault => 'Tema rəngi';
 
   @override
-  String get dialpadDeleteSize => 'Size';
+  String get dialpadDeleteSize => 'Ölçü';
 
   @override
-  String get customDialpadDeletePicker => 'Delete button color';
+  String get customDialpadDeletePicker => 'Silmə düyməsinin rəngi';
 
   @override
   String get contactPhotoPreviewContacts => 'Əlaqələr';
@@ -485,7 +485,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get contactPhotoPreviewRecentsOff =>
-      'Yalnız kontaktlarda olan şəkillər — Sonlar baş hərfləri göstərir';
+      'Yalnız kontaktlarda olan şəkillər - Sonlar baş hərfləri göstərir';
 
   @override
   String get contactPhotoPickFromGallery => 'Qalereyadan seçin';
@@ -539,21 +539,21 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get answerHuaweiTileSubtitle =>
-      'Huawei — yaşıl / qırmızıya sürükləyin';
+      'Huawei - yaşıl / qırmızıya sürükləyin';
 
   @override
-  String get answerWithVolumeKey => 'Answer key';
+  String get answerWithVolumeKey => 'Cavab düyməsi';
 
   @override
   String get answerWithVolumeKeySubtitle =>
-      'Volume keys answer an incoming call';
+      'Səs düymələri gələn zəngə cavab verir';
 
   @override
-  String get endCallWithPowerKey => 'End call key';
+  String get endCallWithPowerKey => 'Zəngi bitirmə düyməsi';
 
   @override
   String get endCallWithPowerKeySubtitle =>
-      'Power button declines an incoming call or ends the current call';
+      'Güc düyməsi gələn zəngi rədd edir və ya cari zəngi bitirir';
 
   @override
   String get calling => 'Zəng edir';
@@ -583,47 +583,48 @@ class AppLocalizationsAz extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'Zəng zamanı SIM gizlidir';
 
   @override
-  String get incomingUi => 'Incoming call';
+  String get incomingUi => 'Gələn zəng';
 
   @override
   String get incomingUiSubtitleDefault =>
-      'Full screen when locked and unlocked';
+      'Kilidli və kilidsiz vəziyyətdə tam ekran';
 
   @override
-  String get incomingUiSheetTitle => 'Incoming call';
+  String get incomingUiSheetTitle => 'Gələn zəng';
 
   @override
-  String get incomingUiWhenLocked => 'When phone is locked';
+  String get incomingUiWhenLocked => 'Telefon kilidli olduqda';
 
   @override
-  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+  String get incomingUiWhenUnlocked => 'Ana ekranda və ya digər tətbiqlərdə';
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
+      'Nothing Dialer daxilində olarkən gələn zənglər tətbiqdaxili kartdan istifadə edir. Ana ekranda və ya digər tətbiqlərdə sistem pəncərəsi istifadə olunur.';
 
   @override
-  String get incomingUiStyleFullscreen => 'Full screen';
+  String get incomingUiStyleFullscreen => 'Tam ekran';
 
   @override
   String get incomingUiStyleFullscreenSubtitle =>
-      'Answer over the lock screen or current app';
+      'Kilid ekranı və ya cari tətbiq üzərində cavab verin';
 
   @override
-  String get incomingUiStylePopup => 'Popup';
+  String get incomingUiStylePopup => 'Açılan pəncərə';
 
   @override
-  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+  String get incomingUiStylePopupSubtitle =>
+      'Cavab və rədd düyməli yuxarı kart';
 
   @override
-  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+  String get incomingUiFullScreenPermissionTitle => 'Kilid ekranı tam ekran';
 
   @override
   String get incomingUiFullScreenPermissionBody =>
-      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+      'Android Nothing Dialer üçün tam ekran bildirişlərinə icazə verməlidir, əks halda zənglər kilid ekranını örtməyəcək.';
 
   @override
-  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+  String get incomingUiFullScreenPermissionAction => 'Ayarlarda icazə ver';
 
   @override
   String get callDisplaySheetTitle => 'Zəng ekranı';
@@ -1068,11 +1069,12 @@ class AppLocalizationsAz extends AppLocalizations {
       'Sonuncuları axtararkən, həmçinin zəng tarixçəsi nəticələrinin altında ünvan kitabçanızdan uyğun gələn insanları göstərin.';
 
   @override
-  String get showMailSyncedContacts => 'Show mail-synced contacts';
+  String get showMailSyncedContacts =>
+      'Poçtla sinxronlaşdırılmış kontaktları göstər';
 
   @override
   String get showMailSyncedContactsInfoBody =>
-      'Include people added from email with no phone number.';
+      'Telefon nömrəsi olmadan e-poçtdan əlavə edilən şəxsləri daxil edin.';
 
   @override
   String get voiceSearch => 'Səsli axtarış';
@@ -1238,16 +1240,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get launcherNothingRed => 'Qırmızı bir şey yoxdur';
 
   @override
-  String get launcherNothingBlue => 'Nothing blue';
+  String get launcherNothingBlue => 'Nothing mavi';
 
   @override
-  String get launcherNothingGreen => 'Nothing green';
+  String get launcherNothingGreen => 'Nothing yaşıl';
 
   @override
-  String get launcherSolidGreen => 'Solid green';
+  String get launcherSolidGreen => 'Tünd yaşıl';
 
   @override
-  String get launcherSolidBlue => 'Solid blue';
+  String get launcherSolidBlue => 'Tünd mavi';
 
   @override
   String get launcherDarkGrey => 'Tünd boz';
@@ -1844,4 +1846,104 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get resetCustomizationDone => 'Parametrlər defoltlara sıfırlanır';
+
+  @override
+  String get defaultDialerTitle => 'VARSAYILAN\nET';
+
+  @override
+  String get defaultDialerBody =>
+      'Nothing Dialer istifadə etmək üçün o, varsayılan telefon tətbiqiniz kimi təyin edilməlidir. Bu, zəngləri idarə etməyə, tarixçəyə baxmağa və Glyph animasiyalarından istifadə etməyə imkan verir.';
+
+  @override
+  String get defaultDialerButton => 'VARSAYILAN ET';
+
+  @override
+  String get appIconPickerTitle => 'Tətbiq ikonu';
+
+  @override
+  String get iconUpdatedApplied =>
+      'İkon yeniləndi. Ana ekranınızın yenilənməsi bir an çəkə bilər.';
+
+  @override
+  String get iconUpdatedSaved =>
+      'Seçim yadda saxlanıldı. Ana ekran ikonu buraxılış versiyalarında yenilənir.';
+
+  @override
+  String get contactAvatarStyleNormal => 'Normal';
+
+  @override
+  String get contactAvatarStyleNothing => 'Nothing üslubu';
+
+  @override
+  String contactsCount(int count) {
+    return '$count kontakt';
+  }
+
+  @override
+  String callsInSelectedPeriod(int count) {
+    return 'Seçilmiş müddətdə $count zəng';
+  }
+
+  @override
+  String get notifChannelOngoingCalls => 'Davam edən zənglər';
+
+  @override
+  String get notifChannelIncomingCalls => 'Gələn zənglər';
+
+  @override
+  String get notifChannelMissedCalls => 'Buraxılmış zənglər';
+
+  @override
+  String notifIncomingCallFrom(String number) {
+    return '$number nömrəsindən gələn zəng';
+  }
+
+  @override
+  String get notifTapToReturn => 'Zəngə qayıtmaq üçün toxunun';
+
+  @override
+  String get inCallUnmute => 'Səsi aç';
+
+  @override
+  String get inCallEnd => 'Bitir';
+
+  @override
+  String get missedCallSingle => 'Buraxılmış zəng';
+
+  @override
+  String missedCallCount(int count) {
+    return '$count buraxılmış zəng';
+  }
+
+  @override
+  String get missedCallBack => 'Geri zəng et';
+
+  @override
+  String get nativeGrantPhonePermissionCallback =>
+      'Geri zəng etmək üçün telefon icazəsi verin';
+
+  @override
+  String get nativeCannotPlaceCall => 'Zəng etmək mümkün olmadı';
+
+  @override
+  String get nativeCallFailedGeneric => 'Zəng uğursuz oldu';
+
+  @override
+  String get quickReplyInClass => 'Dərsdəyəm';
+
+  @override
+  String get quickReplyCallBack => 'Sizə geri zəng edəcəyəm.';
+
+  @override
+  String get quickReplyCallLater => 'Sizə sonra zəng edəcəyəm.';
+
+  @override
+  String get quickReplyInBus => 'Avtobusdayam';
+
+  @override
+  String get quickReplyWriteOwn => 'Özünüz yazın...';
+
+  @override
+  String get nativeNoSpeechRecognizer =>
+      'Bu cihazda nitq tanıyıcı quraşdırılmayıb. Google tətbiqini quraşdırın və ya Device Speech Services-i aktiv edin.';
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Odpoveď</string>
     <string name="in_call_message">Správa</string>
     <string name="in_call_calling">Volá sa…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Prichádzajúci hovor</string>
     <string name="in_call_select_sim">Vyberte SIM…</string>
     <string name="in_call_switching_sim">Prepína sa SIM karta…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Hovor zlyhal: %1$s</string>
     <string name="native_call_permission_denied">Povolenie na hovor bolo odmietnuté</string>
     <string name="native_already_default_dialer">Už je nastavený ako predvolený číselník</string>
+    <string name="notif_channel_ongoing_calls">Prebiehajúce hovory</string>
+    <string name="notif_channel_incoming_calls">Prichádzajúce hovory</string>
+    <string name="notif_channel_missed_calls">Zmeškané hovory</string>
+    <string name="notif_incoming_call_from">Prichádzajúci hovor od %1$s</string>
+    <string name="notif_tap_to_return">Klepnutím sa vrátite k hovoru</string>
+    <string name="in_call_unmute">Zrušiť stlmenie</string>
+    <string name="in_call_end">Ukončiť</string>
+    <string name="missed_call_single">Zmeškaný hovor</string>
+    <string name="missed_call_count">%1$d zmeškaných hovorov</string>
+    <string name="missed_call_back">Zavolať späť</string>
+    <string name="native_grant_phone_permission_callback">Udeľte povolenie telefónu na spätné zavolanie</string>
+    <string name="native_cannot_place_call">Nedá sa uskutočniť hovor</string>
+    <string name="native_call_failed_generic">Hovor zlyhal</string>
+    <string name="quick_reply_in_class">Na hodine</string>
+    <string name="quick_reply_call_back">Zavolám vám späť.</string>
+    <string name="quick_reply_call_later">Zavolám vám neskôr.</string>
+    <string name="quick_reply_in_bus">V autobuse</string>
+    <string name="quick_reply_write_own">Napísať vlastnú...</string>
+    <string name="native_no_speech_recognizer">V tomto zariadení nie je nainštalované rozpoznávanie reči. Nainštalujte aplikáciu Google alebo povoľte Device Speech Services.</string>
 </resources>

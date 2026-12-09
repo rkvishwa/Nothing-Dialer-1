@@ -12,6 +12,7 @@
     <string name="in_call_answer">ਜਵਾਬ</string>
     <string name="in_call_message">ਸੁਨੇਹਾ</string>
     <string name="in_call_calling">ਕਾਲ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">ਇਨਕਮਿੰਗ ਕਾਲ</string>
     <string name="in_call_select_sim">ਸਿਮ ਚੁਣੋ...</string>
     <string name="in_call_switching_sim">ਸਿਮ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">ਕਾਲ ਅਸਫਲ ਹੋਈ: %1$s</string>
     <string name="native_call_permission_denied">ਕਾਲ ਦੀ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ</string>
     <string name="native_already_default_dialer">ਪਹਿਲਾਂ ਹੀ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਡਾਇਲਰ ਵਜੋਂ ਸੈੱਟ ਹੈ</string>
+    <string name="notif_channel_ongoing_calls">ਚੱਲ ਰਹੀਆਂ ਕਾਲਾਂ</string>
+    <string name="notif_channel_incoming_calls">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ</string>
+    <string name="notif_channel_missed_calls">ਮਿਸਡ ਕਾਲਾਂ</string>
+    <string name="notif_incoming_call_from">%1$s ਤੋਂ ਆਉਣ ਵਾਲੀ ਕਾਲ</string>
+    <string name="notif_tap_to_return">ਕਾਲ \'ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="in_call_unmute">ਅਨਮਿਊਟ</string>
+    <string name="in_call_end">ਸਮਾਪਤ</string>
+    <string name="missed_call_single">ਮਿਸਡ ਕਾਲ</string>
+    <string name="missed_call_count">%1$d ਮਿਸਡ ਕਾਲਾਂ</string>
+    <string name="missed_call_back">ਵਾਪਸ ਕਾਲ ਕਰੋ</string>
+    <string name="native_grant_phone_permission_callback">ਵਾਪਸ ਕਾਲ ਕਰਨ ਲਈ ਫ਼ੋਨ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="native_cannot_place_call">ਕਾਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>
+    <string name="native_call_failed_generic">ਕਾਲ ਅਸਫਲ ਰਹੀ</string>
+    <string name="quick_reply_in_class">ਕਲਾਸ ਵਿੱਚ ਹਾਂ</string>
+    <string name="quick_reply_call_back">ਮੈਂ ਤੁਹਾਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰਾਂਗਾ।</string>
+    <string name="quick_reply_call_later">ਮੈਂ ਤੁਹਾਨੂੰ ਬਾਅਦ ਵਿੱਚ ਕਾਲ ਕਰਾਂਗਾ।</string>
+    <string name="quick_reply_in_bus">ਬੱਸ ਵਿੱਚ ਹਾਂ</string>
+    <string name="quick_reply_write_own">ਆਪਣਾ ਲਿਖੋ...</string>
+    <string name="native_no_speech_recognizer">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕੋਈ ਸਪੀਚ ਰਿਕੋਗਨਾਈਜ਼ਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। Google ਐਪ ਇੰਸਟਾਲ ਕਰੋ ਜਾਂ Device Speech Services ਚਾਲੂ ਕਰੋ।</string>
 </resources>

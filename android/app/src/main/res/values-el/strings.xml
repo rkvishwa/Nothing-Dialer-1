@@ -12,6 +12,7 @@
     <string name="in_call_answer">Απάντηση</string>
     <string name="in_call_message">Μήνυμα</string>
     <string name="in_call_calling">Κλήση…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Εισερχόμενη κλήση</string>
     <string name="in_call_select_sim">Επιλέξτε SIM…</string>
     <string name="in_call_switching_sim">Εναλλαγή SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Η κλήση απέτυχε: %1$s</string>
     <string name="native_call_permission_denied">Η άδεια κλήσης απορρίφθηκε</string>
     <string name="native_already_default_dialer">Έχει ήδη οριστεί ως προεπιλεγμένο πρόγραμμα κλήσης</string>
+    <string name="notif_channel_ongoing_calls">Τρέχουσες κλήσεις</string>
+    <string name="notif_channel_incoming_calls">Εισερχόμενες κλήσεις</string>
+    <string name="notif_channel_missed_calls">Αναπάντητες κλήσεις</string>
+    <string name="notif_incoming_call_from">Εισερχόμενη κλήση από %1$s</string>
+    <string name="notif_tap_to_return">Πατήστε για επιστροφή στην κλήση</string>
+    <string name="in_call_unmute">Κατάργηση σίγασης</string>
+    <string name="in_call_end">Τερματισμός</string>
+    <string name="missed_call_single">Αναπάντητη κλήση</string>
+    <string name="missed_call_count">%1$d αναπάντητες κλήσεις</string>
+    <string name="missed_call_back">Επανάκληση</string>
+    <string name="native_grant_phone_permission_callback">Δώστε άδεια τηλεφώνου για επανάκληση</string>
+    <string name="native_cannot_place_call">Αδυναμία πραγματοποίησης κλήσης</string>
+    <string name="native_call_failed_generic">Η κλήση απέτυχε</string>
+    <string name="quick_reply_in_class">Σε μάθημα</string>
+    <string name="quick_reply_call_back">Θα σας καλέσω πίσω.</string>
+    <string name="quick_reply_call_later">Θα σας καλέσω αργότερα.</string>
+    <string name="quick_reply_in_bus">Στο λεωφορείο</string>
+    <string name="quick_reply_write_own">Γράψτε το δικό σας...</string>
+    <string name="native_no_speech_recognizer">Δεν υπάρχει εγκατεστημένη αναγνώριση ομιλίας σε αυτή τη συσκευή. Εγκαταστήστε την εφαρμογή Google ή ενεργοποιήστε το Device Speech Services.</string>
 </resources>

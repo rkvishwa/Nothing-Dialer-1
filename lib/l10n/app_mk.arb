@@ -31,7 +31,7 @@
   "fontNdot": "Ништо (НЕ)",
   "fontSerif": "Робото Сериф",
   "fontNoto": "Noto",
-  "fontNotoInfo": "Некои фонтови не го вклучуваат секој систем за пишување. Преземете го овој пакет за да се прикажат правилно сите јазици.",
+  "fontNotoInfo": "Некои фонтови не ги вклучуваат сите писма. Преземете го овој пакет за сите јазици да се прикажуваат правилно.",
   "fontNotoAlreadyDownloaded": "Овие фонтови се веќе преземени на овој уред.",
   "fontNotoDownload": "Повеќејазични фонтови",
   "fontNotoDownloading": "Се презема…",
@@ -82,8 +82,8 @@
   "fontSurfaceCallHistory": "Историја на повици",
   "fontSurfaceSheets": "Листови и берачи",
   "fontSurfaceInCall": "Екран за повик",
-  "fontSubtitleEntireApp": "{font} — целата апликација",
-  "fontSubtitleTitlesOnly": "{font} — само наслови",
+  "fontSubtitleEntireApp": "{font} - целата апликација",
+  "fontSubtitleTitlesOnly": "{font} - само наслови",
   "fontSubtitleCustomize": "Прилагодено по екран",
   "background": "Позадина",
   "accent": "Акцент",
@@ -120,7 +120,7 @@
   "contactPhotoPreviewContacts": "Контакти",
   "contactPhotoPreviewRecents": "Неодамнешни",
   "contactPhotoPreviewBothOn": "Фотографии прикажани во контакти и Неодамнешни",
-  "contactPhotoPreviewRecentsOff": "Фотографии само во контакти — Recents покажува иницијали",
+  "contactPhotoPreviewRecentsOff": "Фотографии само во контакти - Recents покажува иницијали",
   "contactPhotoPickFromGallery": "Изберете од галеријата",
   "contactPhotoRemove": "Отстранете ја фотографијата",
   "contactPhotoUpdated": "Фотографијата за контакт е ажурирана",
@@ -137,7 +137,7 @@
   "answerButtonSubtitle": "Допрете ги копчињата за одговор или одбивање",
   "answerHuawei": "Стил на Huawei",
   "answerHuaweiSubtitle": "Повлечете го кругот до зелениот телефон за да одговорите",
-  "answerHuaweiTileSubtitle": "Huawei — повлечете на зелено/црвено",
+  "answerHuaweiTileSubtitle": "Huawei - повлечете на зелено/црвено",
   "calling": "Повикувајќи се",
   "callDisplay": "Приказ на повици",
   "callDisplaySubtitleDefault": "Прикажи име и број",
@@ -835,5 +835,98 @@
   "recentsAvatarSize": "Големина на аватар во „Неодамнешни“",
   "recentsAvatarSizeSubtitle": "Големина на аватарчињата во листата „Неодамнешни“",
   "openDialpadOnLaunch": "Отвори ја тастатурата за бирање при отворањето",
-  "openDialpadOnLaunchSubtitle": "Прикажи ја тастатурата за бирање кога ја отвораш апликацијата"
+  "openDialpadOnLaunchSubtitle": "Прикажи ја тастатурата за бирање кога ја отвораш апликацијата",
+  "answerWithVolumeKey": "Копче за одговор",
+  "answerWithVolumeKeySubtitle": "Копчињата за јачина на звук одговараат на дојдовен повик",
+  "endCallWithPowerKey": "Копче за завршување повик",
+  "endCallWithPowerKeySubtitle": "Копчето за вклучување одбива дојдовен повик или го завршува тековниот повик",
+  "contactPhotoFullscreenPlacementSection": "Позиција на заднина",
+  "contactPhotoFullscreenPlacementFull": "Цел екран",
+  "contactPhotoFullscreenPlacementFullSubtitle": "Фотографијата го исполнува целиот екран зад содржината",
+  "contactPhotoFullscreenPlacementCenter": "Средина",
+  "contactPhotoFullscreenPlacementCenterSubtitle": "Фотографијата е вертикално центрирана на екранот",
+  "contactPhotoFullscreenPlacementTop": "Горен дел",
+  "contactPhotoFullscreenPlacementTopSubtitle": "Фотографија во горната половина, помало зумирање, се гледа повеќе од лицето",
+  "contactPhotoFullscreenPlacementBottom": "Долен дел",
+  "contactPhotoFullscreenPlacementBottomSubtitle": "Фотографија во долната половина од екранот",
+  "dialpadDeleteButton": "Копче за бришење",
+  "dialpadDeleteColorDefault": "Боја на тема",
+  "dialpadDeleteSize": "Големина",
+  "customDialpadDeletePicker": "Боја на копчето за бришење",
+  "incomingUi": "Дојдовен повик",
+  "incomingUiSubtitleDefault": "Цел екран кога е заклучен и отклучен",
+  "incomingUiSheetTitle": "Дојдовен повик",
+  "incomingUiWhenLocked": "Кога телефонот е заклучен",
+  "incomingUiWhenUnlocked": "На почетниот екран или во други апликации",
+  "incomingUiWhenUnlockedSubtitle": "Додека сте во Nothing Dialer, дојдовните повици користат картичка во апликацијата. Системскиот скокачки прозорец се користи на почетниот екран или во други апликации.",
+  "incomingUiStyleFullscreen": "Цел екран",
+  "incomingUiStyleFullscreenSubtitle": "Одговорете преку заклучениот екран или тековната апликација",
+  "incomingUiStylePopup": "Скокачки прозорец",
+  "incomingUiStylePopupSubtitle": "Горна картичка со копчиња за одговор и одбивање",
+  "incomingUiFullScreenPermissionTitle": "Цел екран на заклучен екран",
+  "incomingUiFullScreenPermissionBody": "Android мора да дозволи известувања на цел екран за Nothing Dialer или повиците нема да го покријат заклучениот екран.",
+  "incomingUiFullScreenPermissionAction": "Дозволи во Поставки",
+  "launcherNothingBlue": "Nothing сина",
+  "launcherNothingGreen": "Nothing зелена",
+  "launcherSolidBlue": "Чиста сина",
+  "launcherSolidGreen": "Чиста зелена",
+  "showMailSyncedContacts": "Прикажи контакти синхронизирани со е-пошта",
+  "showMailSyncedContactsInfoBody": "Вклучи луѓе додадени од е-пошта без телефонски број.",
+  "defaultDialerTitle": "ПОСТАВИ КАКО\nСТАНДАРДНА",
+  "defaultDialerBody": "За да го користите Nothing Dialer, мора да биде поставен како ваша стандардна апликација за телефон. Ова ви овозможува да управувате со повици, да гледате историја и да користите Glyph анимации.",
+  "defaultDialerButton": "ПОСТАВИ КАКО СТАНДАРДНА",
+  "appIconPickerTitle": "Икона на апликацијата",
+  "iconUpdatedApplied": "Иконата е ажурирана. На почетниот екран може да му треба миг да се освежи.",
+  "iconUpdatedSaved": "Изборот е зачуван. Иконата на почетниот екран се ажурира во финалните верзии.",
+  "contactAvatarStyleNormal": "Нормален",
+  "contactAvatarStyleNothing": "Nothing стил",
+  "contactsCount": "{count} контакти",
+  "callsInSelectedPeriod": "{count} повици во избраниот период",
+  "notifChannelOngoingCalls": "Тековни повици",
+  "notifChannelIncomingCalls": "Дојдовни повици",
+  "notifChannelMissedCalls": "Пропуштени повици",
+  "notifIncomingCallFrom": "Дојдовен повик од {number}",
+  "notifTapToReturn": "Допрете за да се вратите на повикот",
+  "inCallUnmute": "Вклучи звук",
+  "inCallEnd": "Заврши",
+  "missedCallSingle": "Пропуштен повик",
+  "missedCallCount": "{count} пропуштени повици",
+  "missedCallBack": "Јави се назад",
+  "nativeGrantPhonePermissionCallback": "Доделете дозвола за телефон за да се јавите назад",
+  "nativeCannotPlaceCall": "Не може да се оствари повик",
+  "nativeCallFailedGeneric": "Повикот не успеа",
+  "quickReplyInClass": "На час сум",
+  "quickReplyCallBack": "Ќе ви се јавам назад.",
+  "quickReplyCallLater": "Ќе ви се јавам подоцна.",
+  "quickReplyInBus": "Во автобус сум",
+  "quickReplyWriteOwn": "Напишете сопствена порака...",
+  "nativeNoSpeechRecognizer": "На овој уред нема инсталирано препознавање говор. Инсталирајте ја апликацијата Google или овозможете Device Speech Services.",
+  "@contactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@callsInSelectedPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifIncomingCallFrom": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@missedCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@
     <string name="in_call_answer">Trả lời</string>
     <string name="in_call_message">Tin nhắn</string>
     <string name="in_call_calling">Đang gọi…</string>
+    <string name="in_call_on_hold">On hold</string>
     <string name="in_call_incoming">Cuộc gọi đến</string>
     <string name="in_call_select_sim">Chọn SIM…</string>
     <string name="in_call_switching_sim">Đang chuyển đổi SIM…</string>
@@ -32,4 +33,23 @@
     <string name="native_call_failed">Cuộc gọi không thành công: %1$s</string>
     <string name="native_call_permission_denied">Quyền gọi bị từ chối</string>
     <string name="native_already_default_dialer">Đã được đặt làm trình quay số mặc định</string>
+    <string name="notif_channel_ongoing_calls">Cuộc gọi đang diễn ra</string>
+    <string name="notif_channel_incoming_calls">Cuộc gọi đến</string>
+    <string name="notif_channel_missed_calls">Cuộc gọi nhỡ</string>
+    <string name="notif_incoming_call_from">Cuộc gọi đến từ %1$s</string>
+    <string name="notif_tap_to_return">Nhấn để quay lại cuộc gọi</string>
+    <string name="in_call_unmute">Bật micrô</string>
+    <string name="in_call_end">Kết thúc</string>
+    <string name="missed_call_single">Cuộc gọi nhỡ</string>
+    <string name="missed_call_count">%1$d cuộc gọi nhỡ</string>
+    <string name="missed_call_back">Gọi lại</string>
+    <string name="native_grant_phone_permission_callback">Cấp quyền điện thoại để gọi lại</string>
+    <string name="native_cannot_place_call">Không thể thực hiện cuộc gọi</string>
+    <string name="native_call_failed_generic">Cuộc gọi thất bại</string>
+    <string name="quick_reply_in_class">Đang trong lớp</string>
+    <string name="quick_reply_call_back">Tôi sẽ gọi lại cho bạn.</string>
+    <string name="quick_reply_call_later">Tôi sẽ gọi cho bạn sau.</string>
+    <string name="quick_reply_in_bus">Đang trên xe buýt</string>
+    <string name="quick_reply_write_own">Tự soạn tin nhắn...</string>
+    <string name="native_no_speech_recognizer">Thiết bị này chưa cài đặt trình nhận dạng giọng nói. Hãy cài đặt ứng dụng Google hoặc bật Device Speech Services.</string>
 </resources>
