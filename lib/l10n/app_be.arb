@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Індывідуальныя памеры",
   "fontTextSizeReset": "Скід па змаўчанні",
   "fontTextSizePreviewLabel": "Папярэдні прагляд",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Памер аватара кантакту",
+  "contactAvatarSizeSubtitle": "Памер аватар у кантактах, абраных і дэталях кантактаў",
+  "recentsAvatarSize": "Памер аватара ў спісе «Апошнія»",
+  "recentsAvatarSizeSubtitle": "Памер аватар у спісе «Апошнія»",
+  "openDialpadOnLaunch": "Адкрываць клавіятуру набору нумароў пры запуску",
+  "openDialpadOnLaunchSubtitle": "Паказваць клавіятуру набору нумароў пры адкрыцці праграмы"
 }

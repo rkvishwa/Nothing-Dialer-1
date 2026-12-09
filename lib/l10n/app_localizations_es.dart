@@ -441,24 +441,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Forma utilizada solo para avatares en la pantalla Recientes';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Tamaño del avatar de los contactos';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Tamaño de los avatares en «Recientes»';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Tamaño de los avatares en la lista de Recientes';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Abrir el teclado de marcación al iniciar';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Mostrar el teclado numérico al abrir la aplicación';
 
   @override
   String get dialpadDeleteButton => 'Delete button';
@@ -2265,24 +2266,25 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'Forma utilizada solo para avatares en la pantalla Recientes';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Tamaño del avatar del contacto';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Tamaño de los avatares en Recientes';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Tamaño de los avatares en la lista de Recientes';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Abrir el teclado de marcación al iniciar';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Mostrar el teclado numérico al abrir la aplicación';
 
   @override
   String get contactPhotoPreviewContacts => 'Contactos';
@@ -4002,24 +4004,25 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
       'Forma utilizada solo para avatares en la pantalla Recientes';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Tamaño del avatar del contacto';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Tamaño de los avatares en Recientes';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Tamaño de los avatares en la lista de Recientes';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Abrir el teclado de marcación al iniciar';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Mostrar el teclado numérico al abrir la aplicación';
 
   @override
   String get contactPhotoPreviewContacts => 'Contactos';

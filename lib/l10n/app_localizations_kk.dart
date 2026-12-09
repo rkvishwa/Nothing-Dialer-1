@@ -441,24 +441,25 @@ class AppLocalizationsKk extends AppLocalizations {
       'Тек соңғылар экранындағы аватарлар үшін пайдаланылатын пішін';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Контактінің аватарының өлшемі';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Контактілердегі, таңдаулылардағы және контакті деректеріндегі аватарлардың өлшемі';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Соңғылар аватарының өлшемі';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Соңғылар тізіміндегі аватарлардың өлшемі';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Іске қосқан кезде нөмір теру тақтасын ашу';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Қолданбаны ашқан кезде нөмір теру тақтасын көрсету';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

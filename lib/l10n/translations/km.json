@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "កំណត់ជាកម្មវិធីហៅទូរសព្ទលំនាំដើមរួចហើយ",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "ទំហំរូបតំណាងទំនាក់ទំនង",
+  "contactAvatarSizeSubtitle": "ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីឈ្មោះទំនាក់ទំនង បញ្ជីចំណូលចិត្ត និងព័ត៌មានលម្អិតអំពីឈ្មោះទំនាក់ទំនង",
+  "recentsAvatarSize": "ទំហំរូបតំណាងថ្មីៗ",
+  "recentsAvatarSizeSubtitle": "ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីថ្មីៗ",
+  "openDialpadOnLaunch": "បើកផ្ទាំងចុចលេខពេលបើកដំណើរការ",
+  "openDialpadOnLaunchSubtitle": "បង្ហាញផ្ទាំងចុចលេខទូរសព្ទ នៅពេលអ្នកបើកកម្មវិធី"
 }

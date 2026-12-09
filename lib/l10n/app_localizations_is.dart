@@ -441,24 +441,25 @@ class AppLocalizationsIs extends AppLocalizations {
       'Form notað fyrir avatar á skjánum Nýlegar eingöngu';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Stærð notandamyndar tengiliðs';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Stærð notandamynda í tengiliðum, eftirlæti og upplýsingum um tengiliði';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Stærð notandamynda undir „Nýleg“';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Stærð notandamynda á listanum yfir nýlegu';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Opna númeratöflu við ræsingu';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Sýna númeratöfluna þegar þú opnar appið';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

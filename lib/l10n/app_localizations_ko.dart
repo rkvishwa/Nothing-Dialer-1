@@ -429,24 +429,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recentsAvatarShapeSubtitle => '최근 화면에서만 아바타에 사용되는 모양';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => '연락처 아바타 크기';
 
   @override
-  String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+  String get contactAvatarSizeSubtitle => '연락처, 즐겨찾기 및 연락처 세부 정보의 아바타 크기';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => '최근 항목 아바타 크기';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => '최근 목록의 아바타 크기';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => '앱 실행 시 다이얼 패드 열기';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => '앱을 열 때 다이얼 패드 표시';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

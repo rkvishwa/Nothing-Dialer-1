@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "כבר מוגדר כחייגן ברירת מחדל",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "גודל האווטאר של איש הקשר",
+  "contactAvatarSizeSubtitle": "גודל האווטרים באנשי קשר, במועדפים ובפרטי אנשי הקשר",
+  "recentsAvatarSize": "גודל האווטארים ב'פריטים אחרונים'",
+  "recentsAvatarSizeSubtitle": "גודל האווטרים ברשימת 'האחרונים'",
+  "openDialpadOnLaunch": "פתיחת לוח החיוג בעת ההפעלה",
+  "openDialpadOnLaunchSubtitle": "הצגת לוח החיוג בעת פתיחת האפליקציה"
 }

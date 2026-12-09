@@ -441,24 +441,24 @@ class AppLocalizationsKm extends AppLocalizations {
       'រូបរាងដែលប្រើសម្រាប់រូបតំណាងនៅលើអេក្រង់ថ្មីៗនេះតែប៉ុណ្ណោះ';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'ទំហំរូបតំណាងទំនាក់ទំនង';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីឈ្មោះទំនាក់ទំនង បញ្ជីចំណូលចិត្ត និងព័ត៌មានលម្អិតអំពីឈ្មោះទំនាក់ទំនង';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ទំហំរូបតំណាងថ្មីៗ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីថ្មីៗ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'បើកផ្ទាំងចុចលេខពេលបើកដំណើរការ';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'បង្ហាញផ្ទាំងចុចលេខទូរសព្ទ នៅពេលអ្នកបើកកម្មវិធី';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

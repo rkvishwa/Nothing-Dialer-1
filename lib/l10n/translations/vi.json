@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Đã được đặt làm trình quay số mặc định",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Kích thước ảnh đại diện liên hệ",
+  "contactAvatarSizeSubtitle": "Kích thước ảnh trong Danh bạ, Yêu thích và chi tiết liên hệ",
+  "recentsAvatarSize": "Kích thước ảnh trong gần đây",
+  "recentsAvatarSizeSubtitle": "Kích thước ảnh trong danh sách Gần đây",
+  "openDialpadOnLaunch": "Mở bàn phím quay số khi khởi động",
+  "openDialpadOnLaunchSubtitle": "Hiển thị bàn phím quay số khi mở ứng dụng"
 }

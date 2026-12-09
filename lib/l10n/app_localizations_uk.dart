@@ -442,24 +442,24 @@ class AppLocalizationsUk extends AppLocalizations {
       'Форма, яка використовується лише для аватарів на екрані «Останні».';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Розмір аватара контакту';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Розмір аватарів у контактах, обраному та відомостях про контакт';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Розмір аватара в недавніх';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Розмір аватарів у списку недавніх';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Відкривати набір при запуску';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Показувати клавіатуру набору при відкритті застосунку';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "이미 기본 다이얼러로 설정되어 있습니다.",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "연락처 아바타 크기",
+  "contactAvatarSizeSubtitle": "연락처, 즐겨찾기 및 연락처 세부 정보의 아바타 크기",
+  "recentsAvatarSize": "최근 항목 아바타 크기",
+  "recentsAvatarSizeSubtitle": "최근 목록의 아바타 크기",
+  "openDialpadOnLaunch": "앱 실행 시 다이얼 패드 열기",
+  "openDialpadOnLaunchSubtitle": "앱을 열 때 다이얼 패드 표시"
 }

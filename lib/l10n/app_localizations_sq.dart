@@ -442,24 +442,25 @@ class AppLocalizationsSq extends AppLocalizations {
       'Forma e përdorur për avatarët vetëm në ekranin \"Të fundit\".';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Madhësia e avatarit të kontaktit';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Madhësia e avatareve në Kontakte, të preferuarat dhe detajet e kontaktit';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Madhësia e avatarit në të fundit';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Madhësia e avatareve në listën e fundit';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Hap tastierën kur niset';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Shfaq tastierën kur hap aplikacionin';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

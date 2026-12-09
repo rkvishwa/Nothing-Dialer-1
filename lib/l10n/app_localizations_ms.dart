@@ -441,24 +441,24 @@ class AppLocalizationsMs extends AppLocalizations {
       'Bentuk yang digunakan untuk avatar pada skrin Terbaharu sahaja';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Saiz avatar kenalan';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Saiz avatar dalam Kenalan, Kegemaran dan butiran kenalan';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Saiz avatar Terkini';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Saiz avatar dalam senarai Terkini';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Buka pad dail semasa pelancaran';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Tunjukkan pad dail apabila anda membuka aplikasi';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

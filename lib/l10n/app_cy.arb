@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Meintiau personol",
   "fontTextSizeReset": "Ailosod i ddiofyn",
   "fontTextSizePreviewLabel": "Rhagolwg",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Maint afatar cyswllt",
+  "contactAvatarSizeSubtitle": "Maint afatarau yn Cysylltiadau, Ffefrynnau a manylion cyswllt",
+  "recentsAvatarSize": "Maint afatarau Diweddar",
+  "recentsAvatarSizeSubtitle": "Maint afatarau yn rhestr Diweddar",
+  "openDialpadOnLaunch": "Agor pad deialu wrth gychwyn",
+  "openDialpadOnLaunchSubtitle": "Dangos y pad deialu pan fyddwch yn agor yr ap"
 }

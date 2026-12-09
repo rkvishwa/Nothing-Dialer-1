@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Нестандартні розміри",
   "fontTextSizeReset": "Скинути до замовчування",
   "fontTextSizePreviewLabel": "Попередній перегляд",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Розмір аватара контакту",
+  "contactAvatarSizeSubtitle": "Розмір аватарів у контактах, обраному та відомостях про контакт",
+  "recentsAvatarSize": "Розмір аватара в недавніх",
+  "recentsAvatarSizeSubtitle": "Розмір аватарів у списку недавніх",
+  "openDialpadOnLaunch": "Відкривати набір при запуску",
+  "openDialpadOnLaunchSubtitle": "Показувати клавіатуру набору при відкритті застосунку"
 }

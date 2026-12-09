@@ -440,24 +440,24 @@ class AppLocalizationsFa extends AppLocalizations {
       'شکلی که فقط برای آواتارها در صفحه نمایش اخیر استفاده می شود';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'اندازه آواتار مخاطب';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'اندازه آواتارها در مخاطبین، موارد علاقه‌مندی و اطلاعات مخاطب';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'اندازه آواتار در موارد اخیر';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'اندازه آواتارها در لیست موارد اخیر';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'باز کردن صفحه شماره‌گیر هنگام راه‌اندازی';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

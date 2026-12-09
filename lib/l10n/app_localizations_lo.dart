@@ -441,24 +441,23 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຮູບຮ່າງທີ່ໃຊ້ສຳລັບຮູບແທນຕົວໃນໜ້າຈໍຫຼ້າສຸດເທົ່ານັ້ນ';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'ຂະໜາດຮູບໂປຣໄຟລ໌ຜູ້ຕິດຕໍ່';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ຂະໜາດຮູບໃນລາຍຊື່ ລາຍການທີ່ມັກ ແລະ ລາຍລະອຽດຜູ້ຕິດຕໍ່';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ເປີດແປ້ນກົດເມື່ອເປີດແອັບ';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'ສະແດງແປ້ນກົດເມື່ອເປີດແອັບ';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Özel boyutlar",
   "fontTextSizeReset": "Varsayılana sıfırla",
   "fontTextSizePreviewLabel": "Önizleme",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Kişi avatarı boyutu",
+  "contactAvatarSizeSubtitle": "Kişiler, Favoriler ve kişi ayrıntılarındaki avatar boyutu",
+  "recentsAvatarSize": "Son aramalarda avatar boyutu",
+  "recentsAvatarSizeSubtitle": "Son aramalar listesindeki avatar boyutu",
+  "openDialpadOnLaunch": "Başlangıçta tuş takımını aç",
+  "openDialpadOnLaunchSubtitle": "Uygulamayı açtığında tuş takımını göster"
 }

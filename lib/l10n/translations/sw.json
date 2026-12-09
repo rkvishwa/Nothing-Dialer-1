@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Tayari imewekwa kama kipiga simu chaguo-msingi",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Ukubwa wa avatar ya mwasiliani",
+  "contactAvatarSizeSubtitle": "Ukubwa wa avatar katika Anwani, Vipendwa na maelezo ya mwasiliani",
+  "recentsAvatarSize": "Ukubwa wa avatar ya hivi karibuni",
+  "recentsAvatarSizeSubtitle": "Ukubwa wa avatar katika orodha ya hivi karibuni",
+  "openDialpadOnLaunch": "Fungua kitufe cha kupiga simu unapoanzisha",
+  "openDialpadOnLaunchSubtitle": "Onyesha kitufe cha kupiga simu unapofungua programu"
 }

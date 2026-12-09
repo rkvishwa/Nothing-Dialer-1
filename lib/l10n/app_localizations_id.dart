@@ -441,24 +441,25 @@ class AppLocalizationsId extends AppLocalizations {
       'Bentuk yang digunakan untuk avatar di layar Terbaru saja';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Ukuran avatar kontak';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Ukuran avatar di kontak, favorit, dan detail kontak';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Ukuran avatar di bagian Terbaru';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Ukuran avatar di daftar Terbaru';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Buka keypad panggilan saat aplikasi dibuka';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Tampilkan keypad panggilan saat Anda membuka aplikasi';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -442,24 +442,25 @@ class AppLocalizationsZu extends AppLocalizations {
       'Umumo osetshenziselwa ama-avatar esikrinini Sakamuva kuphela';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Usayizi we-avatar yokuxhumana';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Usayizi we-avatar koxhumana nabo, Okuthandwayo nemininingwane yokuxhumana';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Usayizi we-avatar wokwakamuva';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Usayizi we-avatar ohlwini lwokwakamuva';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Vula i-dialpad lapho uqala';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Bonisa i-dialpad lapho uvula uhlelo lokusebenza';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

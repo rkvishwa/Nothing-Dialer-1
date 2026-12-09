@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "কাস্টম মাপ",
   "fontTextSizeReset": "ডিফল্টে রিসেট করুন",
   "fontTextSizePreviewLabel": "পূর্বরূপ",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "যোগাযোগের অবতারের আকার",
+  "contactAvatarSizeSubtitle": "যোগাযোগ, প্রিয় এবং বিবরণে অবতারের আকার",
+  "recentsAvatarSize": "সাম্প্রতিক তালিকায় অবতারের আকার",
+  "recentsAvatarSizeSubtitle": "সাম্প্রতিক তালিকায় অবতারের আকার",
+  "openDialpadOnLaunch": "চালু করলে ডায়ালপ্যাড খুলুন",
+  "openDialpadOnLaunchSubtitle": "অ্যাপ খুললে ডায়ালপ্যাড দেখান"
 }

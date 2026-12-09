@@ -441,24 +441,25 @@ class AppLocalizationsSv extends AppLocalizations {
       'Formen används endast för avatarer på skärmen Senaste';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontaktavatarens storlek';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Storlek på avatarer i Kontakter, Favoriter och kontaktuppgifter';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Storlek på avatar i Senaste';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Storlek på avatarer i listan Senaste';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Öppna knappsats vid start';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Visa knappsatsen när du öppnar appen';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

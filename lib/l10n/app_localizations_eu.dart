@@ -442,24 +442,25 @@ class AppLocalizationsEu extends AppLocalizations {
       'Avatarretarako erabiltzen den forma Azkenak pantailan soilik';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontaktu-avatar tamaina';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Avatarren tamaina kontaktuetan, gogokoetan eta xehetasunetan';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Azken deien avatar tamaina';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Avatarren tamaina Azken deien zerrendan';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ireki teklatua abiaraztean';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Erakutsi teklatua aplikazioa irekitzean';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

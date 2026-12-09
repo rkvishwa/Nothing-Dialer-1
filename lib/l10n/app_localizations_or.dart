@@ -442,24 +442,23 @@ class AppLocalizationsOr extends AppLocalizations {
       'କେବଳ ରିସେଣ୍ଟସ୍ ସ୍କ୍ରିନରେ ଅବତାର ପାଇଁ ବ୍ୟବହୃତ ଆକୃତି |';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'ଯୋଗାଯୋଗ ଅବତାର ଆକାର';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ଯୋଗାଯୋଗ, ପସନ୍ଦିତା ଏବଂ ବିବରଣୀରେ ଅବତାର ଆକାର';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ସাম୍ପ୍ରତିକ ଅବତାର ଆକାର';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ସାମ୍ପ୍ରତିକ ତାଲିକାରେ ଅବତାର ଆକାର';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ଆରମ୍ଭରେ ଡାଏଲ୍‌ ପ୍ୟାଡ୍ ଖୋଲନ୍ତୁ';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'ଆପ୍ ଖୋଲିଲେ ଡାଏଲ୍‌ ପ୍ୟାଡ୍ ଦେଖାନ୍ତୁ';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

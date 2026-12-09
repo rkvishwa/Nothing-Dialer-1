@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Allerede satt som standard oppringer",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Størrelse på kontaktavatar",
+  "contactAvatarSizeSubtitle": "Størrelse på avatarer i Kontakter, Favoritter og kontaktdetaljer",
+  "recentsAvatarSize": "Størrelse på avatarer i Nylige",
+  "recentsAvatarSizeSubtitle": "Størrelse på avatarer i listen Nylige",
+  "openDialpadOnLaunch": "Åpne tastaturet ved oppstart",
+  "openDialpadOnLaunchSubtitle": "Vis talltastaturet når du åpner appen"
 }

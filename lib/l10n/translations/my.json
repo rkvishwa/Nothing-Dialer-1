@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "မူရင်းဖုန်းခေါ်ဆိုသူအဖြစ် သတ်မှတ်ပြီးဖြစ်သည်။",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "အဆက်အသွယ်ပုံ အရွယ်အစား",
+  "contactAvatarSizeSubtitle": "အဆက်အသွယ်များ၊ အကြိုက်ဆုံးနှင့် အသေးစိတ်တို့ရှိ ပုံ အရွယ်အစား",
+  "recentsAvatarSize": "မကြာသေးမီ ပုံ အရွယ်အစား",
+  "recentsAvatarSizeSubtitle": "မကြာသေးမီ စာရင်းရှိ ပုံ အရွယ်အစား",
+  "openDialpadOnLaunch": "ဖွင့်သည့်အခါ ဖုန်းခလုတ်ဖွင့်ရန်",
+  "openDialpadOnLaunchSubtitle": "အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ"
 }

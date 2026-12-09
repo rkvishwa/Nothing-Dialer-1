@@ -441,24 +441,25 @@ class AppLocalizationsBe extends AppLocalizations {
       'Форма, якая выкарыстоўваецца толькі для аватараў на экране апошніх';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Памер аватара кантакту';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Памер аватар у кантактах, абраных і дэталях кантактаў';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Памер аватара ў спісе «Апошнія»';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Памер аватар у спісе «Апошнія»';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Адкрываць клавіятуру набору нумароў пры запуску';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Паказваць клавіятуру набору нумароў пры адкрыцці праграмы';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

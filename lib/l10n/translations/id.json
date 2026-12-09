@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Sudah ditetapkan sebagai dialer default",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Ukuran avatar kontak",
+  "contactAvatarSizeSubtitle": "Ukuran avatar di kontak, favorit, dan detail kontak",
+  "recentsAvatarSize": "Ukuran avatar di bagian Terbaru",
+  "recentsAvatarSizeSubtitle": "Ukuran avatar di daftar Terbaru",
+  "openDialpadOnLaunch": "Buka keypad panggilan saat aplikasi dibuka",
+  "openDialpadOnLaunchSubtitle": "Tampilkan keypad panggilan saat Anda membuka aplikasi"
 }

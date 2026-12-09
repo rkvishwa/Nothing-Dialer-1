@@ -425,24 +425,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recentsAvatarShapeSubtitle => '仅用于最近屏幕上头像的形状';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => '联系人头像大小';
 
   @override
-  String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+  String get contactAvatarSizeSubtitle => '联系人、收藏和详情中头像的大小';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => '最近通话头像大小';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => '最近通话列表中头像的大小';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => '启动时打开拨号键盘';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => '打开应用时显示拨号键盘';
 
   @override
   String get dialpadDeleteButton => 'Delete button';
@@ -2178,24 +2176,22 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get recentsAvatarShapeSubtitle => '仅用于最近屏幕上头像的形状';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => '联系人头像大小';
 
   @override
-  String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+  String get contactAvatarSizeSubtitle => '联系人、收藏和详情中头像的大小';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => '最近通话头像大小';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => '最近通话列表中头像的大小';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => '启动时打开拨号键盘';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => '打开应用时显示拨号键盘';
 
   @override
   String get contactPhotoPreviewContacts => '联系方式';
@@ -3844,24 +3840,22 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get recentsAvatarShapeSubtitle => '僅用於最近螢幕上頭像的形狀';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => '聯絡人頭像大小';
 
   @override
-  String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+  String get contactAvatarSizeSubtitle => '聯絡人、我的最愛和詳情中頭像的大小';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => '最近通話頭像大小';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => '最近通話清單中頭像的大小';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => '啟動時開啟撥號鍵盤';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => '開啟應用程式時顯示撥號鍵盤';
 
   @override
   String get contactPhotoPreviewContacts => '聯絡方式';
@@ -5509,24 +5503,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get recentsAvatarShapeSubtitle => '僅用於最近螢幕上頭像的形狀';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => '聯絡人頭像大小';
 
   @override
-  String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+  String get contactAvatarSizeSubtitle => '聯絡人、我的最愛和詳細資料中頭像的大小';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => '最近通話頭像大小';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => '最近通話清單中頭像的大小';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => '啟動時開啟撥號鍵盤';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => '開啟應用程式時顯示撥號鍵盤';
 
   @override
   String get contactPhotoPreviewContacts => '聯絡方式';

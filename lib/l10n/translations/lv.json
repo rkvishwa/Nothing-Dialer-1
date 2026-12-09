@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Jau iestatīts kā noklusējuma numura sastādītājs",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Kontaktpersonas profila attēla izmērs",
+  "contactAvatarSizeSubtitle": "Avataru izmērs kontaktpersonās, izlasē un kontaktpersonas informācijā",
+  "recentsAvatarSize": "Nesen izmantoto avataru izmērs",
+  "recentsAvatarSizeSubtitle": "Avataru izmērs sarakstā \"Nesen izmantotie\"",
+  "openDialpadOnLaunch": "Atvērt numura sastādīšanas paneli, palaižot lietotni",
+  "openDialpadOnLaunchSubtitle": "Atverot lietotni, rādīt numura sastādīšanas tastatūru"
 }

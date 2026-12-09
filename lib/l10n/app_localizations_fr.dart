@@ -441,24 +441,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Forme utilisée pour les avatars sur l\'écran Récents uniquement';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Taille de l\'avatar du contact';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Taille des avatars dans les contacts, les favoris et les détails des contacts';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Taille des avatars dans les récents';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Taille des avatars dans la liste des récents';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ouvrir le pavé numérique au lancement';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Afficher le pavé numérique lorsque vous ouvrez l\'application';
 
   @override
   String get dialpadDeleteButton => 'Delete button';
@@ -2269,24 +2270,25 @@ class AppLocalizationsFrCa extends AppLocalizationsFr {
       'Forme utilisée pour les avatars sur l\'écran Récents uniquement';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Taille de l\'avatar du contact';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Taille des avatars dans les contacts, les favoris et les détails des contacts';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Taille des avatars dans les récents';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Taille des avatars dans la liste des récents';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ouvrir le pavé numérique au lancement';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Afficher le pavé numérique lorsque vous ouvrez l\'application';
 
   @override
   String get contactPhotoPreviewContacts => 'Contacts';

@@ -441,24 +441,26 @@ class AppLocalizationsHy extends AppLocalizations {
       'Ձևը, որն օգտագործվում է ավատարների համար միայն վերջինների էկրանին';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Կոնտակտի ավատարի չափը';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Ավատարների չափը կոնտակտներում, ընտրանիներում և կոնտակտի մանրամասներում';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Վերջինների ավատարի չափը';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Ավատարների չափը «Վերջինները» ցանկում';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Բացել հավաքման վահանակը գործարկման ժամանակ';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Ցույց տալ հավաքման ստեղնախումբը հավելվածը բացելիս';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

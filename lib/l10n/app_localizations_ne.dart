@@ -441,24 +441,23 @@ class AppLocalizationsNe extends AppLocalizations {
       'हालको स्क्रिनमा मात्र अवतारहरूका लागि प्रयोग गरिएको आकार';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'सम्पर्क अवतारको आकार';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'सम्पर्क, मनपर्ने र विवरणमा अवतारको आकार';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'भर्खरका अवतारको आकार';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'भर्खरको सूचीमा अवतारको आकार';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'सुरु गर्दा डायलप्याड खोल्नुहोस्';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'एप खोल्दा डायलप्याड देखाउनुहोस्';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

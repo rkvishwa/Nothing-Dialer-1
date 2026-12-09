@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Веќе поставен како стандарден бирач",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Големина на аватарот на контактот",
+  "contactAvatarSizeSubtitle": "Големина на аватарчињата во контактите, омилените и деталите за контактот",
+  "recentsAvatarSize": "Големина на аватар во „Неодамнешни“",
+  "recentsAvatarSizeSubtitle": "Големина на аватарчињата во листата „Неодамнешни“",
+  "openDialpadOnLaunch": "Отвори ја тастатурата за бирање при отворањето",
+  "openDialpadOnLaunchSubtitle": "Прикажи ја тастатурата за бирање кога ја отвораш апликацијата"
 }

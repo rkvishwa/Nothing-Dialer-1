@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Ja està configurat com a marcador predeterminat",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Mida de l'avatar del contacte",
+  "contactAvatarSizeSubtitle": "Mida dels avatars als contactes, als favorits i a les dades dels contactes",
+  "recentsAvatarSize": "Mida dels avatars dels elements recents",
+  "recentsAvatarSizeSubtitle": "Mida dels avatars a la llista de Recents",
+  "openDialpadOnLaunch": "Obre el teclat numèric en iniciar l'aplicació",
+  "openDialpadOnLaunchSubtitle": "Mostra el teclat numèric quan obris l'aplicació"
 }

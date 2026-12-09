@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Vlastní velikosti",
   "fontTextSizeReset": "Obnovit výchozí",
   "fontTextSizePreviewLabel": "Náhled",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Velikost avatara kontaktu",
+  "contactAvatarSizeSubtitle": "Velikost avatarů v kontaktech, oblíbených položkách a podrobnostech kontaktu",
+  "recentsAvatarSize": "Velikost avatara v seznamu Nedávné",
+  "recentsAvatarSizeSubtitle": "Velikost avatarů v seznamu Nedávné",
+  "openDialpadOnLaunch": "Otevřít číselník při spuštění",
+  "openDialpadOnLaunchSubtitle": "Při otevření aplikace zobrazit číselník"
 }

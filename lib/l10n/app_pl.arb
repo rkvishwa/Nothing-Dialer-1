@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Rozmiary niestandardowe",
   "fontTextSizeReset": "Przywróć ustawienia domyślne",
   "fontTextSizePreviewLabel": "Podgląd",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Rozmiar awatara kontaktu",
+  "contactAvatarSizeSubtitle": "Rozmiar awatarów w Kontaktach, Ulubionych i szczegółach kontaktu",
+  "recentsAvatarSize": "Rozmiar awatara ostatnich",
+  "recentsAvatarSizeSubtitle": "Rozmiar awatarów na liście Ostatnie",
+  "openDialpadOnLaunch": "Otwórz klawiaturę numeryczną przy starcie",
+  "openDialpadOnLaunchSubtitle": "Pokaż klawiaturę numeryczną po otwarciu aplikacji"
 }

@@ -440,24 +440,23 @@ class AppLocalizationsUr extends AppLocalizations {
       'شکل صرف حالیہ اسکرین پر اوتاروں کے لیے استعمال ہوتی ہے۔';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'رابطہ اوتار کا سائز';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'رابطے، پسندیدہ اور تفصیل میں اوتار کا سائز';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'حالیہ اوتار کا سائز';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'حالیہ فہرست میں اوتار کا سائز';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'شروع پر ڈائل پیڈ کھولیں';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'ایپ کھولنے پر ڈائل پیڈ دکھائیں';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

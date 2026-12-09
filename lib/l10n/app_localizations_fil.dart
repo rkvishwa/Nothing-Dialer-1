@@ -441,24 +441,25 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hugis na ginagamit para sa mga avatar sa Recents screen lamang';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Laki ng avatar ng contact';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Laki ng mga avatar sa mga contact, paborito, at detalye ng contact';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Laki ng avatar sa Mga Kamakailan';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Laki ng mga avatar sa listahan ng Mga Kamakailan';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Buksan ang dial pad sa pag-launch';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Ipakita ang dial pad kapag binuksan mo ang app';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

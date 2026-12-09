@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Sérsniðnar stærðir",
   "fontTextSizeReset": "Endurstilla sjálfgefið",
   "fontTextSizePreviewLabel": "Forskoðun",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Stærð notandamyndar tengiliðs",
+  "contactAvatarSizeSubtitle": "Stærð notandamynda í tengiliðum, eftirlæti og upplýsingum um tengiliði",
+  "recentsAvatarSize": "Stærð notandamynda undir „Nýleg“",
+  "recentsAvatarSizeSubtitle": "Stærð notandamynda á listanum yfir nýlegu",
+  "openDialpadOnLaunch": "Opna númeratöflu við ræsingu",
+  "openDialpadOnLaunchSubtitle": "Sýna númeratöfluna þegar þú opnar appið"
 }

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Захиалгат хэмжээ",
   "fontTextSizeReset": "Өгөгдмөл рүү дахин тохируулна уу",
   "fontTextSizePreviewLabel": "Урьдчилан үзэх",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Харилцагчийн зурагны хэмжээ",
+  "contactAvatarSizeSubtitle": "Харилцагч, дуртай болон дэлгэрэнгүй дэх зурагны хэмжээ",
+  "recentsAvatarSize": "Сүүлийн зурагны хэмжээ",
+  "recentsAvatarSizeSubtitle": "Сүүлийн жагсаалтын зурагны хэмжээ",
+  "openDialpadOnLaunch": "Эхлэхэд залгах товчлуур нээх",
+  "openDialpadOnLaunchSubtitle": "Аппыг нээхэд залгах товчлуурыг харуулах"
 }

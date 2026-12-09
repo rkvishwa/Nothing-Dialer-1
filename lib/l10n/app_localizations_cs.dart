@@ -440,24 +440,24 @@ class AppLocalizationsCs extends AppLocalizations {
       'Tvar použitý pro avatary pouze na obrazovce Poslední';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Velikost avatara kontaktu';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Velikost avatarů v kontaktech, oblíbených položkách a podrobnostech kontaktu';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Velikost avatara v seznamu Nedávné';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Velikost avatarů v seznamu Nedávné';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Otevřít číselník při spuštění';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Při otevření aplikace zobrazit číselník';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

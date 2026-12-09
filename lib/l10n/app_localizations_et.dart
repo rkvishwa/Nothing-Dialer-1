@@ -441,24 +441,24 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kuju, mida kasutatakse avataride jaoks ainult ekraanil Hiljutised';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontakti avatari suurus';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Kontaktide, lemmikute ja kontakti andmete avatari suurus';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Viimaste avatari suurus';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Avatari suurus loendis „Viimased“';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ava käivitamisel numbriklahvistik';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Kuva rakenduse avamisel numbriklahvistik';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

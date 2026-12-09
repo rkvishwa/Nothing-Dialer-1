@@ -443,24 +443,26 @@ class AppLocalizationsHu extends AppLocalizations {
       'Csak a Legutóbbi képernyőn az avatarokhoz használt alakzat';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Névjegyek avatarjának mérete';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Az avatarok mérete a névjegyekben, a kedvencekben és a névjegyadatokban';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Legutóbbiak avatárának mérete';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Az avatarok mérete a Legutóbbiak listában';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Tárcsázóbillentyűzet megnyitása indításkor';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'A számbillentyűzet megjelenítése az alkalmazás megnyitásakor';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

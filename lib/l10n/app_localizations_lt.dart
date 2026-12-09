@@ -441,24 +441,25 @@ class AppLocalizationsLt extends AppLocalizations {
       'Forma naudojama tik pseudoportretams ekrane „Naujausi“.';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Adresato profilio nuotraukos dydis';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Avatarų dydis kontaktuose, mėgstamiausiuose ir kontaktų informacijoje';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Paskutiniųjų avatarų dydis';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Avatarų dydis sąraše „Naujausi“';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Paleidžiant atidaryti numerio rinkimo klaviatūrą';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Atidarius programėlę rodyti numerio rinkimo klaviatūrą';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

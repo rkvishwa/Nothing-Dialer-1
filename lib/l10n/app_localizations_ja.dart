@@ -430,16 +430,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recentsAvatarShapeSubtitle => '[最近] 画面のアバターにのみ使用される形状';
 
   @override
-  String get contactAvatarSize => '連絡先のアバターサイズ';
+  String get contactAvatarSize => '連絡先のプロフィール画像のサイズ';
 
   @override
-  String get contactAvatarSizeSubtitle => '連絡先、お気に入り、連絡先詳細のアバターの大きさ';
+  String get contactAvatarSizeSubtitle => '連絡先、お気に入り、連絡先詳細のアバターのサイズ';
 
   @override
-  String get recentsAvatarSize => '最近のアバターサイズ';
+  String get recentsAvatarSize => '最近のアバターのサイズ';
 
   @override
-  String get recentsAvatarSizeSubtitle => '「最近」一覧のアバターの大きさ';
+  String get recentsAvatarSizeSubtitle => '最近使用した連絡先のリストのアバターのサイズ';
 
   @override
   String get openDialpadOnLaunch => '起動時にダイヤルパッドを開く';

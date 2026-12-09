@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "सानुकूल आकार",
   "fontTextSizeReset": "डीफॉल्टवर रीसेट करा",
   "fontTextSizePreviewLabel": "पूर्वावलोकन",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "संपर्क अवतार आकार",
+  "contactAvatarSizeSubtitle": "संपर्क, आवडते आणि तपशीलांमधील अवतारांचा आकार",
+  "recentsAvatarSize": "अलीकडील अवतार आकार",
+  "recentsAvatarSizeSubtitle": "अलीकडील यादीतील अवतारांचा आकार",
+  "openDialpadOnLaunch": "सुरू करताना डायलपॅड उघडा",
+  "openDialpadOnLaunchSubtitle": "अॅप उघडताना डायलपॅड दाखवा"
 }

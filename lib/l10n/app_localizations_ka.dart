@@ -441,24 +441,24 @@ class AppLocalizationsKa extends AppLocalizations {
       'ფორმა გამოიყენება ავატარებისთვის მხოლოდ ბოლო ეკრანზე';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'კონტაქტის ავატარის ზომა';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ავატარების ზომა კონტაქტებში, რჩეულებში და კონტაქტის დეტალებში';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ბოლო გამოყენებულთა ავატარის ზომა';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ავატარების ზომა „ბოლო“ სიაში';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'გაშვებისას ნომრის აკრეფის პანელის გახსნა';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'აპის გახსნისას ნომრის აკრეფის პანელის ჩვენება';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

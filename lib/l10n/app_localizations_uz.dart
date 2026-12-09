@@ -443,24 +443,25 @@ class AppLocalizationsUz extends AppLocalizations {
       'Shakl faqat oxirgilar ekranidagi avatarlar uchun ishlatiladi';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontakt avatar hajmi';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Kontaktlar, sevimlilar va tafsilotlardagi avatar hajmi';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Soʻnggilardagi avatar hajmi';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Soʻnggilar roʻyxatidagi avatar hajmi';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ishga tushganda terishni ochish';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Ilovani ochganda terish tugmalarini koʻrsatish';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

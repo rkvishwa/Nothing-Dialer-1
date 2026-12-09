@@ -441,24 +441,24 @@ class AppLocalizationsCy extends AppLocalizations {
       'Siâp a ddefnyddir ar gyfer avatars ar y sgrin Recents yn unig';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Maint afatar cyswllt';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Maint afatarau yn Cysylltiadau, Ffefrynnau a manylion cyswllt';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Maint afatarau Diweddar';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Maint afatarau yn rhestr Diweddar';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Agor pad deialu wrth gychwyn';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Dangos y pad deialu pan fyddwch yn agor yr ap';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

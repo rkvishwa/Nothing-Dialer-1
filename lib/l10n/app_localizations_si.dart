@@ -438,24 +438,24 @@ class AppLocalizationsSi extends AppLocalizations {
       'මෑත තිරයේ පමණක් avatars සඳහා භාවිතා කරන හැඩය';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'සම්බන්ධතා අවතාරයේ ප්‍රමාණය';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'සම්බන්ධතා, ප්‍රියතම සහ විස්තර වල අවතාර ප්‍රමාණය';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'මෑතකාලීන අවතාර ප්‍රමාණය';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'මෑතකාලීන ලැයිස්තුවේ අවතාර ප්‍රමාණය';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ආරම්භයේදී ඩයල් පෑඩය විවෘත කරන්න';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'යෙදුම විවෘත කරන විට ඩයල් පෑඩය පෙන්වන්න';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Egyedi méretek",
   "fontTextSizeReset": "Visszaállítás alapértelmezettre",
   "fontTextSizePreviewLabel": "Előnézet",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Névjegyek avatarjának mérete",
+  "contactAvatarSizeSubtitle": "Az avatarok mérete a névjegyekben, a kedvencekben és a névjegyadatokban",
+  "recentsAvatarSize": "Legutóbbiak avatárának mérete",
+  "recentsAvatarSizeSubtitle": "Az avatarok mérete a Legutóbbiak listában",
+  "openDialpadOnLaunch": "Tárcsázóbillentyűzet megnyitása indításkor",
+  "openDialpadOnLaunchSubtitle": "A számbillentyűzet megjelenítése az alkalmazás megnyitásakor"
 }

@@ -437,24 +437,23 @@ class AppLocalizationsAm extends AppLocalizations {
   String get recentsAvatarShapeSubtitle => 'የቅርቡ ማያ ገጽ ላይ ለአቫታሮች የሚያገለግል ቅርጽ';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'የእውቂያ አምሳያ መጠን';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'በእውቂያዎች፣ ተወዳጆች እና የእውቂያ ዝርዝር ውስጥ የአቫታሮች መጠን';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'የቅርብ ጊዜዎች አምሳያ መጠን';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'በቅርብ ጊዜዎች ዝርዝር ውስጥ የአቫታሮች መጠን';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'በሚከፈትበት ጊዜ የዳያል ፓድ ይክፈቱ';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'መተግበሪያውን ሲከፍቱ የዳያል ፓድ ያሳዩ';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

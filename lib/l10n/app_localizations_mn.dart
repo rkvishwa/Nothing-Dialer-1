@@ -441,24 +441,24 @@ class AppLocalizationsMn extends AppLocalizations {
       'Зөвхөн саяхны дэлгэц дээрх аватаруудад ашигласан дүрс';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Харилцагчийн зурагны хэмжээ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Харилцагч, дуртай болон дэлгэрэнгүй дэх зурагны хэмжээ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Сүүлийн зурагны хэмжээ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Сүүлийн жагсаалтын зурагны хэмжээ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Эхлэхэд залгах товчлуур нээх';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Аппыг нээхэд залгах товчлуурыг харуулах';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Έχει ήδη οριστεί ως προεπιλεγμένο πρόγραμμα κλήσης",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Μέγεθος άβαταρ επαφής",
+  "contactAvatarSizeSubtitle": "Μέγεθος των άβαταρ στις επαφές, στα αγαπημένα και στις λεπτομέρειες επαφής",
+  "recentsAvatarSize": "Μέγεθος άβαταρ στις Πρόσφατες",
+  "recentsAvatarSizeSubtitle": "Μέγεθος των άβαταρ στη λίστα «Πρόσφατα»",
+  "openDialpadOnLaunch": "Άνοιγμα του πληκτρολογίου κλήσης κατά την εκκίνηση",
+  "openDialpadOnLaunchSubtitle": "Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή"
 }

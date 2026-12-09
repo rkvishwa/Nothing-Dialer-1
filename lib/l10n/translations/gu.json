@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "પહેલેથી જ ડિફૉલ્ટ ડાયલર તરીકે સેટ કરેલ છે",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "સંપર્ક અવતારનું કદ",
+  "contactAvatarSizeSubtitle": "સંપર્કો, મનપસંદો અને સંપર્ક વિગતોમાં અવતારનો કદ",
+  "recentsAvatarSize": "તાજેતરના અવતારનો કદ",
+  "recentsAvatarSizeSubtitle": "તાજેતરનાની સૂચિમાં અવતારનો કદ",
+  "openDialpadOnLaunch": "લોન્ચ કરતી વખતે ડાયલ પેડ ખોલો",
+  "openDialpadOnLaunchSubtitle": "જ્યારે તમે ઍપ ખોલો ત્યારે ડાયલ પેડ બતાવો"
 }

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "ഇഷ്‌ടാനുസൃത വലുപ്പങ്ങൾ",
   "fontTextSizeReset": "സ്ഥിരസ്ഥിതിയിലേക്ക് പുനഃസജ്ജമാക്കുക",
   "fontTextSizePreviewLabel": "പ്രിവ്യൂ",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "കോൺടാക്റ്റ് അവതാർ വലുപ്പം",
+  "contactAvatarSizeSubtitle": "കോൺടാക്റ്റുകൾ, പ്രിയങ്കരങ്ങൾ, കോൺടാക്റ്റ് വിശദാംശങ്ങൾ എന്നിവയിലെ അവതാറുകളുടെ വലുപ്പം",
+  "recentsAvatarSize": "സമീപകാല അവതാർ വലുപ്പം",
+  "recentsAvatarSizeSubtitle": "സമീപകാല ലിസ്റ്റിലെ അവതാറുകളുടെ വലുപ്പം",
+  "openDialpadOnLaunch": "ആരംഭിക്കുമ്പോൾ ഡയൽ പാഡ് തുറക്കുക",
+  "openDialpadOnLaunchSubtitle": "നിങ്ങൾ ആപ്പ് തുറക്കുമ്പോൾ ഡയൽ പാഡ് കാണിക്കുക"
 }

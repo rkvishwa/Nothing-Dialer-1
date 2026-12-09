@@ -441,24 +441,26 @@ class AppLocalizationsBg extends AppLocalizations {
       'Форма, използвана само за аватари на екрана „Последни“.';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Размер на аватара на контакта';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Размер на аватарите в контактите, любимите и подробностите за контактите';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Размер на аватарите в „Скорошни“';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Размер на аватарите в списъка „Скорошни“';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Отваряне на клавиатурата за набиране при стартиране';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Показване на клавиатурата за набиране, когато отворите приложението';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

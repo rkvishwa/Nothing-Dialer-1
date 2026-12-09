@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "カスタムサイズ",
   "fontTextSizeReset": "デフォルトにリセットする",
   "fontTextSizePreviewLabel": "プレビュー",
-  "contactAvatarSize": "連絡先のアバターサイズ",
-  "contactAvatarSizeSubtitle": "連絡先、お気に入り、連絡先詳細のアバターの大きさ",
-  "recentsAvatarSize": "最近のアバターサイズ",
-  "recentsAvatarSizeSubtitle": "「最近」一覧のアバターの大きさ",
+  "contactAvatarSize": "連絡先のプロフィール画像のサイズ",
+  "contactAvatarSizeSubtitle": "連絡先、お気に入り、連絡先詳細のアバターのサイズ",
+  "recentsAvatarSize": "最近のアバターのサイズ",
+  "recentsAvatarSizeSubtitle": "最近使用した連絡先のリストのアバターのサイズ",
   "openDialpadOnLaunch": "起動時にダイヤルパッドを開く",
   "openDialpadOnLaunchSubtitle": "アプリを開いたときにダイヤルパッドを表示する"
 }

@@ -442,24 +442,26 @@ class AppLocalizationsLv extends AppLocalizations {
       'Forma tiek izmantota tikai iemiesojumiem ekrānā Nesenie';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontaktpersonas profila attēla izmērs';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Avataru izmērs kontaktpersonās, izlasē un kontaktpersonas informācijā';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Nesen izmantoto avataru izmērs';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Avataru izmērs sarakstā \"Nesen izmantotie\"';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Atvērt numura sastādīšanas paneli, palaižot lietotni';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Atverot lietotni, rādīt numura sastādīšanas tastatūru';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

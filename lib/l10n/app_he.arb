@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "גדלים מותאמים אישית",
   "fontTextSizeReset": "אפס לברירת המחדל",
   "fontTextSizePreviewLabel": "תצוגה מקדימה",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "גודל האווטאר של איש הקשר",
+  "contactAvatarSizeSubtitle": "גודל האווטרים באנשי קשר, במועדפים ובפרטי אנשי הקשר",
+  "recentsAvatarSize": "גודל האווטארים ב'פריטים אחרונים'",
+  "recentsAvatarSizeSubtitle": "גודל האווטרים ברשימת 'האחרונים'",
+  "openDialpadOnLaunch": "פתיחת לוח החיוג בעת ההפעלה",
+  "openDialpadOnLaunchSubtitle": "הצגת לוח החיוג בעת פתיחת האפליקציה"
 }

@@ -440,24 +440,23 @@ class AppLocalizationsBn extends AppLocalizations {
       'শুধুমাত্র সাম্প্রতিক স্ক্রিনে অবতারের জন্য ব্যবহৃত আকৃতি';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'যোগাযোগের অবতারের আকার';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'যোগাযোগ, প্রিয় এবং বিবরণে অবতারের আকার';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'সাম্প্রতিক তালিকায় অবতারের আকার';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'সাম্প্রতিক তালিকায় অবতারের আকার';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'চালু করলে ডায়ালপ্যাড খুলুন';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'অ্যাপ খুললে ডায়ালপ্যাড দেখান';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

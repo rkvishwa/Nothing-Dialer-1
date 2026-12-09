@@ -441,24 +441,25 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇತ್ತೀಚೆಗಿನ ಪರದೆಯಲ್ಲಿ ಮಾತ್ರ ಅವತಾರಗಳಿಗೆ ಆಕಾರವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'ಸಂಪರ್ಕ ಅವತಾರ್ ಗಾತ್ರ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ಸಂಪರ್ಕಗಳು, ಮೆಚ್ಚಿನವುಗಳು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳಲ್ಲಿನ ಅವತಾರಗಳ ಗಾತ್ರ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ಇತ್ತೀಚಿನ ಅವತಾರ್ ಗಾತ್ರ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯಲ್ಲಿನ ಅವತಾರಗಳ ಗಾತ್ರ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'ಆ್ಯಪ್‌ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೆರೆಯಿರಿ';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'ನೀವು ಆ್ಯಪ್ ತೆರೆದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

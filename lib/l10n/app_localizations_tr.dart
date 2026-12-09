@@ -443,24 +443,25 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca Son Kullanılanlar ekranındaki avatarlar için kullanılan şekil';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kişi avatarı boyutu';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Kişiler, Favoriler ve kişi ayrıntılarındaki avatar boyutu';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Son aramalarda avatar boyutu';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Son aramalar listesindeki avatar boyutu';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Başlangıçta tuş takımını aç';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Uygulamayı açtığında tuş takımını göster';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

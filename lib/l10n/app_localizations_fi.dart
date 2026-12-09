@@ -441,24 +441,25 @@ class AppLocalizationsFi extends AppLocalizations {
       'Muoto, jota käytetään avatareille vain Äskettäin -näytössä';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Yhteystiedon avatarin koko';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Avatar-kuvien koko yhteystiedoissa, suosikeissa ja yhteystietojen tiedoissa';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Viimeisimpien avatarin koko';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Avatar-kuvien koko Viimeisimmät-luettelossa';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Avaa näppäimistö käynnistyksen yhteydessä';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Näytä näppäimistö, kun avaat sovelluksen';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

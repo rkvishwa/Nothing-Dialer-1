@@ -443,24 +443,24 @@ class AppLocalizationsTa extends AppLocalizations {
       'அண்மைய திரையில் மட்டுமே அவதாரங்களுக்கு வடிவம் பயன்படுத்தப்படுகிறது';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'தொடர்பு அவதார் அளவு';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'தொடர்புகள், பிடித்தவை மற்றும் விவரங்களில் அவதார் அளவு';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'சமீபத்திய அவதார் அளவு';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'சமீபத்திய பட்டியலில் அவதார் அளவு';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'தொடங்கும்போது டயல்பேடைத் திற';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'பயன்பாட்டைத் திறக்கும்போது டயல்பேடைக் காட்டு';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

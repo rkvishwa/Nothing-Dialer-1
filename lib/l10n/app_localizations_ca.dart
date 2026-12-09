@@ -442,24 +442,26 @@ class AppLocalizationsCa extends AppLocalizations {
       'Forma utilitzada per als avatars només a la pantalla Recents';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Mida de l\'avatar del contacte';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Mida dels avatars als contactes, als favorits i a les dades dels contactes';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Mida dels avatars dels elements recents';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Mida dels avatars a la llista de Recents';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Obre el teclat numèric en iniciar l\'aplicació';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Mostra el teclat numèric quan obris l\'aplicació';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -441,24 +441,25 @@ class AppLocalizationsNl extends AppLocalizations {
       'Vorm die alleen wordt gebruikt voor avatars op het scherm Recent';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Formaat contactavatar';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Formaat van avatars in Contacten, Favorieten en contactdetails';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Formaat avatar recent';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Formaat van avatars in de lijst Recente oproepen';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Kiestoetsen openen bij starten';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Toon het toetsenblok wanneer je de app opent';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

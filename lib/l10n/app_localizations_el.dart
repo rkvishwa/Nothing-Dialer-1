@@ -441,24 +441,26 @@ class AppLocalizationsEl extends AppLocalizations {
       'Σχήμα που χρησιμοποιείται για avatar μόνο στην οθόνη Πρόσφατα';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Μέγεθος άβαταρ επαφής';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Μέγεθος των άβαταρ στις επαφές, στα αγαπημένα και στις λεπτομέρειες επαφής';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Μέγεθος άβαταρ στις Πρόσφατες';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Μέγεθος των άβαταρ στη λίστα «Πρόσφατα»';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Άνοιγμα του πληκτρολογίου κλήσης κατά την εκκίνηση';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Prilagođene veličine",
   "fontTextSizeReset": "Vrati na zadano",
   "fontTextSizePreviewLabel": "Pregled",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Veličina avatara kontakta",
+  "contactAvatarSizeSubtitle": "Veličina avatara u kontaktima, omiljenim osobama i detaljima kontakta",
+  "recentsAvatarSize": "Veličina avatara u Nedavnim",
+  "recentsAvatarSizeSubtitle": "Veličina avatara na listi Nedavnih",
+  "openDialpadOnLaunch": "Otvori tipkovnicu za biranje brojeva prilikom pokretanja",
+  "openDialpadOnLaunchSubtitle": "Prikaži tipkovnicu za biranje brojeva kada otvorite aplikaciju"
 }

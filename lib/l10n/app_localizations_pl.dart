@@ -441,24 +441,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kształt używany dla awatarów tylko na ekranie Ostatnie';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Rozmiar awatara kontaktu';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Rozmiar awatarów w Kontaktach, Ulubionych i szczegółach kontaktu';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Rozmiar awatara ostatnich';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Rozmiar awatarów na liście Ostatnie';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Otwórz klawiaturę numeryczną przy starcie';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Pokaż klawiaturę numeryczną po otwarciu aplikacji';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

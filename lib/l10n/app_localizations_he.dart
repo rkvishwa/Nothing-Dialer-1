@@ -437,24 +437,24 @@ class AppLocalizationsHe extends AppLocalizations {
       'צורה המשמשת לאוואטרים במסך אחרונים בלבד';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'גודל האווטאר של איש הקשר';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'גודל האווטרים באנשי קשר, במועדפים ובפרטי אנשי הקשר';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'גודל האווטארים ב\'פריטים אחרונים\'';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'גודל האווטרים ברשימת \'האחרונים\'';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'פתיחת לוח החיוג בעת ההפעלה';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'הצגת לוח החיוג בעת פתיחת האפליקציה';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

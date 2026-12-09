@@ -441,24 +441,25 @@ class AppLocalizationsSl extends AppLocalizations {
       'Oblika, ki se uporablja samo za avatarje na zaslonu Nedavni';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Velikost avatarja stika';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Velikost avatarjev v Stikih, Priljubljenih in podrobnostih stika';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Velikost avatarja v Nedavnih';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Velikost avatarjev na seznamu Nedavni';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Ob zagonu odpri številčnico';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Prikaži številčnico, ko odpreš aplikacijo';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

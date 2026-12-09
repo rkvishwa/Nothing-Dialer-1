@@ -440,24 +440,25 @@ class AppLocalizationsNb extends AppLocalizations {
       'Form brukes kun for avatarer på skjermbildet Nylige';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Størrelse på kontaktavatar';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Størrelse på avatarer i Kontakter, Favoritter og kontaktdetaljer';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Størrelse på avatarer i Nylige';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Størrelse på avatarer i listen Nylige';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Åpne tastaturet ved oppstart';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Vis talltastaturet når du åpner appen';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

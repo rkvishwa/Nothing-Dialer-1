@@ -441,24 +441,25 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hình dạng chỉ được sử dụng cho hình đại diện trên màn hình Gần đây';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kích thước ảnh đại diện liên hệ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Kích thước ảnh trong Danh bạ, Yêu thích và chi tiết liên hệ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Kích thước ảnh trong gần đây';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Kích thước ảnh trong danh sách Gần đây';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Mở bàn phím quay số khi khởi động';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Hiển thị bàn phím quay số khi mở ứng dụng';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Tailles personnalisées",
   "fontTextSizeReset": "Réinitialiser aux valeurs par défaut",
   "fontTextSizePreviewLabel": "Aperçu",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Taille de l'avatar du contact",
+  "contactAvatarSizeSubtitle": "Taille des avatars dans les contacts, les favoris et les détails des contacts",
+  "recentsAvatarSize": "Taille des avatars dans les récents",
+  "recentsAvatarSizeSubtitle": "Taille des avatars dans la liste des récents",
+  "openDialpadOnLaunch": "Ouvrir le pavé numérique au lancement",
+  "openDialpadOnLaunchSubtitle": "Afficher le pavé numérique lorsque vous ouvrez l'application"
 }

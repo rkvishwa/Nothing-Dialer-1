@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "ብጁ መጠኖች",
   "fontTextSizeReset": "ወደ ነባሪ ዳግም አስጀምር",
   "fontTextSizePreviewLabel": "ቅድመ እይታ",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "የእውቂያ አምሳያ መጠን",
+  "contactAvatarSizeSubtitle": "በእውቂያዎች፣ ተወዳጆች እና የእውቂያ ዝርዝር ውስጥ የአቫታሮች መጠን",
+  "recentsAvatarSize": "የቅርብ ጊዜዎች አምሳያ መጠን",
+  "recentsAvatarSizeSubtitle": "በቅርብ ጊዜዎች ዝርዝር ውስጥ የአቫታሮች መጠን",
+  "openDialpadOnLaunch": "በሚከፈትበት ጊዜ የዳያል ፓድ ይክፈቱ",
+  "openDialpadOnLaunchSubtitle": "መተግበሪያውን ሲከፍቱ የዳያል ፓድ ያሳዩ"
 }

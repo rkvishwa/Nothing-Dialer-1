@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "已设置为默认拨号器",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "联系人头像大小",
+  "contactAvatarSizeSubtitle": "联系人、收藏和详情中头像的大小",
+  "recentsAvatarSize": "最近通话头像大小",
+  "recentsAvatarSizeSubtitle": "最近通话列表中头像的大小",
+  "openDialpadOnLaunch": "启动时打开拨号键盘",
+  "openDialpadOnLaunchSubtitle": "打开应用时显示拨号键盘"
 }

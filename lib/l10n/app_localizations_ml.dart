@@ -442,24 +442,25 @@ class AppLocalizationsMl extends AppLocalizations {
       'സമീപകാല സ്‌ക്രീനിൽ മാത്രം അവതാറുകൾക്കായി ഉപയോഗിക്കുന്ന ആകൃതി';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'കോൺടാക്റ്റ് അവതാർ വലുപ്പം';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'കോൺടാക്റ്റുകൾ, പ്രിയങ്കരങ്ങൾ, കോൺടാക്റ്റ് വിശദാംശങ്ങൾ എന്നിവയിലെ അവതാറുകളുടെ വലുപ്പം';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'സമീപകാല അവതാർ വലുപ്പം';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'സമീപകാല ലിസ്റ്റിലെ അവതാറുകളുടെ വലുപ്പം';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ആരംഭിക്കുമ്പോൾ ഡയൽ പാഡ് തുറക്കുക';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'നിങ്ങൾ ആപ്പ് തുറക്കുമ്പോൾ ഡയൽ പാഡ് കാണിക്കുക';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

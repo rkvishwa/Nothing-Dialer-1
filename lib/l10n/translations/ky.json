@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "Демейки терүүчү катары мурунтан эле коюлган",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Байланыш аватарынын өлчөмү",
+  "contactAvatarSizeSubtitle": "Байланыштар, тандалгандар жана маалыматтагы аватарлардын өлчөмү",
+  "recentsAvatarSize": "Акыркылардагы аватар өлчөмү",
+  "recentsAvatarSizeSubtitle": "Акыркылар тизмесиндеги аватарлардын өлчөмү",
+  "openDialpadOnLaunch": "Ишке киргизгенде терүүнү ачуу",
+  "openDialpadOnLaunchSubtitle": "Колдонмону ачканда терүү тактасын көрсөтүү"
 }

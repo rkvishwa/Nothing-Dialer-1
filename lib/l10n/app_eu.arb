@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Neurri pertsonalizatuak",
   "fontTextSizeReset": "Berrezarri lehenespenera",
   "fontTextSizePreviewLabel": "Aurrebista",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Kontaktu-avatar tamaina",
+  "contactAvatarSizeSubtitle": "Avatarren tamaina kontaktuetan, gogokoetan eta xehetasunetan",
+  "recentsAvatarSize": "Azken deien avatar tamaina",
+  "recentsAvatarSizeSubtitle": "Avatarren tamaina Azken deien zerrendan",
+  "openDialpadOnLaunch": "Ireki teklatua abiaraztean",
+  "openDialpadOnLaunchSubtitle": "Erakutsi teklatua aplikazioa irekitzean"
 }

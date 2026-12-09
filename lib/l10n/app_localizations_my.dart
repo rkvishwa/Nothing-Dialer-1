@@ -442,24 +442,24 @@ class AppLocalizationsMy extends AppLocalizations {
       'မကြာသေးမီက မျက်နှာပြင်ပေါ်ရှိ ကိုယ်ပွားရုပ်ပုံများအတွက်သာ အသုံးပြုသည့်ပုံစံ';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'အဆက်အသွယ်ပုံ အရွယ်အစား';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'အဆက်အသွယ်များ၊ အကြိုက်ဆုံးနှင့် အသေးစိတ်တို့ရှိ ပုံ အရွယ်အစား';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'မကြာသေးမီ ပုံ အရွယ်အစား';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'မကြာသေးမီ စာရင်းရှိ ပုံ အရွယ်အစား';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ဖွင့်သည့်အခါ ဖုန်းခလုတ်ဖွင့်ရန်';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

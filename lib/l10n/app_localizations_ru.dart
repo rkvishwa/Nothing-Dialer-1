@@ -441,24 +441,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'Форма аватаров только на экране «Недавние»';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Размер аватара контакта';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Размер аватаров в контактах, избранном и сведениях о контакте';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Размер аватара в недавних';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'Размер аватаров в списке недавних';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Открывать набор при запуске';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Показывать клавиатуру набора при открытии приложения';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

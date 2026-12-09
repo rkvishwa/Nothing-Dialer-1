@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "اندازه های سفارشی",
   "fontTextSizeReset": "به حالت پیش فرض بازنشانی کنید",
   "fontTextSizePreviewLabel": "پیش نمایش",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "اندازه آواتار مخاطب",
+  "contactAvatarSizeSubtitle": "اندازه آواتارها در مخاطبین، موارد علاقه‌مندی و اطلاعات مخاطب",
+  "recentsAvatarSize": "اندازه آواتار در موارد اخیر",
+  "recentsAvatarSizeSubtitle": "اندازه آواتارها در لیست موارد اخیر",
+  "openDialpadOnLaunch": "باز کردن صفحه شماره‌گیر هنگام راه‌اندازی",
+  "openDialpadOnLaunchSubtitle": "هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید"
 }

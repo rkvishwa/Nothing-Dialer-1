@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "حسب ضرورت سائز",
   "fontTextSizeReset": "ڈیفالٹ پر ری سیٹ کریں۔",
   "fontTextSizePreviewLabel": "پیش نظارہ",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "رابطہ اوتار کا سائز",
+  "contactAvatarSizeSubtitle": "رابطے، پسندیدہ اور تفصیل میں اوتار کا سائز",
+  "recentsAvatarSize": "حالیہ اوتار کا سائز",
+  "recentsAvatarSizeSubtitle": "حالیہ فہرست میں اوتار کا سائز",
+  "openDialpadOnLaunch": "شروع پر ڈائل پیڈ کھولیں",
+  "openDialpadOnLaunchSubtitle": "ایپ کھولنے پر ڈائل پیڈ دکھائیں"
 }

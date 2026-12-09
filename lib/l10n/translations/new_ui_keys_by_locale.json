@@ -1,0 +1,698 @@
+{
+  "af": {
+    "contactAvatarSize": "Grootte van kontak-avatar",
+    "contactAvatarSizeSubtitle": "Grootte van avatars in kontakte, gunstelinge en kontakbesonderhede",
+    "recentsAvatarSize": "Grootte van avatare in \"Onlangs\"",
+    "recentsAvatarSizeSubtitle": "Grootte van avatars in die Onlangse-lys",
+    "openDialpadOnLaunch": "Maak die nommerbord oop wanneer jy begin",
+    "openDialpadOnLaunchSubtitle": "Wys die nommerblok wanneer jy die toepassing oopmaak"
+  },
+  "am": {
+    "contactAvatarSize": "የእውቂያ አምሳያ መጠን",
+    "contactAvatarSizeSubtitle": "በእውቂያዎች፣ ተወዳጆች እና የእውቂያ ዝርዝር ውስጥ የአቫታሮች መጠን",
+    "recentsAvatarSize": "የቅርብ ጊዜዎች አምሳያ መጠን",
+    "recentsAvatarSizeSubtitle": "በቅርብ ጊዜዎች ዝርዝር ውስጥ የአቫታሮች መጠን",
+    "openDialpadOnLaunch": "በሚከፈትበት ጊዜ የዳያል ፓድ ይክፈቱ",
+    "openDialpadOnLaunchSubtitle": "መተግበሪያውን ሲከፍቱ የዳያል ፓድ ያሳዩ"
+  },
+  "ar": {
+    "contactAvatarSize": "حجم صورة الملف الشخصي لجهة الاتصال",
+    "contactAvatarSizeSubtitle": "حجم الصور الرمزية في جهات الاتصال والمفضلة وتفاصيل جهة الاتصال",
+    "recentsAvatarSize": "حجم الصورة الرمزية للمكالمات الأخيرة",
+    "recentsAvatarSizeSubtitle": "حجم الصور الرمزية في قائمة \"الأحدث\"",
+    "openDialpadOnLaunch": "فتح لوحة الاتصال عند التشغيل",
+    "openDialpadOnLaunchSubtitle": "إظهار لوحة الاتصال عند فتح التطبيق"
+  },
+  "as": {
+    "contactAvatarSize": "যোগাযোগৰ এভাটাৰৰ আকাৰ",
+    "contactAvatarSizeSubtitle": "যোগাযোগ, প্ৰিয় আৰু যোগাযোগৰ সবিশেষত থকা এভাটাৰৰ আকাৰ",
+    "recentsAvatarSize": "শেহতীয়াসমূহৰ এভাটাৰৰ আকাৰ",
+    "recentsAvatarSizeSubtitle": "শেহতীয়া তালিকাখনত থকা এভাটাৰসমূহৰ আকাৰ",
+    "openDialpadOnLaunch": "লঞ্চ কৰাৰ সময়ত ডায়েল পেড খোলা",
+    "openDialpadOnLaunchSubtitle": "আপুনি এপটো খোলাৰ সময়ত ডায়েল পেডটো প্ৰদৰ্শন কৰক"
+  },
+  "az": {
+    "contactAvatarSize": "Kontakt avatarının ölçüsü",
+    "contactAvatarSizeSubtitle": "Kontaktlar, seçilmişlər və kontakt məlumatlarında avatarların ölçüsü",
+    "recentsAvatarSize": "Sonuncuların avatar ölçüsü",
+    "recentsAvatarSizeSubtitle": "Sonuncular siyahısındakı avatarların ölçüsü",
+    "openDialpadOnLaunch": "İşə salarkən nömrə yığım panelini aç",
+    "openDialpadOnLaunchSubtitle": "Tətbiqi açdığınız zaman nömrə yığma panelini göstərin"
+  },
+  "be": {
+    "contactAvatarSize": "Памер аватара кантакту",
+    "contactAvatarSizeSubtitle": "Памер аватар у кантактах, абраных і дэталях кантактаў",
+    "recentsAvatarSize": "Памер аватара ў спісе «Апошнія»",
+    "recentsAvatarSizeSubtitle": "Памер аватар у спісе «Апошнія»",
+    "openDialpadOnLaunch": "Адкрываць клавіятуру набору нумароў пры запуску",
+    "openDialpadOnLaunchSubtitle": "Паказваць клавіятуру набору нумароў пры адкрыцці праграмы"
+  },
+  "bg": {
+    "contactAvatarSize": "Размер на аватара на контакта",
+    "contactAvatarSizeSubtitle": "Размер на аватарите в контактите, любимите и подробностите за контактите",
+    "recentsAvatarSize": "Размер на аватарите в „Скорошни“",
+    "recentsAvatarSizeSubtitle": "Размер на аватарите в списъка „Скорошни“",
+    "openDialpadOnLaunch": "Отваряне на клавиатурата за набиране при стартиране",
+    "openDialpadOnLaunchSubtitle": "Показване на клавиатурата за набиране, когато отворите приложението"
+  },
+  "bn": {
+    "contactAvatarSize": "যোগাযোগের অবতারের আকার",
+    "contactAvatarSizeSubtitle": "যোগাযোগ, প্রিয় এবং বিবরণে অবতারের আকার",
+    "recentsAvatarSize": "সাম্প্রতিক তালিকায় অবতারের আকার",
+    "recentsAvatarSizeSubtitle": "সাম্প্রতিক তালিকায় অবতারের আকার",
+    "openDialpadOnLaunch": "চালু করলে ডায়ালপ্যাড খুলুন",
+    "openDialpadOnLaunchSubtitle": "অ্যাপ খুললে ডায়ালপ্যাড দেখান"
+  },
+  "bs": {
+    "contactAvatarSize": "Veličina avatara kontakta",
+    "contactAvatarSizeSubtitle": "Veličina avatara u kontaktima, omiljenim osobama i detaljima kontakta",
+    "recentsAvatarSize": "Veličina avatara u Nedavnim",
+    "recentsAvatarSizeSubtitle": "Veličina avatara na listi Nedavnih",
+    "openDialpadOnLaunch": "Otvori tipkovnicu za biranje brojeva prilikom pokretanja",
+    "openDialpadOnLaunchSubtitle": "Prikaži tipkovnicu za biranje brojeva kada otvorite aplikaciju"
+  },
+  "ca": {
+    "contactAvatarSize": "Mida de l'avatar del contacte",
+    "contactAvatarSizeSubtitle": "Mida dels avatars als contactes, als favorits i a les dades dels contactes",
+    "recentsAvatarSize": "Mida dels avatars dels elements recents",
+    "recentsAvatarSizeSubtitle": "Mida dels avatars a la llista de Recents",
+    "openDialpadOnLaunch": "Obre el teclat numèric en iniciar l'aplicació",
+    "openDialpadOnLaunchSubtitle": "Mostra el teclat numèric quan obris l'aplicació"
+  },
+  "cs": {
+    "contactAvatarSize": "Velikost avatara kontaktu",
+    "contactAvatarSizeSubtitle": "Velikost avatarů v kontaktech, oblíbených položkách a podrobnostech kontaktu",
+    "recentsAvatarSize": "Velikost avatara v seznamu Nedávné",
+    "recentsAvatarSizeSubtitle": "Velikost avatarů v seznamu Nedávné",
+    "openDialpadOnLaunch": "Otevřít číselník při spuštění",
+    "openDialpadOnLaunchSubtitle": "Při otevření aplikace zobrazit číselník"
+  },
+  "cy": {
+    "contactAvatarSize": "Maint afatar cyswllt",
+    "contactAvatarSizeSubtitle": "Maint afatarau yn Cysylltiadau, Ffefrynnau a manylion cyswllt",
+    "recentsAvatarSize": "Maint afatarau Diweddar",
+    "recentsAvatarSizeSubtitle": "Maint afatarau yn rhestr Diweddar",
+    "openDialpadOnLaunch": "Agor pad deialu wrth gychwyn",
+    "openDialpadOnLaunchSubtitle": "Dangos y pad deialu pan fyddwch yn agor yr ap"
+  },
+  "da": {
+    "contactAvatarSize": "Størrelse på kontaktavatar",
+    "contactAvatarSizeSubtitle": "Størrelsen på avatarer i kontakter, favoritter og kontaktoplysninger",
+    "recentsAvatarSize": "Størrelse på avatarer under Seneste",
+    "recentsAvatarSizeSubtitle": "Størrelsen på avatarer på listen Seneste",
+    "openDialpadOnLaunch": "Åbn tastaturet ved opstart",
+    "openDialpadOnLaunchSubtitle": "Vis tastaturet, når du åbner appen"
+  },
+  "de": {
+    "contactAvatarSize": "Größe des Kontakt-Avatars",
+    "contactAvatarSizeSubtitle": "Größe der Avatare in Kontakten, Favoriten und Kontaktdetails",
+    "recentsAvatarSize": "Avatar-Größe bei „Zuletzt verwendet“",
+    "recentsAvatarSizeSubtitle": "Größe der Avatare in der Liste „Zuletzt verwendet“",
+    "openDialpadOnLaunch": "Wähltastatur beim Start öffnen",
+    "openDialpadOnLaunchSubtitle": "Wähltastatur beim Öffnen der App anzeigen"
+  },
+  "el": {
+    "contactAvatarSize": "Μέγεθος άβαταρ επαφής",
+    "contactAvatarSizeSubtitle": "Μέγεθος των άβαταρ στις επαφές, στα αγαπημένα και στις λεπτομέρειες επαφής",
+    "recentsAvatarSize": "Μέγεθος άβαταρ στις Πρόσφατες",
+    "recentsAvatarSizeSubtitle": "Μέγεθος των άβαταρ στη λίστα «Πρόσφατα»",
+    "openDialpadOnLaunch": "Άνοιγμα του πληκτρολογίου κλήσης κατά την εκκίνηση",
+    "openDialpadOnLaunchSubtitle": "Εμφάνιση του πληκτρολογίου κλήσης όταν ανοίγετε την εφαρμογή"
+  },
+  "en_AU": {
+    "contactAvatarSize": "Contact avatar size",
+    "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+    "recentsAvatarSize": "Recents avatar size",
+    "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+    "openDialpadOnLaunch": "Open dial pad on launch",
+    "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  },
+  "en_CA": {
+    "contactAvatarSize": "Contact avatar size",
+    "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+    "recentsAvatarSize": "Recents avatar size",
+    "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+    "openDialpadOnLaunch": "Open dial pad on launch",
+    "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  },
+  "en_GB": {
+    "contactAvatarSize": "Contact avatar size",
+    "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+    "recentsAvatarSize": "Recents avatar size",
+    "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+    "openDialpadOnLaunch": "Open dial pad on launch",
+    "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  },
+  "en_IN": {
+    "contactAvatarSize": "Contact avatar size",
+    "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+    "recentsAvatarSize": "Recents avatar size",
+    "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+    "openDialpadOnLaunch": "Open dial pad on launch",
+    "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  },
+  "es": {
+    "contactAvatarSize": "Tamaño del avatar de los contactos",
+    "contactAvatarSizeSubtitle": "Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos",
+    "recentsAvatarSize": "Tamaño de los avatares en «Recientes»",
+    "recentsAvatarSizeSubtitle": "Tamaño de los avatares en la lista de Recientes",
+    "openDialpadOnLaunch": "Abrir el teclado de marcación al iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar el teclado numérico al abrir la aplicación"
+  },
+  "es_419": {
+    "contactAvatarSize": "Tamaño del avatar del contacto",
+    "contactAvatarSizeSubtitle": "Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos",
+    "recentsAvatarSize": "Tamaño de los avatares en Recientes",
+    "recentsAvatarSizeSubtitle": "Tamaño de los avatares en la lista de Recientes",
+    "openDialpadOnLaunch": "Abrir el teclado de marcación al iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar el teclado numérico al abrir la aplicación"
+  },
+  "es_MX": {
+    "contactAvatarSize": "Tamaño del avatar del contacto",
+    "contactAvatarSizeSubtitle": "Tamaño de los avatares en los contactos, los favoritos y los detalles de los contactos",
+    "recentsAvatarSize": "Tamaño de los avatares en Recientes",
+    "recentsAvatarSizeSubtitle": "Tamaño de los avatares en la lista de Recientes",
+    "openDialpadOnLaunch": "Abrir el teclado de marcación al iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar el teclado numérico al abrir la aplicación"
+  },
+  "et": {
+    "contactAvatarSize": "Kontakti avatari suurus",
+    "contactAvatarSizeSubtitle": "Kontaktide, lemmikute ja kontakti andmete avatari suurus",
+    "recentsAvatarSize": "Viimaste avatari suurus",
+    "recentsAvatarSizeSubtitle": "Avatari suurus loendis „Viimased“",
+    "openDialpadOnLaunch": "Ava käivitamisel numbriklahvistik",
+    "openDialpadOnLaunchSubtitle": "Kuva rakenduse avamisel numbriklahvistik"
+  },
+  "eu": {
+    "contactAvatarSize": "Kontaktu-avatar tamaina",
+    "contactAvatarSizeSubtitle": "Avatarren tamaina kontaktuetan, gogokoetan eta xehetasunetan",
+    "recentsAvatarSize": "Azken deien avatar tamaina",
+    "recentsAvatarSizeSubtitle": "Avatarren tamaina Azken deien zerrendan",
+    "openDialpadOnLaunch": "Ireki teklatua abiaraztean",
+    "openDialpadOnLaunchSubtitle": "Erakutsi teklatua aplikazioa irekitzean"
+  },
+  "fa": {
+    "contactAvatarSize": "اندازه آواتار مخاطب",
+    "contactAvatarSizeSubtitle": "اندازه آواتارها در مخاطبین، موارد علاقه‌مندی و اطلاعات مخاطب",
+    "recentsAvatarSize": "اندازه آواتار در موارد اخیر",
+    "recentsAvatarSizeSubtitle": "اندازه آواتارها در لیست موارد اخیر",
+    "openDialpadOnLaunch": "باز کردن صفحه شماره‌گیر هنگام راه‌اندازی",
+    "openDialpadOnLaunchSubtitle": "هنگام باز کردن برنامه، صفحه شماره‌گیر را نشان دهید"
+  },
+  "fi": {
+    "contactAvatarSize": "Yhteystiedon avatarin koko",
+    "contactAvatarSizeSubtitle": "Avatar-kuvien koko yhteystiedoissa, suosikeissa ja yhteystietojen tiedoissa",
+    "recentsAvatarSize": "Viimeisimpien avatarin koko",
+    "recentsAvatarSizeSubtitle": "Avatar-kuvien koko Viimeisimmät-luettelossa",
+    "openDialpadOnLaunch": "Avaa näppäimistö käynnistyksen yhteydessä",
+    "openDialpadOnLaunchSubtitle": "Näytä näppäimistö, kun avaat sovelluksen"
+  },
+  "fil": {
+    "contactAvatarSize": "Laki ng avatar ng contact",
+    "contactAvatarSizeSubtitle": "Laki ng mga avatar sa mga contact, paborito, at detalye ng contact",
+    "recentsAvatarSize": "Laki ng avatar sa Mga Kamakailan",
+    "recentsAvatarSizeSubtitle": "Laki ng mga avatar sa listahan ng Mga Kamakailan",
+    "openDialpadOnLaunch": "Buksan ang dial pad sa pag-launch",
+    "openDialpadOnLaunchSubtitle": "Ipakita ang dial pad kapag binuksan mo ang app"
+  },
+  "fr": {
+    "contactAvatarSize": "Taille de l'avatar du contact",
+    "contactAvatarSizeSubtitle": "Taille des avatars dans les contacts, les favoris et les détails des contacts",
+    "recentsAvatarSize": "Taille des avatars dans les récents",
+    "recentsAvatarSizeSubtitle": "Taille des avatars dans la liste des récents",
+    "openDialpadOnLaunch": "Ouvrir le pavé numérique au lancement",
+    "openDialpadOnLaunchSubtitle": "Afficher le pavé numérique lorsque vous ouvrez l'application"
+  },
+  "fr_CA": {
+    "contactAvatarSize": "Taille de l'avatar du contact",
+    "contactAvatarSizeSubtitle": "Taille des avatars dans les contacts, les favoris et les détails des contacts",
+    "recentsAvatarSize": "Taille des avatars dans les récents",
+    "recentsAvatarSizeSubtitle": "Taille des avatars dans la liste des récents",
+    "openDialpadOnLaunch": "Ouvrir le pavé numérique au lancement",
+    "openDialpadOnLaunchSubtitle": "Afficher le pavé numérique lorsque vous ouvrez l'application"
+  },
+  "gl": {
+    "contactAvatarSize": "Tamaño do avatar do contacto",
+    "contactAvatarSizeSubtitle": "Tamaño dos avatares nos contactos, nos favoritos e nos datos de contacto",
+    "recentsAvatarSize": "Tamaño do avatar dos Recentes",
+    "recentsAvatarSizeSubtitle": "Tamaño dos avatares na lista de Recentes",
+    "openDialpadOnLaunch": "Abrir o teclado de marcación ao iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar o teclado numérico ao abrir a aplicación"
+  },
+  "gu": {
+    "contactAvatarSize": "સંપર્ક અવતારનું કદ",
+    "contactAvatarSizeSubtitle": "સંપર્કો, મનપસંદો અને સંપર્ક વિગતોમાં અવતારનો કદ",
+    "recentsAvatarSize": "તાજેતરના અવતારનો કદ",
+    "recentsAvatarSizeSubtitle": "તાજેતરનાની સૂચિમાં અવતારનો કદ",
+    "openDialpadOnLaunch": "લોન્ચ કરતી વખતે ડાયલ પેડ ખોલો",
+    "openDialpadOnLaunchSubtitle": "જ્યારે તમે ઍપ ખોલો ત્યારે ડાયલ પેડ બતાવો"
+  },
+  "he": {
+    "contactAvatarSize": "גודל האווטאר של איש הקשר",
+    "contactAvatarSizeSubtitle": "גודל האווטרים באנשי קשר, במועדפים ובפרטי אנשי הקשר",
+    "recentsAvatarSize": "גודל האווטארים ב'פריטים אחרונים'",
+    "recentsAvatarSizeSubtitle": "גודל האווטרים ברשימת 'האחרונים'",
+    "openDialpadOnLaunch": "פתיחת לוח החיוג בעת ההפעלה",
+    "openDialpadOnLaunchSubtitle": "הצגת לוח החיוג בעת פתיחת האפליקציה"
+  },
+  "hi": {
+    "contactAvatarSize": "कॉन्टैक्ट अवतार का आकार",
+    "contactAvatarSizeSubtitle": "संपर्कों, पसंदीदा और संपर्क विवरण में अवतार का आकार",
+    "recentsAvatarSize": "'हाल ही में' में अवतार का आकार",
+    "recentsAvatarSizeSubtitle": "'हाल ही में' की लिस्ट में अवतारों का आकार",
+    "openDialpadOnLaunch": "लॉन्च होने पर डायल पैड खोलें",
+    "openDialpadOnLaunchSubtitle": "ऐप खोलने पर डायल पैड दिखाएँ"
+  },
+  "hr": {
+    "contactAvatarSize": "Veličina avatara kontakta",
+    "contactAvatarSizeSubtitle": "Veličina avatara u kontaktima, favoritima i podacima o kontaktu",
+    "recentsAvatarSize": "Veličina avatara u rubrici Nedavno",
+    "recentsAvatarSizeSubtitle": "Veličina avatara na popisu Nedavnih",
+    "openDialpadOnLaunch": "Otvaranje tipkovnice za biranje brojeva prilikom pokretanja",
+    "openDialpadOnLaunchSubtitle": "Prikaži tipkovnicu za biranje brojeva prilikom otvaranja aplikacije"
+  },
+  "hu": {
+    "contactAvatarSize": "Névjegyek avatarjának mérete",
+    "contactAvatarSizeSubtitle": "Az avatarok mérete a névjegyekben, a kedvencekben és a névjegyadatokban",
+    "recentsAvatarSize": "Legutóbbiak avatárának mérete",
+    "recentsAvatarSizeSubtitle": "Az avatarok mérete a Legutóbbiak listában",
+    "openDialpadOnLaunch": "Tárcsázóbillentyűzet megnyitása indításkor",
+    "openDialpadOnLaunchSubtitle": "A számbillentyűzet megjelenítése az alkalmazás megnyitásakor"
+  },
+  "hy": {
+    "contactAvatarSize": "Կոնտակտի ավատարի չափը",
+    "contactAvatarSizeSubtitle": "Ավատարների չափը կոնտակտներում, ընտրանիներում և կոնտակտի մանրամասներում",
+    "recentsAvatarSize": "Վերջինների ավատարի չափը",
+    "recentsAvatarSizeSubtitle": "Ավատարների չափը «Վերջինները» ցանկում",
+    "openDialpadOnLaunch": "Բացել հավաքման վահանակը գործարկման ժամանակ",
+    "openDialpadOnLaunchSubtitle": "Ցույց տալ հավաքման ստեղնախումբը հավելվածը բացելիս"
+  },
+  "id": {
+    "contactAvatarSize": "Ukuran avatar kontak",
+    "contactAvatarSizeSubtitle": "Ukuran avatar di kontak, favorit, dan detail kontak",
+    "recentsAvatarSize": "Ukuran avatar di bagian Terbaru",
+    "recentsAvatarSizeSubtitle": "Ukuran avatar di daftar Terbaru",
+    "openDialpadOnLaunch": "Buka keypad panggilan saat aplikasi dibuka",
+    "openDialpadOnLaunchSubtitle": "Tampilkan keypad panggilan saat Anda membuka aplikasi"
+  },
+  "is": {
+    "contactAvatarSize": "Stærð notandamyndar tengiliðs",
+    "contactAvatarSizeSubtitle": "Stærð notandamynda í tengiliðum, eftirlæti og upplýsingum um tengiliði",
+    "recentsAvatarSize": "Stærð notandamynda undir „Nýleg“",
+    "recentsAvatarSizeSubtitle": "Stærð notandamynda á listanum yfir nýlegu",
+    "openDialpadOnLaunch": "Opna númeratöflu við ræsingu",
+    "openDialpadOnLaunchSubtitle": "Sýna númeratöfluna þegar þú opnar appið"
+  },
+  "it": {
+    "contactAvatarSize": "Dimensioni dell'avatar del contatto",
+    "contactAvatarSizeSubtitle": "Dimensioni degli avatar nei contatti, nei preferiti e nei dettagli dei contatti",
+    "recentsAvatarSize": "Dimensioni degli avatar nella sezione Recenti",
+    "recentsAvatarSizeSubtitle": "Dimensioni degli avatar nell'elenco Recenti",
+    "openDialpadOnLaunch": "Apri la tastiera numerica all'avvio",
+    "openDialpadOnLaunchSubtitle": "Mostra la tastiera numerica quando apri l'app"
+  },
+  "ja": {
+    "contactAvatarSize": "連絡先のプロフィール画像のサイズ",
+    "contactAvatarSizeSubtitle": "連絡先、お気に入り、連絡先詳細のアバターのサイズ",
+    "recentsAvatarSize": "最近のアバターのサイズ",
+    "recentsAvatarSizeSubtitle": "最近使用した連絡先のリストのアバターのサイズ",
+    "openDialpadOnLaunch": "起動時にダイヤルパッドを開く",
+    "openDialpadOnLaunchSubtitle": "アプリを開いたときにダイヤルパッドを表示する"
+  },
+  "ka": {
+    "contactAvatarSize": "კონტაქტის ავატარის ზომა",
+    "contactAvatarSizeSubtitle": "ავატარების ზომა კონტაქტებში, რჩეულებში და კონტაქტის დეტალებში",
+    "recentsAvatarSize": "ბოლო გამოყენებულთა ავატარის ზომა",
+    "recentsAvatarSizeSubtitle": "ავატარების ზომა „ბოლო“ სიაში",
+    "openDialpadOnLaunch": "გაშვებისას ნომრის აკრეფის პანელის გახსნა",
+    "openDialpadOnLaunchSubtitle": "აპის გახსნისას ნომრის აკრეფის პანელის ჩვენება"
+  },
+  "kk": {
+    "contactAvatarSize": "Контактінің аватарының өлшемі",
+    "contactAvatarSizeSubtitle": "Контактілердегі, таңдаулылардағы және контакті деректеріндегі аватарлардың өлшемі",
+    "recentsAvatarSize": "Соңғылар аватарының өлшемі",
+    "recentsAvatarSizeSubtitle": "Соңғылар тізіміндегі аватарлардың өлшемі",
+    "openDialpadOnLaunch": "Іске қосқан кезде нөмір теру тақтасын ашу",
+    "openDialpadOnLaunchSubtitle": "Қолданбаны ашқан кезде нөмір теру тақтасын көрсету"
+  },
+  "km": {
+    "contactAvatarSize": "ទំហំរូបតំណាងទំនាក់ទំនង",
+    "contactAvatarSizeSubtitle": "ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីឈ្មោះទំនាក់ទំនង បញ្ជីចំណូលចិត្ត និងព័ត៌មានលម្អិតអំពីឈ្មោះទំនាក់ទំនង",
+    "recentsAvatarSize": "ទំហំរូបតំណាងថ្មីៗ",
+    "recentsAvatarSizeSubtitle": "ទំហំនៃរូបតំណាងនៅក្នុងបញ្ជីថ្មីៗ",
+    "openDialpadOnLaunch": "បើកផ្ទាំងចុចលេខពេលបើកដំណើរការ",
+    "openDialpadOnLaunchSubtitle": "បង្ហាញផ្ទាំងចុចលេខទូរសព្ទ នៅពេលអ្នកបើកកម្មវិធី"
+  },
+  "kn": {
+    "contactAvatarSize": "ಸಂಪರ್ಕ ಅವತಾರ್ ಗಾತ್ರ",
+    "contactAvatarSizeSubtitle": "ಸಂಪರ್ಕಗಳು, ಮೆಚ್ಚಿನವುಗಳು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳಲ್ಲಿನ ಅವತಾರಗಳ ಗಾತ್ರ",
+    "recentsAvatarSize": "ಇತ್ತೀಚಿನ ಅವತಾರ್ ಗಾತ್ರ",
+    "recentsAvatarSizeSubtitle": "ಇತ್ತೀಚಿನ ಪಟ್ಟಿಯಲ್ಲಿನ ಅವತಾರಗಳ ಗಾತ್ರ",
+    "openDialpadOnLaunch": "ಆ್ಯಪ್‌ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೆರೆಯಿರಿ",
+    "openDialpadOnLaunchSubtitle": "ನೀವು ಆ್ಯಪ್ ತೆರೆದಾಗ ಡಯಲ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ"
+  },
+  "ko": {
+    "contactAvatarSize": "연락처 아바타 크기",
+    "contactAvatarSizeSubtitle": "연락처, 즐겨찾기 및 연락처 세부 정보의 아바타 크기",
+    "recentsAvatarSize": "최근 항목 아바타 크기",
+    "recentsAvatarSizeSubtitle": "최근 목록의 아바타 크기",
+    "openDialpadOnLaunch": "앱 실행 시 다이얼 패드 열기",
+    "openDialpadOnLaunchSubtitle": "앱을 열 때 다이얼 패드 표시"
+  },
+  "ky": {
+    "contactAvatarSize": "Байланыш аватарынын өлчөмү",
+    "contactAvatarSizeSubtitle": "Байланыштар, тандалгандар жана маалыматтагы аватарлардын өлчөмү",
+    "recentsAvatarSize": "Акыркылардагы аватар өлчөмү",
+    "recentsAvatarSizeSubtitle": "Акыркылар тизмесиндеги аватарлардын өлчөмү",
+    "openDialpadOnLaunch": "Ишке киргизгенде терүүнү ачуу",
+    "openDialpadOnLaunchSubtitle": "Колдонмону ачканда терүү тактасын көрсөтүү"
+  },
+  "lo": {
+    "contactAvatarSize": "ຂະໜາດຮູບໂປຣໄຟລ໌ຜູ້ຕິດຕໍ່",
+    "contactAvatarSizeSubtitle": "ຂະໜາດຮູບໃນລາຍຊື່ ລາຍການທີ່ມັກ ແລະ ລາຍລະອຽດຜູ້ຕິດຕໍ່",
+    "recentsAvatarSize": "ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ",
+    "recentsAvatarSizeSubtitle": "ຂະໜາດຮູບໃນລາຍການໂທຫາລ່າສຸດ",
+    "openDialpadOnLaunch": "ເປີດແປ້ນກົດເມື່ອເປີດແອັບ",
+    "openDialpadOnLaunchSubtitle": "ສະແດງແປ້ນກົດເມື່ອເປີດແອັບ"
+  },
+  "lt": {
+    "contactAvatarSize": "Adresato profilio nuotraukos dydis",
+    "contactAvatarSizeSubtitle": "Avatarų dydis kontaktuose, mėgstamiausiuose ir kontaktų informacijoje",
+    "recentsAvatarSize": "Paskutiniųjų avatarų dydis",
+    "recentsAvatarSizeSubtitle": "Avatarų dydis sąraše „Naujausi“",
+    "openDialpadOnLaunch": "Paleidžiant atidaryti numerio rinkimo klaviatūrą",
+    "openDialpadOnLaunchSubtitle": "Atidarius programėlę rodyti numerio rinkimo klaviatūrą"
+  },
+  "lv": {
+    "contactAvatarSize": "Kontaktpersonas profila attēla izmērs",
+    "contactAvatarSizeSubtitle": "Avataru izmērs kontaktpersonās, izlasē un kontaktpersonas informācijā",
+    "recentsAvatarSize": "Nesen izmantoto avataru izmērs",
+    "recentsAvatarSizeSubtitle": "Avataru izmērs sarakstā \"Nesen izmantotie\"",
+    "openDialpadOnLaunch": "Atvērt numura sastādīšanas paneli, palaižot lietotni",
+    "openDialpadOnLaunchSubtitle": "Atverot lietotni, rādīt numura sastādīšanas tastatūru"
+  },
+  "mk": {
+    "contactAvatarSize": "Големина на аватарот на контактот",
+    "contactAvatarSizeSubtitle": "Големина на аватарчињата во контактите, омилените и деталите за контактот",
+    "recentsAvatarSize": "Големина на аватар во „Неодамнешни“",
+    "recentsAvatarSizeSubtitle": "Големина на аватарчињата во листата „Неодамнешни“",
+    "openDialpadOnLaunch": "Отвори ја тастатурата за бирање при отворањето",
+    "openDialpadOnLaunchSubtitle": "Прикажи ја тастатурата за бирање кога ја отвораш апликацијата"
+  },
+  "ml": {
+    "contactAvatarSize": "കോൺടാക്റ്റ് അവതാർ വലുപ്പം",
+    "contactAvatarSizeSubtitle": "കോൺടാക്റ്റുകൾ, പ്രിയങ്കരങ്ങൾ, കോൺടാക്റ്റ് വിശദാംശങ്ങൾ എന്നിവയിലെ അവതാറുകളുടെ വലുപ്പം",
+    "recentsAvatarSize": "സമീപകാല അവതാർ വലുപ്പം",
+    "recentsAvatarSizeSubtitle": "സമീപകാല ലിസ്റ്റിലെ അവതാറുകളുടെ വലുപ്പം",
+    "openDialpadOnLaunch": "ആരംഭിക്കുമ്പോൾ ഡയൽ പാഡ് തുറക്കുക",
+    "openDialpadOnLaunchSubtitle": "നിങ്ങൾ ആപ്പ് തുറക്കുമ്പോൾ ഡയൽ പാഡ് കാണിക്കുക"
+  },
+  "mn": {
+    "contactAvatarSize": "Харилцагчийн зурагны хэмжээ",
+    "contactAvatarSizeSubtitle": "Харилцагч, дуртай болон дэлгэрэнгүй дэх зурагны хэмжээ",
+    "recentsAvatarSize": "Сүүлийн зурагны хэмжээ",
+    "recentsAvatarSizeSubtitle": "Сүүлийн жагсаалтын зурагны хэмжээ",
+    "openDialpadOnLaunch": "Эхлэхэд залгах товчлуур нээх",
+    "openDialpadOnLaunchSubtitle": "Аппыг нээхэд залгах товчлуурыг харуулах"
+  },
+  "mr": {
+    "contactAvatarSize": "संपर्क अवतार आकार",
+    "contactAvatarSizeSubtitle": "संपर्क, आवडते आणि तपशीलांमधील अवतारांचा आकार",
+    "recentsAvatarSize": "अलीकडील अवतार आकार",
+    "recentsAvatarSizeSubtitle": "अलीकडील यादीतील अवतारांचा आकार",
+    "openDialpadOnLaunch": "सुरू करताना डायलपॅड उघडा",
+    "openDialpadOnLaunchSubtitle": "अॅप उघडताना डायलपॅड दाखवा"
+  },
+  "ms": {
+    "contactAvatarSize": "Saiz avatar kenalan",
+    "contactAvatarSizeSubtitle": "Saiz avatar dalam Kenalan, Kegemaran dan butiran kenalan",
+    "recentsAvatarSize": "Saiz avatar Terkini",
+    "recentsAvatarSizeSubtitle": "Saiz avatar dalam senarai Terkini",
+    "openDialpadOnLaunch": "Buka pad dail semasa pelancaran",
+    "openDialpadOnLaunchSubtitle": "Tunjukkan pad dail apabila anda membuka aplikasi"
+  },
+  "my": {
+    "contactAvatarSize": "အဆက်အသွယ်ပုံ အရွယ်အစား",
+    "contactAvatarSizeSubtitle": "အဆက်အသွယ်များ၊ အကြိုက်ဆုံးနှင့် အသေးစိတ်တို့ရှိ ပုံ အရွယ်အစား",
+    "recentsAvatarSize": "မကြာသေးမီ ပုံ အရွယ်အစား",
+    "recentsAvatarSizeSubtitle": "မကြာသေးမီ စာရင်းရှိ ပုံ အရွယ်အစား",
+    "openDialpadOnLaunch": "ဖွင့်သည့်အခါ ဖုန်းခလုတ်ဖွင့်ရန်",
+    "openDialpadOnLaunchSubtitle": "အက်ပ်ဖွင့်သည့်အခါ ဖုန်းခလုတ်ကို ပြပါ"
+  },
+  "nb": {
+    "contactAvatarSize": "Størrelse på kontaktavatar",
+    "contactAvatarSizeSubtitle": "Størrelse på avatarer i Kontakter, Favoritter og kontaktdetaljer",
+    "recentsAvatarSize": "Størrelse på avatarer i Nylige",
+    "recentsAvatarSizeSubtitle": "Størrelse på avatarer i listen Nylige",
+    "openDialpadOnLaunch": "Åpne tastaturet ved oppstart",
+    "openDialpadOnLaunchSubtitle": "Vis talltastaturet når du åpner appen"
+  },
+  "ne": {
+    "contactAvatarSize": "सम्पर्क अवतारको आकार",
+    "contactAvatarSizeSubtitle": "सम्पर्क, मनपर्ने र विवरणमा अवतारको आकार",
+    "recentsAvatarSize": "भर्खरका अवतारको आकार",
+    "recentsAvatarSizeSubtitle": "भर्खरको सूचीमा अवतारको आकार",
+    "openDialpadOnLaunch": "सुरु गर्दा डायलप्याड खोल्नुहोस्",
+    "openDialpadOnLaunchSubtitle": "एप खोल्दा डायलप्याड देखाउनुहोस्"
+  },
+  "nl": {
+    "contactAvatarSize": "Formaat contactavatar",
+    "contactAvatarSizeSubtitle": "Formaat van avatars in Contacten, Favorieten en contactdetails",
+    "recentsAvatarSize": "Formaat avatar recent",
+    "recentsAvatarSizeSubtitle": "Formaat van avatars in de lijst Recente oproepen",
+    "openDialpadOnLaunch": "Kiestoetsen openen bij starten",
+    "openDialpadOnLaunchSubtitle": "Toon het toetsenblok wanneer je de app opent"
+  },
+  "or": {
+    "contactAvatarSize": "ଯୋଗାଯୋଗ ଅବତାର ଆକାର",
+    "contactAvatarSizeSubtitle": "ଯୋଗାଯୋଗ, ପସନ୍ଦିତା ଏବଂ ବିବରଣୀରେ ଅବତାର ଆକାର",
+    "recentsAvatarSize": "ସাম୍ପ୍ରତିକ ଅବତାର ଆକାର",
+    "recentsAvatarSizeSubtitle": "ସାମ୍ପ୍ରତିକ ତାଲିକାରେ ଅବତାର ଆକାର",
+    "openDialpadOnLaunch": "ଆରମ୍ଭରେ ଡାଏଲ୍‌ ପ୍ୟାଡ୍ ଖୋଲନ୍ତୁ",
+    "openDialpadOnLaunchSubtitle": "ଆପ୍ ଖୋଲିଲେ ଡାଏଲ୍‌ ପ୍ୟାଡ୍ ଦେଖାନ୍ତୁ"
+  },
+  "pa": {
+    "contactAvatarSize": "ਸੰਪਰਕ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
+    "contactAvatarSizeSubtitle": "ਸੰਪਰਕ, ਮਨਪਸੰਦ ਅਤੇ ਵੇਰਵਿਆਂ ਵਿੱਚ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
+    "recentsAvatarSize": "ਹਾਲੀਆ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
+    "recentsAvatarSizeSubtitle": "ਹਾਲੀਆ ਸੂਚੀ ਵਿੱਚ ਅਵਤਾਰ ਦਾ ਆਕਾਰ",
+    "openDialpadOnLaunch": "ਸ਼ੁਰੂ ਕਰਨ ਤੇ ਡਾਇਲਪੈਡ ਖੋਲ੍ਹੋ",
+    "openDialpadOnLaunchSubtitle": "ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਡਾਇਲਪੈਡ ਦਿਖਾਓ"
+  },
+  "pl": {
+    "contactAvatarSize": "Rozmiar awatara kontaktu",
+    "contactAvatarSizeSubtitle": "Rozmiar awatarów w Kontaktach, Ulubionych i szczegółach kontaktu",
+    "recentsAvatarSize": "Rozmiar awatara ostatnich",
+    "recentsAvatarSizeSubtitle": "Rozmiar awatarów na liście Ostatnie",
+    "openDialpadOnLaunch": "Otwórz klawiaturę numeryczną przy starcie",
+    "openDialpadOnLaunchSubtitle": "Pokaż klawiaturę numeryczną po otwarciu aplikacji"
+  },
+  "pt": {
+    "contactAvatarSize": "Tamanho do avatar do contacto",
+    "contactAvatarSizeSubtitle": "Tamanho dos avatares em Contactos, Favoritos e detalhes do contacto",
+    "recentsAvatarSize": "Tamanho do avatar em Recentes",
+    "recentsAvatarSizeSubtitle": "Tamanho dos avatares na lista Recentes",
+    "openDialpadOnLaunch": "Abrir teclado ao iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar o teclado ao abrir a aplicação"
+  },
+  "pt_BR": {
+    "contactAvatarSize": "Tamanho do avatar do contato",
+    "contactAvatarSizeSubtitle": "Tamanho dos avatares em Contatos, Favoritos e detalhes do contato",
+    "recentsAvatarSize": "Tamanho do avatar em Recentes",
+    "recentsAvatarSizeSubtitle": "Tamanho dos avatares na lista Recentes",
+    "openDialpadOnLaunch": "Abrir discador ao iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar o discador ao abrir o app"
+  },
+  "pt_PT": {
+    "contactAvatarSize": "Tamanho do avatar do contacto",
+    "contactAvatarSizeSubtitle": "Tamanho dos avatares em Contactos, Favoritos e detalhes do contacto",
+    "recentsAvatarSize": "Tamanho do avatar em Recentes",
+    "recentsAvatarSizeSubtitle": "Tamanho dos avatares na lista Recentes",
+    "openDialpadOnLaunch": "Abrir teclado ao iniciar",
+    "openDialpadOnLaunchSubtitle": "Mostrar o teclado ao abrir a aplicação"
+  },
+  "ro": {
+    "contactAvatarSize": "Dimensiunea avatarului contactului",
+    "contactAvatarSizeSubtitle": "Dimensiunea avatarelor în Contacte, Favorite și detalii contact",
+    "recentsAvatarSize": "Dimensiunea avatarului în Recente",
+    "recentsAvatarSizeSubtitle": "Dimensiunea avatarelor din lista Recente",
+    "openDialpadOnLaunch": "Deschide tastatura la pornire",
+    "openDialpadOnLaunchSubtitle": "Afișează tastatura când deschizi aplicația"
+  },
+  "ru": {
+    "contactAvatarSize": "Размер аватара контакта",
+    "contactAvatarSizeSubtitle": "Размер аватаров в контактах, избранном и сведениях о контакте",
+    "recentsAvatarSize": "Размер аватара в недавних",
+    "recentsAvatarSizeSubtitle": "Размер аватаров в списке недавних",
+    "openDialpadOnLaunch": "Открывать набор при запуске",
+    "openDialpadOnLaunchSubtitle": "Показывать клавиатуру набора при открытии приложения"
+  },
+  "si": {
+    "contactAvatarSize": "සම්බන්ධතා අවතාරයේ ප්‍රමාණය",
+    "contactAvatarSizeSubtitle": "සම්බන්ධතා, ප්‍රියතම සහ විස්තර වල අවතාර ප්‍රමාණය",
+    "recentsAvatarSize": "මෑතකාලීන අවතාර ප්‍රමාණය",
+    "recentsAvatarSizeSubtitle": "මෑතකාලීන ලැයිස්තුවේ අවතාර ප්‍රමාණය",
+    "openDialpadOnLaunch": "ආරම්භයේදී ඩයල් පෑඩය විවෘත කරන්න",
+    "openDialpadOnLaunchSubtitle": "යෙදුම විවෘත කරන විට ඩයල් පෑඩය පෙන්වන්න"
+  },
+  "sk": {
+    "contactAvatarSize": "Veľkosť avatara kontaktu",
+    "contactAvatarSizeSubtitle": "Veľkosť avatarov v Kontaktoch, Obľúbených a detailoch kontaktu",
+    "recentsAvatarSize": "Veľkosť avatara v Posledných",
+    "recentsAvatarSizeSubtitle": "Veľkosť avatarov v zozname Posledné",
+    "openDialpadOnLaunch": "Pri spustení otvoriť číselník",
+    "openDialpadOnLaunchSubtitle": "Zobraziť číselník pri otvorení aplikácie"
+  },
+  "sl": {
+    "contactAvatarSize": "Velikost avatarja stika",
+    "contactAvatarSizeSubtitle": "Velikost avatarjev v Stikih, Priljubljenih in podrobnostih stika",
+    "recentsAvatarSize": "Velikost avatarja v Nedavnih",
+    "recentsAvatarSizeSubtitle": "Velikost avatarjev na seznamu Nedavni",
+    "openDialpadOnLaunch": "Ob zagonu odpri številčnico",
+    "openDialpadOnLaunchSubtitle": "Prikaži številčnico, ko odpreš aplikacijo"
+  },
+  "sq": {
+    "contactAvatarSize": "Madhësia e avatarit të kontaktit",
+    "contactAvatarSizeSubtitle": "Madhësia e avatareve në Kontakte, të preferuarat dhe detajet e kontaktit",
+    "recentsAvatarSize": "Madhësia e avatarit në të fundit",
+    "recentsAvatarSizeSubtitle": "Madhësia e avatareve në listën e fundit",
+    "openDialpadOnLaunch": "Hap tastierën kur niset",
+    "openDialpadOnLaunchSubtitle": "Shfaq tastierën kur hap aplikacionin"
+  },
+  "sr": {
+    "contactAvatarSize": "Veličina avatara kontakta",
+    "contactAvatarSizeSubtitle": "Veličina avatara u kontaktima, omiljenim i detaljima kontakta",
+    "recentsAvatarSize": "Veličina avatara u nedavnim",
+    "recentsAvatarSizeSubtitle": "Veličina avatara na listi nedavnih",
+    "openDialpadOnLaunch": "Otvori tastaturu pri pokretanju",
+    "openDialpadOnLaunchSubtitle": "Prikaži tastaturu kada otvoriš aplikaciju"
+  },
+  "sv": {
+    "contactAvatarSize": "Kontaktavatarens storlek",
+    "contactAvatarSizeSubtitle": "Storlek på avatarer i Kontakter, Favoriter och kontaktuppgifter",
+    "recentsAvatarSize": "Storlek på avatar i Senaste",
+    "recentsAvatarSizeSubtitle": "Storlek på avatarer i listan Senaste",
+    "openDialpadOnLaunch": "Öppna knappsats vid start",
+    "openDialpadOnLaunchSubtitle": "Visa knappsatsen när du öppnar appen"
+  },
+  "sw": {
+    "contactAvatarSize": "Ukubwa wa avatar ya mwasiliani",
+    "contactAvatarSizeSubtitle": "Ukubwa wa avatar katika Anwani, Vipendwa na maelezo ya mwasiliani",
+    "recentsAvatarSize": "Ukubwa wa avatar ya hivi karibuni",
+    "recentsAvatarSizeSubtitle": "Ukubwa wa avatar katika orodha ya hivi karibuni",
+    "openDialpadOnLaunch": "Fungua kitufe cha kupiga simu unapoanzisha",
+    "openDialpadOnLaunchSubtitle": "Onyesha kitufe cha kupiga simu unapofungua programu"
+  },
+  "ta": {
+    "contactAvatarSize": "தொடர்பு அவதார் அளவு",
+    "contactAvatarSizeSubtitle": "தொடர்புகள், பிடித்தவை மற்றும் விவரங்களில் அவதார் அளவு",
+    "recentsAvatarSize": "சமீபத்திய அவதார் அளவு",
+    "recentsAvatarSizeSubtitle": "சமீபத்திய பட்டியலில் அவதார் அளவு",
+    "openDialpadOnLaunch": "தொடங்கும்போது டயல்பேடைத் திற",
+    "openDialpadOnLaunchSubtitle": "பயன்பாட்டைத் திறக்கும்போது டயல்பேடைக் காட்டு"
+  },
+  "te": {
+    "contactAvatarSize": "పరిచయ అవతార్ పరిమాణం",
+    "contactAvatarSizeSubtitle": "పరిచయాలు, ఇష్టమైనవి మరియు వివరాలలో అవతార్ పరిమాణం",
+    "recentsAvatarSize": "ఇటీవలి అవతార్ పరిమాణం",
+    "recentsAvatarSizeSubtitle": "ఇటీవలి జాబితాలో అవతార్ పరిమాణం",
+    "openDialpadOnLaunch": "ప్రారంభంలో డయల్‌ప్యాడ్ తెరవండి",
+    "openDialpadOnLaunchSubtitle": "యాప్ తెరిచినప్పుడు డయల్‌ప్యాడ్ చూపించండి"
+  },
+  "th": {
+    "contactAvatarSize": "ขนาดอวตารผู้ติดต่อ",
+    "contactAvatarSizeSubtitle": "ขนาดอวตารในรายชื่อ รายการโปรด และรายละเอียดผู้ติดต่อ",
+    "recentsAvatarSize": "ขนาดอวตารในล่าสุด",
+    "recentsAvatarSizeSubtitle": "ขนาดอวตารในรายการล่าสุด",
+    "openDialpadOnLaunch": "เปิดปุ่มกดเมื่อเริ่มต้น",
+    "openDialpadOnLaunchSubtitle": "แสดงปุ่มกดเมื่อเปิดแอป"
+  },
+  "tl": {
+    "contactAvatarSize": "Laki ng avatar ng contact",
+    "contactAvatarSizeSubtitle": "Laki ng mga avatar sa Mga Contact, Paborito at detalye ng contact",
+    "recentsAvatarSize": "Laki ng avatar sa Kamakailan",
+    "recentsAvatarSizeSubtitle": "Laki ng mga avatar sa listahan ng Kamakailan",
+    "openDialpadOnLaunch": "Buksan ang dialpad sa pagsisimula",
+    "openDialpadOnLaunchSubtitle": "Ipakita ang dialpad kapag binuksan mo ang app"
+  },
+  "tr": {
+    "contactAvatarSize": "Kişi avatarı boyutu",
+    "contactAvatarSizeSubtitle": "Kişiler, Favoriler ve kişi ayrıntılarındaki avatar boyutu",
+    "recentsAvatarSize": "Son aramalarda avatar boyutu",
+    "recentsAvatarSizeSubtitle": "Son aramalar listesindeki avatar boyutu",
+    "openDialpadOnLaunch": "Başlangıçta tuş takımını aç",
+    "openDialpadOnLaunchSubtitle": "Uygulamayı açtığında tuş takımını göster"
+  },
+  "uk": {
+    "contactAvatarSize": "Розмір аватара контакту",
+    "contactAvatarSizeSubtitle": "Розмір аватарів у контактах, обраному та відомостях про контакт",
+    "recentsAvatarSize": "Розмір аватара в недавніх",
+    "recentsAvatarSizeSubtitle": "Розмір аватарів у списку недавніх",
+    "openDialpadOnLaunch": "Відкривати набір при запуску",
+    "openDialpadOnLaunchSubtitle": "Показувати клавіатуру набору при відкритті застосунку"
+  },
+  "ur": {
+    "contactAvatarSize": "رابطہ اوتار کا سائز",
+    "contactAvatarSizeSubtitle": "رابطے، پسندیدہ اور تفصیل میں اوتار کا سائز",
+    "recentsAvatarSize": "حالیہ اوتار کا سائز",
+    "recentsAvatarSizeSubtitle": "حالیہ فہرست میں اوتار کا سائز",
+    "openDialpadOnLaunch": "شروع پر ڈائل پیڈ کھولیں",
+    "openDialpadOnLaunchSubtitle": "ایپ کھولنے پر ڈائل پیڈ دکھائیں"
+  },
+  "uz": {
+    "contactAvatarSize": "Kontakt avatar hajmi",
+    "contactAvatarSizeSubtitle": "Kontaktlar, sevimlilar va tafsilotlardagi avatar hajmi",
+    "recentsAvatarSize": "Soʻnggilardagi avatar hajmi",
+    "recentsAvatarSizeSubtitle": "Soʻnggilar roʻyxatidagi avatar hajmi",
+    "openDialpadOnLaunch": "Ishga tushganda terishni ochish",
+    "openDialpadOnLaunchSubtitle": "Ilovani ochganda terish tugmalarini koʻrsatish"
+  },
+  "vi": {
+    "contactAvatarSize": "Kích thước ảnh đại diện liên hệ",
+    "contactAvatarSizeSubtitle": "Kích thước ảnh trong Danh bạ, Yêu thích và chi tiết liên hệ",
+    "recentsAvatarSize": "Kích thước ảnh trong gần đây",
+    "recentsAvatarSizeSubtitle": "Kích thước ảnh trong danh sách Gần đây",
+    "openDialpadOnLaunch": "Mở bàn phím quay số khi khởi động",
+    "openDialpadOnLaunchSubtitle": "Hiển thị bàn phím quay số khi mở ứng dụng"
+  },
+  "zh": {
+    "contactAvatarSize": "联系人头像大小",
+    "contactAvatarSizeSubtitle": "联系人、收藏和详情中头像的大小",
+    "recentsAvatarSize": "最近通话头像大小",
+    "recentsAvatarSizeSubtitle": "最近通话列表中头像的大小",
+    "openDialpadOnLaunch": "启动时打开拨号键盘",
+    "openDialpadOnLaunchSubtitle": "打开应用时显示拨号键盘"
+  },
+  "zh_CN": {
+    "contactAvatarSize": "联系人头像大小",
+    "contactAvatarSizeSubtitle": "联系人、收藏和详情中头像的大小",
+    "recentsAvatarSize": "最近通话头像大小",
+    "recentsAvatarSizeSubtitle": "最近通话列表中头像的大小",
+    "openDialpadOnLaunch": "启动时打开拨号键盘",
+    "openDialpadOnLaunchSubtitle": "打开应用时显示拨号键盘"
+  },
+  "zh_HK": {
+    "contactAvatarSize": "聯絡人頭像大小",
+    "contactAvatarSizeSubtitle": "聯絡人、我的最愛和詳情中頭像的大小",
+    "recentsAvatarSize": "最近通話頭像大小",
+    "recentsAvatarSizeSubtitle": "最近通話清單中頭像的大小",
+    "openDialpadOnLaunch": "啟動時開啟撥號鍵盤",
+    "openDialpadOnLaunchSubtitle": "開啟應用程式時顯示撥號鍵盤"
+  },
+  "zh_TW": {
+    "contactAvatarSize": "聯絡人頭像大小",
+    "contactAvatarSizeSubtitle": "聯絡人、我的最愛和詳細資料中頭像的大小",
+    "recentsAvatarSize": "最近通話頭像大小",
+    "recentsAvatarSizeSubtitle": "最近通話清單中頭像的大小",
+    "openDialpadOnLaunch": "啟動時開啟撥號鍵盤",
+    "openDialpadOnLaunchSubtitle": "開啟應用程式時顯示撥號鍵盤"
+  },
+  "zu": {
+    "contactAvatarSize": "Usayizi we-avatar yokuxhumana",
+    "contactAvatarSizeSubtitle": "Usayizi we-avatar koxhumana nabo, Okuthandwayo nemininingwane yokuxhumana",
+    "recentsAvatarSize": "Usayizi we-avatar wokwakamuva",
+    "recentsAvatarSizeSubtitle": "Usayizi we-avatar ohlwini lwokwakamuva",
+    "openDialpadOnLaunch": "Vula i-dialpad lapho uqala",
+    "openDialpadOnLaunchSubtitle": "Bonisa i-dialpad lapho uvula uhlelo lokusebenza"
+  }
+}

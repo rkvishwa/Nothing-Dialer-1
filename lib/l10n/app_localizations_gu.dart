@@ -440,24 +440,24 @@ class AppLocalizationsGu extends AppLocalizations {
       'માત્ર તાજેતરની સ્ક્રીન પર અવતાર માટે વપરાયેલ આકાર';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'સંપર્ક અવતારનું કદ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'સંપર્કો, મનપસંદો અને સંપર્ક વિગતોમાં અવતારનો કદ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'તાજેતરના અવતારનો કદ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'તાજેતરનાની સૂચિમાં અવતારનો કદ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'લોન્ચ કરતી વખતે ડાયલ પેડ ખોલો';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'જ્યારે તમે ઍપ ખોલો ત્યારે ડાયલ પેડ બતાવો';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -441,24 +441,25 @@ class AppLocalizationsRo extends AppLocalizations {
       'Forma utilizată pentru avatare numai în ecranul Recente';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Dimensiunea avatarului contactului';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Dimensiunea avatarelor în Contacte, Favorite și detalii contact';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Dimensiunea avatarului în Recente';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Dimensiunea avatarelor din lista Recente';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Deschide tastatura la pornire';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Afișează tastatura când deschizi aplicația';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

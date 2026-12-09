@@ -36,12 +36,20 @@ def main() -> None:
         if tag == "en":
             continue
         out_path = L10N / tag_to_filename(tag)
-        data = {k: v for k, v in template.items() if not k.startswith("@") or k == "@@locale"}
-        # Keep @metadata entries for placeholders
-        for k, v in template.items():
-            if k.startswith("@") and k != "@locale":
-                data[k] = v
-        data["@@locale"] = tag
+        if out_path.exists():
+            with out_path.open(encoding="utf-8") as f:
+                data = json.load(f)
+            data["@@locale"] = tag
+        else:
+            data = {
+                k: v
+                for k, v in template.items()
+                if not k.startswith("@") or k == "@@locale"
+            }
+            for k, v in template.items():
+                if k.startswith("@") and k != "@locale":
+                    data[k] = v
+            data["@@locale"] = tag
 
         override_path = TRANSLATIONS_DIR / f"{tag}.json"
         incall_path = TRANSLATIONS_DIR / "incall_by_locale.json"
@@ -65,6 +73,14 @@ def main() -> None:
                 if key.startswith("@"):
                     continue
                 data[key] = val
+
+        new_ui_path = TRANSLATIONS_DIR / "new_ui_keys_by_locale.json"
+        if new_ui_path.exists():
+            with new_ui_path.open(encoding="utf-8") as f:
+                new_ui_bundle = json.load(f)
+            for key, val in new_ui_bundle.get(tag, {}).items():
+                if not key.startswith("@"):
+                    data[key] = val
 
         with out_path.open("w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)

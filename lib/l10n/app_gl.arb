@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Tamaños personalizados",
   "fontTextSizeReset": "Restablecer os valores predeterminados",
   "fontTextSizePreviewLabel": "Vista previa",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Tamaño do avatar do contacto",
+  "contactAvatarSizeSubtitle": "Tamaño dos avatares nos contactos, nos favoritos e nos datos de contacto",
+  "recentsAvatarSize": "Tamaño do avatar dos Recentes",
+  "recentsAvatarSizeSubtitle": "Tamaño dos avatares na lista de Recentes",
+  "openDialpadOnLaunch": "Abrir o teclado de marcación ao iniciar",
+  "openDialpadOnLaunchSubtitle": "Mostrar o teclado numérico ao abrir a aplicación"
 }

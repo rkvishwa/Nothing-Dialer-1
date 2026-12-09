@@ -441,24 +441,25 @@ class AppLocalizationsAf extends AppLocalizations {
       'Vorm wat slegs vir avatars op die Onlangse skerm gebruik word';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Grootte van kontak-avatar';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Grootte van avatars in kontakte, gunstelinge en kontakbesonderhede';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Grootte van avatare in \"Onlangs\"';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Grootte van avatars in die Onlangse-lys';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'Maak die nommerbord oop wanneer jy begin';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Wys die nommerblok wanneer jy die toepassing oopmaak';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

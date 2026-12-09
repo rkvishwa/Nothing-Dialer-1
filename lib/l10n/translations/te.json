@@ -407,10 +407,10 @@
   "alreadyDefaultDialer": "ఇప్పటికే డిఫాల్ట్ డయలర్‌గా సెట్ చేయబడింది",
   "fontNotoInfo": "Some fonts don’t include every writing system. Download this pack so all languages display correctly.",
   "fontNotoAlreadyDownloaded": "These fonts are already downloaded on this device.",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "పరిచయ అవతార్ పరిమాణం",
+  "contactAvatarSizeSubtitle": "పరిచయాలు, ఇష్టమైనవి మరియు వివరాలలో అవతార్ పరిమాణం",
+  "recentsAvatarSize": "ఇటీవలి అవతార్ పరిమాణం",
+  "recentsAvatarSizeSubtitle": "ఇటీవలి జాబితాలో అవతార్ పరిమాణం",
+  "openDialpadOnLaunch": "ప్రారంభంలో డయల్‌ప్యాడ్ తెరవండి",
+  "openDialpadOnLaunchSubtitle": "యాప్ తెరిచినప్పుడు డయల్‌ప్యాడ్ చూపించండి"
 }

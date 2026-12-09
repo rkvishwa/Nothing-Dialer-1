@@ -441,24 +441,24 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇటీవలి స్క్రీన్‌లో మాత్రమే అవతార్‌ల కోసం ఉపయోగించబడుతుంది';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'పరిచయ అవతార్ పరిమాణం';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'పరిచయాలు, ఇష్టమైనవి మరియు వివరాలలో అవతార్ పరిమాణం';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ఇటీవలి అవతార్ పరిమాణం';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ఇటీవలి జాబితాలో అవతార్ పరిమాణం';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'ప్రారంభంలో డయల్‌ప్యాడ్ తెరవండి';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'యాప్ తెరిచినప్పుడు డయల్‌ప్యాడ్ చూపించండి';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

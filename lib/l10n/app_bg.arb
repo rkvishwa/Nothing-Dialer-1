@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Персонализирани размери",
   "fontTextSizeReset": "Нулирайте по подразбиране",
   "fontTextSizePreviewLabel": "Преглед",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Размер на аватара на контакта",
+  "contactAvatarSizeSubtitle": "Размер на аватарите в контактите, любимите и подробностите за контактите",
+  "recentsAvatarSize": "Размер на аватарите в „Скорошни“",
+  "recentsAvatarSizeSubtitle": "Размер на аватарите в списъка „Скорошни“",
+  "openDialpadOnLaunch": "Отваряне на клавиатурата за набиране при стартиране",
+  "openDialpadOnLaunchSubtitle": "Показване на клавиатурата за набиране, когато отворите приложението"
 }

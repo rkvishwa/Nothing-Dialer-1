@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Saiz tersuai",
   "fontTextSizeReset": "Tetapkan semula kepada lalai",
   "fontTextSizePreviewLabel": "Pratonton",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Saiz avatar kenalan",
+  "contactAvatarSizeSubtitle": "Saiz avatar dalam Kenalan, Kegemaran dan butiran kenalan",
+  "recentsAvatarSize": "Saiz avatar Terkini",
+  "recentsAvatarSizeSubtitle": "Saiz avatar dalam senarai Terkini",
+  "openDialpadOnLaunch": "Buka pad dail semasa pelancaran",
+  "openDialpadOnLaunchSubtitle": "Tunjukkan pad dail apabila anda membuka aplikasi"
 }

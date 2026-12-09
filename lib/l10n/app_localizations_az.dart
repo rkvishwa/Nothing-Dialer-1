@@ -441,24 +441,25 @@ class AppLocalizationsAz extends AppLocalizations {
       'Forma yalnız Sonlar ekranında avatarlar üçün istifadə olunur';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Kontakt avatarının ölçüsü';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Kontaktlar, seçilmişlər və kontakt məlumatlarında avatarların ölçüsü';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Sonuncuların avatar ölçüsü';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Sonuncular siyahısındakı avatarların ölçüsü';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'İşə salarkən nömrə yığım panelini aç';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Tətbiqi açdığınız zaman nömrə yığma panelini göstərin';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

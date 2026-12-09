@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "ขนาดที่กำหนดเอง",
   "fontTextSizeReset": "รีเซ็ตเป็นค่าเริ่มต้น",
   "fontTextSizePreviewLabel": "ดูตัวอย่าง",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "ขนาดอวตารผู้ติดต่อ",
+  "contactAvatarSizeSubtitle": "ขนาดอวตารในรายชื่อ รายการโปรด และรายละเอียดผู้ติดต่อ",
+  "recentsAvatarSize": "ขนาดอวตารในล่าสุด",
+  "recentsAvatarSizeSubtitle": "ขนาดอวตารในรายการล่าสุด",
+  "openDialpadOnLaunch": "เปิดปุ่มกดเมื่อเริ่มต้น",
+  "openDialpadOnLaunchSubtitle": "แสดงปุ่มกดเมื่อเปิดแอป"
 }

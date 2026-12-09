@@ -442,24 +442,26 @@ class AppLocalizationsSw extends AppLocalizations {
       'Umbo linalotumika kwa ishara kwenye skrini ya Hivi Majuzi pekee';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'Ukubwa wa avatar ya mwasiliani';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'Ukubwa wa avatar katika Anwani, Vipendwa na maelezo ya mwasiliani';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'Ukubwa wa avatar ya hivi karibuni';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'Ukubwa wa avatar katika orodha ya hivi karibuni';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch =>
+      'Fungua kitufe cha kupiga simu unapoanzisha';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'Onyesha kitufe cha kupiga simu unapofungua programu';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

@@ -439,24 +439,25 @@ class AppLocalizationsAs extends AppLocalizations {
       'কেৱল শেহতীয়া পৰ্দাত অৱতাৰৰ বাবে ব্যৱহৃত আকৃতি';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'যোগাযোগৰ এভাটাৰৰ আকাৰ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'যোগাযোগ, প্ৰিয় আৰু যোগাযোগৰ সবিশেষত থকা এভাটাৰৰ আকাৰ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'শেহতীয়াসমূহৰ এভাটাৰৰ আকাৰ';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'শেহতীয়া তালিকাখনত থকা এভাটাৰসমূহৰ আকাৰ';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'লঞ্চ কৰাৰ সময়ত ডায়েল পেড খোলা';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'আপুনি এপটো খোলাৰ সময়ত ডায়েল পেডটো প্ৰদৰ্শন কৰক';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

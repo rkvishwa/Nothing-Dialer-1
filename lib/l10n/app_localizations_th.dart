@@ -441,24 +441,23 @@ class AppLocalizationsTh extends AppLocalizations {
       'รูปร่างที่ใช้สำหรับอวตารบนหน้าจอล่าสุดเท่านั้น';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'ขนาดอวตารผู้ติดต่อ';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'ขนาดอวตารในรายชื่อ รายการโปรด และรายละเอียดผู้ติดต่อ';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'ขนาดอวตารในล่าสุด';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle => 'ขนาดอวตารในรายการล่าสุด';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'เปิดปุ่มกดเมื่อเริ่มต้น';
 
   @override
-  String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+  String get openDialpadOnLaunchSubtitle => 'แสดงปุ่มกดเมื่อเปิดแอป';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

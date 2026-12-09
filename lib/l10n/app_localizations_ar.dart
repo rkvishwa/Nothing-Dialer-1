@@ -440,24 +440,25 @@ class AppLocalizationsAr extends AppLocalizations {
       'الشكل المستخدم للصور الرمزية على شاشة \"الحديثة\" فقط';
 
   @override
-  String get contactAvatarSize => 'Contact avatar size';
+  String get contactAvatarSize => 'حجم صورة الملف الشخصي لجهة الاتصال';
 
   @override
   String get contactAvatarSizeSubtitle =>
-      'Size of avatars in contacts, favourites, and contact detail';
+      'حجم الصور الرمزية في جهات الاتصال والمفضلة وتفاصيل جهة الاتصال';
 
   @override
-  String get recentsAvatarSize => 'Recents avatar size';
+  String get recentsAvatarSize => 'حجم الصورة الرمزية للمكالمات الأخيرة';
 
   @override
-  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+  String get recentsAvatarSizeSubtitle =>
+      'حجم الصور الرمزية في قائمة \"الأحدث\"';
 
   @override
-  String get openDialpadOnLaunch => 'Open dial pad on launch';
+  String get openDialpadOnLaunch => 'فتح لوحة الاتصال عند التشغيل';
 
   @override
   String get openDialpadOnLaunchSubtitle =>
-      'Show the dial pad when you open the app';
+      'إظهار لوحة الاتصال عند فتح التطبيق';
 
   @override
   String get dialpadDeleteButton => 'Delete button';

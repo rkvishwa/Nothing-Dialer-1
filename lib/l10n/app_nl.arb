@@ -830,10 +830,10 @@
   "fontTextSizeCustom": "Aangepaste formaten",
   "fontTextSizeReset": "Resetten naar standaard",
   "fontTextSizePreviewLabel": "Voorbeeld",
-  "contactAvatarSize": "Contact avatar size",
-  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
-  "recentsAvatarSize": "Recents avatar size",
-  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
-  "openDialpadOnLaunch": "Open dial pad on launch",
-  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
+  "contactAvatarSize": "Formaat contactavatar",
+  "contactAvatarSizeSubtitle": "Formaat van avatars in Contacten, Favorieten en contactdetails",
+  "recentsAvatarSize": "Formaat avatar recent",
+  "recentsAvatarSizeSubtitle": "Formaat van avatars in de lijst Recente oproepen",
+  "openDialpadOnLaunch": "Kiestoetsen openen bij starten",
+  "openDialpadOnLaunchSubtitle": "Toon het toetsenblok wanneer je de app opent"
 }
