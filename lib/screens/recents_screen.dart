@@ -870,8 +870,14 @@ class _RecentsScreenState extends State<RecentsScreen>
                   ),
                 ),
               ),
-              SizedBox(
-                height: 96,
+              ValueListenableBuilder<double>(
+                valueListenable: main_app.recentsAvatarSizeScaleNotifier,
+                builder: (context, avatarScale, _) {
+                  final favAvatarBase = 56.0;
+                  final stripHeight =
+                      math.max(96.0, favAvatarBase * avatarScale + 40);
+                  return SizedBox(
+                height: stripHeight,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -893,8 +899,10 @@ class _RecentsScreenState extends State<RecentsScreen>
                       entryRelativeTimes: const [''],
                       entries: <CallLogEntry>[],
                     );
+                    final itemWidth =
+                        math.max(68.0, favAvatarBase * avatarScale + 8);
                     return SizedBox(
-                      width: 68,
+                      width: itemWidth,
                       child: GestureDetector(
                         onLongPressStart: (details) {
                           _showOptions(
@@ -911,16 +919,20 @@ class _RecentsScreenState extends State<RecentsScreen>
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ContactAvatar(
-                                  contactId: e.id.isNotEmpty
-                                      ? e.id
-                                      : (matchedContact?.id ?? ''),
-                                  displayName: display,
-                                  size: 56,
-                                  thumbnail: matchedContact?.thumbnail,
-                                  photo: matchedContact?.photo,
-                                  fontSizeFactor: 0.38,
+                                ContactAvatarSlot(
+                                  baseSize: favAvatarBase,
                                   surface: ContactAvatarSurface.recents,
+                                  child: ContactAvatar(
+                                    contactId: e.id.isNotEmpty
+                                        ? e.id
+                                        : (matchedContact?.id ?? ''),
+                                    displayName: display,
+                                    size: favAvatarBase,
+                                    thumbnail: matchedContact?.thumbnail,
+                                    photo: matchedContact?.photo,
+                                    fontSizeFactor: 0.38,
+                                    surface: ContactAvatarSurface.recents,
+                                  ),
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
@@ -946,6 +958,8 @@ class _RecentsScreenState extends State<RecentsScreen>
                     );
                   },
                 ),
+              );
+                },
               ),
             ],
           ),
@@ -1702,19 +1716,23 @@ class _CallTileState extends State<_CallTile>
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
-                  // Avatar
-                  SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: widget.isBlocked
-                        ? Center(
+                  // Avatar (slot grows with recents avatar size scale)
+                  widget.isBlocked
+                      ? const SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: Center(
                             child: Icon(
                               Icons.block,
                               color: Color(0xFFFF453A),
                               size: 24,
                             ),
-                          )
-                        : ContactAvatar(
+                          ),
+                        )
+                      : ContactAvatarSlot(
+                          baseSize: 48,
+                          surface: ContactAvatarSurface.recents,
+                          child: ContactAvatar(
                             contactId: matchedContact?.id ?? '',
                             displayName: displayName,
                             size: 48,
@@ -1723,7 +1741,7 @@ class _CallTileState extends State<_CallTile>
                             fontSizeFactor: 0.4,
                             surface: ContactAvatarSurface.recents,
                           ),
-                  ),
+                        ),
                   const SizedBox(width: 16),
 
                   // Name + subtitle + SIM label

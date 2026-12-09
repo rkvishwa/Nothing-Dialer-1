@@ -38,6 +38,40 @@ class ContactAvatar extends StatefulWidget {
   State<ContactAvatar> createState() => _ContactAvatarState();
 }
 
+/// Layout space for [ContactAvatar] after the user’s size scale is applied.
+class ContactAvatarSlot extends StatelessWidget {
+  const ContactAvatarSlot({
+    super.key,
+    required this.baseSize,
+    required this.surface,
+    required this.child,
+  });
+
+  final double baseSize;
+  final ContactAvatarSurface surface;
+  final Widget child;
+
+  ValueNotifier<double> get _scaleNotifier =>
+      surface == ContactAvatarSurface.recents
+          ? main_app.recentsAvatarSizeScaleNotifier
+          : main_app.contactAvatarSizeScaleNotifier;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<double>(
+      valueListenable: _scaleNotifier,
+      builder: (context, scale, _) {
+        final slot = baseSize * scale;
+        return SizedBox(
+          width: slot,
+          height: slot,
+          child: Center(child: child),
+        );
+      },
+    );
+  }
+}
+
 class _ContactAvatarState extends State<ContactAvatar> {
   Uint8List? _loadedBytes;
 
