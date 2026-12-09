@@ -174,6 +174,25 @@ class GlyphInCallService : InCallService() {
 
     fun ringingCall(): Call? = activeCalls.lastOrNull { isRingingState(it.state) }
 
+    /**
+     * Call a volume press should answer. [ringingCall] misses some devices
+     * where the on-screen incoming call's [Call.getState] is not RINGING
+     * while [Call.Details.getState] or the incoming screen still is.
+     */
+    fun incomingCallForHardware(): Call? {
+        ringingCall()?.let { return it }
+        val byDetails = activeCalls.lastOrNull { call ->
+            val detailsState = try {
+                call.details?.state
+            } catch (_: Exception) {
+                null
+            } ?: return@lastOrNull false
+            isRingingState(detailsState)
+        }
+        if (byDetails != null) return byDetails
+        return InCallActivity.callShownAsIncoming()
+    }
+
     fun liveCalls(): List<Call> = activeCalls.filter { isLiveState(it.state) }
 
     fun hasOtherLiveCall(call: Call): Boolean =
@@ -304,6 +323,9 @@ class GlyphInCallService : InCallService() {
                     }
                     launchInCallActivity()
                     updateForegroundNotification(call.state)
+                } else if (shouldLaunchIncomingInDialerApp(call)) {
+                    launchInCallActivity()
+                    updateForegroundNotification(call.state)
                 } else {
                     InCallActivity.expectingUi = false
                     updateForegroundNotification(call.state)
@@ -333,10 +355,11 @@ class GlyphInCallService : InCallService() {
         // the activity is already up for another call and never resumes again.
         if (isRingingState(call.state)) {
             Handler(Looper.getMainLooper()).postDelayed({
-                if (isRingingState(call.state) && !InCallActivity.isIncomingUiVisible()) {
-                    InCallActivity.expectingUi = false
-                    updateForegroundNotification(call.state)
-                }
+                if (!isRingingState(call.state)) return@postDelayed
+                if (InCallActivity.isIncomingUiVisible()) return@postDelayed
+                if (isInAppIncomingRinging()) return@postDelayed
+                InCallActivity.expectingUi = false
+                updateForegroundNotification(call.state)
             }, 900L)
         }
         HardwareCallKeys.sync(this)
@@ -513,11 +536,32 @@ class GlyphInCallService : InCallService() {
         return true
     }
 
+    /**
+     * Inside Nothing Dialer with full-screen preference: native call UI on top
+     * of the app. Popup preference uses the Flutter in-app card instead.
+     */
+    private fun shouldLaunchIncomingInDialerApp(call: Call): Boolean {
+        if (!MainActivity.isAppInForeground) return false
+        if (hasOtherLiveCall(call)) return false
+        if (!isRingingState(call.state)) return false
+        return !IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())
+    }
+
+    /** Ringing while user is in the dialer with popup preference — Flutter card. */
+    private fun isInAppIncomingRinging(): Boolean {
+        if (!MainActivity.isAppInForeground) return false
+        val call = ringingCall() ?: currentCall ?: return false
+        if (!isRingingState(call.state)) return false
+        if (hasOtherLiveCall(call)) return false
+        return IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())
+    }
+
     private fun shouldShowIncomingPopup(): Boolean {
         if (InCallActivity.isIncomingUiVisible()) return false
+        if (isInAppIncomingRinging()) return false
         val ringing = ringingCall()
         if (ringing != null && hasOtherLiveCall(ringing)) return true
-        if (MainActivity.isAppInForeground) return true
+        if (MainActivity.isAppInForeground) return false
         if (InCallActivity.userLeftCallUi) return true
         if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) {
             return !InCallActivity.isCallScreenShowing()
@@ -1048,9 +1092,13 @@ class GlyphInCallService : InCallService() {
             val intent = android.content.Intent(this, InCallActivity::class.java).apply {
                 addFlags(
                     android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
-                    android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                    android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
+                        android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
                 )
+                if (isKeyguardLocked() && Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) {
+                    // Removed from newer SDKs. Still the pre-27 show-when-locked / turn-screen-on flags.
+                    addFlags(0x00080000 or 0x00200000)
+                }
             }
             startActivity(intent)
         } catch (e: Exception) {

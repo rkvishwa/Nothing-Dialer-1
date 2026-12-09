@@ -2,7 +2,6 @@ package com.rkkvishva.nothing_dialer
 
 import android.animation.ValueAnimator
 import android.app.Activity
-import android.app.KeyguardManager
 import android.graphics.Canvas
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -102,6 +101,14 @@ class InCallActivity : Activity() {
             if (instance.isFinishing || !instance.incomingUiVisible) return false
             val pm = instance.getSystemService(POWER_SERVICE) as PowerManager
             return pm.isInteractive
+        }
+
+        /** Call the incoming screen would answer, even if [GlyphInCallService.ringingCall] is null. */
+        fun callShownAsIncoming(): Call? {
+            val instance = activeInstance ?: return null
+            if (instance.isFinishing) return null
+            if (!instance.isIncoming && !instance.incomingUiVisible) return null
+            return instance.incomingTarget()
         }
 
         fun notifyFontConfigChanged() {
@@ -280,19 +287,18 @@ class InCallActivity : Activity() {
     // ── Lifecycle ─────────────────────────────────────────────────────────────
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
+        // Must run before super.onCreate() so full-screen intent / lock-screen
+        // incoming UI appears above the keyguard, not under the unlock bouncer.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
-            val km = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-            km.requestDismissKeyguard(this, null)
-        } else {
+        }
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) {
             @Suppress("DEPRECATION")
             window.addFlags(
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
             )
         }
         // NOTE: intentionally NOT setting FLAG_KEEP_SCREEN_ON here.
@@ -936,7 +942,7 @@ class InCallActivity : Activity() {
         updateProximityWakeLock(state)
     }
 
-    private fun wakeScreenForIncoming() {
+    private fun ensureCallUiOverKeyguard() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -944,9 +950,13 @@ class InCallActivity : Activity() {
             @Suppress("DEPRECATION")
             window.addFlags(
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
             )
         }
+    }
+
+    private fun wakeScreenForIncoming() {
+        ensureCallUiOverKeyguard()
         try {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
             @Suppress("DEPRECATION")
@@ -1249,6 +1259,7 @@ class InCallActivity : Activity() {
     }
 
     override fun onResume() {
+        ensureCallUiOverKeyguard()
         super.onResume()
         expectingUi = false
         userLeftCallUi = false
@@ -1274,6 +1285,7 @@ class InCallActivity : Activity() {
             updateProximityWakeLock(call.state)
         }
         syncEndCallKeepScreenOn()
+        if (isIncoming) focusForVolumeAnswer()
         // Full-screen UI is up — drop the incoming CallStyle heads-up card.
         GlyphInCallService.instance?.refreshForegroundNotification()
     }
@@ -1285,6 +1297,7 @@ class InCallActivity : Activity() {
             if (::rootLayout.isInitialized) {
                 ViewCompat.requestApplyInsets(rootLayout)
             }
+            if (isIncoming) focusForVolumeAnswer()
         }
     }
 
@@ -1313,17 +1326,18 @@ class InCallActivity : Activity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val isVolume = event.keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+            event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
+        // Nothing often delivers only the key-up while the ringtone owns the key-down.
+        if (isVolume &&
+            event.repeatCount == 0 &&
+            (event.action == KeyEvent.ACTION_DOWN || event.action == KeyEvent.ACTION_UP) &&
+            handleVolumeAnswerKey()
+        ) {
+            return true
+        }
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
             when (event.keyCode) {
-                KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> {
-                    val service = GlyphInCallService.instance
-                    if (service?.ringingCall() != null &&
-                        HardwareCallKeys.answerWithVolume(this)
-                    ) {
-                        HardwareCallKeys.answerFromVolume(service)
-                        return true
-                    }
-                }
                 KeyEvent.KEYCODE_POWER, KeyEvent.KEYCODE_ENDCALL -> {
                     val service = GlyphInCallService.instance
                     if (service != null && HardwareCallKeys.endWithPower(this)) {
@@ -1334,6 +1348,40 @@ class InCallActivity : Activity() {
             }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (isVolumeAnswerKey(keyCode) && event.repeatCount == 0 && handleVolumeAnswerKey()) {
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (isVolumeAnswerKey(keyCode) && handleVolumeAnswerKey()) return true
+        return super.onKeyUp(keyCode, event)
+    }
+
+    private fun isVolumeAnswerKey(keyCode: Int): Boolean =
+        keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
+
+    /**
+     * Answers only while a call is still incoming. A connected call keeps the
+     * volume rocker for call volume.
+     */
+    private fun handleVolumeAnswerKey(): Boolean {
+        val service = GlyphInCallService.instance ?: return false
+        if (!HardwareCallKeys.answerWithVolume(this)) return false
+        if (service.incomingCallForHardware() == null) return false
+        HardwareCallKeys.answerFromVolume(service, fromUserKey = true)
+        return true
+    }
+
+    private fun focusForVolumeAnswer() {
+        val decor = window.decorView
+        decor.isFocusable = true
+        decor.isFocusableInTouchMode = true
+        decor.requestFocus()
     }
 
     /**
@@ -2043,6 +2091,7 @@ class InCallActivity : Activity() {
             incomingOverlay.bringToFront()
             incomingOverlay.visibility = View.VISIBLE
             incomingUiVisible = true
+            focusForVolumeAnswer()
             GlyphInCallService.instance?.refreshForegroundNotification()
         }
     }

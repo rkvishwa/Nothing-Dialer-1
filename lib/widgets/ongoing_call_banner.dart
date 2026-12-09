@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
 
 import '../main.dart' as main_app;
+import 'in_app_incoming_call_banner.dart';
 
 /// Green tap-to-return bar shown while a call is active or ringing.
 class OngoingCallBanner extends StatelessWidget {
@@ -30,6 +31,11 @@ class OngoingCallBanner extends StatelessWidget {
       valueListenable: main_app.dialerCallStateNotifier,
       builder: (context, activeCallState, _) {
         if (activeCallState == null) return const SizedBox.shrink();
+        if (InAppIncomingCallBanner.isIncomingRingingState(
+          activeCallState['state'],
+        )) {
+          return const SizedBox.shrink();
+        }
         final l10n = AppLocalizations.of(context);
         final detail =
             '${activeCallState['contactName'] ?? activeCallState['number']}';

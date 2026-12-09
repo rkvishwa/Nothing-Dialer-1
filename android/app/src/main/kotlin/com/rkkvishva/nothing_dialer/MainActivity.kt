@@ -255,6 +255,14 @@ class MainActivity : FlutterActivity() {
                     startActivity(intent)
                     result.success(null)
                 }
+                "answerIncomingCall" -> {
+                    GlyphInCallService.instance?.answerCall()
+                    result.success(null)
+                }
+                "declineIncomingCall" -> {
+                    GlyphInCallService.instance?.rejectCall()
+                    result.success(null)
+                }
                 "clearMissedCalls" -> {
                     MissedCallNotifier.cancel(this@MainActivity)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

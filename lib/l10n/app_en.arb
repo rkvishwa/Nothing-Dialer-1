@@ -208,7 +208,7 @@
   "incomingUiSheetTitle": "Incoming call",
   "incomingUiWhenLocked": "When phone is locked",
   "incomingUiWhenUnlocked": "On home screen or in other apps",
-  "incomingUiWhenUnlockedSubtitle": "While you are inside Nothing Dialer, incoming calls always appear as the popup.",
+  "incomingUiWhenUnlockedSubtitle": "While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.",
   "incomingUiStyleFullscreen": "Full screen",
   "incomingUiStyleFullscreenSubtitle": "Answer over the lock screen or current app",
   "incomingUiStylePopup": "Popup",
