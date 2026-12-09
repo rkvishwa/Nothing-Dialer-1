@@ -1356,7 +1356,7 @@ abstract class AppLocalizations {
   /// No description provided for @incomingUiWhenUnlockedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'While you are inside Nothing Dialer, incoming calls always appear as the popup.'**
+  /// **'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.'**
   String get incomingUiWhenUnlockedSubtitle;
 
   /// No description provided for @incomingUiStyleFullscreen.

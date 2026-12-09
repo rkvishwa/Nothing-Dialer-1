@@ -610,7 +610,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get incomingUiWhenUnlockedSubtitle =>
-      'While you are inside Nothing Dialer, incoming calls always appear as the popup.';
+      'While you are inside Nothing Dialer, incoming calls use an in-app card. The system popup is used on the home screen or in other apps.';
 
   @override
   String get incomingUiStyleFullscreen => 'Full screen';
