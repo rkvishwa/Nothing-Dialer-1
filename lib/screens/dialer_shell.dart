@@ -68,8 +68,7 @@ class _DialerShellState extends State<DialerShell>
     _onOpenDialpadRequest();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_syncCallStateFromNative());
-      _consumePendingLaunchTab();
-      _consumePendingDialpadRequest();
+      unawaited(_handleColdStartNavigation());
       _maybeClearMissedNotifications(_currentIndex);
     });
   }
@@ -110,7 +109,7 @@ class _DialerShellState extends State<DialerShell>
     _controlChannel.invokeMethod<void>('clearMissedCalls').catchError((_) {});
   }
 
-  Future<void> _consumePendingLaunchTab() async {
+  Future<void> _handleColdStartNavigation() async {
     try {
       final tab = await _controlChannel.invokeMethod<String?>(
         'consumePendingOpenTab',
@@ -122,18 +121,23 @@ class _DialerShellState extends State<DialerShell>
         _maybeClearMissedNotifications(0);
       }
     } catch (_) {}
-  }
 
-  Future<void> _consumePendingDialpadRequest() async {
+    if (!mounted) return;
+    String? pendingDigits;
     try {
-      final number = await _controlChannel.invokeMethod<String?>(
+      pendingDigits = await _controlChannel.invokeMethod<String?>(
         'consumePendingDialpadRequest',
       );
-      if (!mounted) return;
-      if (number != null) {
-        main_app.openDialpadRequestNotifier.value = number;
-      }
     } catch (_) {}
+
+    if (!mounted) return;
+    if (pendingDigits != null) {
+      _openDialpad(pendingDigits);
+      return;
+    }
+    if (main_app.openDialpadOnLaunchNotifier.value) {
+      _openDialpad();
+    }
   }
 
   @override

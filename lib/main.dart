@@ -16,7 +16,9 @@ import 'services/app_font_config.dart';
 import 'services/app_font_size_config.dart';
 import 'services/app_fonts.dart';
 import 'services/contact_photo_picker_recovery.dart';
+import 'services/contact_avatar_size.dart';
 import 'services/contact_photo_style.dart';
+import 'services/dialer_launch_prefs.dart';
 import 'services/contact_sync_listener.dart';
 import 'services/favourites_manager.dart';
 import 'services/noto_font_pack.dart';
@@ -147,6 +149,12 @@ final ValueNotifier<AppFontSizeConfig> fontSizeConfigNotifier =
 final ValueNotifier<ContactPhotoMode> contactPhotoModeNotifier =
     ValueNotifier<ContactPhotoMode>(kDefaultContactPhotoMode);
 
+final ValueNotifier<ContactPhotoFullscreenPlacement>
+    contactPhotoFullscreenPlacementNotifier =
+        ValueNotifier<ContactPhotoFullscreenPlacement>(
+          kDefaultContactPhotoFullscreenPlacement,
+        );
+
 /// Avatar clip shape when photos are shown.
 final ValueNotifier<ContactAvatarShape> contactAvatarShapeNotifier =
     ValueNotifier<ContactAvatarShape>(kDefaultContactAvatarShape);
@@ -166,6 +174,14 @@ final ValueNotifier<ContactAvatarShape> recentsContactAvatarShapeNotifier =
 /// Avatar visual style on Recents when photos are enabled there.
 final ValueNotifier<ContactAvatarStyle> recentsContactAvatarStyleNotifier =
     ValueNotifier<ContactAvatarStyle>(kDefaultRecentsContactAvatarStyle);
+
+final ValueNotifier<double> contactAvatarSizeScaleNotifier =
+    ValueNotifier<double>(kDefaultAvatarSizeScale);
+
+final ValueNotifier<double> recentsAvatarSizeScaleNotifier =
+    ValueNotifier<double>(kDefaultAvatarSizeScale);
+
+final ValueNotifier<bool> openDialpadOnLaunchNotifier = ValueNotifier(false);
 
 bool get _glyphConnected => glyphConnectedNotifier.value;
 bool get _isPhone1 => isPhone1Notifier.value;
@@ -254,6 +270,14 @@ Future<void> loadAppSettingsFromPrefs() async {
   showMailSyncedContactsNotifier.value =
       prefs.getBool('show_mail_synced_contacts') ?? false;
 
+  final storedDeleteColor = prefs.getInt(kDialpadDeleteColorKey);
+  dialpadDeleteColorNotifier.value = storedDeleteColor == null
+      ? null
+      : Color(storedDeleteColor);
+  dialpadDeleteSizeScaleNotifier.value = loadDialpadDeleteSizeScale(
+    prefs.getDouble(kDialpadDeleteSizeScaleKey),
+  );
+
   var torchIncomingMode = prefs.getString('torch_incoming_mode') ?? 'off';
   if (torchIncomingMode != 'off' && torchIncomingMode != 'interval') {
     torchIncomingMode = 'interval';
@@ -288,6 +312,10 @@ Future<void> loadAppSettingsFromPrefs() async {
   contactPhotoModeNotifier.value = ContactPhotoMode.fromPref(
     prefs.getString(kContactPhotoModePrefKey),
   );
+  contactPhotoFullscreenPlacementNotifier.value =
+      ContactPhotoFullscreenPlacement.fromPref(
+    prefs.getString(kContactPhotoFullscreenPlacementPrefKey),
+  );
   contactAvatarShapeNotifier.value = ContactAvatarShape.fromPref(
     prefs.getString(kContactAvatarShapePrefKey),
   );
@@ -303,6 +331,14 @@ Future<void> loadAppSettingsFromPrefs() async {
   recentsContactAvatarStyleNotifier.value = ContactAvatarStyle.fromPref(
     prefs.getString(kRecentsContactAvatarStylePrefKey),
   );
+  contactAvatarSizeScaleNotifier.value = loadAvatarSizeScaleFromPrefs(
+    prefs.getDouble(kContactAvatarSizeScalePrefKey),
+  );
+  recentsAvatarSizeScaleNotifier.value = loadAvatarSizeScaleFromPrefs(
+    prefs.getDouble(kRecentsAvatarSizeScalePrefKey),
+  );
+  openDialpadOnLaunchNotifier.value =
+      prefs.getBool(kOpenDialpadOnLaunchPrefKey) ?? false;
 
   await NotoFontPack.loadReadyFlag();
   if (NotoFontPack.ready.value ||

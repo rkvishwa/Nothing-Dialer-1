@@ -31,6 +31,33 @@ enum ContactPhotoMode {
   bool get usesFullscreenBackground => this == ContactPhotoMode.fullscreen;
 }
 
+const kContactPhotoFullscreenPlacementPrefKey =
+    'contact_photo_fullscreen_placement';
+
+/// Vertical region for fullscreen contact photo backgrounds.
+enum ContactPhotoFullscreenPlacement {
+  full('full'),
+  top('top'),
+  center('center'),
+  bottom('bottom');
+
+  const ContactPhotoFullscreenPlacement(this.prefValue);
+
+  final String prefValue;
+
+  static const double bandHeightFraction = 0.5;
+
+  static ContactPhotoFullscreenPlacement fromPref(String? value) {
+    return ContactPhotoFullscreenPlacement.values.firstWhere(
+      (p) => p.prefValue == value,
+      orElse: () => ContactPhotoFullscreenPlacement.full,
+    );
+  }
+}
+
+const ContactPhotoFullscreenPlacement kDefaultContactPhotoFullscreenPlacement =
+    ContactPhotoFullscreenPlacement.full;
+
 /// Clip shape for contact avatars (lists, detail header, in-call avatar).
 enum ContactAvatarShape {
   circle('circle'),

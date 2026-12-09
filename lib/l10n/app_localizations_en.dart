@@ -358,6 +358,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use contact photo as background on detail and in-call screens';
 
   @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half — less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
+
+  @override
   String get contactAvatarShape => 'Avatar shape';
 
   @override
@@ -407,6 +438,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recentsAvatarShapeSubtitle =>
       'Shape used for avatars on the Recents screen only';
+
+  @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
+
+  @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
 
   @override
   String get contactPhotoPreviewContacts => 'Contacts';
@@ -1760,7 +1823,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetCustomizationInfoBody =>
-      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
+      'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.';
 
   @override
   String get resetCustomizationConfirmTitle => 'Reset customization?';
@@ -2148,6 +2211,26 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   @override
   String get recentsAvatarShapeSubtitle =>
       'Shape used for avatars on the Recents screen only';
+
+  @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
 
   @override
   String get contactPhotoPreviewContacts => 'Contacts';
@@ -3815,6 +3898,26 @@ class AppLocalizationsEnCa extends AppLocalizationsEn {
       'Shape used for avatars on the Recents screen only';
 
   @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -5480,6 +5583,26 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
       'Shape used for avatars on the Recents screen only';
 
   @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
+
+  @override
   String get contactPhotoPreviewContacts => 'Contacts';
 
   @override
@@ -7143,6 +7266,26 @@ class AppLocalizationsEnIn extends AppLocalizationsEn {
   @override
   String get recentsAvatarShapeSubtitle =>
       'Shape used for avatars on the Recents screen only';
+
+  @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
 
   @override
   String get contactPhotoPreviewContacts => 'Contacts';

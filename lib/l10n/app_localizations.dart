@@ -909,6 +909,60 @@ abstract class AppLocalizations {
   /// **'Use contact photo as background on detail and in-call screens'**
   String get contactPhotoModeFullscreenSubtitle;
 
+  /// No description provided for @contactPhotoFullscreenPlacementSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Background position'**
+  String get contactPhotoFullscreenPlacementSection;
+
+  /// No description provided for @contactPhotoFullscreenPlacementFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get contactPhotoFullscreenPlacementFull;
+
+  /// No description provided for @contactPhotoFullscreenPlacementFullSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo fills the entire screen behind content'**
+  String get contactPhotoFullscreenPlacementFullSubtitle;
+
+  /// No description provided for @contactPhotoFullscreenPlacementTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper area'**
+  String get contactPhotoFullscreenPlacementTop;
+
+  /// No description provided for @contactPhotoFullscreenPlacementTopSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo in the top half — less zoom, more of the face visible'**
+  String get contactPhotoFullscreenPlacementTopSubtitle;
+
+  /// No description provided for @contactPhotoFullscreenPlacementCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle'**
+  String get contactPhotoFullscreenPlacementCenter;
+
+  /// No description provided for @contactPhotoFullscreenPlacementCenterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo centered vertically on the screen'**
+  String get contactPhotoFullscreenPlacementCenterSubtitle;
+
+  /// No description provided for @contactPhotoFullscreenPlacementBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower area'**
+  String get contactPhotoFullscreenPlacementBottom;
+
+  /// No description provided for @contactPhotoFullscreenPlacementBottomSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo in the bottom half of the screen'**
+  String get contactPhotoFullscreenPlacementBottomSubtitle;
+
   /// No description provided for @contactAvatarShape.
   ///
   /// In en, this message translates to:
@@ -1004,6 +1058,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shape used for avatars on the Recents screen only'**
   String get recentsAvatarShapeSubtitle;
+
+  /// No description provided for @contactAvatarSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact avatar size'**
+  String get contactAvatarSize;
+
+  /// No description provided for @contactAvatarSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of avatars in contacts, favourites, and contact detail'**
+  String get contactAvatarSizeSubtitle;
+
+  /// No description provided for @recentsAvatarSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Recents avatar size'**
+  String get recentsAvatarSize;
+
+  /// No description provided for @recentsAvatarSizeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Size of avatars in the Recents list'**
+  String get recentsAvatarSizeSubtitle;
+
+  /// No description provided for @openDialpadOnLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dial pad on launch'**
+  String get openDialpadOnLaunch;
+
+  /// No description provided for @openDialpadOnLaunchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the dial pad when you open the app'**
+  String get openDialpadOnLaunchSubtitle;
+
+  /// No description provided for @dialpadDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete button'**
+  String get dialpadDeleteButton;
+
+  /// No description provided for @dialpadDeleteColorDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme color'**
+  String get dialpadDeleteColorDefault;
+
+  /// No description provided for @dialpadDeleteSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get dialpadDeleteSize;
+
+  /// No description provided for @customDialpadDeletePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete button color'**
+  String get customDialpadDeletePicker;
 
   /// No description provided for @contactPhotoPreviewContacts.
   ///
@@ -3468,7 +3582,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetCustomizationInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.'**
+  /// **'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Dial pad delete button color and size\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.'**
   String get resetCustomizationInfoBody;
 
   /// No description provided for @resetCustomizationConfirmTitle.

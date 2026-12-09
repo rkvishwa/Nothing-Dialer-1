@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "デフォルト",
   "fontTextSizeCustom": "カスタムサイズ",
   "fontTextSizeReset": "デフォルトにリセットする",
-  "fontTextSizePreviewLabel": "プレビュー"
+  "fontTextSizePreviewLabel": "プレビュー",
+  "contactAvatarSize": "連絡先のアバターサイズ",
+  "contactAvatarSizeSubtitle": "連絡先、お気に入り、連絡先詳細のアバターの大きさ",
+  "recentsAvatarSize": "最近のアバターサイズ",
+  "recentsAvatarSizeSubtitle": "「最近」一覧のアバターの大きさ",
+  "openDialpadOnLaunch": "起動時にダイヤルパッドを開く",
+  "openDialpadOnLaunchSubtitle": "アプリを開いたときにダイヤルパッドを表示する"
 }

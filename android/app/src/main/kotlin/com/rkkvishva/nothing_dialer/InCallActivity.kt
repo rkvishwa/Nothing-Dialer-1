@@ -312,6 +312,9 @@ class InCallActivity : Activity() {
         applyCallScreenInsets()
         applyEdgeToEdge(themeColors)
         ViewCompat.requestApplyInsets(rootLayout)
+        rootLayout.viewTreeObserver.addOnGlobalLayoutListener {
+            refreshFullscreenBackgroundLayouts()
+        }
         initProximitySensor()
 
         if (GlyphInCallService.currentCall == null) {
@@ -446,7 +449,8 @@ class InCallActivity : Activity() {
             return
         }
 
-        val key = "$number|$mode|$shape|$style"
+        val placement = ContactPhotoHelper.getFullscreenPlacement(this)
+        val key = "$number|$mode|$shape|$style|$placement"
         val syncGeneration = ContactsSyncState.generation
         if (loadedContactPhotoKey == key &&
             loadedContactPhotoSyncGeneration == syncGeneration) {
@@ -474,6 +478,35 @@ class InCallActivity : Activity() {
             }
         }.start()
 
+    }
+
+    private fun refreshFullscreenBackgroundLayouts() {
+        if (!::rootLayout.isInitialized) return
+        if (!ContactPhotoHelper.isFullscreenMode(this)) return
+        val placement = ContactPhotoHelper.getFullscreenPlacement(this)
+        val rootH = rootLayout.height
+        if (rootH > 0) {
+            ContactPhotoHelper.applyFullscreenBackgroundLayout(
+                callPhotoBackgroundView,
+                callPhotoScrimView,
+                placement,
+                rootH,
+            )
+        }
+        val incomingRoot = incomingOverlay
+        val incomingH = if (incomingRoot != null && incomingRoot.height > 0) {
+            incomingRoot.height
+        } else {
+            rootH
+        }
+        incomingPhotoBackgroundView?.let { imageView ->
+            ContactPhotoHelper.applyFullscreenBackgroundLayout(
+                imageView,
+                incomingPhotoScrimView,
+                placement,
+                incomingH,
+            )
+        }
     }
 
     private fun applyAvatarClipToAllAvatars(shape: String, style: String) {
@@ -528,6 +561,7 @@ class InCallActivity : Activity() {
             incomingPhotoBackgroundView?.visibility = View.VISIBLE
             incomingPhotoScrimView?.visibility = View.VISIBLE
             incomingAvatarContainer?.visibility = View.GONE
+            refreshFullscreenBackgroundLayouts()
             return
         }
 

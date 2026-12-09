@@ -361,6 +361,37 @@ class AppLocalizationsIt extends AppLocalizations {
       'Utilizza la foto del contatto come sfondo nelle schermate dei dettagli e delle chiamate';
 
   @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half — less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
+
+  @override
   String get contactAvatarShape => 'Forma dell\'avatar';
 
   @override
@@ -410,6 +441,38 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get recentsAvatarShapeSubtitle =>
       'Forma utilizzata solo per gli avatar nella schermata Recenti';
+
+  @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
+
+  @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
 
   @override
   String get contactPhotoPreviewContacts => 'Contatti';

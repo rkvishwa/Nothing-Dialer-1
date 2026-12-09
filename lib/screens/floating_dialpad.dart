@@ -10,6 +10,7 @@ import '../services/app_font_config.dart';
 import '../services/contacts_cache.dart';
 import '../services/dialer_contacts_loader.dart';
 import '../widgets/dialer_font_scope.dart';
+import '../widgets/dialpad_delete_button.dart';
 
 final _nonDigit = RegExp(r'\D');
 final _pasteSanitize = RegExp(r'[^\d\+\*\#]');
@@ -713,28 +714,10 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
               ),
             ),
 
-            // Backspace (right)
-            GestureDetector(
-              onTap: hasDigits ? _onDelete : null,
-              onLongPress: hasDigits ? _onClearAll : null,
-              child: AnimatedOpacity(
-                opacity: hasDigits ? 1.0 : 0.2,
-                duration: const Duration(milliseconds: 200),
-                child: Container(
-                  width: 44,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.backspace_outlined,
-                    color: Theme.of(context).colorScheme.onSurface,
-                    size: 18,
-                  ),
-                ),
-              ),
+            DialpadDeleteButton(
+              enabled: hasDigits,
+              onTap: _onDelete,
+              onLongPress: _onClearAll,
             ),
           ],
         ),

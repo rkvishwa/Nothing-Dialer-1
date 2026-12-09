@@ -23,6 +23,7 @@ import '../services/contact_photo_processor.dart';
 import '../services/contact_photo_visibility.dart';
 import '../services/contact_photo_writer.dart';
 import '../main.dart' as main_app;
+import '../widgets/contact_photo_fullscreen_backdrop.dart';
 import '../widgets/contact_avatar.dart';
 import '../widgets/dialer_font_scope.dart';
 import 'contact_photo_crop_screen.dart';
@@ -914,49 +915,36 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
           ],
         ),
         body: ListenableBuilder(
-          listenable: main_app.contactPhotoModeNotifier,
+          listenable: Listenable.merge([
+            main_app.contactPhotoModeNotifier,
+            main_app.contactPhotoFullscreenPlacementNotifier,
+          ]),
           builder: (context, _) {
             final fullscreen = main_app
                 .contactPhotoModeNotifier
                 .value
                 .usesFullscreenBackground;
+            final placement =
+                main_app.contactPhotoFullscreenPlacementNotifier.value;
             final photoBytes = _contact.photo ?? _contact.thumbnail;
             final overlayBase = Theme.of(context).brightness == Brightness.dark
                 ? Colors.black
                 : Colors.white;
+            final cacheWidth =
+                (MediaQuery.sizeOf(context).width *
+                        MediaQuery.devicePixelRatioOf(context))
+                    .round()
+                    .clamp(1, 2048);
 
             return Stack(
               fit: StackFit.expand,
               children: [
                 if (fullscreen && photoBytes != null)
-                  Positioned.fill(
-                    child: Image.memory(
-                      photoBytes,
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
-                      cacheWidth:
-                          (MediaQuery.sizeOf(context).width *
-                                  MediaQuery.devicePixelRatioOf(context))
-                              .round()
-                              .clamp(1, 2048)
-                              .toInt(),
-                    ),
-                  ),
-                if (fullscreen && photoBytes != null)
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            overlayBase.withValues(alpha: 0.58),
-                            overlayBase.withValues(alpha: 0.42),
-                            overlayBase.withValues(alpha: 0.68),
-                          ],
-                        ),
-                      ),
-                    ),
+                  ContactPhotoFullscreenBackdrop(
+                    photoBytes: photoBytes,
+                    placement: placement,
+                    overlayBase: overlayBase,
+                    cacheWidth: cacheWidth,
                   ),
                 SingleChildScrollView(
                   child: Column(

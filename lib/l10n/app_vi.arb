@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "Mặc định",
   "fontTextSizeCustom": "Kích thước tùy chỉnh",
   "fontTextSizeReset": "Đặt lại về mặc định",
-  "fontTextSizePreviewLabel": "Xem trước"
+  "fontTextSizePreviewLabel": "Xem trước",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

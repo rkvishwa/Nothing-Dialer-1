@@ -22,6 +22,41 @@ const List<Color> kDarkPresets = [
   Color(0xFF1A0E2E),
 ];
 
+/// Dial pad delete button fill. Missing pref keeps the theme surface color.
+const String kDialpadDeleteColorKey = 'dialpad_delete_color';
+
+final ValueNotifier<Color?> dialpadDeleteColorNotifier =
+    ValueNotifier<Color?>(null);
+
+/// 1.0 is the original 44×36 delete control. Larger values scale it up.
+const String kDialpadDeleteSizeScaleKey = 'dialpad_delete_size_scale';
+const double kDefaultDialpadDeleteSizeScale = 1.0;
+const double kMinDialpadDeleteSizeScale = 1.0;
+const double kMaxDialpadDeleteSizeScale = 2.0;
+
+final ValueNotifier<double> dialpadDeleteSizeScaleNotifier = ValueNotifier(
+  kDefaultDialpadDeleteSizeScale,
+);
+
+double loadDialpadDeleteSizeScale(double? stored) {
+  if (stored == null || !stored.isFinite) return kDefaultDialpadDeleteSizeScale;
+  return stored.clamp(kMinDialpadDeleteSizeScale, kMaxDialpadDeleteSizeScale);
+}
+
+String dialpadDeleteSizeLabel(double scale) {
+  final pct = (scale * 100).round();
+  return '$pct%';
+}
+
+const List<Color> kDialpadDeletePresets = [
+  Color(0xFFE53935),
+  Color(0xFF43A047),
+  Color(0xFF1E88E5),
+  Color(0xFF8E24AA),
+  Color(0xFF1C1B1F),
+  Color(0xFFE8E8E8),
+];
+
 /// In-call screen background (native [InCallActivity]); pitch black by default.
 const Color kDefaultCallBg = Color(0xFF000000);
 

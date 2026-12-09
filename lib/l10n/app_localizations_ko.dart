@@ -349,6 +349,37 @@ class AppLocalizationsKo extends AppLocalizations {
       '세부정보 및 통화 중 화면에서 연락처 사진을 배경으로 사용';
 
   @override
+  String get contactPhotoFullscreenPlacementSection => 'Background position';
+
+  @override
+  String get contactPhotoFullscreenPlacementFull => 'Full screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementFullSubtitle =>
+      'Photo fills the entire screen behind content';
+
+  @override
+  String get contactPhotoFullscreenPlacementTop => 'Upper area';
+
+  @override
+  String get contactPhotoFullscreenPlacementTopSubtitle =>
+      'Photo in the top half — less zoom, more of the face visible';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenter => 'Middle';
+
+  @override
+  String get contactPhotoFullscreenPlacementCenterSubtitle =>
+      'Photo centered vertically on the screen';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottom => 'Lower area';
+
+  @override
+  String get contactPhotoFullscreenPlacementBottomSubtitle =>
+      'Photo in the bottom half of the screen';
+
+  @override
   String get contactAvatarShape => '아바타 모양';
 
   @override
@@ -396,6 +427,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get recentsAvatarShapeSubtitle => '최근 화면에서만 아바타에 사용되는 모양';
+
+  @override
+  String get contactAvatarSize => 'Contact avatar size';
+
+  @override
+  String get contactAvatarSizeSubtitle =>
+      'Size of avatars in contacts, favourites, and contact detail';
+
+  @override
+  String get recentsAvatarSize => 'Recents avatar size';
+
+  @override
+  String get recentsAvatarSizeSubtitle => 'Size of avatars in the Recents list';
+
+  @override
+  String get openDialpadOnLaunch => 'Open dial pad on launch';
+
+  @override
+  String get openDialpadOnLaunchSubtitle =>
+      'Show the dial pad when you open the app';
+
+  @override
+  String get dialpadDeleteButton => 'Delete button';
+
+  @override
+  String get dialpadDeleteColorDefault => 'Theme color';
+
+  @override
+  String get dialpadDeleteSize => 'Size';
+
+  @override
+  String get customDialpadDeletePicker => 'Delete button color';
 
   @override
   String get contactPhotoPreviewContacts => '연락처';

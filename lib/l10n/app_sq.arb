@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "E paracaktuar",
   "fontTextSizeCustom": "Madhësi të personalizuara",
   "fontTextSizeReset": "Rivendos në parazgjedhje",
-  "fontTextSizePreviewLabel": "Parapamje"
+  "fontTextSizePreviewLabel": "Parapamje",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

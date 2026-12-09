@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "ಡೀಫಾಲ್ಟ್",
   "fontTextSizeCustom": "ಕಸ್ಟಮ್ ಗಾತ್ರಗಳು",
   "fontTextSizeReset": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ",
-  "fontTextSizePreviewLabel": "ಪೂರ್ವವೀಕ್ಷಣೆ"
+  "fontTextSizePreviewLabel": "ಪೂರ್ವವೀಕ್ಷಣೆ",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

@@ -3,6 +3,7 @@ import 'package:nothing_dialer/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../main.dart' as main_app;
+import '../services/contact_avatar_size.dart';
 import '../services/contact_photo_style.dart';
 import '../widgets/avatar_shape_clipper.dart';
 import '../widgets/contact_avatar.dart';
@@ -19,11 +20,29 @@ Future<void> showContactPhotoSettingsSheet(BuildContext context) {
   );
 }
 
+String contactPhotoFullscreenPlacementLabel(
+  AppLocalizations l10n,
+  ContactPhotoFullscreenPlacement placement,
+) {
+  return switch (placement) {
+    ContactPhotoFullscreenPlacement.full =>
+      l10n.contactPhotoFullscreenPlacementFull,
+    ContactPhotoFullscreenPlacement.top =>
+      l10n.contactPhotoFullscreenPlacementTop,
+    ContactPhotoFullscreenPlacement.center =>
+      l10n.contactPhotoFullscreenPlacementCenter,
+    ContactPhotoFullscreenPlacement.bottom =>
+      l10n.contactPhotoFullscreenPlacementBottom,
+  };
+}
+
 String contactPhotoSettingsSubtitle(
   AppLocalizations l10n,
   ContactPhotoMode mode,
   ContactAvatarShape shape,
   ContactAvatarStyle style, {
+  ContactPhotoFullscreenPlacement fullscreenPlacement =
+      kDefaultContactPhotoFullscreenPlacement,
   bool recentsShowPhotos = false,
   ContactAvatarShape recentsShape = kDefaultRecentsContactAvatarShape,
   ContactAvatarStyle recentsStyle = kDefaultRecentsContactAvatarStyle,
@@ -32,7 +51,10 @@ String contactPhotoSettingsSubtitle(
     switch (mode) {
       ContactPhotoMode.off => l10n.contactPhotoModeOff,
       ContactPhotoMode.avatar => l10n.contactPhotoModeAvatar,
-      ContactPhotoMode.fullscreen => l10n.contactPhotoModeFullscreen,
+      ContactPhotoMode.fullscreen => mode.usesFullscreenBackground &&
+              fullscreenPlacement != ContactPhotoFullscreenPlacement.full
+          ? '${l10n.contactPhotoModeFullscreen} (${contactPhotoFullscreenPlacementLabel(l10n, fullscreenPlacement)})'
+          : l10n.contactPhotoModeFullscreen,
     },
     contactAvatarShapeLabel(l10n, shape),
   ];
@@ -46,6 +68,18 @@ String contactPhotoSettingsSubtitle(
   );
 
   return parts.join(' · ');
+}
+
+double _avatarScaleFromSlider(double sliderValue) {
+  return kMinAvatarSizeScale +
+      sliderValue *
+          (kMaxAvatarSizeScale - kMinAvatarSizeScale);
+}
+
+double _sliderFromAvatarScale(double scale) {
+  return ((scale - kMinAvatarSizeScale) /
+          (kMaxAvatarSizeScale - kMinAvatarSizeScale))
+      .clamp(0.0, 1.0);
 }
 
 String contactAvatarShapeLabel(
@@ -76,11 +110,15 @@ class _ContactPhotoSettingsSheet extends StatefulWidget {
 class _ContactPhotoSettingsSheetState
     extends State<_ContactPhotoSettingsSheet> {
   ContactPhotoMode _mode = kDefaultContactPhotoMode;
+  ContactPhotoFullscreenPlacement _fullscreenPlacement =
+      kDefaultContactPhotoFullscreenPlacement;
   ContactAvatarShape _shape = kDefaultContactAvatarShape;
   ContactAvatarStyle _style = kDefaultContactAvatarStyle;
   bool _recentsShowPhotos = kDefaultRecentsShowContactPhotos;
   ContactAvatarShape _recentsShape = kDefaultRecentsContactAvatarShape;
   ContactAvatarStyle _recentsStyle = kDefaultRecentsContactAvatarStyle;
+  double _contactAvatarSizeScale = kDefaultAvatarSizeScale;
+  double _recentsAvatarSizeScale = kDefaultAvatarSizeScale;
 
   @override
   void initState() {
@@ -90,11 +128,31 @@ class _ContactPhotoSettingsSheetState
 
   void _syncFromNotifiers() {
     _mode = main_app.contactPhotoModeNotifier.value;
+    _fullscreenPlacement =
+        main_app.contactPhotoFullscreenPlacementNotifier.value;
     _shape = main_app.contactAvatarShapeNotifier.value;
     _style = main_app.contactAvatarStyleNotifier.value;
     _recentsShowPhotos = main_app.recentsShowContactPhotosNotifier.value;
     _recentsShape = main_app.recentsContactAvatarShapeNotifier.value;
     _recentsStyle = main_app.recentsContactAvatarStyleNotifier.value;
+    _contactAvatarSizeScale = main_app.contactAvatarSizeScaleNotifier.value;
+    _recentsAvatarSizeScale = main_app.recentsAvatarSizeScaleNotifier.value;
+  }
+
+  Future<void> _saveContactAvatarSizeScale(double scale) async {
+    final clamped = loadAvatarSizeScaleFromPrefs(scale);
+    if (mounted) setState(() => _contactAvatarSizeScale = clamped);
+    main_app.contactAvatarSizeScaleNotifier.value = clamped;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(kContactAvatarSizeScalePrefKey, clamped);
+  }
+
+  Future<void> _saveRecentsAvatarSizeScale(double scale) async {
+    final clamped = loadAvatarSizeScaleFromPrefs(scale);
+    if (mounted) setState(() => _recentsAvatarSizeScale = clamped);
+    main_app.recentsAvatarSizeScaleNotifier.value = clamped;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(kRecentsAvatarSizeScalePrefKey, clamped);
   }
 
   Future<void> _saveMode(ContactPhotoMode mode) async {
@@ -102,6 +160,18 @@ class _ContactPhotoSettingsSheetState
     main_app.contactPhotoModeNotifier.value = mode;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(kContactPhotoModePrefKey, mode.prefValue);
+  }
+
+  Future<void> _saveFullscreenPlacement(
+    ContactPhotoFullscreenPlacement placement,
+  ) async {
+    if (mounted) setState(() => _fullscreenPlacement = placement);
+    main_app.contactPhotoFullscreenPlacementNotifier.value = placement;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      kContactPhotoFullscreenPlacementPrefKey,
+      placement.prefValue,
+    );
   }
 
   Future<void> _saveShape(ContactAvatarShape shape) async {
@@ -201,6 +271,19 @@ class _ContactPhotoSettingsSheetState
               selected: _mode == entry.$1,
               onTap: () => _saveMode(entry.$1),
             ),
+          if (_mode == ContactPhotoMode.fullscreen) ...[
+            SettingsPickerSectionLabel(
+              label: l10n.contactPhotoFullscreenPlacementSection,
+            ),
+            for (final entry in _fullscreenPlacementOptions)
+              SettingsPickerOption(
+                icon: entry.$2,
+                label: entry.$3(l10n),
+                subtitle: entry.$4(l10n),
+                selected: _fullscreenPlacement == entry.$1,
+                onTap: () => _saveFullscreenPlacement(entry.$1),
+              ),
+          ],
           const SizedBox(height: 8),
           SettingsPickerNavRow(
             icon: Icons.category_rounded,
@@ -215,6 +298,12 @@ class _ContactPhotoSettingsSheetState
               onShapeSelected: _saveShape,
               onStyleSelected: _saveStyle,
             ),
+          ),
+          _AvatarSizeSliderRow(
+            label: l10n.contactAvatarSize,
+            subtitle: l10n.contactAvatarSizeSubtitle,
+            scale: _contactAvatarSizeScale,
+            onChanged: _saveContactAvatarSizeScale,
           ),
           const SizedBox(height: 12),
           SettingsPickerSectionLabel(label: l10n.recentsContactPhotosSection),
@@ -238,6 +327,12 @@ class _ContactPhotoSettingsSheetState
               onShapeSelected: _saveRecentsShape,
               onStyleSelected: _saveRecentsStyle,
             ),
+          ),
+          _AvatarSizeSliderRow(
+            label: l10n.recentsAvatarSize,
+            subtitle: l10n.recentsAvatarSizeSubtitle,
+            scale: _recentsAvatarSizeScale,
+            onChanged: _saveRecentsAvatarSizeScale,
           ),
           const SizedBox(height: 24),
         ],
@@ -278,6 +373,58 @@ String _avatarSubtitle(AppLocalizations l10n) =>
     l10n.contactPhotoModeAvatarSubtitle;
 String _fullscreenSubtitle(AppLocalizations l10n) =>
     l10n.contactPhotoModeFullscreenSubtitle;
+
+const _fullscreenPlacementOptions =
+    <
+      (
+        ContactPhotoFullscreenPlacement,
+        IconData,
+        String Function(AppLocalizations),
+        String Function(AppLocalizations),
+      )
+    >[
+      (
+        ContactPhotoFullscreenPlacement.full,
+        Icons.crop_free_rounded,
+        _placementFullLabel,
+        _placementFullSubtitle,
+      ),
+      (
+        ContactPhotoFullscreenPlacement.top,
+        Icons.vertical_align_top_rounded,
+        _placementTopLabel,
+        _placementTopSubtitle,
+      ),
+      (
+        ContactPhotoFullscreenPlacement.center,
+        Icons.vertical_align_center_rounded,
+        _placementCenterLabel,
+        _placementCenterSubtitle,
+      ),
+      (
+        ContactPhotoFullscreenPlacement.bottom,
+        Icons.vertical_align_bottom_rounded,
+        _placementBottomLabel,
+        _placementBottomSubtitle,
+      ),
+    ];
+
+String _placementFullLabel(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementFull;
+String _placementTopLabel(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementTop;
+String _placementCenterLabel(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementCenter;
+String _placementBottomLabel(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementBottom;
+String _placementFullSubtitle(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementFullSubtitle;
+String _placementTopSubtitle(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementTopSubtitle;
+String _placementCenterSubtitle(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementCenterSubtitle;
+String _placementBottomSubtitle(AppLocalizations l10n) =>
+    l10n.contactPhotoFullscreenPlacementBottomSubtitle;
 
 class _ContactPhotoPreviewCard extends StatelessWidget {
   const _ContactPhotoPreviewCard({
@@ -623,6 +770,70 @@ class _StyleTab extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _AvatarSizeSliderRow extends StatelessWidget {
+  const _AvatarSizeSliderRow({
+    required this.label,
+    required this.subtitle,
+    required this.scale,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String subtitle;
+  final double scale;
+  final ValueChanged<double> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: scheme.onSurface,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                avatarSizeScaleLabel(scale),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: scheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          Slider(
+            value: _sliderFromAvatarScale(scale),
+            onChanged: (v) => onChanged(_avatarScaleFromSlider(v)),
+          ),
+        ],
       ),
     );
   }

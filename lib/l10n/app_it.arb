@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "Predefinito",
   "fontTextSizeCustom": "Dimensioni personalizzate",
   "fontTextSizeReset": "Ripristina le impostazioni predefinite",
-  "fontTextSizePreviewLabel": "Anteprima"
+  "fontTextSizePreviewLabel": "Anteprima",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

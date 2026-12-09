@@ -15,7 +15,9 @@ import android.os.Build
 import android.provider.ContactsContract
 import android.view.View
 import android.view.ViewOutlineProvider
+import android.view.Gravity
 import android.widget.FrameLayout
+import android.widget.ImageView
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -24,6 +26,11 @@ object ContactPhotoHelper {
     const val MODE_OFF = "off"
     const val MODE_AVATAR = "avatar"
     const val MODE_FULLSCREEN = "fullscreen"
+    const val PLACEMENT_FULL = "full"
+    const val PLACEMENT_TOP = "top"
+    const val PLACEMENT_CENTER = "center"
+    const val PLACEMENT_BOTTOM = "bottom"
+    private const val BAND_HEIGHT_FRACTION = 0.5f
     const val STYLE_NORMAL = "normal"
     const val STYLE_NOTHING = "nothing"
 
@@ -52,6 +59,50 @@ object ContactPhotoHelper {
 
     fun isFullscreenMode(context: Context): Boolean =
         getPhotoMode(context) == MODE_FULLSCREEN
+
+    fun getFullscreenPlacement(context: Context): String {
+        return when (
+            val stored = FlutterPrefs.getString(context, "contact_photo_fullscreen_placement")
+        ) {
+            PLACEMENT_TOP, PLACEMENT_CENTER, PLACEMENT_BOTTOM -> stored
+            PLACEMENT_FULL, null -> PLACEMENT_FULL
+            else -> PLACEMENT_FULL
+        }
+    }
+
+    /**
+     * Sizes fullscreen photo + scrim to full screen or a horizontal band (top / center / bottom).
+     */
+    fun applyFullscreenBackgroundLayout(
+        imageView: ImageView,
+        scrimView: View?,
+        placement: String,
+        containerHeight: Int,
+    ) {
+        if (containerHeight <= 0) return
+        val bandHeight = if (placement == PLACEMENT_FULL) {
+            FrameLayout.LayoutParams.MATCH_PARENT
+        } else {
+            (containerHeight * BAND_HEIGHT_FRACTION).toInt().coerceAtLeast(1)
+        }
+        val gravity = when (placement) {
+            PLACEMENT_TOP -> Gravity.TOP
+            PLACEMENT_CENTER -> Gravity.CENTER_VERTICAL
+            PLACEMENT_BOTTOM -> Gravity.BOTTOM
+            else -> Gravity.TOP
+        }
+        imageView.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            bandHeight,
+            gravity,
+        )
+        scrimView?.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            bandHeight,
+            gravity,
+        )
+        imageView.scaleType = ImageView.ScaleType.CENTER_CROP
+    }
 
     fun loadContactPhotoUri(context: Context, phoneNumber: String): Uri? {
         val lookupBaseUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

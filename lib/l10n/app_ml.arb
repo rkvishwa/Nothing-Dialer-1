@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "സ്ഥിരസ്ഥിതി",
   "fontTextSizeCustom": "ഇഷ്‌ടാനുസൃത വലുപ്പങ്ങൾ",
   "fontTextSizeReset": "സ്ഥിരസ്ഥിതിയിലേക്ക് പുനഃസജ്ജമാക്കുക",
-  "fontTextSizePreviewLabel": "പ്രിവ്യൂ"
+  "fontTextSizePreviewLabel": "പ്രിവ്യൂ",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

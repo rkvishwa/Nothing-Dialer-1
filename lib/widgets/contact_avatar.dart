@@ -112,6 +112,13 @@ class _ContactAvatarState extends State<ContactAvatar> {
     return main_app.contactAvatarStyleNotifier.value;
   }
 
+  double get _effectiveSize {
+    final scale = widget.surface == ContactAvatarSurface.recents
+        ? main_app.recentsAvatarSizeScaleNotifier.value
+        : main_app.contactAvatarSizeScaleNotifier.value;
+    return widget.size * scale;
+  }
+
   void _onPhotoModeChanged() {
     if (!_showsPhotos) return;
     final previous = _loadedBytes;
@@ -183,6 +190,8 @@ class _ContactAvatarState extends State<ContactAvatar> {
         main_app.recentsShowContactPhotosNotifier,
         main_app.recentsContactAvatarShapeNotifier,
         main_app.recentsContactAvatarStyleNotifier,
+        main_app.contactAvatarSizeScaleNotifier,
+        main_app.recentsAvatarSizeScaleNotifier,
       ]),
       builder: (context, _) {
         final shape = _shape;
@@ -193,16 +202,17 @@ class _ContactAvatarState extends State<ContactAvatar> {
         final bytes = _showsPhotos ? _loadedBytes : null;
 
         Widget child;
+        final size = _effectiveSize;
         if (bytes != null) {
           final pixelSize =
-              (widget.size * MediaQuery.devicePixelRatioOf(context))
+              (size * MediaQuery.devicePixelRatioOf(context))
                   .round()
                   .clamp(1, 2048)
                   .toInt();
           child = Image.memory(
             bytes,
-            width: widget.size,
-            height: widget.size,
+            width: size,
+            height: size,
             fit: BoxFit.cover,
             gaplessPlayback: true,
             cacheWidth: pixelSize,
@@ -214,7 +224,7 @@ class _ContactAvatarState extends State<ContactAvatar> {
               _initials(widget.displayName),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurface,
-                fontSize: widget.size * widget.fontSizeFactor,
+                fontSize: size * widget.fontSizeFactor,
                 fontWeight: FontWeight.w300,
               ),
             ),
@@ -226,8 +236,8 @@ class _ContactAvatarState extends State<ContactAvatar> {
           shape: border,
           clipBehavior: Clip.antiAlias,
           child: SizedBox(
-            width: widget.size,
-            height: widget.size,
+            width: size,
+            height: size,
             child: child,
           ),
         );

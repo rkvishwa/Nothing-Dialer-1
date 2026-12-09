@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "기본값",
   "fontTextSizeCustom": "맞춤 크기",
   "fontTextSizeReset": "기본값으로 재설정",
-  "fontTextSizePreviewLabel": "미리보기"
+  "fontTextSizePreviewLabel": "미리보기",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

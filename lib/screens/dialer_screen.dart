@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
+
+import '../widgets/dialpad_delete_button.dart';
 /// A minimal but functional dial-pad screen.
 /// Required for Default Dialer apps – otherwise the system will not grant
 /// the Default Dialer role.
@@ -101,17 +103,10 @@ class _DialerScreenState extends State<DialerScreen> {
               ),
             ),
             if (_digits.isNotEmpty)
-              GestureDetector(
+              DialpadDeleteButton(
+                enabled: true,
                 onTap: _onDelete,
                 onLongPress: () => setState(() => _digits = ''),
-                child: Padding(
-                  padding: EdgeInsets.all(8),
-                  child: Icon(
-                    Icons.backspace_outlined,
-                    color: Theme.of(context).colorScheme.outline,
-                    size: 22,
-                  ),
-                ),
               ),
           ],
         ),

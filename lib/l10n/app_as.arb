@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "অবিকল্পিত",
   "fontTextSizeCustom": "কাষ্টম আকাৰ",
   "fontTextSizeReset": "অবিকল্পিতলৈ পুনৰায় সেট কৰক",
-  "fontTextSizePreviewLabel": "পূৰ্বদৰ্শন"
+  "fontTextSizePreviewLabel": "পূৰ্বদৰ্শন",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

@@ -1,0 +1,1 @@
+const kOpenDialpadOnLaunchPrefKey = 'open_dialpad_on_launch';

@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "ပုံသေ",
   "fontTextSizeCustom": "စိတ်ကြိုက်အရွယ်အစားများ",
   "fontTextSizeReset": "မူရင်းသို့ ပြန်လည်သတ်မှတ်ပါ။",
-  "fontTextSizePreviewLabel": "စမ်းကြည့်ပါ။"
+  "fontTextSizePreviewLabel": "စမ်းကြည့်ပါ။",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }

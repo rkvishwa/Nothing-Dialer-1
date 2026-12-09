@@ -6,6 +6,7 @@ import 'app_font_config.dart';
 import 'app_font_size_config.dart';
 import 'call_display_prefs.dart';
 import 'app_locale.dart';
+import 'contact_avatar_size.dart';
 import 'contact_photo_style.dart';
 import 'launcher_icon_manager.dart';
 import 'sim_icon_colors.dart';
@@ -34,15 +35,22 @@ Future<void> resetAppearanceCustomizationToDefaults({
   await prefs.remove('answer_method');
   await prefs.remove('answer_with_volume_key');
   await prefs.remove('end_call_with_power_key');
+  await prefs.remove(kDialpadDeleteColorKey);
+  dialpadDeleteColorNotifier.value = null;
+  await prefs.remove(kDialpadDeleteSizeScaleKey);
+  dialpadDeleteSizeScaleNotifier.value = kDefaultDialpadDeleteSizeScale;
 
   await clearCallDisplaySettingsPrefs(prefs);
 
   await prefs.remove(kContactPhotoModePrefKey);
+  await prefs.remove(kContactPhotoFullscreenPlacementPrefKey);
   await prefs.remove(kContactAvatarShapePrefKey);
   await prefs.remove(kContactAvatarStylePrefKey);
   await prefs.remove(kRecentsShowContactPhotosPrefKey);
   await prefs.remove(kRecentsContactAvatarShapePrefKey);
   await prefs.remove(kRecentsContactAvatarStylePrefKey);
+  await prefs.remove(kContactAvatarSizeScalePrefKey);
+  await prefs.remove(kRecentsAvatarSizeScalePrefKey);
 
   await prefs.remove('frequent_contacts_period');
   await prefs.remove('frequent_contacts_max');
@@ -85,6 +93,8 @@ Future<void> resetAppearanceCustomizationToDefaults({
   main_app.fontSizeConfigNotifier.value = AppFontSizeConfig.defaults;
   main_app.localeNotifier.value = kAppLocaleSystem;
   main_app.contactPhotoModeNotifier.value = kDefaultContactPhotoMode;
+  main_app.contactPhotoFullscreenPlacementNotifier.value =
+      kDefaultContactPhotoFullscreenPlacement;
   main_app.contactAvatarShapeNotifier.value = kDefaultContactAvatarShape;
   main_app.contactAvatarStyleNotifier.value = kDefaultContactAvatarStyle;
   main_app.recentsShowContactPhotosNotifier.value =
@@ -93,6 +103,8 @@ Future<void> resetAppearanceCustomizationToDefaults({
       kDefaultRecentsContactAvatarShape;
   main_app.recentsContactAvatarStyleNotifier.value =
       kDefaultRecentsContactAvatarStyle;
+  main_app.contactAvatarSizeScaleNotifier.value = kDefaultAvatarSizeScale;
+  main_app.recentsAvatarSizeScaleNotifier.value = kDefaultAvatarSizeScale;
 
   main_app.frequentContactsPeriodNotifier.value = 'year';
   main_app.frequentContactsMaxNotifier.value = 5;

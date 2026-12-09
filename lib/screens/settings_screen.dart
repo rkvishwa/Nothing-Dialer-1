@@ -31,6 +31,7 @@ import '../services/appearance_reset.dart';
 import '../services/call_display_prefs.dart';
 import '../services/incoming_ui_prefs.dart';
 import '../services/contact_photo_style.dart';
+import '../services/dialer_launch_prefs.dart';
 import '../services/contacts_cache.dart';
 import '../services/dialer_contacts_loader.dart';
 import 'call_display_settings_sheet.dart';
@@ -65,7 +66,11 @@ class _SettingsScreenState extends State<SettingsScreen>
   Color _lightAccentColor = kDefaultLightAccent;
   Color _darkAccentColor = kDefaultDarkAccent;
   Color _callBgColor = kDefaultCallBg;
+  Color? _dialpadDeleteColor;
+  double _dialpadDeleteSizeScale = kDefaultDialpadDeleteSizeScale;
   ContactPhotoMode _contactPhotoMode = kDefaultContactPhotoMode;
+  ContactPhotoFullscreenPlacement _contactPhotoFullscreenPlacement =
+      kDefaultContactPhotoFullscreenPlacement;
   ContactAvatarShape _contactAvatarShape = kDefaultContactAvatarShape;
   ContactAvatarStyle _contactAvatarStyle = kDefaultContactAvatarStyle;
   bool _recentsShowContactPhotos = kDefaultRecentsShowContactPhotos;
@@ -92,6 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   int _frequentContactsMax = 5;
   bool _recentsSearchShowContacts = true;
   bool _showMailSyncedContacts = false;
+  bool _openDialpadOnLaunch = false;
 
   String _defaultSimMode = kDefaultSimModeAsk;
   int? _defaultSimIndex;
@@ -233,6 +239,11 @@ class _SettingsScreenState extends State<SettingsScreen>
       _callBgColor = Color(
         prefs.getInt('call_bg_color') ?? colorToArgb32(kDefaultCallBg),
       );
+      final storedDelete = prefs.getInt(kDialpadDeleteColorKey);
+      _dialpadDeleteColor = storedDelete == null ? null : Color(storedDelete);
+      _dialpadDeleteSizeScale = loadDialpadDeleteSizeScale(
+        prefs.getDouble(kDialpadDeleteSizeScaleKey),
+      );
       _answerMethod = prefs.getString('answer_method') ?? 'slide';
       _answerWithVolumeKey = prefs.getBool('answer_with_volume_key') ?? true;
       _endCallWithPowerKey = prefs.getBool('end_call_with_power_key') ?? true;
@@ -268,6 +279,8 @@ class _SettingsScreenState extends State<SettingsScreen>
           prefs.getBool('recents_search_show_contacts') ?? true;
       _showMailSyncedContacts =
           prefs.getBool(kShowMailSyncedContactsPrefKey) ?? false;
+      _openDialpadOnLaunch =
+          prefs.getBool(kOpenDialpadOnLaunchPrefKey) ?? false;
 
       _defaultSimMode =
           prefs.getString(kDefaultSimModeKey) ?? kDefaultSimModeAsk;
@@ -278,6 +291,10 @@ class _SettingsScreenState extends State<SettingsScreen>
       _incomingUiSettings = loadIncomingUiSettingsFromPrefs(prefs);
       _contactPhotoMode = ContactPhotoMode.fromPref(
         prefs.getString(kContactPhotoModePrefKey),
+      );
+      _contactPhotoFullscreenPlacement =
+          ContactPhotoFullscreenPlacement.fromPref(
+        prefs.getString(kContactPhotoFullscreenPlacementPrefKey),
       );
       _contactAvatarShape = ContactAvatarShape.fromPref(
         prefs.getString(kContactAvatarShapePrefKey),
@@ -457,6 +474,14 @@ class _SettingsScreenState extends State<SettingsScreen>
     main_app.recentsRefreshTickNotifier.value++;
   }
 
+  Future<void> _saveOpenDialpadOnLaunch(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(kOpenDialpadOnLaunchPrefKey, value);
+    if (!mounted) return;
+    setState(() => _openDialpadOnLaunch = value);
+    main_app.openDialpadOnLaunchNotifier.value = value;
+  }
+
   Future<void> _saveCallDisplaySettings(CallDisplaySettings settings) async {
     final prefs = await SharedPreferences.getInstance();
     await saveCallDisplaySettingsToPrefs(prefs, settings);
@@ -492,6 +517,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     if (!mounted) return;
     setState(() {
       _contactPhotoMode = main_app.contactPhotoModeNotifier.value;
+      _contactPhotoFullscreenPlacement =
+          main_app.contactPhotoFullscreenPlacementNotifier.value;
       _contactAvatarShape = main_app.contactAvatarShapeNotifier.value;
       _contactAvatarStyle = main_app.contactAvatarStyleNotifier.value;
       _recentsShowContactPhotos =
@@ -1497,6 +1524,231 @@ class _SettingsScreenState extends State<SettingsScreen>
     }
   }
 
+  Future<void> _saveDialpadDeleteColor(Color? color) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (color == null) {
+      await prefs.remove(kDialpadDeleteColorKey);
+    } else {
+      await prefs.setInt(kDialpadDeleteColorKey, colorToArgb32(color));
+    }
+    if (!mounted) return;
+    setState(() => _dialpadDeleteColor = color);
+    dialpadDeleteColorNotifier.value = color;
+  }
+
+  Future<void> _saveDialpadDeleteSize(double scale) async {
+    final clamped = loadDialpadDeleteSizeScale(scale);
+    final prefs = await SharedPreferences.getInstance();
+    if ((clamped - kDefaultDialpadDeleteSizeScale).abs() < 0.001) {
+      await prefs.remove(kDialpadDeleteSizeScaleKey);
+    } else {
+      await prefs.setDouble(kDialpadDeleteSizeScaleKey, clamped);
+    }
+    if (!mounted) return;
+    setState(() => _dialpadDeleteSizeScale = clamped);
+    dialpadDeleteSizeScaleNotifier.value = clamped;
+  }
+
+  String _dialpadDeleteColorLabel(AppLocalizations l10n, Color? color) {
+    if (color == null) return l10n.dialpadDeleteColorDefault;
+    final idx = kDialpadDeletePresets.indexWhere((p) => colorsEqual(p, color));
+    final hex = _hexRgb(color);
+    if (idx >= 0) return l10n.presetColorHex(hex);
+    return l10n.customColorHex(hex);
+  }
+
+  String _dialpadDeleteSubtitle(AppLocalizations l10n) {
+    return '${_dialpadDeleteColorLabel(l10n, _dialpadDeleteColor)} · ${dialpadDeleteSizeLabel(_dialpadDeleteSizeScale)}';
+  }
+
+  Future<void> _showDialpadDeleteSettings() async {
+    final l10n = AppLocalizations.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+        return SettingsPickerFontScope(
+          child: Container(
+            decoration: BoxDecoration(
+              color: Theme.of(sheetContext).colorScheme.surface,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(28),
+              ),
+            ),
+            child: SafeArea(
+              child: ListenableBuilder(
+                listenable: Listenable.merge([
+                  dialpadDeleteColorNotifier,
+                  dialpadDeleteSizeScaleNotifier,
+                ]),
+                builder: (sheetContext, _) {
+                  final selected = dialpadDeleteColorNotifier.value;
+                  final scale = dialpadDeleteSizeScaleNotifier.value;
+                  final scheme = Theme.of(sheetContext).colorScheme;
+                  return SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Center(
+                            child: Container(
+                              width: 32,
+                              height: 4,
+                              margin: const EdgeInsets.only(bottom: 16),
+                              decoration: BoxDecoration(
+                                color: scheme.outlineVariant,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ),
+                          Text(
+                            l10n.dialpadDeleteButton,
+                            style: sheetContext.dialerTextStyle(
+                              DialerFontRole.pageTitle,
+                              TextStyle(
+                                color: scheme.onSurface,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: [
+                              _ColorSwatchButton(
+                                color: scheme.surfaceContainerHighest,
+                                selected: selected == null,
+                                label: l10n.swatchDefault,
+                                onTap: () => _saveDialpadDeleteColor(null),
+                              ),
+                              for (final preset in kDialpadDeletePresets)
+                                _ColorSwatchButton(
+                                  color: preset,
+                                  selected:
+                                      selected != null &&
+                                      colorsEqual(preset, selected),
+                                  onTap: () => _saveDialpadDeleteColor(preset),
+                                ),
+                              _CustomColorSwatchButton(
+                                onTap: () async {
+                                  if (!mounted) return;
+                                  await _showCustomDialpadDeleteColorDialog();
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 24),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.dialpadDeleteSize,
+                                  style: sheetContext.dialerTextStyle(
+                                    DialerFontRole.primary,
+                                    TextStyle(
+                                      color: scheme.onSurface,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                dialpadDeleteSizeLabel(scale),
+                                style: sheetContext.dialerTextStyle(
+                                  DialerFontRole.secondary,
+                                  TextStyle(
+                                    color: scheme.primary,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Slider(
+                            value: scale,
+                            min: kMinDialpadDeleteSizeScale,
+                            max: kMaxDialpadDeleteSizeScale,
+                            divisions: 4,
+                            onChanged: (value) {
+                              final clamped = loadDialpadDeleteSizeScale(
+                                value,
+                              );
+                              dialpadDeleteSizeScaleNotifier.value = clamped;
+                              setState(() => _dialpadDeleteSizeScale = clamped);
+                            },
+                            onChangeEnd: _saveDialpadDeleteSize,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showCustomDialpadDeleteColorDialog() async {
+    final l10n = AppLocalizations.of(context);
+    Color pickerColor = _dialpadDeleteColor ?? kDialpadDeletePresets.first;
+    final result = await showDialog<Color>(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          backgroundColor: Theme.of(ctx).colorScheme.surface,
+          title: Text(
+            l10n.customDialpadDeletePicker,
+            style: TextStyle(color: Theme.of(ctx).colorScheme.onSurface),
+          ),
+          content: StatefulBuilder(
+            builder: (ctx, setDialogState) {
+              return SingleChildScrollView(
+                child: ColorPicker(
+                  pickerColor: pickerColor,
+                  onColorChanged: (c) => setDialogState(() => pickerColor = c),
+                  enableAlpha: false,
+                  displayThumbColor: true,
+                  paletteType: PaletteType.hsvWithHue,
+                  pickerAreaHeightPercent: 0.72,
+                  hexInputBar: true,
+                ),
+              );
+            },
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(
+                l10n.cancel,
+                style: TextStyle(color: Theme.of(ctx).colorScheme.primary),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, pickerColor),
+              child: Text(
+                l10n.done,
+                style: TextStyle(color: Theme.of(ctx).colorScheme.primary),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (result != null) {
+      await _saveDialpadDeleteColor(result);
+    }
+  }
+
   Future<void> _showCustomLightColorDialog({required _ColorSlot target}) async {
     final l10n = AppLocalizations.of(context);
     Color pickerColor = target == _ColorSlot.accent
@@ -1715,6 +1967,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       _contactPhotoMode,
       _contactAvatarShape,
       _contactAvatarStyle,
+      fullscreenPlacement: _contactPhotoFullscreenPlacement,
       recentsShowPhotos: _recentsShowContactPhotos,
       recentsShape: _recentsContactAvatarShape,
       recentsStyle: _recentsContactAvatarStyle,
@@ -1851,6 +2104,10 @@ class _SettingsScreenState extends State<SettingsScreen>
     final showContactPhotos = _showSettingsItem(l10n.inCallScreenSection, [
       l10n.contactPhotos,
       contactPhotoSubtitle,
+      l10n.contactPhotoFullscreenPlacementSection,
+      l10n.contactPhotoFullscreenPlacementTop,
+      l10n.contactPhotoFullscreenPlacementCenter,
+      l10n.contactPhotoFullscreenPlacementBottom,
       l10n.general,
     ]);
     final showInCall =
@@ -1912,6 +2169,25 @@ class _SettingsScreenState extends State<SettingsScreen>
       [l10n.showMailSyncedContacts, l10n.contacts],
     );
 
+    final showOpenDialpadOnLaunch = _showSettingsItem(
+      l10n.contactsAndRecentsSection,
+      [
+        l10n.openDialpadOnLaunch,
+        l10n.openDialpadOnLaunchSubtitle,
+      ],
+    );
+    final dialpadDeleteSubtitle = _dialpadDeleteSubtitle(l10n);
+    final showDialpadDeleteColor = _showSettingsItem(
+      l10n.contactsAndRecentsSection,
+      [
+        l10n.dialpadDeleteButton,
+        dialpadDeleteSubtitle,
+        l10n.dialpadDeleteColorDefault,
+        l10n.dialpadDeleteSize,
+        l10n.customDialpadDeletePicker,
+      ],
+    );
+
     final showFrequentMax = _showSettingsItem(l10n.contactsAndRecentsSection, [
       l10n.frequentlyContactedHeader,
       frequentMaxSubtitle,
@@ -1928,6 +2204,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     final showContactsRecents =
         showRecentsContacts ||
         showMailSyncedContacts ||
+        showOpenDialpadOnLaunch ||
+        showDialpadDeleteColor ||
         showFrequentMax ||
         showFrequentPeriod;
 
@@ -2095,6 +2373,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.appearanceSection,
       l10n.inCallScreenSection,
       l10n.contactsAndRecentsSection,
+      l10n.dialpadDeleteButton,
     ]);
 
     final hasResults =
@@ -2450,6 +2729,22 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 title: l10n.showMailSyncedContacts,
                                 value: _showMailSyncedContacts,
                                 onChanged: _saveShowMailSyncedContacts,
+                              ),
+                            if (showOpenDialpadOnLaunch)
+                              _SettingsSwitchTile(
+                                icon: Icons.dialpad_rounded,
+                                title: l10n.openDialpadOnLaunch,
+                                subtitle: l10n.openDialpadOnLaunchSubtitle,
+                                value: _openDialpadOnLaunch,
+                                onChanged: _saveOpenDialpadOnLaunch,
+                              ),
+                            if (showDialpadDeleteColor)
+                              _SettingsTile(
+                                icon: Icons.backspace_outlined,
+                                title: l10n.dialpadDeleteButton,
+                                subtitle: dialpadDeleteSubtitle,
+                                previewColor: _dialpadDeleteColor,
+                                onTap: _showDialpadDeleteSettings,
                               ),
                             if (showFrequentMax)
                               _SettingsTile(

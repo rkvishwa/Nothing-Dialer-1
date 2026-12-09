@@ -829,5 +829,11 @@
   "fontTextSizeDefault": "پیش فرض",
   "fontTextSizeCustom": "اندازه های سفارشی",
   "fontTextSizeReset": "به حالت پیش فرض بازنشانی کنید",
-  "fontTextSizePreviewLabel": "پیش نمایش"
+  "fontTextSizePreviewLabel": "پیش نمایش",
+  "contactAvatarSize": "Contact avatar size",
+  "contactAvatarSizeSubtitle": "Size of avatars in contacts, favourites, and contact detail",
+  "recentsAvatarSize": "Recents avatar size",
+  "recentsAvatarSizeSubtitle": "Size of avatars in the Recents list",
+  "openDialpadOnLaunch": "Open dial pad on launch",
+  "openDialpadOnLaunchSubtitle": "Show the dial pad when you open the app"
 }
