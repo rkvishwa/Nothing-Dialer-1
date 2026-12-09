@@ -522,6 +522,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
 
   @override
+  String get incomingUiFullScreenPermissionTitle => 'Lock screen full screen';
+
+  @override
+  String get incomingUiFullScreenPermissionBody =>
+      'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.';
+
+  @override
+  String get incomingUiFullScreenPermissionAction => 'Allow in Settings';
+
+  @override
   String get callDisplaySheetTitle => '통화 표시';
 
   @override

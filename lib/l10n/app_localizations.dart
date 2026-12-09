@@ -1245,6 +1245,24 @@ abstract class AppLocalizations {
   /// **'Top card with answer and decline'**
   String get incomingUiStylePopupSubtitle;
 
+  /// No description provided for @incomingUiFullScreenPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen full screen'**
+  String get incomingUiFullScreenPermissionTitle;
+
+  /// No description provided for @incomingUiFullScreenPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android must allow full screen notifications for Nothing Dialer or calls will not cover the lock screen.'**
+  String get incomingUiFullScreenPermissionBody;
+
+  /// No description provided for @incomingUiFullScreenPermissionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow in Settings'**
+  String get incomingUiFullScreenPermissionAction;
+
   /// No description provided for @callDisplaySheetTitle.
   ///
   /// In en, this message translates to:

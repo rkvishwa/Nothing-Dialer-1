@@ -139,6 +139,12 @@ class MainActivity : FlutterActivity() {
                     requestDefaultDialerRole()
                     result.success(null)
                 }
+                "canUseFullScreenIntent" -> {
+                    result.success(FullScreenIntentHelper.canUse(this))
+                }
+                "openFullScreenIntentSettings" -> {
+                    result.success(FullScreenIntentHelper.openPermissionSettings(this))
+                }
 
                 // ── SIM Management ──────────────────────────────────────
                 "listDialerContacts" -> {

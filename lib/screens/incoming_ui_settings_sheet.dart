@@ -1,4 +1,8 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
 
 import '../services/incoming_ui_prefs.dart';
@@ -54,12 +58,42 @@ class _IncomingUiSettingsSheet extends StatefulWidget {
 }
 
 class _IncomingUiSettingsSheetState extends State<_IncomingUiSettingsSheet> {
+  static const _controlChannel = MethodChannel('nothing_dialer/control');
+
   late IncomingUiSettings _draft;
+  bool? _canUseFullScreenIntent;
 
   @override
   void initState() {
     super.initState();
     _draft = widget.initial;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_canUseFullScreenIntent == null && !kIsWeb && Platform.isAndroid) {
+      _loadFullScreenIntentPermission();
+    }
+  }
+
+  Future<void> _loadFullScreenIntentPermission() async {
+    try {
+      final allowed =
+          await _controlChannel.invokeMethod<bool>('canUseFullScreenIntent');
+      if (!mounted) return;
+      setState(() => _canUseFullScreenIntent = allowed ?? true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _canUseFullScreenIntent = true);
+    }
+  }
+
+  Future<void> _openFullScreenIntentSettings() async {
+    try {
+      await _controlChannel.invokeMethod<bool>('openFullScreenIntentSettings');
+    } catch (_) {}
+    await _loadFullScreenIntentPermission();
   }
 
   Future<void> _update(IncomingUiSettings next) async {
@@ -79,6 +113,14 @@ class _IncomingUiSettingsSheetState extends State<_IncomingUiSettingsSheet> {
         children: [
           const SettingsPickerHandle(),
           SettingsPickerTitle(title: l10n.incomingUiSheetTitle),
+          if (_canUseFullScreenIntent == false &&
+              _draft.lockedStyle == incomingUiFullscreen)
+            SettingsPickerNavRow(
+              icon: Icons.lock_open_rounded,
+              label: l10n.incomingUiFullScreenPermissionTitle,
+              subtitle: l10n.incomingUiFullScreenPermissionBody,
+              onTap: _openFullScreenIntentSettings,
+            ),
           SettingsPickerSectionLabel(label: l10n.incomingUiWhenLocked),
           _styleOption(
             l10n,
