@@ -57,6 +57,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen>
     with WidgetsBindingObserver {
   String _answerMethod = 'slide'; // 'slide' | 'button' | 'huawei'
+  bool _answerWithVolumeKey = true;
+  bool _endCallWithPowerKey = true;
   String _themeMode = 'system'; // 'system', 'light', 'dark'
   Color _lightBgColor = kDefaultLightBg;
   Color _darkBgColor = kDefaultDarkBg;
@@ -232,6 +234,8 @@ class _SettingsScreenState extends State<SettingsScreen>
         prefs.getInt('call_bg_color') ?? colorToArgb32(kDefaultCallBg),
       );
       _answerMethod = prefs.getString('answer_method') ?? 'slide';
+      _answerWithVolumeKey = prefs.getBool('answer_with_volume_key') ?? true;
+      _endCallWithPowerKey = prefs.getBool('end_call_with_power_key') ?? true;
 
       _glyphAnimationStyle =
           prefs.getString('glyph_animation_style') ?? 'Breath & Progress';
@@ -1199,6 +1203,20 @@ class _SettingsScreenState extends State<SettingsScreen>
     );
   }
 
+  Future<void> _saveAnswerWithVolumeKey(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('answer_with_volume_key', value);
+    if (!mounted) return;
+    setState(() => _answerWithVolumeKey = value);
+  }
+
+  Future<void> _saveEndCallWithPowerKey(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('end_call_with_power_key', value);
+    if (!mounted) return;
+    setState(() => _endCallWithPowerKey = value);
+  }
+
   Future<void> _saveAnswerMethod(String value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('answer_method', value);
@@ -1790,6 +1808,20 @@ class _SettingsScreenState extends State<SettingsScreen>
       answerSubtitle,
       l10n.general,
     ]);
+    final showAnswerKey = !kIsWeb &&
+        Platform.isAndroid &&
+        _showSettingsItem(l10n.inCallScreenSection, [
+          l10n.answerWithVolumeKey,
+          l10n.answerWithVolumeKeySubtitle,
+          l10n.general,
+        ]);
+    final showEndCallKey = !kIsWeb &&
+        Platform.isAndroid &&
+        _showSettingsItem(l10n.inCallScreenSection, [
+          l10n.endCallWithPowerKey,
+          l10n.endCallWithPowerKeySubtitle,
+          l10n.general,
+        ]);
     final showCallBackground =
         !kIsWeb &&
         Platform.isAndroid &&
@@ -1824,6 +1856,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     final showInCall =
         showIncomingUi ||
         showAnswerMethod ||
+        showAnswerKey ||
+        showEndCallKey ||
         showCallBackground ||
         showCallDisplay ||
         showContactPhotos;
@@ -2270,6 +2304,22 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 title: l10n.answerMethod,
                                 subtitle: answerSubtitle,
                                 onTap: () => _showAnswerMethodPicker(),
+                              ),
+                            if (showAnswerKey)
+                              _SettingsSwitchTile(
+                                icon: Icons.volume_up_rounded,
+                                title: l10n.answerWithVolumeKey,
+                                subtitle: l10n.answerWithVolumeKeySubtitle,
+                                value: _answerWithVolumeKey,
+                                onChanged: _saveAnswerWithVolumeKey,
+                              ),
+                            if (showEndCallKey)
+                              _SettingsSwitchTile(
+                                icon: Icons.power_settings_new_rounded,
+                                title: l10n.endCallWithPowerKey,
+                                subtitle: l10n.endCallWithPowerKeySubtitle,
+                                value: _endCallWithPowerKey,
+                                onChanged: _saveEndCallWithPowerKey,
                               ),
                             if (showCallBackground)
                               _SettingsTile(

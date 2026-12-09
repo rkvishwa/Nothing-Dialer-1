@@ -1131,6 +1131,30 @@ abstract class AppLocalizations {
   /// **'Huawei — drag to green / red'**
   String get answerHuaweiTileSubtitle;
 
+  /// No description provided for @answerWithVolumeKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer key'**
+  String get answerWithVolumeKey;
+
+  /// No description provided for @answerWithVolumeKeySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume keys answer an incoming call'**
+  String get answerWithVolumeKeySubtitle;
+
+  /// No description provided for @endCallWithPowerKey.
+  ///
+  /// In en, this message translates to:
+  /// **'End call key'**
+  String get endCallWithPowerKey;
+
+  /// No description provided for @endCallWithPowerKeySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Power button declines an incoming call or ends the current call'**
+  String get endCallWithPowerKeySubtitle;
+
   /// No description provided for @calling.
   ///
   /// In en, this message translates to:
@@ -3444,7 +3468,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetCustomizationInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.'**
+  /// **'These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method, answer key, and end call key\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.'**
   String get resetCustomizationInfoBody;
 
   /// No description provided for @resetCustomizationConfirmTitle.

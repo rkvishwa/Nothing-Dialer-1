@@ -28,7 +28,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.os.PowerManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.view.KeyEvent
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.ImageView
@@ -193,6 +201,45 @@ class InCallActivity : Activity() {
     // onPause because Android fires onPause when the screen goes off, which
     // would immediately undo the blanking.
     private var proximityWakeLock: PowerManager.WakeLock? = null
+    private var proximitySensorManager: SensorManager? = null
+    private var hasProximitySensor = false
+    private var proximityNear = false
+    private var screenOffRegistered = false
+    private val hardwareKeyHandler = Handler(Looper.getMainLooper())
+
+    private val proximityListener = object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+            val sensor = event.sensor ?: return
+            if (event.values.isEmpty()) return
+            val near = event.values[0] < sensor.maximumRange
+            if (near == proximityNear) return
+            proximityNear = near
+            syncEndCallKeepScreenOn()
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+    }
+
+    private val screenOffReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != Intent.ACTION_SCREEN_OFF) return
+            if (!HardwareCallKeys.endWithPower(this@InCallActivity)) return
+            // Proximity blanking and a real power press both turn the screen off.
+            // Wait so a "near" reading can land before we hang up. This handler
+            // is separate from [handler], which onDestroy clears.
+            val nearAtOff = proximityNear
+            val sensorPresent = hasProximitySensor
+            hardwareKeyHandler.postDelayed({
+                if (userLeftCallUi) return@postDelayed
+                val activity = activeInstance
+                if (activity != null && activity.isFinishing) return@postDelayed
+                val near = activity?.proximityNear ?: nearAtOff
+                if (!sensorPresent || near) return@postDelayed
+                val service = GlyphInCallService.instance ?: return@postDelayed
+                HardwareCallKeys.endFromPower(service)
+            }, 250L)
+        }
+    }
 
     private val callCallback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
@@ -275,6 +322,8 @@ class InCallActivity : Activity() {
         bindToCurrentCall(GlyphInCallService.currentCall)
         activeInstance = this
         refreshFontTypefaces()
+        registerHardwareCallKeys()
+        syncEndCallKeepScreenOn()
     }
 
     fun refreshFontTypefaces() {
@@ -611,6 +660,7 @@ class InCallActivity : Activity() {
         } else {
             releaseProximityWakeLock(waitForFar = !GlyphInCallService.isRingingState(state))
         }
+        syncEndCallKeepScreenOn()
     }
 
     // ── State Updates ─────────────────────────────────────────────────────────
@@ -1143,6 +1193,7 @@ class InCallActivity : Activity() {
     }
 
     override fun onDestroy() {
+        unregisterHardwareCallKeys()
         contactPhotoLoadGeneration++
         loadingContactPhotoKey = null
         loadedContactPhotoKey = null
@@ -1188,6 +1239,7 @@ class InCallActivity : Activity() {
         if (call != null) {
             updateProximityWakeLock(call.state)
         }
+        syncEndCallKeepScreenOn()
         // Full-screen UI is up — drop the incoming CallStyle heads-up card.
         GlyphInCallService.instance?.refreshForegroundNotification()
     }
@@ -1224,6 +1276,83 @@ class InCallActivity : Activity() {
         super.onNewIntent(intent)
         setIntent(intent)
         currentCallListener(GlyphInCallService.currentCall)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> {
+                    val service = GlyphInCallService.instance
+                    if (service?.ringingCall() != null &&
+                        HardwareCallKeys.answerWithVolume(this)
+                    ) {
+                        HardwareCallKeys.answerFromVolume(service)
+                        return true
+                    }
+                }
+                KeyEvent.KEYCODE_POWER, KeyEvent.KEYCODE_ENDCALL -> {
+                    val service = GlyphInCallService.instance
+                    if (service != null && HardwareCallKeys.endWithPower(this)) {
+                        HardwareCallKeys.endFromPower(service)
+                        return true
+                    }
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    /**
+     * Keeps the screen awake while the end-call key is on and the phone is not
+     * against the ear, so a timeout is not mistaken for the power button.
+     * The flag is cleared when the sensor reports near — [FLAG_KEEP_SCREEN_ON]
+     * would otherwise block the proximity wake lock from blanking the screen.
+     */
+    private fun syncEndCallKeepScreenOn() {
+        val keep = hasProximitySensor &&
+            !proximityNear &&
+            HardwareCallKeys.endWithPower(this)
+        if (keep) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    private fun registerHardwareCallKeys() {
+        val sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
+        proximitySensorManager = sensorManager
+        val sensor = sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY)
+        hasProximitySensor = sensor != null
+        if (sensor != null) {
+            sensorManager.registerListener(
+                proximityListener,
+                sensor,
+                SensorManager.SENSOR_DELAY_NORMAL,
+            )
+        }
+        if (!screenOffRegistered) {
+            val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(screenOffReceiver, filter, RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(screenOffReceiver, filter)
+            }
+            screenOffRegistered = true
+        }
+    }
+
+    private fun unregisterHardwareCallKeys() {
+        proximitySensorManager?.unregisterListener(proximityListener)
+        proximitySensorManager = null
+        if (screenOffRegistered) {
+            try {
+                unregisterReceiver(screenOffReceiver)
+            } catch (_: Exception) {
+            }
+            screenOffRegistered = false
+        }
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     override fun onBackPressed() { if (isIncoming) { /* ignore back during ringing */ } else { finish() } }

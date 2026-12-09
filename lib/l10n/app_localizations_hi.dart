@@ -476,6 +476,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'हुआवेई - हरे/लाल रंग में खींचें';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => 'कॉलिंग';
 
   @override

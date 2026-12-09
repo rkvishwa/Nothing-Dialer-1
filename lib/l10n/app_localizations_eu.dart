@@ -479,6 +479,20 @@ class AppLocalizationsEu extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei — arrastatu berde/gorrira';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => 'Deitzen';
 
   @override

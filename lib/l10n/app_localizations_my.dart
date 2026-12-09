@@ -480,6 +480,20 @@ class AppLocalizationsMy extends AppLocalizations {
       'Huawei — အစိမ်းရောင်/အနီရောင်သို့ ဆွဲယူပါ။';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => 'ခေါ်ဆိုခြင်း။';
 
   @override

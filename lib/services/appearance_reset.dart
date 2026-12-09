@@ -32,6 +32,8 @@ Future<void> resetAppearanceCustomizationToDefaults({
   await prefs.remove(kAppLocalePrefKey);
 
   await prefs.remove('answer_method');
+  await prefs.remove('answer_with_volume_key');
+  await prefs.remove('end_call_with_power_key');
 
   await clearCallDisplaySettingsPrefs(prefs);
 

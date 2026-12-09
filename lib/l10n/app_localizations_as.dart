@@ -473,6 +473,20 @@ class AppLocalizationsAs extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei — সেউজীয়া / ৰঙালৈ টানি নিয়ক';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => 'ফোন কৰি আছে';
 
   @override

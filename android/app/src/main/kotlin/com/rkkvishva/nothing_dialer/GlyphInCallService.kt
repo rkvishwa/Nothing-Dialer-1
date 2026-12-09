@@ -159,6 +159,7 @@ class GlyphInCallService : InCallService() {
 
     override fun onDestroy() {
         Log.d(TAG, "onDestroy")
+        HardwareCallKeys.release()
         connectedAtByCall.clear()
         instance = null
         super.onDestroy()
@@ -220,6 +221,26 @@ class GlyphInCallService : InCallService() {
             }
         } catch (e: Exception) {
             Log.e(TAG, "reject failed", e)
+        }
+    }
+
+    /**
+     * Power button. A ringing call is declined so call waiting does not drop
+     * the person already on the line. Otherwise the call on screen is hung up.
+     */
+    fun endCallFromHardware() {
+        val ringing = ringingCall()
+        if (ringing != null) {
+            rejectCall(ringing)
+            return
+        }
+        val target = currentCall?.takeIf { isLiveState(it.state) }
+            ?: activeCalls.lastOrNull { isLiveState(it.state) }
+            ?: return
+        try {
+            target.disconnect()
+        } catch (e: Exception) {
+            Log.e(TAG, "hardware end failed", e)
         }
     }
 
@@ -318,6 +339,7 @@ class GlyphInCallService : InCallService() {
                 }
             }, 900L)
         }
+        HardwareCallKeys.sync(this)
     }
 
     /**
@@ -917,6 +939,7 @@ class GlyphInCallService : InCallService() {
                 stopForeground(true)
             }
         }
+        HardwareCallKeys.sync(this)
     }
 
     // ─── Call state monitoring ───────────────────────────────────────────────
@@ -943,6 +966,7 @@ class GlyphInCallService : InCallService() {
                     }
                 }
                 handleCallState(state)
+                HardwareCallKeys.sync(this@GlyphInCallService)
             }
         }
 

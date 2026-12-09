@@ -462,6 +462,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get answerHuaweiTileSubtitle => 'Huawei — 녹색/빨간색으로 드래그';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => '부름';
 
   @override

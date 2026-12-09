@@ -481,6 +481,20 @@ class AppLocalizationsUz extends AppLocalizations {
       'Huawei — yashil / qizil rangga torting';
 
   @override
+  String get answerWithVolumeKey => 'Answer key';
+
+  @override
+  String get answerWithVolumeKeySubtitle =>
+      'Volume keys answer an incoming call';
+
+  @override
+  String get endCallWithPowerKey => 'End call key';
+
+  @override
+  String get endCallWithPowerKeySubtitle =>
+      'Power button declines an incoming call or ends the current call';
+
+  @override
   String get calling => 'Qo\'ng\'iroq qilish';
 
   @override
