@@ -20,6 +20,10 @@
         <activity-alias android:name=".LauncherAliasDefault" tools:node="remove" />
         <activity-alias android:name=".LauncherAliasLight" tools:node="remove" />
         <activity-alias android:name=".LauncherAliasRed" tools:node="remove" />
+        <activity-alias android:name=".LauncherAliasBlue" tools:node="remove" />
+        <activity-alias android:name=".LauncherAliasGreen" tools:node="remove" />
+        <activity-alias android:name=".LauncherAliasGreenSolid" tools:node="remove" />
+        <activity-alias android:name=".LauncherAliasBlueSolid" tools:node="remove" />
         <activity-alias android:name=".LauncherAliasGrey" tools:node="remove" />
         <activity-alias android:name=".LauncherAliasCream" tools:node="remove" />
         <activity-alias android:name=".LauncherAliasOldPhone" tools:node="remove" />

@@ -1079,6 +1079,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get launcherNothingRed => '빨간색은 없습니다';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => '다크 그레이';
 
   @override

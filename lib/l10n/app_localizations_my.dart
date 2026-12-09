@@ -1124,6 +1124,18 @@ class AppLocalizationsMy extends AppLocalizations {
   String get launcherNothingRed => 'ဘာအနီမှမရှိ။';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'မီးခိုးရောင်';
 
   @override

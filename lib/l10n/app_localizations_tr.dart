@@ -1115,6 +1115,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get launcherNothingRed => 'Kırmızı bir şey yok';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Koyu gri';
 
   @override

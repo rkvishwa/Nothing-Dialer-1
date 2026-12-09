@@ -35,7 +35,7 @@ EOF
 
 # Configs live under tool/ so names do not match flutter_launcher_icons-(.*).yaml
 # (that pattern triggers "flavors" mode and ignores -f, breaking per-variant runs).
-for v in light red grey cream old_phone old_phone_light; do
+for v in light red blue green green_solid blue_solid grey cream old_phone old_phone_light; do
   dart run flutter_launcher_icons -f "tool/launcher_icon_${v}.yaml"
   postprocess_variant "$v"
 done

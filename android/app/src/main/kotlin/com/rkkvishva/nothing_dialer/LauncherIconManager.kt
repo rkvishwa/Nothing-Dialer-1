@@ -13,6 +13,10 @@ object LauncherIconManager {
     const val VARIANT_DEFAULT = "default"
     const val VARIANT_LIGHT = "light"
     const val VARIANT_RED = "red"
+    const val VARIANT_BLUE = "blue"
+    const val VARIANT_GREEN = "green"
+    const val VARIANT_GREEN_SOLID = "green_solid"
+    const val VARIANT_BLUE_SOLID = "blue_solid"
     const val VARIANT_GREY = "grey"
     const val VARIANT_CREAM = "cream"
     const val VARIANT_OLD_PHONE = "old_phone"
@@ -22,6 +26,10 @@ object LauncherIconManager {
         VARIANT_DEFAULT,
         VARIANT_LIGHT,
         VARIANT_RED,
+        VARIANT_BLUE,
+        VARIANT_GREEN,
+        VARIANT_GREEN_SOLID,
+        VARIANT_BLUE_SOLID,
         VARIANT_GREY,
         VARIANT_CREAM,
         VARIANT_OLD_PHONE,
@@ -32,6 +40,10 @@ object LauncherIconManager {
         VARIANT_DEFAULT to true,
         VARIANT_LIGHT to false,
         VARIANT_RED to false,
+        VARIANT_BLUE to false,
+        VARIANT_GREEN to false,
+        VARIANT_GREEN_SOLID to false,
+        VARIANT_BLUE_SOLID to false,
         VARIANT_GREY to false,
         VARIANT_CREAM to false,
         VARIANT_OLD_PHONE to false,
@@ -42,6 +54,10 @@ object LauncherIconManager {
         VARIANT_DEFAULT to "LauncherAliasDefault",
         VARIANT_LIGHT to "LauncherAliasLight",
         VARIANT_RED to "LauncherAliasRed",
+        VARIANT_BLUE to "LauncherAliasBlue",
+        VARIANT_GREEN to "LauncherAliasGreen",
+        VARIANT_GREEN_SOLID to "LauncherAliasGreenSolid",
+        VARIANT_BLUE_SOLID to "LauncherAliasBlueSolid",
         VARIANT_GREY to "LauncherAliasGrey",
         VARIANT_CREAM to "LauncherAliasCream",
         VARIANT_OLD_PHONE to "LauncherAliasOldPhone",

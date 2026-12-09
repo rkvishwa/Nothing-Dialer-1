@@ -1119,6 +1119,18 @@ class AppLocalizationsHu extends AppLocalizations {
   String get launcherNothingRed => 'Semmi piros';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Sötétszürke';
 
   @override

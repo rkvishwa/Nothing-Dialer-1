@@ -1118,6 +1118,18 @@ class AppLocalizationsCa extends AppLocalizations {
   String get launcherNothingRed => 'Res de vermell';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Gris fosc';
 
   @override

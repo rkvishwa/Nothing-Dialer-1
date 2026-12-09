@@ -2283,6 +2283,30 @@ abstract class AppLocalizations {
   /// **'Nothing red'**
   String get launcherNothingRed;
 
+  /// No description provided for @launcherNothingBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing blue'**
+  String get launcherNothingBlue;
+
+  /// No description provided for @launcherNothingGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing green'**
+  String get launcherNothingGreen;
+
+  /// No description provided for @launcherSolidGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid green'**
+  String get launcherSolidGreen;
+
+  /// No description provided for @launcherSolidBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid blue'**
+  String get launcherSolidBlue;
+
   /// No description provided for @launcherDarkGrey.
   ///
   /// In en, this message translates to:

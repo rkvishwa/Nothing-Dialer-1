@@ -1118,6 +1118,18 @@ class AppLocalizationsKn extends AppLocalizations {
   String get launcherNothingRed => 'ಕೆಂಪು ಏನೂ ಇಲ್ಲ';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'ಗಾಢ ಬೂದು';
 
   @override

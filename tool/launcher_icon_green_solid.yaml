@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  android: "launcher_icon_green_solid"
+  ios: false
+  image_path: "assets/launcher/app_icon_green_solid.png"
+  adaptive_icon_background: "#0BC026"
+  adaptive_icon_foreground: "assets/launcher/app_icon_green_solid.png"

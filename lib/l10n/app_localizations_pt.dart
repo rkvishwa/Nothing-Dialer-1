@@ -1110,6 +1110,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get launcherNothingRed => 'Nada vermelho';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Cinza escuro';
 
   @override

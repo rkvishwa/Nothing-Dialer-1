@@ -1105,6 +1105,18 @@ class AppLocalizationsKm extends AppLocalizations {
   String get launcherNothingRed => 'គ្មានអ្វីក្រហមទេ។';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'ពណ៌ប្រផេះងងឹត';
 
   @override

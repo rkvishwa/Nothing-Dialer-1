@@ -1120,6 +1120,18 @@ class AppLocalizationsSq extends AppLocalizations {
   String get launcherNothingRed => 'Asgjë e kuqe';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Gri e errët';
 
   @override

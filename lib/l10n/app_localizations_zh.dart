@@ -1072,6 +1072,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get launcherNothingRed => '没有什么红色的';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => '深灰色';
 
   @override

@@ -63,6 +63,14 @@ String launcherIconLabel(AppLocalizations l10n, LauncherIconVariant variant) {
       return l10n.launcherLight;
     case 'red':
       return l10n.launcherNothingRed;
+    case 'blue':
+      return l10n.launcherNothingBlue;
+    case 'green':
+      return l10n.launcherNothingGreen;
+    case 'green_solid':
+      return l10n.launcherSolidGreen;
+    case 'blue_solid':
+      return l10n.launcherSolidBlue;
     case 'grey':
       return l10n.launcherDarkGrey;
     case 'cream':

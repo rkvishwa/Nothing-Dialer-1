@@ -47,6 +47,34 @@ class LauncherIconVariant {
     previewAsset: 'assets/launcher/app_icon_red.png',
   );
 
+  static const blue = LauncherIconVariant(
+    id: 'blue',
+    label: 'Nothing blue',
+    previewBackground: Color(0xFF1D85FF),
+    previewAsset: 'assets/launcher/app_icon_blue.png',
+  );
+
+  static const green = LauncherIconVariant(
+    id: 'green',
+    label: 'Nothing green',
+    previewBackground: Color(0xFF1EB446),
+    previewAsset: 'assets/launcher/app_icon_green.png',
+  );
+
+  static const greenSolid = LauncherIconVariant(
+    id: 'green_solid',
+    label: 'Solid green',
+    previewBackground: Color(0xFF0BC026),
+    previewAsset: 'assets/launcher/app_icon_green_solid.png',
+  );
+
+  static const blueSolid = LauncherIconVariant(
+    id: 'blue_solid',
+    label: 'Solid blue',
+    previewBackground: Color(0xFF0A62F7),
+    previewAsset: 'assets/launcher/app_icon_blue_solid.png',
+  );
+
   static const grey = LauncherIconVariant(
     id: 'grey',
     label: 'Dark grey',
@@ -79,6 +107,10 @@ class LauncherIconVariant {
     classic,
     light,
     red,
+    blue,
+    green,
+    greenSolid,
+    blueSolid,
     grey,
     cream,
     oldPhone,

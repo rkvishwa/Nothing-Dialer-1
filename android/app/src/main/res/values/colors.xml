@@ -4,6 +4,10 @@
     <color name="ic_launcher_background">#000000</color>
     <color name="ic_launcher_background_light">#FFFFFF</color>
     <color name="ic_launcher_background_red">#D81A1A</color>
+    <color name="ic_launcher_background_blue">#1D85FF</color>
+    <color name="ic_launcher_background_green">#1EB446</color>
+    <color name="ic_launcher_background_green_solid">#0BC026</color>
+    <color name="ic_launcher_background_blue_solid">#0A62F7</color>
     <color name="ic_launcher_background_grey">#1A1A1A</color>
     <color name="ic_launcher_background_cream">#F5F1E8</color>
     <color name="ic_launcher_background_old_phone">#000000</color>

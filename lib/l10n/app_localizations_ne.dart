@@ -1106,6 +1106,18 @@ class AppLocalizationsNe extends AppLocalizations {
   String get launcherNothingRed => 'रातो केही छैन';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'गाढा खैरो';
 
   @override

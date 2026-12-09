@@ -1105,6 +1105,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get launcherNothingRed => 'Không có gì màu đỏ';
 
   @override
+  String get launcherNothingBlue => 'Nothing blue';
+
+  @override
+  String get launcherNothingGreen => 'Nothing green';
+
+  @override
+  String get launcherSolidGreen => 'Solid green';
+
+  @override
+  String get launcherSolidBlue => 'Solid blue';
+
+  @override
   String get launcherDarkGrey => 'Màu xám đậm';
 
   @override
