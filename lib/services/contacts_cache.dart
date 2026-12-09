@@ -1,5 +1,7 @@
 import 'package:flutter_contacts/flutter_contacts.dart';
 
+import 'contact_by_phone.dart';
+
 /// In-memory contacts for the session (avoids re-querying CP on every tab switch).
 class ContactsCache {
   static List<Contact>? _cached;
@@ -14,6 +16,7 @@ class ContactsCache {
     _generation++;
     _cached = null;
     _inFlight = null;
+    clearContactPhoneIndex();
   }
 
   /// Loads contacts once per session unless [forceRefresh] or [invalidate].

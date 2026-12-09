@@ -10,9 +10,11 @@ class BlockingManager {
   static Set<String> _normalizedSet = {};
   static Set<String> _suffixSet = {};
 
+  static final RegExp _nonDialCharsRegex = RegExp(r'[^\d+]');
+
   /// Normalizes a phone number by removing all characters except digits and '+'.
   static String normalize(String number) {
-    return number.replaceAll(RegExp(r'[^\d+]'), '');
+    return number.replaceAll(_nonDialCharsRegex, '');
   }
 
   static void _applyBlockedNumbers(List<String> originalList) {

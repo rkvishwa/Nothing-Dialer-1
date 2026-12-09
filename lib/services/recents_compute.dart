@@ -84,8 +84,10 @@ int _callTypeToNative(CallType? t) {
 CallLogEntry _entryFromMap(Map<String, dynamic> m) =>
     CallLogEntry.fromMap(Map<dynamic, dynamic>.from(m));
 
+final RegExp _nonDialCharsRegex = RegExp(r'[^\d+]');
+
 String _normalise(String? number) =>
-    (number ?? '').replaceAll(RegExp(r'[^\d+]'), '');
+    (number ?? '').replaceAll(_nonDialCharsRegex, '');
 
 RecentsProcessOutput _buildRecentsData(RecentsComputeArgs args) {
   final now = DateTime.fromMillisecondsSinceEpoch(args.nowMs);
@@ -102,27 +104,34 @@ RecentsProcessOutput _buildRecentsData(RecentsComputeArgs args) {
 
   final forGrouping = base;
 
-  final groupedFiltered = _groupEntries(forGrouping, args.nowMs, args.timeLabels);
+  final dateFmt = DateFormat('yyyy-MM-dd');
+  final monthDayLongFmt = DateFormat('MMMM d', args.timeLabels.localeName);
+  final monthDayShortFmt = DateFormat('MMM d', args.timeLabels.localeName);
+  final hourMinFmt = DateFormat('HH:mm', args.timeLabels.localeName);
+  final fullDateFmt = DateFormat('MMM d, yyyy', args.timeLabels.localeName);
+
+  final groupedFiltered = _groupEntries(
+    forGrouping,
+    args.nowMs,
+    args.timeLabels,
+    monthDayShortFmt: monthDayShortFmt,
+    hourMinFmt: hourMinFmt,
+    fullDateFmt: fullDateFmt,
+  );
   final mapFiltered = <String, List<Map<String, dynamic>>>{};
-  final todayStr = DateFormat('yyyy-MM-dd').format(now);
-  final yesterdayStr = DateFormat(
-    'yyyy-MM-dd',
-  ).format(now.subtract(const Duration(days: 1)));
+  final todayStr = dateFmt.format(now);
+  final yesterdayStr = dateFmt.format(now.subtract(const Duration(days: 1)));
 
   for (final g in groupedFiltered) {
-    final date = DateFormat(
-      'yyyy-MM-dd',
-    ).format(DateTime.fromMillisecondsSinceEpoch(g['timestamp'] as int? ?? 0));
+    final dt = DateTime.fromMillisecondsSinceEpoch(g['timestamp'] as int? ?? 0);
+    final date = dateFmt.format(dt);
     String label;
     if (date == todayStr) {
       label = args.timeLabels.today;
     } else if (date == yesterdayStr) {
       label = args.timeLabels.yesterday;
     } else {
-      label = DateFormat(
-        'MMMM d',
-        args.timeLabels.localeName,
-      ).format(DateTime.fromMillisecondsSinceEpoch(g['timestamp'] as int? ?? 0));
+      label = monthDayLongFmt.format(dt);
     }
     mapFiltered.putIfAbsent(label, () => []).add(g);
   }
@@ -148,6 +157,9 @@ RecentsProcessOutput _buildRecentsData(RecentsComputeArgs args) {
       now,
       args.nowMs,
       args.timeLabels,
+      monthDayShortFmt: monthDayShortFmt,
+      hourMinFmt: hourMinFmt,
+      fullDateFmt: fullDateFmt,
     );
     if (frequent.isNotEmpty) {
       flatItems.add({
@@ -229,24 +241,22 @@ List<Map<String, dynamic>> _computeFrequent(
   int maxN,
   DateTime now,
   int nowMs,
-  RecentsTimeLabels labels,
-) {
+  RecentsTimeLabels labels, {
+  required DateFormat monthDayShortFmt,
+  required DateFormat hourMinFmt,
+  required DateFormat fullDateFmt,
+}) {
   if (maxN <= 0) return [];
   final cutoffMs = _cutoffMsForPeriod(period, now);
 
-  final filtered = entries.where((e) {
-    if (!_isCountableFrequentCallType(e.callType)) return false;
-    final ts = e.timestamp;
-    if (ts == null) return false;
-    final key = _normalise(e.number);
-    if (key.isEmpty) return false;
-    if (cutoffMs != null && ts < cutoffMs) return false;
-    return true;
-  }).toList();
-
   final byNumber = <String, List<CallLogEntry>>{};
-  for (final e in filtered) {
+  for (final e in entries) {
+    if (!_isCountableFrequentCallType(e.callType)) continue;
+    final ts = e.timestamp;
+    if (ts == null) continue;
+    if (cutoffMs != null && ts < cutoffMs) continue;
     final key = _normalise(e.number);
+    if (key.isEmpty) continue;
     byNumber.putIfAbsent(key, () => []).add(e);
   }
 
@@ -278,9 +288,22 @@ List<Map<String, dynamic>> _computeFrequent(
         timestamp: anchor.timestamp,
         duration: anchor.duration,
         simDisplayName: anchor.simDisplayName,
-        relativeTime: _formatRelativeTime(anchor.timestamp, nowMs, labels),
+        relativeTime: _formatRelativeTime(
+          anchor.timestamp,
+          nowMs,
+          labels,
+          hourMinFmt: hourMinFmt,
+          fullDateFmt: fullDateFmt,
+        ),
         entryRelativeTimes: list
-            .map((e) => _subtextRelativeTime(e.timestamp, nowMs, labels))
+            .map(
+              (e) => _subtextRelativeTime(
+                e.timestamp,
+                nowMs,
+                labels,
+                monthDayShortFmt: monthDayShortFmt,
+              ),
+            )
             .toList(),
         entries: List<CallLogEntry>.from(list),
         isFrequentContact: true,
@@ -340,8 +363,11 @@ Map<String, dynamic> _serializeEntry(CallLogEntry e) {
 List<Map<String, dynamic>> _groupEntries(
   List<CallLogEntry> entries,
   int nowMs,
-  RecentsTimeLabels labels,
-) {
+  RecentsTimeLabels labels, {
+  required DateFormat monthDayShortFmt,
+  required DateFormat hourMinFmt,
+  required DateFormat fullDateFmt,
+}) {
   if (entries.isEmpty) return [];
 
   final groups = <Map<String, dynamic>>[];
@@ -367,9 +393,22 @@ List<Map<String, dynamic>> _groupEntries(
           timestamp: anchor.timestamp,
           duration: anchor.duration,
           simDisplayName: anchor.simDisplayName,
-          relativeTime: _formatRelativeTime(anchor.timestamp, nowMs, labels),
+          relativeTime: _formatRelativeTime(
+            anchor.timestamp,
+            nowMs,
+            labels,
+            hourMinFmt: hourMinFmt,
+            fullDateFmt: fullDateFmt,
+          ),
           entryRelativeTimes: currentEntries
-              .map((e) => _subtextRelativeTime(e.timestamp, nowMs, labels))
+              .map(
+                (e) => _subtextRelativeTime(
+                  e.timestamp,
+                  nowMs,
+                  labels,
+                  monthDayShortFmt: monthDayShortFmt,
+                ),
+              )
               .toList(),
           entries: List<CallLogEntry>.from(currentEntries),
         ),
@@ -390,9 +429,22 @@ List<Map<String, dynamic>> _groupEntries(
       timestamp: anchor.timestamp,
       duration: anchor.duration,
       simDisplayName: anchor.simDisplayName,
-      relativeTime: _formatRelativeTime(anchor.timestamp, nowMs, labels),
+      relativeTime: _formatRelativeTime(
+        anchor.timestamp,
+        nowMs,
+        labels,
+        hourMinFmt: hourMinFmt,
+        fullDateFmt: fullDateFmt,
+      ),
       entryRelativeTimes: currentEntries
-          .map((e) => _subtextRelativeTime(e.timestamp, nowMs, labels))
+          .map(
+            (e) => _subtextRelativeTime(
+              e.timestamp,
+              nowMs,
+              labels,
+              monthDayShortFmt: monthDayShortFmt,
+            ),
+          )
           .toList(),
       entries: currentEntries,
     ),
@@ -401,24 +453,35 @@ List<Map<String, dynamic>> _groupEntries(
   return groups;
 }
 
-String _subtextRelativeTime(int? ms, int nowMs, RecentsTimeLabels labels) {
+String _subtextRelativeTime(
+  int? ms,
+  int nowMs,
+  RecentsTimeLabels labels, {
+  required DateFormat monthDayShortFmt,
+}) {
   if (ms == null) return '';
   final dt = DateTime.fromMillisecondsSinceEpoch(ms);
   final diff = Duration(milliseconds: nowMs - dt.millisecondsSinceEpoch);
   if (diff.inMinutes < 1) return labels.justNow;
   if (diff.inMinutes < 60) return labels.minutesAgo(diff.inMinutes);
   if (diff.inHours < 24) return labels.hoursAgo(diff.inHours);
-  return DateFormat('MMM d', labels.localeName).format(dt);
+  return monthDayShortFmt.format(dt);
 }
 
-String _formatRelativeTime(int? ms, int nowMs, RecentsTimeLabels labels) {
+String _formatRelativeTime(
+  int? ms,
+  int nowMs,
+  RecentsTimeLabels labels, {
+  required DateFormat hourMinFmt,
+  required DateFormat fullDateFmt,
+}) {
   if (ms == null) return '';
   final dt = DateTime.fromMillisecondsSinceEpoch(ms);
   final diff = Duration(milliseconds: nowMs - dt.millisecondsSinceEpoch);
 
   if (diff.inMinutes < 1) return labels.justNow;
   if (diff.inMinutes < 60) return labels.minutesAgo(diff.inMinutes);
-  if (diff.inHours < 24) return DateFormat('HH:mm', labels.localeName).format(dt);
+  if (diff.inHours < 24) return hourMinFmt.format(dt);
   if (diff.inDays == 1) return labels.yesterday;
-  return DateFormat('MMM d, yyyy', labels.localeName).format(dt);
+  return fullDateFmt.format(dt);
 }

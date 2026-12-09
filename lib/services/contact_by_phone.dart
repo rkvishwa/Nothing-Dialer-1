@@ -2,13 +2,22 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 
 import 'contacts_cache.dart';
 
+final RegExp _nonDigitRegex = RegExp(r'\D');
+
 List<Contact>? _indexedContacts;
 Map<String, Contact> _contactsByNumber = const {};
 Map<String, Contact> _contactsBySuffix = const {};
 
+/// Clears the cached phone lookup maps so invalidated contact lists can be GC'd.
+void clearContactPhoneIndex() {
+  _indexedContacts = null;
+  _contactsByNumber = const {};
+  _contactsBySuffix = const {};
+}
+
 /// Normalizes a phone number to digits only for comparison.
 String normalizePhoneForLookup(String number) {
-  return number.replaceAll(RegExp(r'\D'), '');
+  return number.replaceAll(_nonDigitRegex, '');
 }
 
 void _ensurePhoneIndex(List<Contact> contacts) {

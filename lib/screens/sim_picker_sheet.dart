@@ -29,15 +29,24 @@ Future<int?> showSimPicker(
 
   final prefs = await SharedPreferences.getInstance();
 
-  final List<dynamic>? raw = await channel.invokeMethod<List<dynamic>>(
-    'getSimCards',
-  );
+  List<dynamic>? raw;
+  try {
+    raw = await channel.invokeMethod<List<dynamic>>('getSimCards');
+  } catch (_) {
+    return 0;
+  }
 
   if (raw == null || raw.isEmpty) {
     return 0;
   }
 
-  final sims = raw.cast<Map<dynamic, dynamic>>();
+  final sims = <Map<dynamic, dynamic>>[
+    for (final entry in raw)
+      if (entry is Map) entry,
+  ];
+  if (sims.isEmpty) {
+    return 0;
+  }
 
   final mode = prefs.getString(kDefaultSimModeKey) ?? kDefaultSimModeAsk;
   final savedIdx = prefs.getInt(kDefaultSimIndexKey);
@@ -136,8 +145,11 @@ class _SimPickerSheetState extends State<_SimPickerSheet> {
                   ...widget.sims.asMap().entries.map((entry) {
                     final idx = entry.key;
                     final sim = entry.value;
-                    final label = sim['label'] as String? ?? l10n.simSlot(idx + 1);
-                    final slot = (sim['slot'] as int?) ?? (idx + 1);
+                    final rawLabel = sim['label']?.toString().trim();
+                    final label = (rawLabel != null && rawLabel.isNotEmpty)
+                        ? rawLabel
+                        : l10n.simSlot(idx + 1);
+                    final slot = (sim['slot'] as num?)?.toInt() ?? (idx + 1);
                     final simIndex = (sim['index'] as num?)?.toInt() ?? idx;
 
                     return _SimOption(

@@ -45,6 +45,11 @@ class ContactPhotoFullscreenBackdrop extends StatelessWidget {
             overlayBase.withValues(alpha: 0.55),
           ];
 
+    final cacheHeight =
+        (bandHeight * MediaQuery.devicePixelRatioOf(context))
+            .round()
+            .clamp(1, 2048);
+
     return Stack(
       children: [
         Positioned(
@@ -58,6 +63,8 @@ class ContactPhotoFullscreenBackdrop extends StatelessWidget {
             alignment: Alignment.center,
             gaplessPlayback: true,
             cacheWidth: cacheWidth,
+            cacheHeight: cacheHeight,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
           ),
         ),
         Positioned(

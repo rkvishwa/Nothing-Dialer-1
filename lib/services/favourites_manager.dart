@@ -42,8 +42,10 @@ class FavouritesManager {
   static final ValueNotifier<bool> showFavouritesStripOnRecents =
       ValueNotifier<bool>(false);
 
+  static final RegExp _nonDialCharsRegex = RegExp(r'[^\d+]');
+
   static String normalize(String number) =>
-      number.replaceAll(RegExp(r'[^\d+]'), '');
+      number.replaceAll(_nonDialCharsRegex, '');
 
   static Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -86,12 +88,13 @@ class FavouritesManager {
   static bool isFavourite(String number) {
     final target = normalize(number);
     if (target.isEmpty) return false;
+    final targetSuffix =
+        target.length >= 9 ? target.substring(target.length - 9) : null;
     for (final e in favouritesNotifier.value) {
-      if (normalize(e.number) == target) return true;
-      if (target.length >= 9 && normalize(e.number).length >= 9) {
-        final ta = target.substring(target.length - 9);
-        final tb = normalize(e.number).substring(normalize(e.number).length - 9);
-        if (ta == tb) return true;
+      final norm = normalize(e.number);
+      if (norm == target) return true;
+      if (targetSuffix != null && norm.length >= 9) {
+        if (targetSuffix == norm.substring(norm.length - 9)) return true;
       }
     }
     return false;

@@ -11,14 +11,26 @@ class AvatarShapeClipper extends CustomClipper<Path> {
   final ContactAvatarShape shape;
   final ContactAvatarStyle style;
 
+  static const int _maxCachedPaths = 64;
+  static final Map<String, Path> _pathCache = <String, Path>{};
+
   @override
   Path getClip(Size size) {
+    final key =
+        '${shape.index}:${style.index}:${size.width.toStringAsFixed(1)}x${size.height.toStringAsFixed(1)}';
+    final cached = _pathCache[key];
+    if (cached != null) return cached;
+
     final rect = Offset.zero & size;
-    final path = _getBasePath(rect);
-    if (style == ContactAvatarStyle.nothing) {
-      return _pixelatePath(path, rect);
+    final base = _getBasePath(rect);
+    final result = style == ContactAvatarStyle.nothing
+        ? _pixelatePath(base, rect)
+        : base;
+    if (_pathCache.length >= _maxCachedPaths) {
+      _pathCache.remove(_pathCache.keys.first);
     }
-    return path;
+    _pathCache[key] = result;
+    return result;
   }
 
   Path _getBasePath(Rect rect) {

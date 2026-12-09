@@ -54,6 +54,11 @@ class ContactPhotoCache {
     }
   }
 
+  static void unmarkMissing(String contactId) {
+    if (contactId.isEmpty) return;
+    _missingContactIds.remove(contactId);
+  }
+
   static void invalidate(String contactId) {
     _byContactId.remove(contactId);
     _missingContactIds.remove(contactId);

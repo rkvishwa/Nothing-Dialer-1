@@ -58,38 +58,46 @@ class NotoFontPack {
       ];
 
   /// Fallback chain after a successful download (plus platform generics).
-  static List<String> get fallbackFamilies => [
-        'Noto Sans',
-        'Noto Sans Arabic',
-        'Noto Sans Devanagari',
-        'Noto Sans Tamil',
-        'Noto Sans Telugu',
-        'Noto Sans Kannada',
-        'Noto Sans Malayalam',
-        'Noto Sans Gujarati',
-        'Noto Sans Gurmukhi',
-        'Noto Sans Bengali',
-        'Noto Sans Sinhala',
-        'Noto Sans Thai',
-        'Noto Sans Hebrew',
-        'Noto Sans SC',
-        'Noto Sans TC',
-        'Noto Sans JP',
-        'Noto Sans KR',
-        'Noto Sans Armenian',
-        'Noto Sans Georgian',
-        'Noto Sans Khmer',
-        'Noto Sans Lao',
-        'Noto Sans Myanmar',
-        'Roboto',
-        'sans-serif',
-      ];
+  static const List<String> fallbackFamilies = <String>[
+    'Noto Sans',
+    'Noto Sans Arabic',
+    'Noto Sans Devanagari',
+    'Noto Sans Tamil',
+    'Noto Sans Telugu',
+    'Noto Sans Kannada',
+    'Noto Sans Malayalam',
+    'Noto Sans Gujarati',
+    'Noto Sans Gurmukhi',
+    'Noto Sans Bengali',
+    'Noto Sans Sinhala',
+    'Noto Sans Thai',
+    'Noto Sans Hebrew',
+    'Noto Sans SC',
+    'Noto Sans TC',
+    'Noto Sans JP',
+    'Noto Sans KR',
+    'Noto Sans Armenian',
+    'Noto Sans Georgian',
+    'Noto Sans Khmer',
+    'Noto Sans Lao',
+    'Noto Sans Myanmar',
+    'Roboto',
+    'sans-serif',
+  ];
+
+  static final Map<int, String?> _notoFamilyCache = <int, String?>{};
 
   static TextStyle textStyle({TextStyle? base}) {
     final b = base ?? const TextStyle();
-    return GoogleFonts.notoSans(
-      textStyle: b,
-    ).copyWith(
+    final weight = b.fontWeight ?? FontWeight.w400;
+    final style = b.fontStyle ?? FontStyle.normal;
+    final key = (weight.value << 1) | (style == FontStyle.italic ? 1 : 0);
+    final family = _notoFamilyCache.putIfAbsent(
+      key,
+      () => GoogleFonts.notoSans(fontWeight: weight, fontStyle: style).fontFamily,
+    );
+    return b.copyWith(
+      fontFamily: family,
       fontFamilyFallback: fallbackFamilies,
     );
   }

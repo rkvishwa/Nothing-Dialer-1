@@ -6,6 +6,7 @@ import 'package:nothing_dialer/l10n/app_localizations.dart';
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../services/blocking_manager.dart';
+import '../services/contact_by_phone.dart';
 import '../services/contacts_cache.dart';
 import '../services/dialer_contacts_loader.dart';
 import '../widgets/dialer_font_scope.dart';
@@ -23,8 +24,6 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
   final Set<String> _pendingUnblock = <String>{};
 
   Map<String, String?> _contactNameByBlocked = <String, String?>{};
-  Map<String, String> _exactContactIndex = <String, String>{};
-  Map<String, String> _suffixContactIndex = <String, String>{};
 
   @override
   void initState() {
@@ -56,7 +55,7 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
 
     try {
       await BlockingManager.refreshBlockedNumbers();
-      await _loadContactIndex();
+      await _ensureContactsLoaded();
       _syncContactNamesWithBlockedNumbers(notify: false);
     } finally {
       if (mounted) {
@@ -67,41 +66,17 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
     }
   }
 
-  Future<void> _loadContactIndex() async {
-    final status = await Permission.contacts.request();
+  Future<void> _ensureContactsLoaded() async {
+    var status = await Permission.contacts.status;
     if (!status.isGranted) {
-      _exactContactIndex = <String, String>{};
-      _suffixContactIndex = <String, String>{};
+      status = await Permission.contacts.request();
+    }
+    if (!status.isGranted) {
       _contactsPermissionDenied = true;
       return;
     }
 
-    final contacts = await ContactsCache.load(
-      fetch: DialerContactsLoader.fetchForCache,
-    );
-    final exact = <String, String>{};
-    final suffix = <String, String>{};
-
-    for (final contact in contacts) {
-      final name = contact.displayName.trim();
-      if (name.isEmpty) continue;
-
-      for (final phone in contact.phones) {
-        final normalized = BlockingManager.normalize(phone.number);
-        if (normalized.isEmpty) continue;
-
-        exact.putIfAbsent(normalized, () => name);
-        if (normalized.length >= 9) {
-          suffix.putIfAbsent(
-            normalized.substring(normalized.length - 9),
-            () => name,
-          );
-        }
-      }
-    }
-
-    _exactContactIndex = exact;
-    _suffixContactIndex = suffix;
+    await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
     _contactsPermissionDenied = false;
   }
 
@@ -110,18 +85,11 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
     final resolved = <String, String?>{};
 
     for (final blocked in blockedNumbers) {
-      final normalized = BlockingManager.normalize(blocked);
-      String? name;
-
-      if (normalized.isNotEmpty) {
-        name = _exactContactIndex[normalized];
-        if (name == null && normalized.length >= 9) {
-          name =
-              _suffixContactIndex[normalized.substring(normalized.length - 9)];
-        }
-      }
-
-      resolved[blocked] = name;
+      final matched = _contactsPermissionDenied
+          ? null
+          : findContactByPhone(blocked);
+      final name = matched?.displayName.trim();
+      resolved[blocked] = (name != null && name.isNotEmpty) ? name : null;
     }
 
     if (!notify || !mounted) {
@@ -179,35 +147,39 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
   Future<void> _addNumber() async {
     final controller = TextEditingController();
     final l10n = AppLocalizations.of(context);
-    final result = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-        title: Text(l10n.blockNumber),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.phone,
-          autofocus: true,
-          decoration: InputDecoration(
-            hintText: l10n.enterPhoneNumber,
+    try {
+      final result = await showDialog<String>(
+        context: context,
+        builder: (context) => AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+          title: Text(l10n.blockNumber),
+          content: TextField(
+            controller: controller,
+            keyboardType: TextInputType.phone,
+            autofocus: true,
+            decoration: InputDecoration(
+              hintText: l10n.enterPhoneNumber,
+            ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, controller.text),
+              child: Text(l10n.block),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, controller.text),
-            child: Text(l10n.block),
-          ),
-        ],
-      ),
-    );
+      );
 
-    if (result != null && result.trim().isNotEmpty) {
-      await BlockingManager.blockNumber(result.trim());
-      _refreshData();
+      if (result != null && result.trim().isNotEmpty) {
+        await BlockingManager.blockNumber(result.trim());
+        _refreshData();
+      }
+    } finally {
+      controller.dispose();
     }
   }
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +19,20 @@ Future<void> showLanguagePickerSheet(BuildContext context) {
   );
 }
 
+class _LocalePickerItem {
+  const _LocalePickerItem({
+    required this.tag,
+    required this.name,
+    required this.lowerTag,
+    required this.lowerName,
+  });
+
+  final String tag;
+  final String name;
+  final String lowerTag;
+  final String lowerName;
+}
+
 class _LanguagePickerSheet extends StatefulWidget {
   const _LanguagePickerSheet({required this.parentContext});
 
@@ -28,20 +44,55 @@ class _LanguagePickerSheet extends StatefulWidget {
 
 class _LanguagePickerSheetState extends State<_LanguagePickerSheet> {
   final _searchController = TextEditingController();
+  Timer? _searchDebounce;
   String _query = '';
   late String _selectedPref;
+  late final List<_LocalePickerItem> _allItems;
+  late List<_LocalePickerItem> _filteredItems;
 
   @override
   void initState() {
     super.initState();
     _selectedPref = main_app.localeNotifier.value;
-    _searchController.addListener(() {
-      setState(() => _query = _searchController.text.trim().toLowerCase());
+    _allItems = kAppLanguagePickerLocales.map((locale) {
+      final tag = prefTagFromLocale(locale);
+      final name = nativeLanguageName(tag);
+      return _LocalePickerItem(
+        tag: tag,
+        name: name,
+        lowerTag: tag.toLowerCase(),
+        lowerName: name.toLowerCase(),
+      );
+    }).toList(growable: false);
+    _filteredItems = _allItems;
+    _searchController.addListener(_onSearchChanged);
+  }
+
+  void _onSearchChanged() {
+    final next = _searchController.text.trim().toLowerCase();
+    if (next == _query) return;
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 100), () {
+      if (!mounted) return;
+      setState(() {
+        _query = next;
+        _filteredItems = next.isEmpty
+            ? _allItems
+            : _allItems
+                .where(
+                  (item) =>
+                      item.lowerName.contains(next) ||
+                      item.lowerTag.contains(next),
+                )
+                .toList(growable: false);
+      });
     });
   }
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
+    _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
     super.dispose();
   }
@@ -59,12 +110,7 @@ class _LanguagePickerSheetState extends State<_LanguagePickerSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(widget.parentContext);
     final scheme = Theme.of(context).colorScheme;
-    final locales = kAppLanguagePickerLocales.where((locale) {
-      if (_query.isEmpty) return true;
-      final tag = prefTagFromLocale(locale);
-      final name = nativeLanguageName(tag).toLowerCase();
-      return name.contains(_query) || tag.toLowerCase().contains(_query);
-    }).toList();
+    final items = _filteredItems;
 
     return DraggableScrollableSheet(
       expand: false,
@@ -104,33 +150,35 @@ class _LanguagePickerSheetState extends State<_LanguagePickerSheet> {
                     ),
                   ),
                   Expanded(
-                    child: ListView(
+                    child: ListView.builder(
                       controller: scrollController,
                       padding: const EdgeInsets.only(bottom: 16),
-                      children: [
-                        SettingsPickerOption(
-                          icon: Icons.smartphone_rounded,
-                          label: l10n.languageDeviceDefault,
-                          subtitle: '',
-                          selected: _selectedPref == kAppLocaleSystem,
-                          onTap: () => _select(kAppLocaleSystem),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.fromLTRB(24, 12, 24, 4),
-                          child: Divider(height: 1),
-                        ),
-                        ...locales.map((locale) {
-                          final tag = prefTagFromLocale(locale);
-                          final name = nativeLanguageName(tag);
+                      itemCount: items.length + 2,
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
                           return SettingsPickerOption(
-                            icon: Icons.translate_rounded,
-                            label: name,
-                            subtitle: tag,
-                            selected: _selectedPref == tag,
-                            onTap: () => _select(tag),
+                            icon: Icons.smartphone_rounded,
+                            label: l10n.languageDeviceDefault,
+                            subtitle: '',
+                            selected: _selectedPref == kAppLocaleSystem,
+                            onTap: () => _select(kAppLocaleSystem),
                           );
-                        }),
-                      ],
+                        }
+                        if (index == 1) {
+                          return const Padding(
+                            padding: EdgeInsets.fromLTRB(24, 12, 24, 4),
+                            child: Divider(height: 1),
+                          );
+                        }
+                        final item = items[index - 2];
+                        return SettingsPickerOption(
+                          icon: Icons.translate_rounded,
+                          label: item.name,
+                          subtitle: item.tag,
+                          selected: _selectedPref == item.tag,
+                          onTap: () => _select(item.tag),
+                        );
+                      },
                     ),
                   ),
                 ],

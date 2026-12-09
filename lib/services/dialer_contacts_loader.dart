@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 
 import '../main.dart' as main_app;
+import 'contact_photo_cache.dart';
 
 const kShowMailSyncedContactsPrefKey = 'show_mail_synced_contacts';
 
@@ -47,6 +48,12 @@ class DialerContactsLoader {
       if (id == null || id.isEmpty) continue;
       final name = item['displayName']?.toString() ?? '';
       final phonetic = item['phoneticName']?.toString().trim() ?? '';
+      final hasPhoto = item['hasPhoto'];
+      if (hasPhoto == false) {
+        ContactPhotoCache.markMissing(id);
+      } else if (hasPhoto == true) {
+        ContactPhotoCache.unmarkMissing(id);
+      }
       final phonesRaw = item['phones'];
       final numbers = <String>[];
       if (phonesRaw is List) {

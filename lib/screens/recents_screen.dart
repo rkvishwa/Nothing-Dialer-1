@@ -113,6 +113,7 @@ class _RecentsScreenState extends State<RecentsScreen>
   int _callLogLoadSerial = 0;
   List<Contact> _contactSearchHits = [];
   int _contactSearchGeneration = 0;
+  Timer? _searchDebounce;
 
   static const _channel = MethodChannel('nothing_dialer/control');
 
@@ -121,9 +122,6 @@ class _RecentsScreenState extends State<RecentsScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _loadCallLog();
-    BlockingManager.blockedNumbersNotifier.addListener(
-      _onBlockedNumbersChanged,
-    );
     main_app.recentsRefreshTickNotifier.addListener(_handleRecentsRefreshTick);
     main_app.clearRecentsSearchTickNotifier.addListener(
       _handleExternalClearSearch,
@@ -199,16 +197,10 @@ class _RecentsScreenState extends State<RecentsScreen>
     if (mounted) unawaited(_scheduleRebuild());
   }
 
-  void _onBlockedNumbersChanged() {
-    if (mounted) setState(() {});
-  }
-
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    BlockingManager.blockedNumbersNotifier.removeListener(
-      _onBlockedNumbersChanged,
-    );
     main_app.recentsRefreshTickNotifier.removeListener(
       _handleRecentsRefreshTick,
     );
@@ -260,12 +252,18 @@ class _RecentsScreenState extends State<RecentsScreen>
       final list = fresh.toList()
         ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
       if (list.isEmpty) {
-        if (_entries.isNotEmpty) await _loadCallLog();
+        if (_entries.isNotEmpty) {
+          _entries = [];
+          _lastMaxTimestampMs = null;
+          await _scheduleRebuild();
+        }
         return;
       }
       final maxTs = list.first.timestamp;
-      if (maxTs != null && maxTs != _lastMaxTimestampMs) {
-        await _loadCallLog();
+      if (maxTs != _lastMaxTimestampMs || list.length != _entries.length) {
+        _entries = list;
+        _lastMaxTimestampMs = maxTs;
+        await _scheduleRebuild();
       }
     } catch (_) {}
   }
@@ -279,6 +277,7 @@ class _RecentsScreenState extends State<RecentsScreen>
 
   void _handleExternalClearSearch() {
     if (!mounted || _searchQuery.isEmpty) return;
+    _searchDebounce?.cancel();
     setState(() {
       _searchController.clear();
       _searchQuery = '';
@@ -458,10 +457,12 @@ class _RecentsScreenState extends State<RecentsScreen>
     final generation = ++_contactSearchGeneration;
     final query = _searchQuery;
 
-    final status = await Permission.contacts.request();
+    final status = await Permission.contacts.status;
     if (!mounted || generation != _contactSearchGeneration) return;
     if (!status.isGranted) {
-      setState(() => _contactSearchHits = []);
+      if (_contactSearchHits.isNotEmpty) {
+        setState(() => _contactSearchHits = []);
+      }
       return;
     }
 
@@ -642,29 +643,38 @@ class _RecentsScreenState extends State<RecentsScreen>
     final showContacts =
         main_app.recentsSearchShowContactsNotifier.value &&
         _contactSearchHits.isNotEmpty;
+    final hasRecents = _recentsSearchHasMatches;
+    final recentsCount = hasRecents ? _flatItems.length : 1;
+    final contactsSectionCount =
+        showContacts ? (1 + _contactSearchHits.length) : 0;
+    final totalCount = recentsCount + contactsSectionCount;
 
-    return ListView(
+    return ListView.builder(
       controller: _listScrollController,
       padding: const EdgeInsets.only(top: 8, bottom: 120),
-      children: [
-        if (!_recentsSearchHasMatches)
-          showContacts
-              ? _buildCompactRecentsSearchEmpty(l10n)
-              : SizedBox(
-                  height: MediaQuery.sizeOf(context).height * 0.35,
-                  child: _EmptyState(
-                    icon: Icons.history,
-                    title: l10n.noRecentCalls,
-                    subtitle: l10n.callHistoryEmpty,
-                  ),
-                )
-        else
-          ..._flatItems.map((item) => _buildFlatItem(context, l10n, item)),
-        if (showContacts) ...[
-          _buildFromContactsSectionHeader(l10n),
-          ..._contactSearchHits.map(_buildContactSearchRow),
-        ],
-      ],
+      itemCount: totalCount,
+      itemBuilder: (context, idx) {
+        if (idx < recentsCount) {
+          if (!hasRecents) {
+            return showContacts
+                ? _buildCompactRecentsSearchEmpty(l10n)
+                : SizedBox(
+                    height: MediaQuery.sizeOf(context).height * 0.35,
+                    child: _EmptyState(
+                      icon: Icons.history,
+                      title: l10n.noRecentCalls,
+                      subtitle: l10n.callHistoryEmpty,
+                    ),
+                  );
+          }
+          return _buildFlatItem(context, l10n, _flatItems[idx]);
+        }
+        final contactIdx = idx - recentsCount;
+        if (contactIdx == 0) {
+          return _buildFromContactsSectionHeader(l10n);
+        }
+        return _buildContactSearchRow(_contactSearchHits[contactIdx - 1]);
+      },
     );
   }
 
@@ -1056,8 +1066,9 @@ class _RecentsScreenState extends State<RecentsScreen>
         ),
     ];
 
-    final overlay =
-        Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final overlayRenderObject = Overlay.of(context).context.findRenderObject();
+    if (overlayRenderObject is! RenderBox) return;
+    final overlay = overlayRenderObject;
     // Sit just under the row so the menu doesn’t cover the pressed number.
     final anchor = overlay.globalToLocal(globalPosition) + const Offset(0, 14);
 
@@ -1457,14 +1468,26 @@ class _RecentsScreenState extends State<RecentsScreen>
             child: TextField(
               controller: _searchController,
               onChanged: (v) {
+                _searchDebounce?.cancel();
                 setState(() {
                   _searchQuery = v;
                   main_app.recentsSearchActiveNotifier.value = v.isNotEmpty;
                   if (v.isEmpty) _contactSearchHits = [];
                 });
-                unawaited(_scheduleRebuild());
-                unawaited(_scheduleContactSearch());
-                if (v.isEmpty) _scheduleResetScrollToTop();
+                if (v.isEmpty) {
+                  _contactSearchGeneration++;
+                  unawaited(_scheduleRebuild());
+                  _scheduleResetScrollToTop();
+                } else {
+                  _searchDebounce = Timer(
+                    const Duration(milliseconds: 120),
+                    () {
+                      if (!mounted) return;
+                      unawaited(_scheduleRebuild());
+                      unawaited(_scheduleContactSearch());
+                    },
+                  );
+                }
               },
               style: context.dialerTextStyle(
                 DialerFontRole.primary,
@@ -1911,7 +1934,9 @@ class _CallTileState extends State<_CallTile>
                     children: [
                       Expanded(
                         child: Text(
-                          '${group.count} calls in selected period',
+                          AppLocalizations.of(
+                            context,
+                          ).callsInSelectedPeriod(group.count),
                           style: context.dialerTextStyle(
                             DialerFontRole.secondary,
                             TextStyle(

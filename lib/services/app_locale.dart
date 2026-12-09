@@ -8,18 +8,22 @@ const String kAppLocalePrefKey = 'app_locale';
 /// Stored value meaning follow the device locale.
 const String kAppLocaleSystem = 'system';
 
+List<Locale>? _cachedPickerLocales;
+
 /// Locales offered in Settings (native CLDR names, app-supported only).
 List<Locale> get kAppLanguagePickerLocales {
-  final tags = AppLocalizations.supportedLocales
-      .map(prefTagFromLocale)
-      .toSet()
-      .toList()
-    ..sort((a, b) {
-      final na = nativeLanguageName(a);
-      final nb = nativeLanguageName(b);
-      return na.compareTo(nb);
-    });
-  return tags.map(_localeFromTag).toList();
+  return _cachedPickerLocales ??= (() {
+    final tags = AppLocalizations.supportedLocales
+        .map(prefTagFromLocale)
+        .toSet()
+        .toList()
+      ..sort((a, b) {
+        final na = nativeLanguageName(a);
+        final nb = nativeLanguageName(b);
+        return na.compareTo(nb);
+      });
+    return List<Locale>.unmodifiable(tags.map(_localeFromTag));
+  })();
 }
 
 Locale? localeFromPref(String? stored) {

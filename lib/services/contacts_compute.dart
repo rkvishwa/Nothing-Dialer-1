@@ -35,84 +35,68 @@ bool _rowMatchesQuery(
   return np.contains(nq) || nd.contains(nq);
 }
 
+class _DecoratedContactRow {
+  const _DecoratedContactRow({
+    required this.id,
+    required this.section,
+    required this.sortKey,
+  });
+
+  final String id;
+  final String section;
+  final String sortKey;
+}
+
 List<Map<String, dynamic>> _buildContactsFlat(ContactsComputeArgs args) {
   final q = args.query.toLowerCase().trim();
-  var filtered = args.rows;
-  if (q.isNotEmpty) {
-    filtered = args.rows
-        .where((r) => _rowMatchesQuery(r, q, args.japaneseSort))
-        .toList();
-  }
+  final filtered = q.isEmpty
+      ? args.rows
+      : args.rows
+          .where((r) => _rowMatchesQuery(r, q, args.japaneseSort))
+          .toList();
 
-  filtered.sort((a, b) {
-    final displayA = a['displayName'] as String? ?? '';
-    final displayB = b['displayName'] as String? ?? '';
-    final phoneticA = a['phoneticName'] as String? ?? '';
-    final phoneticB = b['phoneticName'] as String? ?? '';
+  // Precompute section label and sort key once per contact (O(N) instead of O(N log N)).
+  final decorated = <_DecoratedContactRow>[
+    for (final r in filtered)
+      _DecoratedContactRow(
+        id: r['id'] as String,
+        section: contactSectionLabel(
+          displayName: r['displayName'] as String? ?? '',
+          phoneticName: r['phoneticName'] as String? ?? '',
+          japaneseSort: args.japaneseSort,
+        ),
+        sortKey: contactSortKey(
+          displayName: r['displayName'] as String? ?? '',
+          phoneticName: r['phoneticName'] as String? ?? '',
+          japaneseSort: args.japaneseSort,
+        ),
+      ),
+  ];
 
-    final secA = contactSectionLabel(
-      displayName: displayA,
-      phoneticName: phoneticA,
-      japaneseSort: args.japaneseSort,
-    );
-    final secB = contactSectionLabel(
-      displayName: displayB,
-      phoneticName: phoneticB,
-      japaneseSort: args.japaneseSort,
-    );
+  decorated.sort((a, b) {
     final sectionCmp = compareContactSectionKeys(
-      secA,
-      secB,
+      a.section,
+      b.section,
       japaneseSort: args.japaneseSort,
     );
     if (sectionCmp != 0) return sectionCmp;
-
-    final keyA = contactSortKey(
-      displayName: displayA,
-      phoneticName: phoneticA,
-      japaneseSort: args.japaneseSort,
-    );
-    final keyB = contactSortKey(
-      displayName: displayB,
-      phoneticName: phoneticB,
-      japaneseSort: args.japaneseSort,
-    );
     return compareContactSortKeys(
-      keyA,
-      keyB,
+      a.sortKey,
+      b.sortKey,
       japaneseSort: args.japaneseSort,
     );
   });
 
-  final map = <String, List<String>>{};
-  for (final r in filtered) {
-    final display = r['displayName'] as String? ?? '';
-    final phonetic = r['phoneticName'] as String? ?? '';
-    final sectionKey = contactSectionLabel(
-      displayName: display,
-      phoneticName: phonetic,
-      japaneseSort: args.japaneseSort,
-    );
-    map.putIfAbsent(sectionKey, () => []).add(r['id'] as String);
-  }
-
-  final sortedKeys = map.keys.toList()
-    ..sort(
-      (a, b) => compareContactSectionKeys(
-        a,
-        b,
-        japaneseSort: args.japaneseSort,
-      ),
-    );
-
   final out = <Map<String, dynamic>>[
     {'kind': 'create_new'},
   ];
-  for (final section in sortedKeys) {
-    out.add({'kind': 'section', 'label': section});
-    for (final id in map[section]!) {
-      out.add({'kind': 'contact_id', 'id': id});
+  String? currentSection;
+  for (final item in decorated) {
+    if (item.section != currentSection) {
+      currentSection = item.section;
+      out.add({'kind': 'section', 'label': currentSection});
     }
+    out.add({'kind': 'contact_id', 'id': item.id});
   }
   return out;
 }

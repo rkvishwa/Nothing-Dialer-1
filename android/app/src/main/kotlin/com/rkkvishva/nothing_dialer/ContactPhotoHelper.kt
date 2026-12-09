@@ -1,8 +1,10 @@
 package com.rkkvishva.nothing_dialer
 
+import android.Manifest
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -18,6 +20,8 @@ import android.view.ViewOutlineProvider
 import android.view.Gravity
 import android.widget.FrameLayout
 import android.widget.ImageView
+import androidx.core.content.ContextCompat
+import java.io.ByteArrayOutputStream
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -105,6 +109,11 @@ object ContactPhotoHelper {
     }
 
     fun loadContactPhotoUri(context: Context, phoneNumber: String): Uri? {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            return null
+        }
         val lookupBaseUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             ContactsContract.PhoneLookup.ENTERPRISE_CONTENT_FILTER_URI
         } else {
@@ -144,12 +153,13 @@ object ContactPhotoHelper {
         return null
     }
 
-    fun loadBitmap(context: Context, uri: Uri, maxDimension: Int = 1440): Bitmap? {
+    fun loadBitmap(context: Context, uri: Uri, maxDimension: Int = 1080): Bitmap? {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(uri)?.use { stream ->
                 BitmapFactory.decodeStream(stream, null, bounds)
             }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
             var sampleSize = 1
             val largestDimension = maxOf(bounds.outWidth, bounds.outHeight)
@@ -179,13 +189,18 @@ object ContactPhotoHelper {
         contactId: String,
         preferFullPhoto: Boolean,
     ): ByteArray? {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            return null
+        }
         val id = contactId.toLongOrNull() ?: return null
         val contactUri = ContentUris.withAppendedId(
             ContactsContract.Contacts.CONTENT_URI,
             id,
         )
         return try {
-            ContactsContract.Contacts.openContactPhotoInputStream(
+            val raw = ContactsContract.Contacts.openContactPhotoInputStream(
                 context.contentResolver,
                 contactUri,
                 preferFullPhoto,
@@ -199,6 +214,43 @@ object ContactPhotoHelper {
                 } else {
                     null
                 }
+            if (raw == null || raw.isEmpty()) return null
+            // Bound payload transferred over Binder/MethodChannel to prevent OOM / TransactionTooLargeException.
+            val maxBytes = if (preferFullPhoto) 384 * 1024 else 128 * 1024
+            if (raw.size <= maxBytes) return raw
+            val maxDim = if (preferFullPhoto) 1080 else 256
+            downsamplePhotoBytes(raw, maxDim) ?: raw
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun downsamplePhotoBytes(raw: ByteArray, maxDimension: Int): ByteArray? {
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(raw, 0, raw.size, bounds)
+            val w = bounds.outWidth
+            val h = bounds.outHeight
+            if (w <= 0 || h <= 0) return null
+
+            var sampleSize = 1
+            val largest = maxOf(w, h)
+            while (largest / (sampleSize * 2) >= maxDimension) {
+                sampleSize *= 2
+            }
+            val decoded = BitmapFactory.decodeByteArray(
+                raw,
+                0,
+                raw.size,
+                BitmapFactory.Options().apply { inSampleSize = sampleSize },
+            ) ?: return null
+            try {
+                val out = ByteArrayOutputStream()
+                decoded.compress(Bitmap.CompressFormat.JPEG, 85, out)
+                out.toByteArray()
+            } finally {
+                decoded.recycle()
+            }
         } catch (_: Throwable) {
             null
         }
@@ -206,6 +258,11 @@ object ContactPhotoHelper {
 
     fun saveContactPhoto(context: Context, contactId: String, photo: ByteArray): Boolean {
         if (contactId.isBlank() || photo.isEmpty()) return false
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CONTACTS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            return false
+        }
 
         val rawContacts = mutableListOf<Pair<Long, String>>()
         try {
@@ -460,10 +517,17 @@ object ContactPhotoHelper {
 }
 
 class ContactAvatarFrameLayout(context: Context) : FrameLayout(context) {
+    private var cachedPath: Path? = null
+    private var cachedWidth: Int = -1
+    private var cachedHeight: Int = -1
+    private var cachedShape: String = ""
+    private var cachedStyle: String = ""
+
     var avatarShape: String = "circle"
         set(value) {
             if (field == value) return
             field = value
+            cachedPath = null
             invalidate()
         }
 
@@ -471,6 +535,7 @@ class ContactAvatarFrameLayout(context: Context) : FrameLayout(context) {
         set(value) {
             if (field == value) return
             field = value
+            cachedPath = null
             invalidate()
         }
 
@@ -479,10 +544,25 @@ class ContactAvatarFrameLayout(context: Context) : FrameLayout(context) {
             super.draw(canvas)
             return
         }
+        val path = if (
+            cachedPath != null &&
+            cachedWidth == width &&
+            cachedHeight == height &&
+            cachedShape == avatarShape &&
+            cachedStyle == avatarStyle
+        ) {
+            cachedPath!!
+        } else {
+            ContactPhotoHelper.avatarPath(width, height, avatarShape, avatarStyle).also {
+                cachedPath = it
+                cachedWidth = width
+                cachedHeight = height
+                cachedShape = avatarShape
+                cachedStyle = avatarStyle
+            }
+        }
         val saveCount = canvas.save()
-        canvas.clipPath(
-            ContactPhotoHelper.avatarPath(width, height, avatarShape, avatarStyle),
-        )
+        canvas.clipPath(path)
         super.draw(canvas)
         canvas.restoreToCount(saveCount)
     }

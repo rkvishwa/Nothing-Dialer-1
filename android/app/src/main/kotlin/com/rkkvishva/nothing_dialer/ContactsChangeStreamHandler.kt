@@ -9,9 +9,10 @@ import android.provider.ContactsContract
 import io.flutter.plugin.common.EventChannel
 
 class ContactsChangeStreamHandler(
-    private val context: Context,
+    context: Context,
 ) : EventChannel.StreamHandler {
 
+    private val appContext: Context = context.applicationContext
     private var observer: ContentObserver? = null
     private var eventSink: EventChannel.EventSink? = null
     private val debounceHandler = Handler(Looper.getMainLooper())
@@ -29,7 +30,7 @@ class ContactsChangeStreamHandler(
                 scheduleNotify()
             }
         }
-        val resolver = context.contentResolver
+        val resolver = appContext.contentResolver
         resolver.registerContentObserver(
             ContactsContract.Contacts.CONTENT_URI,
             true,
@@ -52,7 +53,7 @@ class ContactsChangeStreamHandler(
     override fun onCancel(arguments: Any?) {
         pendingNotify?.let { debounceHandler.removeCallbacks(it) }
         pendingNotify = null
-        observer?.let { context.contentResolver.unregisterContentObserver(it) }
+        observer?.let { appContext.contentResolver.unregisterContentObserver(it) }
         observer = null
         eventSink = null
     }

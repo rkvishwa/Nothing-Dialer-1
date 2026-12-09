@@ -25,7 +25,7 @@ class OngoingCallBanner extends StatelessWidget {
   }
 
   static void returnToCall() {
-    _controlChannel.invokeMethod('returnToCall');
+    _controlChannel.invokeMethod('returnToCall').catchError((_) {});
   }
 
   @override

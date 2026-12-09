@@ -240,6 +240,10 @@ bool _containsKanji(String s) {
   return false;
 }
 
+final RegExp _upperAsciiRegex = RegExp(r'[A-Z]');
+final RegExp _asciiLetterRegex = RegExp(r'[a-zA-Z]');
+final RegExp _singleUpperAsciiRegex = RegExp(r'^[A-Z]$');
+
 /// Section label for a row in the contacts list.
 String contactSectionLabel({
   required String displayName,
@@ -250,7 +254,7 @@ String contactSectionLabel({
     final name = displayName.trim();
     if (name.isEmpty) return '#';
     final key = name[0].toUpperCase();
-    return RegExp(r'[A-Z]').hasMatch(key) ? key : '#';
+    return _upperAsciiRegex.hasMatch(key) ? key : '#';
   }
 
   final sortKey = contactSortKey(
@@ -267,7 +271,7 @@ String contactSectionLabel({
 
   // Kana sort key should always map; fallback for mixed keys.
   final first = sortKey[0];
-  if (RegExp(r'[a-zA-Z]').hasMatch(first)) {
+  if (_asciiLetterRegex.hasMatch(first)) {
     return first.toUpperCase();
   }
 
@@ -355,6 +359,7 @@ String? _gojuonSectionFor(String firstHiragana) {
 }
 
 int compareContactSectionKeys(String a, String b, {required bool japaneseSort}) {
+  if (a == b) return 0;
   if (!japaneseSort) {
     if (a == '#') return 1;
     if (b == '#') return -1;
@@ -364,7 +369,7 @@ int compareContactSectionKeys(String a, String b, {required bool japaneseSort}) 
   int group(String s) {
     if (s == '#') return 2;
     if (kJapaneseGojuonSections.contains(s)) return 0;
-    if (RegExp(r'^[A-Z]$').hasMatch(s)) return 1;
+    if (_singleUpperAsciiRegex.hasMatch(s)) return 1;
     return 2;
   }
 

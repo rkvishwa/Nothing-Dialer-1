@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognizerIntent
 import android.provider.Settings
 import android.telecom.Call
@@ -19,6 +21,7 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import io.flutter.embedding.android.FlutterActivity
 import java.util.Locale
+import java.util.concurrent.Executors
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -42,6 +45,37 @@ class MainActivity : FlutterActivity() {
 
         @Volatile
         var pendingLaunchTab: String? = null
+
+        private val ioExecutor = Executors.newFixedThreadPool(3)
+        private val mainHandler = Handler(Looper.getMainLooper())
+    }
+
+    private fun runOnIo(
+        result: MethodChannel.Result,
+        errorCode: String,
+        work: () -> Any?,
+    ) {
+        ioExecutor.execute {
+            try {
+                val value = work()
+                mainHandler.post {
+                    try {
+                        result.success(value)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Ignored reply error ($errorCode): ${e.message}")
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "$errorCode failed", e)
+                mainHandler.post {
+                    try {
+                        result.error(errorCode, e.message, null)
+                    } catch (replyErr: Exception) {
+                        Log.w(TAG, "Ignored error reply ($errorCode): ${replyErr.message}")
+                    }
+                }
+            }
+        }
     }
 
     private var methodChannel: MethodChannel? = null
@@ -120,7 +154,7 @@ class MainActivity : FlutterActivity() {
         EventChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "nothing_dialer/contacts",
-        ).setStreamHandler(ContactsChangeStreamHandler(this))
+        ).setStreamHandler(ContactsChangeStreamHandler(applicationContext))
 
         methodChannel!!.setMethodCallHandler { call, result ->
             when (call.method) {
@@ -151,17 +185,16 @@ class MainActivity : FlutterActivity() {
                     val args = call.arguments as? Map<*, *>
                     val includeMailSynced =
                         args?.get("includeMailSynced") as? Boolean ?: false
-                    try {
-                        result.success(
-                            DialerContactsLoader.list(this@MainActivity, includeMailSynced),
-                        )
-                    } catch (e: Exception) {
-                        Log.e(TAG, "listDialerContacts failed", e)
-                        result.error("CONTACTS", e.message, null)
+                    val appCtx = applicationContext
+                    runOnIo(result, "CONTACTS") {
+                        DialerContactsLoader.list(appCtx, includeMailSynced)
                     }
                 }
                 "getSimCards" -> {
-                    result.success(getSimCards())
+                    val appCtx = applicationContext
+                    runOnIo(result, "SIM_CARDS") {
+                        getSimCards(appCtx)
+                    }
                 }
                 "placeCallWithSim" -> {
                     val args = call.arguments as? Map<*, *>
@@ -235,15 +268,20 @@ class MainActivity : FlutterActivity() {
                 "getCallState" -> {
                     val currentCall = GlyphInCallService.currentCall
                     if (currentCall != null) {
+                        val callState = currentCall.state
                         val handle = currentCall.details?.handle
                         val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-                        val contactName = getContactName(number)
-                        result.success(mapOf(
-                            "state" to currentCall.state,
-                            "number" to number,
-                            "contactName" to contactName,
-                            "simLabel" to getSimLabelForCall(currentCall)
-                        ))
+                        val simLabel = getSimLabelForCall(currentCall)
+                        val appCtx = applicationContext
+                        runOnIo(result, "CALL_STATE") {
+                            val contactName = ContactLookup.getContactName(appCtx, number)
+                            mapOf(
+                                "state" to callState,
+                                "number" to number,
+                                "contactName" to contactName,
+                                "simLabel" to simLabel,
+                            )
+                        }
                     } else {
                         result.success(null)
                     }
@@ -344,13 +382,10 @@ class MainActivity : FlutterActivity() {
                     if (contactId.isNullOrBlank() || bytes == null || bytes.isEmpty()) {
                         result.error("INVALID_ARGS", "Missing contact ID or photo bytes", null)
                     } else {
-                        result.success(
-                            ContactPhotoHelper.saveContactPhoto(
-                                this@MainActivity,
-                                contactId,
-                                bytes,
-                            ),
-                        )
+                        val appCtx = applicationContext
+                        runOnIo(result, "SET_PHOTO_FAILED") {
+                            ContactPhotoHelper.saveContactPhoto(appCtx, contactId, bytes)
+                        }
                     }
                 }
                 "getContactPhoto" -> {
@@ -360,17 +395,21 @@ class MainActivity : FlutterActivity() {
                     if (contactId.isNullOrBlank()) {
                         result.error("INVALID_ARGS", "Missing contact ID", null)
                     } else {
-                        result.success(
+                        val appCtx = applicationContext
+                        runOnIo(result, "GET_PHOTO_FAILED") {
                             ContactPhotoHelper.loadContactPhotoBytes(
-                                this@MainActivity,
+                                appCtx,
                                 contactId,
                                 preferFullPhoto,
-                            ),
-                        )
+                            )
+                        }
                     }
                 }
                 "listRingtones" -> {
-                    result.success(RingtoneHelper.listRingtones(this))
+                    val appCtx = applicationContext
+                    runOnIo(result, "LIST_RINGTONES_FAILED") {
+                        RingtoneHelper.listRingtones(appCtx)
+                    }
                 }
                 "getContactRingtone" -> {
                     val args = call.arguments as? Map<*, *>
@@ -379,7 +418,10 @@ class MainActivity : FlutterActivity() {
                     if (contactId.isNullOrBlank()) {
                         result.error("INVALID_ARGS", "Contact ID is null", null)
                     } else {
-                        result.success(RingtoneHelper.getContactRingtone(this, contactId))
+                        val appCtx = applicationContext
+                        runOnIo(result, "GET_RINGTONE_FAILED") {
+                            RingtoneHelper.getContactRingtone(appCtx, contactId)
+                        }
                     }
                 }
                 "previewRingtone" -> {
@@ -396,6 +438,9 @@ class MainActivity : FlutterActivity() {
                     // Legacy system picker path. Prefer listRingtones + setContactRingtone
                     // so OEM pickers cannot mutate the phone-wide default. Still snapshots
                     // and restores the default as a safety net.
+                    ringtoneResult?.success(
+                        mapOf("cancelled" to true, "selection" to null, "uri" to null),
+                    )
                     ringtoneResult = result
                     defaultRingtoneBeforePick = RingtoneHelper.getActualDefaultUri(this)
                     val args = call.arguments as? Map<*, *>
@@ -411,7 +456,13 @@ class MainActivity : FlutterActivity() {
                         // Do not request the picker to write the default ringtone.
                         putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, existingUri)
                     }
-                    startActivityForResult(intent, REQUEST_PICK_RINGTONE)
+                    try {
+                        startActivityForResult(intent, REQUEST_PICK_RINGTONE)
+                    } catch (e: Exception) {
+                        defaultRingtoneBeforePick = null
+                        ringtoneResult?.error("PICK_RINGTONE_FAILED", e.message, null)
+                        ringtoneResult = null
+                    }
                 }
                 "addToExistingContact" -> {
                     val args = call.arguments as? Map<*, *>
@@ -446,14 +497,16 @@ class MainActivity : FlutterActivity() {
                     val args = call.arguments as? Map<*, *>
                     val number = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
                     if (number.isNotEmpty()) {
-                        try {
+                        val appCtx = applicationContext
+                        runOnIo(result, "BLOCK_FAILED") {
                             val values = android.content.ContentValues().apply {
                                 put(android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER, number)
                             }
-                            contentResolver.insert(android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI, values)
-                            result.success(true)
-                        } catch (e: Exception) {
-                            result.error("BLOCK_FAILED", e.message, null)
+                            appCtx.contentResolver.insert(
+                                android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI,
+                                values,
+                            )
+                            true
                         }
                     } else {
                         result.error("INVALID_NUMBER", "Number is empty", null)
@@ -463,39 +516,41 @@ class MainActivity : FlutterActivity() {
                     val args = call.arguments as? Map<*, *>
                     val number = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
                     if (number.isNotEmpty()) {
-                        try {
+                        val appCtx = applicationContext
+                        runOnIo(result, "UNBLOCK_FAILED") {
                             var deleted = 0
                             try {
-                                deleted = android.provider.BlockedNumberContract.unblock(this@MainActivity, number)
+                                deleted = android.provider.BlockedNumberContract.unblock(appCtx, number)
                             } catch (_: Exception) {
                                 // Fallback to direct delete below.
                             }
                             if (deleted == 0) {
-                                deleted = contentResolver.delete(
+                                deleted = appCtx.contentResolver.delete(
                                     android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI,
                                     "${android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER} = ?",
                                     arrayOf(number)
                                 )
                             }
-                            result.success(deleted > 0)
-                        } catch (e: Exception) {
-                            result.error("UNBLOCK_FAILED", e.message, null)
+                            deleted > 0
                         }
                     } else {
                         result.error("INVALID_NUMBER", "Number is empty", null)
                     }
                 }
                 "getBlockedNumbers" -> {
-                    try {
+                    val appCtx = applicationContext
+                    runOnIo(result, "GET_BLOCKED_FAILED") {
                         val blockedNumbers = mutableListOf<String>()
-                        contentResolver.query(
+                        appCtx.contentResolver.query(
                             android.provider.BlockedNumberContract.BlockedNumbers.CONTENT_URI,
                             arrayOf(android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER),
                             null,
                             null,
                             null
                         )?.use { cursor ->
-                            val numberIndex = cursor.getColumnIndex(android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER)
+                            val numberIndex = cursor.getColumnIndex(
+                                android.provider.BlockedNumberContract.BlockedNumbers.COLUMN_ORIGINAL_NUMBER,
+                            )
                             if (numberIndex != -1) {
                                 while (cursor.moveToNext()) {
                                     val number = cursor.getString(numberIndex)
@@ -505,9 +560,7 @@ class MainActivity : FlutterActivity() {
                                 }
                             }
                         }
-                        result.success(blockedNumbers)
-                    } catch (e: Exception) {
-                        result.error("GET_BLOCKED_FAILED", e.message, null)
+                        blockedNumbers
                     }
                 }
 
@@ -522,7 +575,10 @@ class MainActivity : FlutterActivity() {
                 "getRingtoneTitle" -> {
                     val uriString = (call.arguments as? Map<*, *>)?.get("uri") as? String
                         ?: call.arguments as? String
-                    result.success(RingtoneHelper.getRingtoneTitle(this, uriString))
+                    val appCtx = applicationContext
+                    runOnIo(result, "GET_RINGTONE_TITLE_FAILED") {
+                        RingtoneHelper.getRingtoneTitle(appCtx, uriString)
+                    }
                 }
                 "setContactRingtone" -> {
                     val args = call.arguments as? Map<*, *>
@@ -534,27 +590,40 @@ class MainActivity : FlutterActivity() {
                         null
                     }
                     if (contactId != null) {
-                        // Ensure we never accidentally write the phone-wide default.
-                        val beforeDefault = RingtoneHelper.getActualDefaultUri(this)
-                        val ok = RingtoneHelper.setContactRingtone(this, contactId, ringtoneUri)
-                        val afterDefault = RingtoneHelper.getActualDefaultUri(this)
-                        if (beforeDefault != null && afterDefault != beforeDefault) {
-                            RingtoneHelper.restoreDefaultUri(this, beforeDefault)
-                        }
-                        if (ok) {
-                            result.success(RingtoneHelper.getContactRingtone(this, contactId))
-                        } else {
-                            result.error(
-                                "SET_RINGTONE_FAILED",
-                                "Could not update contact ringtone",
-                                null,
-                            )
+                        val appCtx = applicationContext
+                        ioExecutor.execute {
+                            try {
+                                // Ensure we never accidentally write the phone-wide default.
+                                val beforeDefault = RingtoneHelper.getActualDefaultUri(appCtx)
+                                val ok = RingtoneHelper.setContactRingtone(appCtx, contactId, ringtoneUri)
+                                val afterDefault = RingtoneHelper.getActualDefaultUri(appCtx)
+                                if (beforeDefault != null && afterDefault != beforeDefault) {
+                                    RingtoneHelper.restoreDefaultUri(appCtx, beforeDefault)
+                                }
+                                if (ok) {
+                                    val updated = RingtoneHelper.getContactRingtone(appCtx, contactId)
+                                    mainHandler.post { result.success(updated) }
+                                } else {
+                                    mainHandler.post {
+                                        result.error(
+                                            "SET_RINGTONE_FAILED",
+                                            "Could not update contact ringtone",
+                                            null,
+                                        )
+                                    }
+                                }
+                            } catch (e: Exception) {
+                                mainHandler.post {
+                                    result.error("SET_RINGTONE_FAILED", e.message, null)
+                                }
+                            }
                         }
                     } else {
                         result.error("INVALID_ARGS", "Contact ID is null", null)
                     }
                 }
                 "startVoiceSearch" -> {
+                    voiceSearchResult?.success(null)
                     voiceSearchResult = result
                     val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                         putExtra(
@@ -577,8 +646,7 @@ class MainActivity : FlutterActivity() {
                         // No speech recognizer on this device/profile.
                         voiceSearchResult?.error(
                             "NO_RECOGNIZER",
-                            "No speech recognizer installed on this device. " +
-                                "Install Google app or enable Device Speech Services.",
+                            getString(R.string.native_no_speech_recognizer),
                             null
                         )
                         voiceSearchResult = null
@@ -595,8 +663,8 @@ class MainActivity : FlutterActivity() {
 
     // ── SIM Cards ─────────────────────────────────────────────────────────────
 
-    private fun getSimCards(): List<Map<String, Any>> {
-        val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
+    private fun getSimCards(context: Context = this): List<Map<String, Any>> {
+        val tm = context.getSystemService(TELECOM_SERVICE) as TelecomManager
         val accounts: List<PhoneAccountHandle> = try {
             tm.callCapablePhoneAccounts
         } catch (_: SecurityException) {
@@ -857,6 +925,12 @@ class MainActivity : FlutterActivity() {
      * crash the entire app on activity destroy.
      */
     override fun onDestroy() {
+        ringtoneResult?.success(
+            mapOf("cancelled" to true, "selection" to null, "uri" to null),
+        )
+        ringtoneResult = null
+        voiceSearchResult?.success(null)
+        voiceSearchResult = null
         try {
             super.onDestroy()
         } catch (e: IllegalArgumentException) {

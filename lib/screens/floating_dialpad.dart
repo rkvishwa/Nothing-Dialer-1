@@ -399,8 +399,10 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
   }
 
   String _getInitials(String name) {
-    if (name.isEmpty) return '?';
-    final parts = name.trim().split(' ');
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return '?';
+    final parts = trimmed.split(RegExp(r'\s+'));
+    if (parts.isEmpty || parts.first.isEmpty) return '?';
     if (parts.length == 1) return parts[0][0].toUpperCase();
     return '${parts[0][0]}${parts.last[0]}'.toUpperCase();
   }
@@ -543,9 +545,11 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
                           AppLocalizations.of(context).addToExistingContactAction,
                           () {
                             Navigator.pop(context);
-                            _channel.invokeMethod('addToExistingContact', {
-                              'number': digits,
-                            });
+                            _channel
+                                .invokeMethod('addToExistingContact', {
+                                  'number': digits,
+                                })
+                                .catchError((_) {});
                           },
                         );
                       } else {
@@ -554,9 +558,11 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
                           AppLocalizations.of(context).sendMessage,
                           () {
                             Navigator.pop(context);
-                            _channel.invokeMethod('openSmsApp', {
-                              'number': digits,
-                            });
+                            _channel
+                                .invokeMethod('openSmsApp', {
+                                  'number': digits,
+                                })
+                                .catchError((_) {});
                           },
                         );
                       }
@@ -609,7 +615,7 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
           child: sheetBody,
         );
       },
-      child: _buildDialPad(),
+      child: RepaintBoundary(child: _buildDialPad()),
     ),
     );
   }

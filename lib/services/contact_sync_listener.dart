@@ -36,24 +36,28 @@ class ContactSyncListener {
     _subscription = null;
   }
 
-  /// Fallback when returning from Google Contacts without a provider event.
-  /// Skipped when a contact change was just applied, so switching back to the
-  /// app does not reload the address book every time.
+  /// Periodic staleness fallback when returning from an external app if the
+  /// ContentObserver was not delivered. Avoids wiping the cache on every resume.
   static void onAppResumed() {
     if (kIsWeb || !Platform.isAndroid) return;
+    if (!ContactsCache.hasData) return;
+    final last = _lastPublish;
+    if (last != null &&
+        DateTime.now().difference(last) < const Duration(minutes: 5)) {
+      return;
+    }
     _resumeDebounce?.cancel();
-    _resumeDebounce = Timer(const Duration(milliseconds: 400), () {
-      final last = _lastPublish;
-      if (last != null &&
-          DateTime.now().difference(last) < const Duration(seconds: 2)) {
-        return;
-      }
-      _handleContactsChanged();
+    _resumeDebounce = Timer(const Duration(milliseconds: 500), () {
+      _publish();
     });
   }
 
   static void _handleContactsChanged() {
-    _publish();
+    final last = _lastPublish;
+    if (last == null ||
+        DateTime.now().difference(last) >= const Duration(milliseconds: 800)) {
+      _publish();
+    }
     // One later pass for a phone number that lands after the contact row.
     _followUp?.cancel();
     _followUp = Timer(const Duration(milliseconds: 1500), _publish);

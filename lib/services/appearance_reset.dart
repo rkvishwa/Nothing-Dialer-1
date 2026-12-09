@@ -82,7 +82,11 @@ Future<void> resetAppearanceCustomizationToDefaults({
     await clearSimIconCustomization(prefs: prefs, index: i);
   }
 
-  await LauncherIconManager.setVariant(LauncherIconVariant.classic);
+  try {
+    await LauncherIconManager.setVariant(LauncherIconVariant.classic);
+  } catch (_) {
+    // Launcher alias reset may fail on restricted OEM launchers.
+  }
 
   main_app.themeModeNotifier.value = 'system';
   main_app.lightBgColorNotifier.value = kDefaultLightBg;

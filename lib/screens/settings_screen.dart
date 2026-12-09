@@ -139,8 +139,11 @@ class _SettingsScreenState extends State<SettingsScreen>
     }
   }
 
+  Timer? _searchDebounce;
+
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
@@ -151,7 +154,15 @@ class _SettingsScreenState extends State<SettingsScreen>
   void _onSearchChanged() {
     final next = _searchController.text;
     if (next == _searchQuery) return;
-    setState(() => _searchQuery = next);
+    _searchDebounce?.cancel();
+    if (next.isEmpty) {
+      setState(() => _searchQuery = '');
+      return;
+    }
+    _searchDebounce = Timer(const Duration(milliseconds: 120), () {
+      if (!mounted) return;
+      setState(() => _searchQuery = next);
+    });
   }
 
   void _openSearch() {
@@ -162,6 +173,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   void _closeSearch() {
+    _searchDebounce?.cancel();
     _searchController.clear();
     setState(() {
       _searchOpen = false;
@@ -1178,11 +1190,11 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 setModalState(
                                   () => _frequentContactsMax = val.toInt(),
                                 );
+                              },
+                              onChangeEnd: (val) {
                                 setState(
                                   () => _frequentContactsMax = val.toInt(),
                                 );
-                              },
-                              onChangeEnd: (val) {
                                 _saveFrequentContactsMax(val.toInt());
                               },
                             ),
@@ -1681,9 +1693,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 value,
                               );
                               dialpadDeleteSizeScaleNotifier.value = clamped;
-                              setState(() => _dialpadDeleteSizeScale = clamped);
                             },
-                            onChangeEnd: _saveDialpadDeleteSize,
+                            onChangeEnd: (value) {
+                              final clamped = loadDialpadDeleteSizeScale(
+                                value,
+                              );
+                              setState(() => _dialpadDeleteSizeScale = clamped);
+                              _saveDialpadDeleteSize(clamped);
+                            },
                           ),
                         ],
                       ),
@@ -3111,9 +3128,9 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 setModalState(
                                   () => _customInterval = val.toInt(),
                                 );
-                                setState(() => _customInterval = val.toInt());
                               },
                               onChangeEnd: (val) async {
+                                setState(() => _customInterval = val.toInt());
                                 final prefs =
                                     await SharedPreferences.getInstance();
                                 await prefs.setInt(
@@ -4547,6 +4564,12 @@ class _SettingsScreenState extends State<SettingsScreen>
                                   3000,
                                 );
                                 setModalState(() => currentMs = ms);
+                              },
+                              onChangeEnd: (sec) {
+                                final ms = (sec * 1000).round().clamp(
+                                  100,
+                                  3000,
+                                );
                                 setState(() {
                                   if (kind == 'incoming') {
                                     _torchIncomingInterval = ms;
@@ -4556,12 +4579,6 @@ class _SettingsScreenState extends State<SettingsScreen>
                                     _torchOngoingInterval = ms;
                                   }
                                 });
-                              },
-                              onChangeEnd: (sec) {
-                                final ms = (sec * 1000).round().clamp(
-                                  100,
-                                  3000,
-                                );
                                 if (kind == 'incoming') {
                                   _saveTorchIncomingInterval(ms);
                                 } else if (kind == 'outgoing') {

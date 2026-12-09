@@ -74,12 +74,34 @@ class ContactAvatarSlot extends StatelessWidget {
 
 class _ContactAvatarState extends State<ContactAvatar> {
   Uint8List? _loadedBytes;
+  late Listenable _surfaceListenable;
+
+  Listenable _buildSurfaceListenable(ContactAvatarSurface surface) {
+    if (surface == ContactAvatarSurface.recents) {
+      return Listenable.merge([
+        main_app.contactPhotoModeNotifier,
+        main_app.recentsShowContactPhotosNotifier,
+        main_app.recentsContactAvatarShapeNotifier,
+        main_app.recentsContactAvatarStyleNotifier,
+        main_app.recentsAvatarSizeScaleNotifier,
+      ]);
+    }
+    return Listenable.merge([
+      main_app.contactPhotoModeNotifier,
+      main_app.contactAvatarShapeNotifier,
+      main_app.contactAvatarStyleNotifier,
+      main_app.contactAvatarSizeScaleNotifier,
+    ]);
+  }
 
   @override
   void initState() {
     super.initState();
+    _surfaceListenable = _buildSurfaceListenable(widget.surface);
     main_app.contactPhotoModeNotifier.addListener(_onPhotoModeChanged);
-    main_app.recentsShowContactPhotosNotifier.addListener(_onPhotoModeChanged);
+    if (widget.surface == ContactAvatarSurface.recents) {
+      main_app.recentsShowContactPhotosNotifier.addListener(_onPhotoModeChanged);
+    }
     ContactPhotoCache.invalidationNotifier.addListener(
       _onPhotoCacheInvalidated,
     );
@@ -89,9 +111,11 @@ class _ContactAvatarState extends State<ContactAvatar> {
   @override
   void dispose() {
     main_app.contactPhotoModeNotifier.removeListener(_onPhotoModeChanged);
-    main_app.recentsShowContactPhotosNotifier.removeListener(
-      _onPhotoModeChanged,
-    );
+    if (widget.surface == ContactAvatarSurface.recents) {
+      main_app.recentsShowContactPhotosNotifier.removeListener(
+        _onPhotoModeChanged,
+      );
+    }
     ContactPhotoCache.invalidationNotifier.removeListener(
       _onPhotoCacheInvalidated,
     );
@@ -165,6 +189,19 @@ class _ContactAvatarState extends State<ContactAvatar> {
   @override
   void didUpdateWidget(covariant ContactAvatar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.surface != widget.surface) {
+      if (oldWidget.surface == ContactAvatarSurface.recents) {
+        main_app.recentsShowContactPhotosNotifier.removeListener(
+          _onPhotoModeChanged,
+        );
+      }
+      if (widget.surface == ContactAvatarSurface.recents) {
+        main_app.recentsShowContactPhotosNotifier.addListener(
+          _onPhotoModeChanged,
+        );
+      }
+      _surfaceListenable = _buildSurfaceListenable(widget.surface);
+    }
     if (oldWidget.contactId != widget.contactId ||
         oldWidget.thumbnail != widget.thumbnail ||
         oldWidget.photo != widget.photo) {
@@ -173,8 +210,25 @@ class _ContactAvatarState extends State<ContactAvatar> {
     }
   }
 
+  Uint8List? get _inlineBytes {
+    final preferred = widget.preferFullPhoto
+        ? (widget.photo ?? widget.thumbnail)
+        : (widget.thumbnail ?? widget.photo);
+    return (preferred != null && preferred.isNotEmpty) ? preferred : null;
+  }
+
   void _maybeLoadPhoto() {
     if (!_showsPhotos) return;
+
+    final inline = _inlineBytes;
+    if (inline != null) {
+      _loadedBytes = inline;
+      if (widget.contactId.isNotEmpty) {
+        ContactPhotoCache.put(widget.contactId, inline);
+      }
+      return;
+    }
+
     if (widget.contactId.isEmpty) return;
     if (ContactPhotoCache.isMissing(widget.contactId)) return;
 
@@ -214,19 +268,23 @@ class _ContactAvatarState extends State<ContactAvatar> {
     return '${parts[0][0]}${parts.last[0]}'.toUpperCase();
   }
 
+  Widget _buildInitials(BuildContext context, double size) {
+    return Center(
+      child: Text(
+        _initials(widget.displayName),
+        style: TextStyle(
+          color: Theme.of(context).colorScheme.onSurface,
+          fontSize: size * widget.fontSizeFactor,
+          fontWeight: FontWeight.w300,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([
-        main_app.contactPhotoModeNotifier,
-        main_app.contactAvatarShapeNotifier,
-        main_app.contactAvatarStyleNotifier,
-        main_app.recentsShowContactPhotosNotifier,
-        main_app.recentsContactAvatarShapeNotifier,
-        main_app.recentsContactAvatarStyleNotifier,
-        main_app.contactAvatarSizeScaleNotifier,
-        main_app.recentsAvatarSizeScaleNotifier,
-      ]),
+      listenable: _surfaceListenable,
       builder: (context, _) {
         final shape = _shape;
         final style = _style;
@@ -251,18 +309,10 @@ class _ContactAvatarState extends State<ContactAvatar> {
             gaplessPlayback: true,
             cacheWidth: pixelSize,
             cacheHeight: pixelSize,
+            errorBuilder: (context, _, __) => _buildInitials(context, size),
           );
         } else {
-          child = Center(
-            child: Text(
-              _initials(widget.displayName),
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurface,
-                fontSize: size * widget.fontSizeFactor,
-                fontWeight: FontWeight.w300,
-              ),
-            ),
-          );
+          child = _buildInitials(context, size);
         }
 
         child = Material(

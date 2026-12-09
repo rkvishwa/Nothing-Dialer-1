@@ -7,6 +7,14 @@ const _maxPhotoDimension = 1024;
 const _maxCropDimension = 1600;
 const _jpegQuality = 85;
 const _cropPrepQuality = 90;
+const _maxSafeFallbackBytes = 1024 * 1024; // 1 MB
+
+Uint8List _safeFallback(Uint8List raw) {
+  if (raw.length > _maxSafeFallbackBytes) {
+    throw const FormatException('Unsupported or oversized contact photo');
+  }
+  return raw;
+}
 
 Future<Uint8List> prepareContactPhotoForCropAsync(Uint8List raw) =>
     compute(prepareContactPhotoForCrop, raw);
@@ -21,13 +29,14 @@ Future<Uint8List> centerSquareCropBytesAsync(Uint8List raw) =>
 Uint8List prepareContactPhotoForCrop(Uint8List raw) {
   try {
     final decoded = img.decodeImage(raw);
-    if (decoded == null) return raw;
+    if (decoded == null) return _safeFallback(raw);
 
     final oriented = img.bakeOrientation(decoded);
     final resized = _resizeToMax(oriented, _maxCropDimension);
     return Uint8List.fromList(img.encodeJpg(resized, quality: _cropPrepQuality));
-  } catch (_) {
-    return raw;
+  } catch (e) {
+    if (e is FormatException) rethrow;
+    return _safeFallback(raw);
   }
 }
 
@@ -38,13 +47,14 @@ Uint8List prepareContactPhotoForCrop(Uint8List raw) {
 Uint8List normalizeContactPhotoBytes(Uint8List raw) {
   try {
     final decoded = img.decodeImage(raw);
-    if (decoded == null) return raw;
+    if (decoded == null) return _safeFallback(raw);
 
     final oriented = img.bakeOrientation(decoded);
     final resized = _resizeToMax(oriented, _maxPhotoDimension);
     return Uint8List.fromList(img.encodeJpg(resized, quality: _jpegQuality));
-  } catch (_) {
-    return raw;
+  } catch (e) {
+    if (e is FormatException) rethrow;
+    return _safeFallback(raw);
   }
 }
 

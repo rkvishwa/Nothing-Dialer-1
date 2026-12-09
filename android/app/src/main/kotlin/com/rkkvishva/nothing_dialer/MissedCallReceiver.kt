@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.telecom.TelecomManager
 import android.util.Log
+import java.util.concurrent.Executors
 
 /**
  * Default dialer: Telecom asks us to show the missed-call notification.
@@ -30,12 +31,23 @@ class MissedCallReceiver : BroadcastReceiver() {
             return
         }
 
-        val name = ContactLookup.getContactName(context, number)
-        MissedCallNotifier.show(context, number, name, count)
-        Log.d(TAG, "Posted missed call notification for $number (count=$count)")
+        val appCtx = context.applicationContext
+        val pendingResult = goAsync()
+        executor.execute {
+            try {
+                val name = ContactLookup.getContactName(appCtx, number)
+                MissedCallNotifier.show(appCtx, number, name, count)
+                Log.d(TAG, "Posted missed call notification for $number (count=$count)")
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to post missed call notification: ${e.message}")
+            } finally {
+                pendingResult.finish()
+            }
+        }
     }
 
     companion object {
         private const val TAG = "MissedCallReceiver"
+        private val executor = Executors.newSingleThreadExecutor()
     }
 }
