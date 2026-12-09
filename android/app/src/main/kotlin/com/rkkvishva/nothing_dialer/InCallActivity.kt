@@ -154,7 +154,6 @@ class InCallActivity : Activity() {
     // State
     private lateinit var themeColors: ThemeColors
     private val handler = Handler(Looper.getMainLooper())
-    private var callStartTime: Long = 0
     private var timerRunning = false
     private var isMuted = false
     private var currentRoute = CallAudioState.ROUTE_EARPIECE
@@ -187,7 +186,10 @@ class InCallActivity : Activity() {
     private val callCallback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
             Log.d(TAG, "onStateChanged: $state")
-            runOnUiThread { updateUI(state) }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                updateUI(call, state)
+            }
         }
     }
 
@@ -197,11 +199,23 @@ class InCallActivity : Activity() {
 
     private val timerRunnable = object : Runnable {
         override fun run() {
-            if (timerRunning) {
-                val elapsed = (System.currentTimeMillis() - callStartTime) / 1000
-                durationText.text = String.format("%02d:%02d", elapsed / 60, elapsed % 60)
-                handler.postDelayed(this, 1000)
+            val call = boundCall
+            val state = call?.state
+            if (!timerRunning || call == null || !isTimedCallState(state)) {
+                timerRunning = false
+                return
             }
+            val start = GlyphInCallService.connectedAtMillis(call)
+            if (start <= 0L) {
+                timerRunning = false
+                renderCallDuration(null)
+                return
+            }
+            renderCallDuration(call)
+            val elapsedMs = (System.currentTimeMillis() - start).coerceAtLeast(0L)
+            val remainder = elapsedMs % 1000L
+            val delay = if (remainder == 0L) 1000L else 1000L - remainder
+            handler.postDelayed(this, delay.coerceIn(50L, 1000L))
         }
     }
 
@@ -500,6 +514,7 @@ class InCallActivity : Activity() {
 
     private fun bindToCurrentCall(call: Call?) {
         if (boundCall === call) {
+            if (call != null) syncCallTimer(call, call.state)
             return
         }
         try {
@@ -520,7 +535,7 @@ class InCallActivity : Activity() {
         currentRoute = audioState?.route ?: CallAudioState.ROUTE_EARPIECE
         updateControlStates()
         applyCallDisplayPrivacy(call.state)
-        updateUI(call.state)
+        updateUI(call, call.state)
     }
 
     private fun initProximitySensor() {
@@ -576,32 +591,123 @@ class InCallActivity : Activity() {
 
     // ── State Updates ─────────────────────────────────────────────────────────
 
-    private fun updateUI(state: Int) {
+    private fun isTimedCallState(state: Int?): Boolean =
+        state == Call.STATE_ACTIVE || state == Call.STATE_HOLDING
+
+    private fun stopCallTimer() {
+        timerRunning = false
+        handler.removeCallbacks(timerRunnable)
+    }
+
+    private fun formatCallDuration(elapsedSeconds: Long): String {
+        val safe = elapsedSeconds.coerceAtLeast(0L)
+        val hours = safe / 3600
+        val minutes = (safe % 3600) / 60
+        val seconds = safe % 60
+        return if (hours > 0) {
+            String.format("%d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            String.format("%02d:%02d", minutes, seconds)
+        }
+    }
+
+    private fun renderCallDuration(call: Call?) {
+        if (!::durationText.isInitialized) return
+        val start = call?.let { GlyphInCallService.connectedAtMillis(it) } ?: 0L
+        if (start <= 0L) {
+            durationText.text = ""
+            durationText.visibility = View.GONE
+            return
+        }
+        durationText.visibility = View.VISIBLE
+        val elapsed = (System.currentTimeMillis() - start) / 1000
+        durationText.text = formatCallDuration(elapsed)
+    }
+
+    /**
+     * Counts only answered time. The start instant lives on [GlyphInCallService],
+     * so leaving this screen and opening it again continues the same call.
+     */
+    private fun syncCallTimer(call: Call?, state: Int) {
+        if (call != null && isTimedCallState(state)) {
+            GlyphInCallService.noteCallTiming(call, state)
+            if (GlyphInCallService.connectedAtMillis(call) <= 0L) {
+                stopCallTimer()
+                if (::durationText.isInitialized) {
+                    durationText.text = ""
+                    durationText.visibility = View.GONE
+                }
+                return
+            }
+            if (!timerRunning) {
+                timerRunning = true
+                handler.removeCallbacks(timerRunnable)
+                handler.post(timerRunnable)
+            } else {
+                renderCallDuration(call)
+            }
+            return
+        }
+        stopCallTimer()
+        val ended = state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING
+        if (ended) {
+            renderCallDuration(call)
+        } else if (::durationText.isInitialized) {
+            durationText.text = ""
+            durationText.visibility = View.GONE
+        }
+    }
+
+    private fun updateUI(call: Call, state: Int) {
+        if (boundCall != null && boundCall !== call) {
+            // A stale callback from a call we already left must not reset the
+            // timer of the call now on screen.
+            if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) {
+                val current = GlyphInCallService.currentCall
+                if (current != null && current !== call) bindToCurrentCall(current)
+            }
+            return
+        }
+
         when (state) {
-            Call.STATE_SELECT_PHONE_ACCOUNT -> { statusText.text = getString(R.string.in_call_select_sim); showNativeSimPicker() }
+            Call.STATE_SELECT_PHONE_ACCOUNT -> {
+                statusText.text = getString(R.string.in_call_select_sim)
+                isCallActive = false
+                showNativeSimPicker()
+            }
             Call.STATE_CONNECTING, Call.STATE_DIALING -> {
-                statusText.text = getString(R.string.in_call_calling); durationText.text = ""; isCallActive = false
+                statusText.text = getString(R.string.in_call_calling)
+                isCallActive = false
+                isIncoming = false
+                hideIncomingOverlay()
             }
             Call.STATE_RINGING -> {
-                statusText.text = getString(R.string.in_call_incoming); durationText.text = ""; isCallActive = false
+                statusText.text = getString(R.string.in_call_incoming)
+                isCallActive = false
                 isIncoming = true
                 showIncomingOverlay()
             }
-            Call.STATE_ACTIVE -> {
-                statusText.text = ""; isCallActive = true; isIncoming = false
+            Call.STATE_HOLDING -> {
+                statusText.text = getString(R.string.in_call_on_hold)
+                isCallActive = true
+                isIncoming = false
                 hideIncomingOverlay()
-                if (!timerRunning) { timerRunning = true; callStartTime = System.currentTimeMillis(); handler.post(timerRunnable) }
+            }
+            Call.STATE_ACTIVE -> {
+                statusText.text = ""
+                isCallActive = true
+                isIncoming = false
+                hideIncomingOverlay()
             }
             Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> {
                 val activeCurrentCall = GlyphInCallService.currentCall
-                if (activeCurrentCall != null && activeCurrentCall !== boundCall) {
-                    isCallActive = false
-                    timerRunning = false
-                    handler.removeCallbacks(timerRunnable)
+                if (activeCurrentCall != null && activeCurrentCall !== call) {
+                    bindToCurrentCall(activeCurrentCall)
                     return
                 }
                 if (incomingOverlay.visibility != View.VISIBLE) {
-                    isIncoming = false; hideIncomingOverlay()
+                    isIncoming = false
+                    hideIncomingOverlay()
                 } else {
                     (btnDeclineLayout?.background as? android.graphics.drawable.GradientDrawable)?.setColor(Color.parseColor("#49454f"))
                     (btnDeclineLayout?.getChildAt(0) as? ImageView)?.setColorFilter(Color.parseColor("#938F99"))
@@ -609,13 +715,13 @@ class InCallActivity : Activity() {
                     (btnAnswerLayout?.getChildAt(0) as? ImageView)?.setColorFilter(Color.parseColor("#938F99"))
                 }
                 statusText.text = if (isChangingSim) getString(R.string.in_call_switching_sim) else getString(R.string.in_call_call_ended)
-                isCallActive = false; timerRunning = false
-                handler.removeCallbacks(timerRunnable)
+                isCallActive = false
                 if (!isChangingSim && GlyphInCallService.currentCall == null) {
                     handler.postDelayed({ finish() }, 1200)
                 }
             }
         }
+        syncCallTimer(call, state)
         applyCallDisplayPrivacy(state)
         updateProximityWakeLock(state)
     }
@@ -1830,6 +1936,7 @@ class InCallActivity : Activity() {
         durationText = TextView(this).apply {
             setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             DialerTypefaces.apply(this, DialerTypefaces.Role.secondary); gravity = Gravity.CENTER
+            visibility = View.GONE
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) }
         }
         topSection.addView(durationText)

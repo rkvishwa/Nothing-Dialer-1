@@ -16,6 +16,7 @@ import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
 import android.util.Log
+import java.util.IdentityHashMap
 import kotlin.concurrent.thread
 
 import io.flutter.embedding.engine.FlutterEngine
@@ -54,6 +55,60 @@ class GlyphInCallService : InCallService() {
 
         val audioStateListeners = mutableListOf<(CallAudioState) -> Unit>()
         val currentCallListeners = mutableListOf<(Call?) -> Unit>()
+
+        /**
+         * Wall-clock time the call was actually answered. Kept for the life of
+         * the call so the in-call screen and the status-bar chronometer survive
+         * leaving the UI. Ringing and dialing never get an anchor.
+         */
+        private val connectedAtByCall = IdentityHashMap<Call, Long>()
+
+        /** How long a late callback may trail the platform connect time. */
+        private const val ANSWER_GRACE_MS = 5_000L
+
+        fun connectedAtMillis(call: Call): Long = connectedAtByCall[call] ?: 0L
+
+        fun noteCallTiming(call: Call, state: Int) {
+            when (state) {
+                Call.STATE_ACTIVE, Call.STATE_HOLDING -> {
+                    val observedAt = System.currentTimeMillis()
+                    val existing = connectedAtByCall[call]
+                    val answerAt = bestAnswerTime(call, observedAt)
+                    if (existing == null) {
+                        connectedAtByCall[call] = answerAt
+                    } else if (answerAt < existing && existing - answerAt <= ANSWER_GRACE_MS) {
+                        // Callback landed a little late. Do not jump back to ringback.
+                        connectedAtByCall[call] = answerAt
+                    }
+                }
+                Call.STATE_DIALING,
+                Call.STATE_CONNECTING,
+                Call.STATE_RINGING,
+                Call.STATE_SELECT_PHONE_ACCOUNT -> connectedAtByCall.remove(call)
+            }
+        }
+
+        fun forgetCallTiming(call: Call) {
+            connectedAtByCall.remove(call)
+        }
+
+        private fun bestAnswerTime(call: Call, observedAt: Long): Long {
+            val connect = platformConnectTime(call) ?: return observedAt
+            val delta = observedAt - connect
+            return if (delta in 0..ANSWER_GRACE_MS) connect else observedAt
+        }
+
+        /** Platform connect time, when it means "answered" and not "dial started". */
+        private fun platformConnectTime(call: Call): Long? {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return null
+            val details = call.details ?: return null
+            val connect = details.connectTimeMillis
+            if (connect <= 0L) return null
+            val created = details.creationTimeMillis
+            if (created > 0L && connect <= created + 400L) return null
+            if (connect > System.currentTimeMillis() + 2_000L) return null
+            return connect
+        }
     }
 
     override fun onCreate() {
@@ -88,6 +143,7 @@ class GlyphInCallService : InCallService() {
 
     override fun onDestroy() {
         Log.d(TAG, "onDestroy")
+        connectedAtByCall.clear()
         instance = null
         super.onDestroy()
     }
@@ -139,6 +195,7 @@ class GlyphInCallService : InCallService() {
         if (ussd) {
             Log.d(TAG, "onCallAdded: USSD/MMI, leaving the system session dialog in front")
         } else {
+            noteCallTiming(call, call.state)
             // Show the call screen before any contact lookup. PhoneLookup scans
             // the address book and was blocking this callback, so the incoming
             // UI waited until that query finished.
@@ -182,8 +239,14 @@ class GlyphInCallService : InCallService() {
         return !InCallActivity.isCallScreenShowing() && !MainActivity.isAppInForeground
     }
 
-    private fun updateForegroundNotification(state: Int) {
+    private fun updateForegroundNotification(reportedState: Int) {
         val call = currentCall ?: return
+        // The argument can belong to a different call (call waiting). The shade
+        // timer must follow the call that is actually current.
+        val state = call.state
+        if (reportedState != state) {
+            Log.d(TAG, "Ignoring notification state $reportedState; current call is $state")
+        }
         val isMuted = latestAudioState?.isMuted ?: callAudioState?.isMuted ?: false
         val muteIconRes = if (isMuted) R.drawable.ic_mic_on else R.drawable.ic_mic_off
         val muteLabel = if (isMuted) "Unmute" else "Mute"
@@ -212,7 +275,15 @@ class GlyphInCallService : InCallService() {
         
         builder.setSmallIcon(android.R.drawable.sym_action_call)
                .setOngoing(true)
+               .setOnlyAlertOnce(true)
                .setCategory(Notification.CATEGORY_CALL)
+
+        val timerWhen = if (state == Call.STATE_ACTIVE || state == Call.STATE_HOLDING) {
+            noteCallTiming(call, state)
+            connectedAtMillis(call)
+        } else {
+            0L
+        }
 
         if (state == Call.STATE_RINGING) {
             val handle = call.details?.handle
@@ -306,10 +377,13 @@ class GlyphInCallService : InCallService() {
             val number = handle?.schemeSpecificPart ?: "Unknown"
             val contactName = ContactLookup.peekName(number)
             val title = contactName ?: number
-            val text = if (state == Call.STATE_DIALING || state == Call.STATE_CONNECTING) {
-                "Calling…"
-            } else {
-                "Tap to return to call"
+            val text = when (state) {
+                Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT ->
+                    getString(R.string.in_call_calling)
+                Call.STATE_HOLDING -> getString(R.string.in_call_on_hold)
+                Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING ->
+                    getString(R.string.in_call_call_ended)
+                else -> "Tap to return to call"
             }
 
             val hangupIntent = Intent(this, CallActionReceiver::class.java).apply {
@@ -336,7 +410,9 @@ class GlyphInCallService : InCallService() {
                 .setContentText(text)
                 .setContentIntent(pendingIntent)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // CallStyle's ongoing layout always shows a chronometer. Use it only
+            // after the call is answered so dialing/ringback does not count.
+            if (timerWhen > 0L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val person = android.app.Person.Builder()
                     .setName(title)
                     .setImportant(true)
@@ -352,7 +428,7 @@ class GlyphInCallService : InCallService() {
                 builder.addAction(R.drawable.ic_call_end, "End", hangupPendingIntent)
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (timerWhen > 0L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 // Icon-only chips under the large End button (CallStyle).
                 val muteAction = Notification.Action.Builder(
                     muteIconRes, "", toggleMutePendingIntent
@@ -377,6 +453,18 @@ class GlyphInCallService : InCallService() {
                 @Suppress("DEPRECATION")
                 builder.addAction(routeIconRes, routeLabel, routePendingIntent)
             }
+        }
+
+        if (timerWhen > 0L) {
+            builder.setWhen(timerWhen)
+            builder.setShowWhen(true)
+            builder.setUsesChronometer(true)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                builder.setChronometerCountDown(false)
+            }
+        } else {
+            builder.setShowWhen(false)
+            builder.setUsesChronometer(false)
         }
 
         val notification = builder.build()
@@ -407,6 +495,7 @@ class GlyphInCallService : InCallService() {
 
         callCallbacks.remove(call)?.let { call.unregisterCallback(it) }
         activeCalls.remove(call)
+        forgetCallTiming(call)
         if (activeCalls.isNotEmpty()) {
             val nextCall = activeCalls.last()
             setCurrentCall(nextCall)
@@ -436,7 +525,20 @@ class GlyphInCallService : InCallService() {
             val ussd = TelUris.isUssdOrMmi(
                 call.details?.handle?.schemeSpecificPart.orEmpty(),
             )
-            if (!ussd) handleCallState(state)
+            if (!ussd) {
+                noteCallTiming(call, state)
+                handleCallState(state)
+            }
+        }
+
+        override fun onDetailsChanged(call: Call, details: Call.Details) {
+            if (TelUris.isUssdOrMmi(details.handle?.schemeSpecificPart.orEmpty())) return
+            val before = connectedAtMillis(call)
+            noteCallTiming(call, call.state)
+            val after = connectedAtMillis(call)
+            if (before != after && currentCall === call) {
+                updateForegroundNotification(call.state)
+            }
         }
     }
 
