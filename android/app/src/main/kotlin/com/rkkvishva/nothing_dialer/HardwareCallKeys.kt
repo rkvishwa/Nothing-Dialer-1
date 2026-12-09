@@ -4,27 +4,25 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.database.ContentObserver
 import android.media.AudioManager
-import android.media.VolumeProvider
-import android.media.session.MediaSession
-import android.media.session.PlaybackState
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
-import android.provider.Settings
 import android.util.Log
 
 /**
  * Volume keys answer a ringing call. The power button declines a ringing call
  * or hangs up the call on screen. Both stay off until the user turns one on.
  *
- * While the ringtone is playing, Nothing (and Android) often keep the volume
- * rocker for the ring stream, so the call screen never sees the key. A media
- * session, the volume setting, and the ringer mode are all watched. A press
- * that only changes one of those still answers.
+ * On Android 10+ (including Nothing OS), PhoneWindowManager intercepts both
+ * volume keys before input queueing while a call is ringing and invokes
+ * `TelecomManager.silenceRinger()`, which delivers [GlyphInCallService.onSilenceRinger]
+ * without sending a `KeyEvent` to the call Activity or changing stream volume.
+ * Because pressing Power while ringing also triggers `silenceRinger()` right
+ * before turning the screen off, we wait briefly for any screen state change
+ * before confirming a silence event as a volume-key answer.
  */
 object HardwareCallKeys {
     private const val TAG = "HardwareCallKeys"
@@ -33,32 +31,19 @@ object HardwareCallKeys {
 
     private const val DEBOUNCE_MS = 600L
     private const val ARM_DELAY_MS = 500L
+    private const val SILENCE_CONFIRM_MS = 350L
     private const val VOLUME_CHANGED_ACTION = "android.media.VOLUME_CHANGED_ACTION"
     private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
-    private const val EXTRA_VOLUME_STREAM_VALUE = "android.media.EXTRA_VOLUME_STREAM_VALUE"
-
-    /** Settings the ringtone rocker writes. Media volume is left alone so the session cannot answer by itself. */
-    private val VOLUME_SETTINGS = arrayOf(
-        "volume_ring",
-        "volume_ring_speaker",
-        "volume_notification",
-        "volume_voice",
-    )
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var volumeSession: MediaSession? = null
-    private var volumeObserver: ContentObserver? = null
+    private var screenReceiver: BroadcastReceiver? = null
     private var volumeReceiver: BroadcastReceiver? = null
     private var watchContext: Context? = null
+    private var pendingSilenceAnswer: Runnable? = null
+    private var screenChangedSinceSilence = false
     private var lastAnswerAt = 0L
     private var lastEndAt = 0L
     private var captureArmedAt = 0L
-    private var suppressVolumeEvents = 0
-    private var volumeBaselineReady = false
-    /** Ringtone volume when the ring started, restored after so a press does not stick. */
-    private var savedRingVolume: Int? = null
-    /** Level we stepped the ringtone down to. Events that only report this are ours. */
-    private var parkedAt: Int? = null
 
     fun answerWithVolume(context: Context): Boolean =
         FlutterPrefs.getBool(context, PREF_ANSWER_VOLUME) == true
@@ -69,16 +54,53 @@ object HardwareCallKeys {
     fun answerFromVolume(service: GlyphInCallService, fromUserKey: Boolean = false) {
         if (!answerWithVolume(service)) return
         val now = SystemClock.elapsedRealtime()
-        if (!fromUserKey && (now < captureArmedAt || !volumeBaselineReady)) return
-        if (!fromUserKey && suppressVolumeEvents > 0) return
+        if (!fromUserKey && now < captureArmedAt) return
         val target = service.incomingCallForHardware() ?: return
         if (now - lastAnswerAt < DEBOUNCE_MS) return
+        cancelPendingSilenceAnswer()
         lastAnswerAt = now
-        Log.d(TAG, "volume key answer state=${target.state}")
+        Log.d(TAG, "volume key answer state=${target.state} fromUserKey=$fromUserKey")
         service.answerCall(target)
     }
 
+    /**
+     * Called from [GlyphInCallService.onSilenceRinger]. Both Volume Up/Down and
+     * Power call `TelecomManager.silenceRinger()` while ringing, so wait a
+     * moment to verify the screen did not toggle (which distinguishes Power
+     * from Volume) before answering.
+     */
+    fun onSilenceRinger(service: GlyphInCallService) {
+        if (!answerWithVolume(service)) return
+        if (service.incomingCallForHardware() == null) return
+        startCapture(service)
+        if (pendingSilenceAnswer != null) return
+
+        val pm = service.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        val interactiveBefore = pm?.isInteractive ?: true
+        screenChangedSinceSilence = false
+
+        val runnable = Runnable {
+            pendingSilenceAnswer = null
+            val current = GlyphInCallService.instance ?: return@Runnable
+            if (!answerWithVolume(current)) return@Runnable
+            val interactiveNow = pm?.isInteractive ?: interactiveBefore
+            if (screenChangedSinceSilence || interactiveNow != interactiveBefore) {
+                Log.d(
+                    TAG,
+                    "silence ringer ignored: screen changed ($interactiveBefore -> $interactiveNow)",
+                )
+                return@Runnable
+            }
+            Log.d(TAG, "silence ringer confirmed as volume key")
+            answerFromVolume(current, fromUserKey = true)
+        }
+        pendingSilenceAnswer = runnable
+        mainHandler.postDelayed(runnable, SILENCE_CONFIRM_MS)
+        Log.d(TAG, "silence ringer received interactive=$interactiveBefore")
+    }
+
     fun endFromPower(service: GlyphInCallService) {
+        cancelPendingSilenceAnswer()
         if (!endWithPower(service)) return
         val now = SystemClock.elapsedRealtime()
         if (now - lastEndAt < DEBOUNCE_MS) return
@@ -87,7 +109,7 @@ object HardwareCallKeys {
         service.endCallFromHardware()
     }
 
-    /** Listen for volume keys only while a call is ringing and the answer key is on. */
+    /** Listen for volume/screen events only while a call is ringing and the answer key is on. */
     fun sync(service: GlyphInCallService) {
         val capture = answerWithVolume(service) && service.incomingCallForHardware() != null
         if (capture) startCapture(service) else stopCapture()
@@ -98,114 +120,65 @@ object HardwareCallKeys {
     }
 
     private fun startCapture(service: GlyphInCallService) {
-        if (volumeObserver != null) return
+        if (screenReceiver != null) return
         captureArmedAt = SystemClock.elapsedRealtime() + ARM_DELAY_MS
-        volumeBaselineReady = false
         val appContext = service.applicationContext
         watchContext = appContext
-        try {
-            ensureVolumeSession(service)
-        } catch (e: Exception) {
-            Log.w(TAG, "volume session", e)
-        }
-        ensureVolumeWatch(appContext)
-        prepareRingVolume(appContext)
-        mainHandler.post {
-            if (volumeObserver != null) volumeBaselineReady = true
-        }
+        registerScreenWatch(appContext)
+        registerVolumeFallbackWatch(appContext)
         Log.d(TAG, "volume answer capture on")
     }
 
     private fun stopCapture() {
-        volumeBaselineReady = false
-        unregisterVolumeWatch()
-        releaseVolumeSession()
-        restoreRingVolume()
+        cancelPendingSilenceAnswer()
+        unregisterWatches()
         watchContext = null
         captureArmedAt = 0L
     }
 
-    private fun ensureVolumeSession(service: GlyphInCallService) {
-        if (volumeSession != null) return
-        val session = MediaSession(service, "NothingDialerAnswerKey")
-        @Suppress("DEPRECATION")
-        session.setFlags(
-            MediaSession.FLAG_HANDLES_MEDIA_BUTTONS or
-                MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS,
-        )
-        var sawInitialVolume = false
-        session.setPlaybackToRemote(object : VolumeProvider(
-            VolumeProvider.VOLUME_CONTROL_ABSOLUTE,
-            100,
-            50,
-        ) {
-            override fun onAdjustVolume(direction: Int) {
-                if (direction != AudioManager.ADJUST_RAISE &&
-                    direction != AudioManager.ADJUST_LOWER &&
-                    direction != AudioManager.ADJUST_SAME
-                ) {
-                    return
-                }
-                deliverVolumePress()
-            }
-
-            override fun onSetVolumeTo(volume: Int) {
-                currentVolume = volume.coerceIn(0, maxVolume)
-                // The system sends one absolute sync when the session starts.
-                if (!sawInitialVolume) {
-                    sawInitialVolume = true
-                    return
-                }
-                deliverVolumePress()
-            }
-        })
-        session.setPlaybackState(
-            PlaybackState.Builder()
-                .setActions(
-                    PlaybackState.ACTION_PLAY or
-                        PlaybackState.ACTION_PAUSE or
-                        PlaybackState.ACTION_PLAY_PAUSE,
-                )
-                .setState(PlaybackState.STATE_PLAYING, 0L, 1f)
-                .build(),
-        )
-        session.isActive = true
-        volumeSession = session
+    private fun cancelPendingSilenceAnswer() {
+        pendingSilenceAnswer?.let { mainHandler.removeCallbacks(it) }
+        pendingSilenceAnswer = null
     }
 
-    private fun deliverVolumePress() {
-        mainHandler.post {
-            val current = GlyphInCallService.instance ?: return@post
-            answerFromVolume(current)
+    private fun registerScreenWatch(context: Context) {
+        if (screenReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context?, intent: Intent?) {
+                val action = intent?.action ?: return
+                if (action == Intent.ACTION_SCREEN_OFF || action == Intent.ACTION_SCREEN_ON) {
+                    screenChangedSinceSilence = true
+                    if (pendingSilenceAnswer != null) {
+                        Log.d(TAG, "canceling silence-ringer answer on $action")
+                        cancelPendingSilenceAnswer()
+                    }
+                }
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                context.registerReceiver(receiver, filter)
+            }
+            screenReceiver = receiver
+        } catch (e: Exception) {
+            Log.w(TAG, "screen watch", e)
         }
     }
 
-    private fun ensureVolumeWatch(context: Context) {
-        if (volumeObserver != null) return
-        val observer = object : ContentObserver(mainHandler) {
-            override fun onChange(selfChange: Boolean, uri: Uri?) {
-                if (isOwnParkedRingChange(uri)) return
-                val current = GlyphInCallService.instance ?: return
-                answerFromVolume(current)
-            }
-        }
-        val resolver = context.contentResolver
-        for (name in VOLUME_SETTINGS) {
-            try {
-                resolver.registerContentObserver(Settings.System.getUriFor(name), false, observer)
-            } catch (e: Exception) {
-                Log.w(TAG, "watch $name", e)
-            }
-        }
-        volumeObserver = observer
-
+    /** Fallback for Android < 10 or OEMs that adjust stream volume instead of silencing ringer. */
+    private fun registerVolumeFallbackWatch(context: Context) {
+        if (volumeReceiver != null) return
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context?, intent: Intent?) {
                 val action = intent?.action ?: return
                 if (action == VOLUME_CHANGED_ACTION) {
                     val stream = intent.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1)
-                    val value = intent.getIntExtra(EXTRA_VOLUME_STREAM_VALUE, -1)
-                    if (stream == AudioManager.STREAM_RING && value == parkedAt) return
                     if (stream != AudioManager.STREAM_RING &&
                         stream != AudioManager.STREAM_NOTIFICATION &&
                         stream != AudioManager.STREAM_VOICE_CALL
@@ -231,99 +204,29 @@ object HardwareCallKeys {
             }
             volumeReceiver = receiver
         } catch (e: Exception) {
-            Log.w(TAG, "volume broadcast", e)
+            Log.w(TAG, "volume fallback watch", e)
         }
     }
 
-    private fun unregisterVolumeWatch() {
+    private fun unregisterWatches() {
         val context = watchContext
-        val observer = volumeObserver
-        volumeObserver = null
-        if (observer != null && context != null) {
+        val screen = screenReceiver
+        screenReceiver = null
+        if (screen != null && context != null) {
             try {
-                context.contentResolver.unregisterContentObserver(observer)
+                context.unregisterReceiver(screen)
             } catch (e: Exception) {
-                Log.w(TAG, "unregister volume observer", e)
+                Log.w(TAG, "unregister screen receiver", e)
             }
         }
-        val receiver = volumeReceiver
+        val volume = volumeReceiver
         volumeReceiver = null
-        if (receiver != null && context != null) {
+        if (volume != null && context != null) {
             try {
-                context.unregisterReceiver(receiver)
+                context.unregisterReceiver(volume)
             } catch (e: Exception) {
                 Log.w(TAG, "unregister volume receiver", e)
             }
-        }
-    }
-
-    /**
-     * Volume-up at the top of the scale does not change the setting, so the
-     * observer would never see it. Step the ring volume down one notch, with
-     * no UI, and put the original level back when the ring ends.
-     */
-    private fun prepareRingVolume(context: Context) {
-        if (savedRingVolume != null) return
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
-        val max = am.getStreamMaxVolume(AudioManager.STREAM_RING)
-        val current = am.getStreamVolume(AudioManager.STREAM_RING)
-        savedRingVolume = current
-        if (max <= 1 || current < max) return
-        val stepped = max - 1
-        runSuppressingVolumeEvents {
-            try {
-                am.setStreamVolume(AudioManager.STREAM_RING, stepped, 0)
-                parkedAt = stepped
-                Log.d(TAG, "parked ring volume $current -> $stepped")
-            } catch (e: Exception) {
-                Log.w(TAG, "park ring volume", e)
-            }
-        }
-    }
-
-    private fun isOwnParkedRingChange(uri: Uri?): Boolean {
-        val parked = parkedAt ?: return false
-        if (uri != null && !uri.toString().contains("volume_ring")) return false
-        val context = watchContext ?: return false
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
-        return am.getStreamVolume(AudioManager.STREAM_RING) == parked
-    }
-
-    private fun restoreRingVolume() {
-        val saved = savedRingVolume ?: return
-        savedRingVolume = null
-        parkedAt = null
-        val context = watchContext ?: return
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
-        if (am.getStreamVolume(AudioManager.STREAM_RING) == saved) return
-        runSuppressingVolumeEvents {
-            try {
-                am.setStreamVolume(AudioManager.STREAM_RING, saved, 0)
-            } catch (e: Exception) {
-                Log.w(TAG, "restore ring volume", e)
-            }
-        }
-    }
-
-    private fun runSuppressingVolumeEvents(block: () -> Unit) {
-        suppressVolumeEvents++
-        try {
-            block()
-        } finally {
-            mainHandler.postDelayed({
-                suppressVolumeEvents = (suppressVolumeEvents - 1).coerceAtLeast(0)
-            }, 500)
-        }
-    }
-
-    private fun releaseVolumeSession() {
-        val session = volumeSession ?: return
-        volumeSession = null
-        try {
-            session.isActive = false
-            session.release()
-        } catch (e: Exception) {
-            Log.w(TAG, "release volume session", e)
         }
     }
 }

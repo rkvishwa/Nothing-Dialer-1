@@ -1081,6 +1081,14 @@ class GlyphInCallService : InCallService() {
         }
     }
 
+    override fun onSilenceRinger() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            super.onSilenceRinger()
+        }
+        Log.d(TAG, "onSilenceRinger")
+        HardwareCallKeys.onSilenceRinger(this)
+    }
+
     override fun onCallAudioStateChanged(audioState: CallAudioState?) {
         super.onCallAudioStateChanged(audioState)
         if (audioState == null) return
