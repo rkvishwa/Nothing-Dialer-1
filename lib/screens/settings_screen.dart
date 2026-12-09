@@ -24,7 +24,6 @@ import '../services/l10n_format.dart';
 import '../services/app_locale.dart';
 import 'language_picker_sheet.dart';
 import '../widgets/settings_picker_sheet.dart';
-import '../widgets/in_app_incoming_call_banner.dart';
 import '../widgets/ongoing_call_banner.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/play_store_review.dart';
@@ -2464,7 +2463,6 @@ class _SettingsScreenState extends State<SettingsScreen>
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const InAppIncomingCallBanner(),
               const OngoingCallBanner(),
               Expanded(
                 child: !hasResults && searching

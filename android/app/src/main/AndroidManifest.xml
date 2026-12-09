@@ -278,13 +278,25 @@
         <activity
             android:name=".InCallActivity"
             android:exported="false"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:taskAffinity=".InCall"
             android:showOnLockScreen="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:excludeFromRecents="true"
             android:theme="@style/InCallTheme" />
+
+        <!-- Floating incoming call popup shown in front of the lock screen when popup mode is selected. -->
+        <activity
+            android:name=".LockscreenPopupActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=".InCallPopup"
+            android:showOnLockScreen="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/LockscreenPopupTheme" />
 
         <!-- ─── Glyph InCallService ─── -->
         <!-- This service is granted access to Call.State.DIALING vs ACTIVE

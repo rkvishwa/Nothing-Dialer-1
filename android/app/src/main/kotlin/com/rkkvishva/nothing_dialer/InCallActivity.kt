@@ -64,6 +64,8 @@ class InCallActivity : Activity() {
 
     companion object {
         const val TAG = "InCallActivity"
+        const val EXTRA_ANSWER_CALL = "com.rkkvishva.nothing_dialer.EXTRA_ANSWER_CALL"
+        const val EXTRA_SHOW_IN_CALL_DIALPAD = "com.rkkvishva.nothing_dialer.EXTRA_SHOW_IN_CALL_DIALPAD"
         // Static handler that survives activity destroy — used for SIM switch redial
         private val simSwitchHandler = Handler(Looper.getMainLooper())
         @Volatile
@@ -323,16 +325,19 @@ class InCallActivity : Activity() {
         }
         initProximitySensor()
 
-        if (GlyphInCallService.currentCall == null) {
+        val call = GlyphInCallService.currentCall
+            ?: GlyphInCallService.instance?.liveCalls()?.lastOrNull()
+        if (call == null) {
             expectingUi = false
             finish()
             return
         }
-        bindToCurrentCall(GlyphInCallService.currentCall)
+        bindToCurrentCall(call)
         activeInstance = this
         refreshFontTypefaces()
         registerHardwareCallKeys()
         syncEndCallKeepScreenOn()
+        applyLaunchExtras(intent)
     }
 
     fun refreshFontTypefaces() {
@@ -1205,12 +1210,8 @@ class InCallActivity : Activity() {
                 speakerIcon.setImageResource(R.drawable.ic_bluetooth)
                 speakerLabel.text = getString(R.string.in_call_bluetooth)
             }
-            CallAudioState.ROUTE_SPEAKER -> {
-                speakerIcon.setImageResource(R.drawable.ic_volume_up)
-                speakerLabel.text = getString(R.string.in_call_speaker)
-            }
             else -> {
-                speakerIcon.setImageResource(R.drawable.ic_speaker)
+                speakerIcon.setImageResource(R.drawable.ic_volume_up)
                 speakerLabel.text = getString(R.string.in_call_speaker)
             }
         }
@@ -1261,6 +1262,7 @@ class InCallActivity : Activity() {
     override fun onResume() {
         ensureCallUiOverKeyguard()
         super.onResume()
+        LockscreenPopupActivity.dismissIfShowing()
         expectingUi = false
         userLeftCallUi = false
         MainActivity.isAppInForeground = true
@@ -1283,6 +1285,12 @@ class InCallActivity : Activity() {
         val call = GlyphInCallService.currentCall
         if (call != null) {
             updateProximityWakeLock(call.state)
+        }
+        // Notification taps and the in-app card must open the incoming screen
+        // that matches Answer method, not the ongoing-call controls.
+        val ringing = GlyphInCallService.instance?.ringingCall()
+        if (ringing != null && GlyphInCallService.isRingingState(ringing.state)) {
+            presentIncomingCall(ringing)
         }
         syncEndCallKeepScreenOn()
         if (isIncoming) focusForVolumeAnswer()
@@ -1319,10 +1327,35 @@ class InCallActivity : Activity() {
         GlyphInCallService.audioStateListeners.remove(audioStateListener)
     }
 
-    override fun onNewIntent(intent: android.content.Intent?) {
+    override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         setIntent(intent)
-        currentCallListener(GlyphInCallService.currentCall)
+        userLeftCallUi = false
+        val answerFromNotification = intent?.getBooleanExtra(EXTRA_ANSWER_CALL, false) == true
+        val ringing = GlyphInCallService.instance?.ringingCall()
+        if (!answerFromNotification &&
+            ringing != null &&
+            GlyphInCallService.isRingingState(ringing.state)
+        ) {
+            presentIncomingCall(ringing)
+        } else {
+            currentCallListener(GlyphInCallService.currentCall)
+        }
+        applyLaunchExtras(intent)
+    }
+
+    /** Notification Answer and Telecom "return to call" land here, not in another dialer. */
+    private fun applyLaunchExtras(intent: Intent?) {
+        if (intent == null) return
+        val answer = intent.getBooleanExtra(EXTRA_ANSWER_CALL, false)
+        val showDialpad = intent.getBooleanExtra(EXTRA_SHOW_IN_CALL_DIALPAD, false)
+        if (!answer && !showDialpad) return
+        intent.removeExtra(EXTRA_ANSWER_CALL)
+        intent.removeExtra(EXTRA_SHOW_IN_CALL_DIALPAD)
+        if (answer) answerCall()
+        if (showDialpad && ::keypadContainer.isInitialized && !isKeypadVisible) {
+            toggleKeypad()
+        }
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -1596,6 +1629,7 @@ class InCallActivity : Activity() {
         val answerControls = buildIncomingAnswerControls(theme)
         incomingAnswerControls = answerControls
         content.addView(answerControls)
+        appliedAnswerMethod = incomingAnswerMethod()
 
         incomingOverlay.addView(content, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
@@ -1656,8 +1690,18 @@ class InCallActivity : Activity() {
         dialog.show()
     }
 
+    private var appliedAnswerMethod: String? = null
+
     private fun incomingAnswerMethod(): String =
         FlutterPrefs.getString(this, "answer_method") ?: "slide"
+
+    /** Rebuild slide / buttons / drag controls when the setting changed. */
+    private fun ensureIncomingAnswerStyle() {
+        if (!::incomingContent.isInitialized) return
+        val method = incomingAnswerMethod()
+        if (appliedAnswerMethod == method && incomingAnswerControls != null) return
+        rebuildIncomingAnswerControls()
+    }
 
     private fun buildIncomingAnswerControls(theme: ThemeColors): View =
         when (incomingAnswerMethod()) {
@@ -1668,6 +1712,7 @@ class InCallActivity : Activity() {
 
     fun rebuildIncomingAnswerControls() {
         if (!::incomingContent.isInitialized) return
+        appliedAnswerMethod = incomingAnswerMethod()
         incomingAnswerControls?.let { incomingContent.removeView(it) }
         val controls = buildIncomingAnswerControls(themeColors)
         incomingAnswerControls = controls
@@ -2087,6 +2132,7 @@ class InCallActivity : Activity() {
 
     private fun showIncomingOverlay() {
         if (::incomingOverlay.isInitialized) {
+            ensureIncomingAnswerStyle()
             applyCallDisplayPrivacy(Call.STATE_RINGING)
             incomingOverlay.bringToFront()
             incomingOverlay.visibility = View.VISIBLE
@@ -2366,7 +2412,7 @@ class InCallActivity : Activity() {
         keypadBtn = k.first; keypadIcon = k.second; keypadLabel = k.third
         row.addView(wrap(keypadBtn, keypadLabel))
 
-        val s = makeBtn(R.drawable.ic_speaker, getString(R.string.in_call_speaker), theme) { showAudioPicker() }
+        val s = makeBtn(R.drawable.ic_volume_up, getString(R.string.in_call_speaker), theme) { showAudioPicker() }
         speakerBtn = s.first; speakerIcon = s.second; speakerLabel = s.third
         row.addView(wrap(speakerBtn, speakerLabel))
 

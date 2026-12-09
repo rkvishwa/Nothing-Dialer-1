@@ -45,9 +45,10 @@ class GlyphInCallService : InCallService() {
         const val TAG = "GlyphInCallService"
         const val ENGINE_ID = "nothing_dialer_engine"
         const val GLYPH_CHANNEL = "nothing_dialer/glyph"
+        private const val ONGOING_NOTIFICATION_ID = 101
         /** Heads-up for a caller who rings while another call is already up. */
         private const val CALL_WAITING_NOTIFICATION_ID = 102
-        /** Peeking incoming CallStyle (FGS id 101 alone often stays in the shade). */
+        /** Peeking incoming CallStyle, posted as the FGS notification on Android 14+. */
         private const val INCOMING_POPUP_NOTIFICATION_ID = 103
         private const val INCOMING_CALL_CHANNEL_ID = "incoming_call_alert"
 
@@ -161,6 +162,7 @@ class GlyphInCallService : InCallService() {
         Log.d(TAG, "onDestroy")
         HardwareCallKeys.release()
         connectedAtByCall.clear()
+        activeForegroundId = null
         instance = null
         super.onDestroy()
     }
@@ -171,6 +173,8 @@ class GlyphInCallService : InCallService() {
     private var alertedIncomingCall: Call? = null
     /** Call-waiting caller currently shown as a popup, not on the full-screen UI. */
     private var waitingPopupCall: Call? = null
+    /** Active foreground notification ID (101 ongoing, 102 waiting, 103 incoming popup). */
+    private var activeForegroundId: Int? = null
 
     fun ringingCall(): Call? = activeCalls.lastOrNull { isRingingState(it.state) }
 
@@ -317,15 +321,19 @@ class GlyphInCallService : InCallService() {
             // the address book and was blocking this callback, so the incoming
             // UI waited until that query finished.
             if (isRingingState(call.state)) {
+                LockscreenPopupActivity.userDismissed = false
                 if (shouldLaunchIncomingFullScreen(call)) {
                     if (isKeyguardLocked()) {
                         wakeScreenForIncomingCall()
                     }
                     launchInCallActivity()
                     updateForegroundNotification(call.state)
-                } else if (shouldLaunchIncomingInDialerApp(call)) {
-                    launchInCallActivity()
+                } else if (shouldLaunchLockscreenPopup(call)) {
+                    InCallActivity.expectingUi = false
+                    wakeScreenForIncomingCall()
+                    launchLockscreenPopupActivity()
                     updateForegroundNotification(call.state)
+                    pushCallStateToFlutter()
                 } else {
                     InCallActivity.expectingUi = false
                     updateForegroundNotification(call.state)
@@ -357,7 +365,6 @@ class GlyphInCallService : InCallService() {
             Handler(Looper.getMainLooper()).postDelayed({
                 if (!isRingingState(call.state)) return@postDelayed
                 if (InCallActivity.isIncomingUiVisible()) return@postDelayed
-                if (isInAppIncomingRinging()) return@postDelayed
                 InCallActivity.expectingUi = false
                 updateForegroundNotification(call.state)
             }, 900L)
@@ -389,6 +396,13 @@ class GlyphInCallService : InCallService() {
         if (!presented || !InCallActivity.isCallScreenShowing()) {
             if (shouldLaunchIncomingFullScreen(call)) {
                 launchInCallActivity()
+            } else if (
+                shouldLaunchLockscreenPopup(call) &&
+                !LockscreenPopupActivity.isShowing() &&
+                !LockscreenPopupActivity.userDismissed
+            ) {
+                wakeScreenForIncomingCall()
+                launchLockscreenPopupActivity()
             }
         }
         if (!InCallActivity.isIncomingUiVisible()) {
@@ -409,24 +423,8 @@ class GlyphInCallService : InCallService() {
         val title = contactName ?: number
         val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
 
-        val contentIntent = PendingIntent.getActivity(
-            this,
-            6,
-            Intent(this, InCallActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-            },
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
-        val answerPending = PendingIntent.getBroadcast(
-            this,
-            1,
-            Intent(this, CallActionReceiver::class.java).apply {
-                action = CallActionReceiver.ACTION_ANSWER
-            },
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
+        val contentIntent = inCallContentPendingIntent()
+        val answerPending = inCallAnswerPendingIntent()
         val declinePending = PendingIntent.getBroadcast(
             this,
             2,
@@ -450,6 +448,9 @@ class GlyphInCallService : InCallService() {
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(contentIntent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val person = android.app.Person.Builder()
@@ -475,42 +476,62 @@ class GlyphInCallService : InCallService() {
             builder.addAction(R.drawable.ic_call_end, "Answer", answerPending)
         }
 
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-        manager.notify(CALL_WAITING_NOTIFICATION_ID, builder.build())
+        // Android 14+ requires CallStyle notifications without a fullScreenIntent
+        // to be posted via startForeground(), otherwise NotificationManager throws
+        // IllegalArgumentException and Telecom falls back to Google Dialer.
         waitingPopupCall = call
+        postForegroundNotification(CALL_WAITING_NOTIFICATION_ID, builder.build())
     }
 
     private fun cancelCallWaitingPopup() {
+        val hadWaiting = waitingPopupCall != null
         waitingPopupCall = null
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        if (activeForegroundId == CALL_WAITING_NOTIFICATION_ID &&
+            currentCall != null &&
+            activeCalls.isNotEmpty()
+        ) {
+            updateForegroundNotification(currentCall!!.state)
+            return
+        }
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.cancel(CALL_WAITING_NOTIFICATION_ID)
+        if (hadWaiting && currentCall != null && activeCalls.isNotEmpty()) {
+            updateForegroundNotification(currentCall!!.state)
+        }
     }
 
     private fun cancelIncomingPopupNotification() {
+        if (activeForegroundId == INCOMING_POPUP_NOTIFICATION_ID) return
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.cancel(INCOMING_POPUP_NOTIFICATION_ID)
     }
 
-    private fun buildMinimalForegroundNotification(
-        title: String,
-        contentIntent: PendingIntent,
-    ): Notification {
-        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Notification.Builder(this, "ongoing_call")
-        } else {
-            @Suppress("DEPRECATION")
-            Notification.Builder(this)
+    /**
+     * Posts [notification] as the active foreground notification. Switching IDs
+     * (101 ongoing <-> 103 incoming popup <-> 102 call waiting) forces a fresh
+     * heads-up without dropping foreground state or crashing Android 14+'s
+     * CallStyle validation.
+     */
+    private fun postForegroundNotification(id: Int, notification: Notification) {
+        val previousId = activeForegroundId
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    id,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL,
+                )
+            } else {
+                startForeground(id, notification)
+            }
+            activeForegroundId = id
+            if (previousId != null && previousId != id) {
+                val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                manager.cancel(previousId)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "postForegroundNotification(id=$id) failed", e)
         }
-        builder.setSmallIcon(android.R.drawable.sym_action_call)
-            .setContentTitle(title)
-            .setContentText("Incoming call")
-            .setOngoing(true)
-            .setCategory(Notification.CATEGORY_CALL)
-            .setContentIntent(contentIntent)
-        if (Build.VERSION.SDK_INT >= 34) {
-            builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
-        }
-        return builder.build()
     }
 
     fun refreshForegroundNotification() {
@@ -531,37 +552,24 @@ class GlyphInCallService : InCallService() {
     /** Launch full-screen incoming UI instead of the heads-up card. */
     private fun shouldLaunchIncomingFullScreen(call: Call): Boolean {
         if (hasOtherLiveCall(call)) return false
-        if (MainActivity.isAppInForeground) return false
         if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) return false
         return true
     }
 
     /**
-     * Inside Nothing Dialer with full-screen preference: native call UI on top
-     * of the app. Popup preference uses the Flutter in-app card instead.
+     * Launch the compact floating popup activity in front of the lock screen
+     * when the device is locked and the user chose Popup mode.
      */
-    private fun shouldLaunchIncomingInDialerApp(call: Call): Boolean {
-        if (!MainActivity.isAppInForeground) return false
+    private fun shouldLaunchLockscreenPopup(call: Call): Boolean {
         if (hasOtherLiveCall(call)) return false
-        if (!isRingingState(call.state)) return false
-        return !IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())
-    }
-
-    /** Ringing while user is in the dialer with popup preference — Flutter card. */
-    private fun isInAppIncomingRinging(): Boolean {
-        if (!MainActivity.isAppInForeground) return false
-        val call = ringingCall() ?: currentCall ?: return false
-        if (!isRingingState(call.state)) return false
-        if (hasOtherLiveCall(call)) return false
-        return IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())
+        if (!isKeyguardLocked()) return false
+        return IncomingUiPrefs.wantsPopup(this, true)
     }
 
     private fun shouldShowIncomingPopup(): Boolean {
         if (InCallActivity.isIncomingUiVisible()) return false
-        if (isInAppIncomingRinging()) return false
         val ringing = ringingCall()
         if (ringing != null && hasOtherLiveCall(ringing)) return true
-        if (MainActivity.isAppInForeground) return false
         if (InCallActivity.userLeftCallUi) return true
         if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) {
             return !InCallActivity.isCallScreenShowing()
@@ -576,15 +584,20 @@ class GlyphInCallService : InCallService() {
     }
 
     /**
-     * Full-screen intent launches [InCallActivity] over the keyguard when
-     * startActivity from the service is blocked. Not used for popup preference.
+     * Full-screen intent launches [InCallActivity] (or [LockscreenPopupActivity]
+     * in lockscreen popup mode) over the keyguard when startActivity from the
+     * service is blocked.
      */
     private fun shouldAttachFullScreenIntent(): Boolean {
         if (MainActivity.isAppInForeground) return false
         if (InCallActivity.userLeftCallUi) return false
         val locked = isKeyguardLocked()
         if (!locked) return false
-        if (IncomingUiPrefs.wantsPopup(this, locked)) return false
+        if (IncomingUiPrefs.wantsPopup(this, locked)) {
+            if (LockscreenPopupActivity.isShowing() || LockscreenPopupActivity.userDismissed) {
+                return false
+            }
+        }
         if (!FullScreenIntentHelper.canUse(this)) {
             Log.w(TAG, "USE_FULL_SCREEN_INTENT not granted; lock-screen UI may not appear")
             return false
@@ -594,10 +607,13 @@ class GlyphInCallService : InCallService() {
 
     /** Telecom docs: FSI needs FLAG_ACTIVITY_NO_USER_ACTION and a mutable PendingIntent. */
     private fun inCallContentPendingIntent(): PendingIntent {
-        val intent = Intent(this, InCallActivity::class.java).apply {
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            setClass(this@GlyphInCallService, InCallActivity::class.java)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                 Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                Intent.FLAG_ACTIVITY_NO_USER_ACTION
         }
         return PendingIntent.getActivity(
             this,
@@ -607,10 +623,34 @@ class GlyphInCallService : InCallService() {
         )
     }
 
-    private fun inCallFullScreenPendingIntent(): PendingIntent {
-        val intent = Intent(this, InCallActivity::class.java).apply {
+    /**
+     * Answer must start [InCallActivity] directly. A broadcast that then calls
+     * startActivity is a notification trampoline, so Android drops it and the
+     * preloaded Phone app (Google Dialer) is what the user sees.
+     */
+    private fun inCallAnswerPendingIntent(): PendingIntent {
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            setClass(this@GlyphInCallService, InCallActivity::class.java)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                 Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            putExtra(InCallActivity.EXTRA_ANSWER_CALL, true)
+        }
+        return PendingIntent.getActivity(
+            this,
+            11,
+            intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
+
+    private fun inCallFullScreenPendingIntent(): PendingIntent {
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            setClass(this@GlyphInCallService, InCallActivity::class.java)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
                 Intent.FLAG_ACTIVITY_NO_USER_ACTION
         }
@@ -620,6 +660,41 @@ class GlyphInCallService : InCallService() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         }
         return PendingIntent.getActivity(this, 10, intent, flags)
+    }
+
+    private fun lockscreenPopupFullScreenPendingIntent(): PendingIntent {
+        val intent = Intent(Intent.ACTION_MAIN).apply {
+            setClass(this@GlyphInCallService, LockscreenPopupActivity::class.java)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                Intent.FLAG_ACTIVITY_NO_USER_ACTION
+        }
+        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+        } else {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        }
+        return PendingIntent.getActivity(this, 12, intent, flags)
+    }
+
+    private fun launchLockscreenPopupActivity() {
+        try {
+            val intent = Intent(Intent.ACTION_MAIN).apply {
+                setClass(this@GlyphInCallService, LockscreenPopupActivity::class.java)
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                        Intent.FLAG_ACTIVITY_NO_USER_ACTION,
+                )
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to launch LockscreenPopupActivity: ${e.message}")
+        }
     }
 
     private fun wakeScreenForIncomingCall() {
@@ -634,6 +709,13 @@ class GlyphInCallService : InCallService() {
     }
 
     private fun updateForegroundNotification(reportedState: Int) {
+        val waiting = waitingPopupCall
+        if (waiting != null && isRingingState(waiting.state) && activeCalls.contains(waiting)) {
+            // Keep the call-waiting CallStyle popup as the active FGS notification
+            // while it is still ringing (updates contact name once resolved).
+            showCallWaitingPopup(waiting)
+            return
+        }
         val call = currentCall ?: return
         // The argument can belong to a different call (call waiting). The shade
         // timer must follow the call that is actually current.
@@ -642,11 +724,16 @@ class GlyphInCallService : InCallService() {
             Log.d(TAG, "Ignoring notification state $reportedState; current call is $state")
         }
         val isMuted = latestAudioState?.isMuted ?: callAudioState?.isMuted ?: false
-        val muteIconRes = if (isMuted) R.drawable.ic_mic_on else R.drawable.ic_mic_off
+        val muteIconRes = if (isMuted) R.drawable.ic_mic_off else R.drawable.ic_mic_on
         val muteLabel = if (isMuted) "Unmute" else "Mute"
 
         val pendingIntent = inCallContentPendingIntent()
-        val fullScreenPendingIntent = inCallFullScreenPendingIntent()
+        val fullScreenPendingIntent =
+            if (isKeyguardLocked() && IncomingUiPrefs.wantsPopup(this, true)) {
+                lockscreenPopupFullScreenPendingIntent()
+            } else {
+                inCallFullScreenPendingIntent()
+            }
 
         val showIncomingPopup =
             isRingingState(state) && shouldShowIncomingPopup()
@@ -654,8 +741,6 @@ class GlyphInCallService : InCallService() {
             showIncomingPopup && shouldAttachFullScreenIntent()
 
         val channelId = if (showIncomingPopup) INCOMING_CALL_CHANNEL_ID else "ongoing_call"
-
-        var minimalFgTitle = "Incoming call"
 
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, channelId)
@@ -677,7 +762,7 @@ class GlyphInCallService : InCallService() {
             @Suppress("DEPRECATION")
             builder.setPriority(Notification.PRIORITY_MAX)
         }
-        if (Build.VERSION.SDK_INT >= 34) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         }
 
@@ -695,19 +780,12 @@ class GlyphInCallService : InCallService() {
 
             val title = contactName ?: number
             val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
-            minimalFgTitle = title
 
             builder.setContentTitle(title)
                    .setContentText(text)
                    .setContentIntent(pendingIntent)
 
-            // Add Answer action
-            val answerIntent = Intent(this, CallActionReceiver::class.java).apply {
-                action = CallActionReceiver.ACTION_ANSWER
-            }
-            val answerPendingIntent = PendingIntent.getBroadcast(
-                this, 1, answerIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            )
+            val answerPendingIntent = inCallAnswerPendingIntent()
 
             // Add Decline action
             val declineIntent = Intent(this, CallActionReceiver::class.java).apply {
@@ -873,67 +951,20 @@ class GlyphInCallService : InCallService() {
         }
 
         val notification = builder.build()
-        val notificationManager =
-            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (showIncomingPopup) {
             if (alertNow) {
                 alertedIncomingCall = call
             }
-            if (attachFullScreenIntent) {
-                // Full-screen intent must be on the foreground notification, not a side channel.
-                cancelIncomingPopupNotification()
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    startForeground(
-                        101,
-                        notification,
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL,
-                    )
-                } else {
-                    startForeground(101, notification)
-                }
-            } else {
-                notificationManager.notify(INCOMING_POPUP_NOTIFICATION_ID, notification)
-                val fgNotification = buildMinimalForegroundNotification(
-                    minimalFgTitle,
-                    pendingIntent,
-                )
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    startForeground(
-                        101,
-                        fgNotification,
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL,
-                    )
-                } else {
-                    startForeground(101, fgNotification)
-                }
-            }
+            // Android 14+ requires CallStyle notifications to be posted through
+            // startForeground() when no fullScreenIntent is attached (popup mode).
+            // Using a dedicated ID (103) also ensures a fresh heads-up when
+            // transitioning from the quiet ongoing notification (101).
+            postForegroundNotification(INCOMING_POPUP_NOTIFICATION_ID, notification)
         } else {
+            alertedIncomingCall = null
+            postForegroundNotification(ONGOING_NOTIFICATION_ID, notification)
             cancelIncomingPopupNotification()
-            if (alertNow) {
-                alertedIncomingCall = call
-                try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        stopForeground(STOP_FOREGROUND_REMOVE)
-                    } else {
-                        @Suppress("DEPRECATION")
-                        stopForeground(true)
-                    }
-                } catch (e: Exception) {
-                    Log.w(TAG, "Resetting call notification for incoming alert failed", e)
-                }
-            } else {
-                alertedIncomingCall = null
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(
-                    101,
-                    notification,
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL,
-                )
-            } else {
-                startForeground(101, notification)
-            }
         }
     }
     
@@ -957,11 +988,15 @@ class GlyphInCallService : InCallService() {
         callCallbacks.remove(call)?.let { call.unregisterCallback(it) }
         activeCalls.remove(call)
         if (alertedIncomingCall === call) alertedIncomingCall = null
-        if (waitingPopupCall === call) cancelCallWaitingPopup()
-        if (activeCalls.none { isRingingState(it.state) }) {
-            cancelIncomingPopupNotification()
+        val waiting = waitingPopupCall
+        if (waiting === call || (waiting != null && !hasOtherLiveCall(waiting))) {
+            waitingPopupCall = null
         }
         forgetCallTiming(call)
+        if (ringingCall() == null) {
+            LockscreenPopupActivity.dismissIfShowing()
+            LockscreenPopupActivity.userDismissed = false
+        }
         if (activeCalls.isNotEmpty()) {
             val nextCall = activeCalls.last()
             setCurrentCall(nextCall)
@@ -969,6 +1004,9 @@ class GlyphInCallService : InCallService() {
             if (isRingingState(nextCall.state)) {
                 if (shouldLaunchIncomingFullScreen(nextCall)) {
                     launchInCallActivity()
+                } else if (shouldLaunchLockscreenPopup(nextCall)) {
+                    wakeScreenForIncomingCall()
+                    launchLockscreenPopupActivity()
                 }
             } else {
                 launchInCallActivity()
@@ -976,12 +1014,17 @@ class GlyphInCallService : InCallService() {
         } else {
             setCurrentCall(null)
             sendGlyphCommand("lightsOff")
+            activeForegroundId = null
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 stopForeground(STOP_FOREGROUND_REMOVE)
             } else {
                 @Suppress("DEPRECATION")
                 stopForeground(true)
             }
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.cancel(ONGOING_NOTIFICATION_ID)
+            manager.cancel(CALL_WAITING_NOTIFICATION_ID)
+            manager.cancel(INCOMING_POPUP_NOTIFICATION_ID)
         }
         HardwareCallKeys.sync(this)
     }
@@ -1008,6 +1051,12 @@ class GlyphInCallService : InCallService() {
                         setCurrentCall(call)
                         launchInCallActivity()
                     }
+                } else if (
+                    state == Call.STATE_ACTIVE &&
+                    !InCallActivity.isCallScreenShowing() &&
+                    !InCallActivity.userLeftCallUi
+                ) {
+                    launchInCallActivity()
                 }
                 handleCallState(state)
                 HardwareCallKeys.sync(this@GlyphInCallService)
@@ -1085,16 +1134,26 @@ class GlyphInCallService : InCallService() {
 
     // ─── Launch the in-call UI ───────────────────────────────────────────────
 
-    private fun launchInCallActivity() {
+    override fun onBringToForeground(showDialpad: Boolean) {
+        Log.d(TAG, "onBringToForeground showDialpad=$showDialpad")
+        launchInCallActivity(showDialpad)
+    }
+
+    private fun launchInCallActivity(showDialpad: Boolean = false) {
         try {
             InCallActivity.expectingUi = true
             InCallActivity.userLeftCallUi = false
-            val intent = android.content.Intent(this, InCallActivity::class.java).apply {
+            val intent = Intent(Intent.ACTION_MAIN).apply {
+                setClass(this@GlyphInCallService, InCallActivity::class.java)
                 addFlags(
-                    android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
-                        android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                        android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
                 )
+                if (showDialpad) {
+                    putExtra(InCallActivity.EXTRA_SHOW_IN_CALL_DIALPAD, true)
+                }
                 if (isKeyguardLocked() && Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) {
                     // Removed from newer SDKs. Still the pre-27 show-when-locked / turn-screen-on flags.
                     addFlags(0x00080000 or 0x00200000)

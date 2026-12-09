@@ -80,13 +80,9 @@ class CallActionReceiver : BroadcastReceiver() {
                 } else {
                     ringing.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
                 }
-
-                val inCallIntent = Intent(context, InCallActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-                }
-                context.startActivity(inCallIntent)
+                // Do not start the activity from this receiver. Android 12+ blocks
+                // that notification trampoline, and the in-call screen is opened
+                // by the answer PendingIntent or by GlyphInCallService.
             }
             ACTION_DECLINE -> {
                 val service = GlyphInCallService.instance

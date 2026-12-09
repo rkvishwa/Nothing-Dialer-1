@@ -16,7 +16,6 @@ import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../widgets/dialer_font_scope.dart';
 import '../widgets/settings_picker_sheet.dart';
-import '../widgets/in_app_incoming_call_banner.dart';
 import '../widgets/ongoing_call_banner.dart';
 /// Root shell with bottom navigation: Recents | Contacts.
 /// The dial-pad is exposed via a floating action button that opens the
@@ -345,7 +344,6 @@ class _DialerShellState extends State<DialerShell>
         appBar: _buildAppBar(),
         body: Column(
           children: [
-            const InAppIncomingCallBanner(),
             const OngoingCallBanner(),
             Expanded(
               child: PageView(

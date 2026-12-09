@@ -842,16 +842,12 @@ class MainActivity : FlutterActivity() {
         val isDefault = tm.defaultDialerPackage == packageName
         methodChannel?.invokeMethod("onDefaultDialerStatus", isDefault)
         isAppInForeground = true
-        // In-app green call bar covers this — hide the system popup card.
-        GlyphInCallService.instance?.refreshForegroundNotification()
     }
     
     override fun onPause() {
         RingtoneHelper.stopPreview()
         super.onPause()
         isAppInForeground = false
-        // Left the dialer — if still ringing elsewhere, restore the popup card.
-        GlyphInCallService.instance?.refreshForegroundNotification()
     }
 
     /**
