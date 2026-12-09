@@ -292,13 +292,12 @@ class _CallRecordingSettingsSheetState
     final status = await Permission.contacts.request();
     if (!mounted) return;
     if (!status.isGranted) {
+      final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'Contacts permission is required to pick saved contacts.',
-          ),
+          content: Text(l10n.callRecordingContactsPermissionRequired),
           action: status.isPermanentlyDenied
-              ? SnackBarAction(label: 'Settings', onPressed: openAppSettings)
+              ? SnackBarAction(label: l10n.settings, onPressed: openAppSettings)
               : null,
         ),
       );

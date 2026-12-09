@@ -112,7 +112,7 @@ Three styles are available under **Settings → Answer method** on the native in
   - **Record All Calls:** Automatically records every connected call.
   - **Record Unsaved Numbers:** Automatically records calls from numbers not saved in contacts.
   - **Record Selected Numbers:** Automatically records calls for picked contacts or manually entered phone numbers.
-- **Capture engine:** Supports privileged `Shizuku` (`uid=2000`) `VOICE_CALL` audio streaming via a bound user service (`ICallAudioCaptureService` / `ShizukuCallRecorderService`) when active, with standard microphone `AudioRecord` fallback. Audio is encoded as `.m4a` via `MediaCodec` + `MediaMuxer` and saved to `Recordings / Music → Nothing Dialer`.
+- **Capture engine:** Supports privileged `Shizuku` (`uid=2000`) `VOICE_CALL` audio streaming via a bound user service (`ICallAudioCaptureService` / `ShizukuCallRecorderService`) when active, with standard microphone `AudioRecord` fallback. Audio is encoded as `.m4a` via `MediaCodec` + `MediaMuxer` and stored privately in app storage (`filesDir/recordings`) with opaque filenames and a private metadata index (and can be played or shared via `FileProvider` from call history).
 - **Shizuku setup card:** Shows live status in Call Recording settings with direct actions (`Allow`, `Open`, `Get`) and status refresh.
 
 ### Dialing, USSD, SIM, and blocking
@@ -151,7 +151,7 @@ Three styles are available under **Settings → Answer method** on the native in
 ### Platform and reliability
 
 - **Runtime permissions** for calls, call log, contacts, microphone recording, notifications, Bluetooth connect, and related dialer capabilities.
-- **Performance & responsiveness:** Off-UI-thread Kotlin `ioExecutor` for `MediaStore` recording scans and contact photos, single-pass recorded-number indexing (`getRecordedNumbers`), isolate-safe `intl` initialization and cached `DateFormat` instances in Recents grouping, lazy expanded call-tile drawers, cached contact search indexing, and debounced search.
+- **Performance & responsiveness:** Off-UI-thread Kotlin `ioExecutor` and background rule/storage operations for recording scans and contact photos, single-pass recorded-number indexing (`getRecordedNumbers`), isolate-safe `intl` initialization and cached `DateFormat` instances in Recents grouping, lazy expanded call-tile drawers, cached contact search indexing, and debounced search.
 - **ProGuard** rules (including Shizuku AIDL / `UserService` keep rules) and release signing hooks in Gradle (local `key.properties` for release builds).
 - Adaptive launcher icons and variant-specific icon regeneration script.
 

@@ -52,6 +52,20 @@ object UssdHelper {
     fun isUssdOrMmiCode(rawNumber: String): Boolean =
         classify(rawNumber) != CodeKind.NORMAL_CALL
 
+    /**
+     * Returns true for supplementary/SIM-modifying MMI sequences (e.g. PIN/PUK changes `**04`/`**05`,
+     * call forwarding/barring activations or deactivations `*21*...#`, `##002#`) so the dialer
+     * can ask the user before executing them. Read-only status checks (`*#...#`, `*#06#`) stay direct.
+     */
+    fun requiresExplicitConfirmation(rawNumber: String): Boolean {
+        val code = rawNumber.trim()
+        if (code.startsWith("**04") || code.startsWith("**05")) return true
+        if (classify(code) == CodeKind.SUPPLEMENTARY_MMI && !code.startsWith("*#")) {
+            return true
+        }
+        return false
+    }
+
     fun resolvePhoneAccountHandle(context: Context, simIndex: Int): PhoneAccountHandle? {
         val tm = context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager ?: return null
         val accounts = try {
@@ -81,7 +95,7 @@ object UssdHelper {
             if (handled) return true
         }
 
-        val uri = Uri.fromParts("tel", cleaned, null)
+        val uri = TelUris.fromNumber(cleaned)
         val extras = Bundle().apply {
             if (handle != null) {
                 putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, handle)

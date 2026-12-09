@@ -1504,7 +1504,6 @@ class GlyphInCallService : InCallService() {
         override fun onConferenceableCallsChanged(call: Call, conferenceableCalls: MutableList<Call>) {
             notifyCallsChanged()
         }
-        }
     }
 
     override fun onCallAudioStateChanged(audioState: CallAudioState?) {

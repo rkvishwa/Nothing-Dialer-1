@@ -3383,8 +3383,12 @@ class InCallActivity : Activity() {
         }
         opt(recLabel) {
             if (CallRecorder.isRecording) {
-                CallRecorder.stopRecording(this@InCallActivity)
-                GlyphInCallService.instance?.refreshForegroundNotification()
+                val svc = GlyphInCallService.instance
+                if (svc != null) {
+                    svc.stopActiveRecording(manual = true)
+                } else {
+                    CallRecorder.stopRecording(this@InCallActivity)
+                }
             } else if (!isCallActive) {
                 if (isArmed) {
                     GlyphInCallService.instance?.setManualRecordArmed(boundCall, false)
@@ -3444,9 +3448,12 @@ class InCallActivity : Activity() {
             return
         }
         val number = call.details?.handle?.schemeSpecificPart ?: ""
-        GlyphInCallService.instance?.prepareForRecording()
-        val ok = CallRecorder.startRecording(this@InCallActivity, number)
-        GlyphInCallService.instance?.refreshForegroundNotification()
+        val svc = GlyphInCallService.instance
+        val ok = if (svc != null) {
+            svc.startRecordingForCall(call, numberOverride = number)
+        } else {
+            CallRecorder.startRecording(this@InCallActivity, number)
+        }
         if (!ok) {
             Toast.makeText(this, getString(R.string.in_call_recording_failed), Toast.LENGTH_SHORT).show()
         }

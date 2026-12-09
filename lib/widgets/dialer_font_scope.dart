@@ -139,12 +139,7 @@ class _DialerFontScopeState extends State<DialerFontScope> {
         final config = main_app.fontConfigNotifier.value;
         final sizeConfig = main_app.fontSizeConfigNotifier.value;
         final parent = Theme.of(context);
-        _ensureResolved(
-          parent,
-          config,
-          sizeConfig,
-          NotoFontPack.ready.value,
-        );
+        _ensureResolved(parent, config, sizeConfig, NotoFontPack.ready.value);
 
         return _DialerFontScopeData(
           surface: widget.surface,

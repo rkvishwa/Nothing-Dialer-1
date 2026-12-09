@@ -1,6 +1,7 @@
 package com.rkkvishva.nothing_dialer
 
 import android.Manifest
+import android.app.AlertDialog
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -144,20 +145,28 @@ class MainActivity : FlutterActivity() {
                 "startRecording" -> {
                     val number = call.argument<String>("number") ?: ""
                     val activeCall = GlyphInCallService.currentCall
+                    val svc = GlyphInCallService.instance
                     if (activeCall != null && activeCall.state != Call.STATE_ACTIVE) {
-                        GlyphInCallService.instance?.setManualRecordArmed(activeCall, true)
+                        svc?.setManualRecordArmed(activeCall, true)
                         result.success(false)
                     } else {
-                        GlyphInCallService.instance?.prepareForRecording()
-                        val ok = CallRecorder.startRecording(this, number)
-                        GlyphInCallService.instance?.refreshForegroundNotification()
+                        val ok = if (svc != null) {
+                            svc.startRecordingForCall(activeCall, numberOverride = number)
+                        } else {
+                            CallRecorder.startRecording(this, number)
+                        }
                         result.success(ok)
                     }
                 }
                 "stopRecording" -> {
-                    val f = CallRecorder.stopRecording(this)
-                    GlyphInCallService.instance?.refreshForegroundNotification()
-                    result.success(f)
+                    val svc = GlyphInCallService.instance
+                    if (svc != null) {
+                        svc.stopActiveRecording(manual = true)
+                        result.success(null)
+                    } else {
+                        val f = CallRecorder.stopRecording(this)
+                        result.success(f)
+                    }
                 }
                 "isRecording" -> {
                     result.success(CallRecorder.isRecording)
@@ -177,8 +186,10 @@ class MainActivity : FlutterActivity() {
                 }
                 "deleteRecording" -> {
                     val path = call.argument<String>("path") ?: ""
-                    val ok = CallRecorder.deleteRecording(this, path)
-                    result.success(ok)
+                    val appCtx = applicationContext
+                    runAsyncResult(result) {
+                        CallRecorder.deleteRecording(appCtx, path)
+                    }
                 }
                 "shareRecording" -> {
                     val path = call.argument<String>("path") ?: ""
@@ -809,6 +820,22 @@ class MainActivity : FlutterActivity() {
             return
         }
 
+        if (UssdHelper.requiresExplicitConfirmation(number)) {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.native_mmi_confirm_title)
+                .setMessage(getString(R.string.native_mmi_confirm_message, number))
+                .setPositiveButton(R.string.native_mmi_confirm_send) { _, _ ->
+                    executeDialNumber(number, simIndex)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            return
+        }
+
+        executeDialNumber(number, simIndex)
+    }
+
+    private fun executeDialNumber(number: String, simIndex: Int?) {
         val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
         when (UssdHelper.classify(number)) {
             UssdHelper.CodeKind.SECRET_CODE -> {
@@ -1040,11 +1067,18 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun handleDialpadIntent(intent: Intent?) {
-        // Assistant / Gemini App Actions: place call directly (no dialpad).
+        // Assistant / Gemini App Actions: place normal voice calls directly,
+        // but prefill the dialpad for USSD/MMI/secret codes so external intents
+        // never auto-execute carrier or SIM-modifying sequences without confirmation.
         if (intent?.action == Intent.ACTION_CALL) {
             val number = extractTelNumber(intent.data)
             if (number.isNotEmpty()) {
-                placeCall(number)
+                if (TelUris.isUssdOrMmi(number) || UssdHelper.isUssdOrMmiCode(number)) {
+                    pendingDialpadNumber = number
+                    flushPendingDialpadRequest()
+                } else {
+                    placeCall(number)
+                }
             }
             return
         }

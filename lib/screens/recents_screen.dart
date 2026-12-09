@@ -482,7 +482,9 @@ class _RecentsScreenState extends State<RecentsScreen>
     final status = await Permission.contacts.status;
     if (!status.isGranted) return null;
     try {
-      return await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
+      return await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
     } catch (_) {
       return null;
     }
@@ -545,8 +547,9 @@ class _RecentsScreenState extends State<RecentsScreen>
     }
 
     try {
-      final allContacts =
-          await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
+      final allContacts = await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
       if (!mounted || generation != _contactSearchGeneration) return;
 
       if (!identical(_cachedContactsForSearch, allContacts)) {
@@ -1384,9 +1387,7 @@ class _RecentsScreenState extends State<RecentsScreen>
     if (found != null) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => ContactDetailScreen(contact: found!),
-        ),
+        MaterialPageRoute(builder: (_) => ContactDetailScreen(contact: found!)),
       );
     } else if (group.name.isEmpty) {
       await FlutterContacts.openExternalInsert(
@@ -2153,7 +2154,9 @@ class _CallTileState extends State<_CallTile>
                                 if (mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(l10n.couldNotPlaceVideoCall),
+                                      content: Text(
+                                        l10n.couldNotPlaceVideoCall,
+                                      ),
                                       backgroundColor: Theme.of(
                                         context,
                                       ).colorScheme.surfaceContainerHighest,

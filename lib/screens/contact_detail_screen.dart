@@ -435,10 +435,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
     final cs = Theme.of(context).colorScheme;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          l10n.numberCopied,
-          style: TextStyle(color: cs.onSurface),
-        ),
+        content: Text(l10n.numberCopied, style: TextStyle(color: cs.onSurface)),
         backgroundColor: cs.surfaceContainerHighest,
       ),
     );
@@ -1046,9 +1043,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
                       children: [
                         Icon(
                           Icons.phone_outlined,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurfaceVariant,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           size: 24,
                         ),
                         const SizedBox(width: 16),
@@ -1307,7 +1302,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
             size: 22,
           ),
           title: Text(
-            'Route to voicemail',
+            l10n.routeToVoicemail,
             style: context.dialerTextStyle(
               DialerFontRole.primary,
               TextStyle(
@@ -1318,8 +1313,8 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
           ),
           subtitle: Text(
             _sendToVoicemail
-                ? 'On — calls from this contact go straight to voicemail/busy'
-                : 'Off',
+                ? l10n.routeToVoicemailOn
+                : l10n.voicemailStatusOff,
             style: context.dialerTextStyle(
               DialerFontRole.secondary,
               TextStyle(

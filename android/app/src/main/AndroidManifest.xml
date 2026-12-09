@@ -320,6 +320,17 @@
             </intent-filter>
         </receiver>
 
+        <!-- FileProvider for sharing private call recordings securely -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.recordings_provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <!-- Shizuku binder provider for call audio capture when Shizuku is active -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

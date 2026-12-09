@@ -1,8 +1,9 @@
 package com.rkkvishva.nothing_dialer
 
 import android.Manifest
+import android.app.Activity
+import android.content.ClipData
 import android.content.ContentUris
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,7 +16,6 @@ import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
 import android.media.MediaRecorder
-import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -25,15 +25,20 @@ import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.util.Log
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import com.rkkvishva.nothing_dialer.shizuku.ICallAudioCaptureService
 import com.rkkvishva.nothing_dialer.shizuku.ShizukuRecorderBridge
+import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
 
 /**
@@ -42,36 +47,63 @@ import kotlin.math.abs
  * 2) Direct [AudioRecord] fallback on devices that permit unprivileged mic/call capture.
  *
  * All PCM streams are encoded via [MediaCodec] (AAC) + [MediaMuxer] (.m4a) inside the dialer
- * process and published into the device's public Media folder (`Recordings/Nothing Dialer` on
- * Android 12+, `Music/Nothing Dialer` on older).
+ * process and stored in app-private storage (`filesDir/recordings`) with opaque filenames and a
+ * private metadata index so phone numbers are never exposed in shared media directories.
  */
 object CallRecorder {
     private const val TAG = "CallRecorder"
     private const val FOLDER_NAME = "Nothing Dialer"
+    private const val PRIVATE_RECORDINGS_DIR = "recordings"
+    private const val INDEX_FILE_NAME = "recordings_index.json"
     private const val DEFAULT_SAMPLE_RATE = 44100
     private const val FALLBACK_SAMPLE_RATE = 16000
     private const val SHIZUKU_PREFERRED_SAMPLE_RATE = 16000
 
-    private val recordingFlag = AtomicBoolean(false)
+    private class RecordingSession(
+        val id: Long,
+        val cleanNumber: String,
+        val startTimeMs: Long,
+        val tempFile: File,
+        val fileName: String,
+    ) {
+        val stopRequested = AtomicBoolean(false)
+        @Volatile var readPipe: ParcelFileDescriptor? = null
+        @Volatile var remoteService: ICallAudioCaptureService? = null
+        @Volatile var workerThread: Thread? = null
+        val stoppedCallbacks = mutableListOf<() -> Unit>()
+    }
+
+    private sealed interface AuthorizedRecording {
+        data class LocalFile(val file: File, val isPrivate: Boolean) : AuthorizedRecording
+        data class MediaStoreItem(val uri: Uri, val displayName: String) : AuthorizedRecording
+    }
+
+    private val stateLock = Any()
+    private val indexLock = Any()
+    private val sessionSeq = AtomicLong(0L)
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var workerThread: Thread? = null
+    private val stopExecutor = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "CallRecorderStop").apply { isDaemon = true }
+    }
+
+    @Volatile
+    private var activeSession: RecordingSession? = null
+
+    @Volatile
+    private var finishingSession: RecordingSession? = null
+
+    @Volatile
     private var lastSavedIdentifier: String? = null
 
     @Volatile
     var lastFailureMessage: String? = null
         private set
 
-    @Volatile
-    private var activeReadPipe: ParcelFileDescriptor? = null
-
-    @Volatile
-    private var activeRemoteService: ICallAudioCaptureService? = null
-
     private val stateListeners = CopyOnWriteArrayList<() -> Unit>()
     private val errorListeners = CopyOnWriteArrayList<(String) -> Unit>()
 
     val isRecording: Boolean
-        get() = recordingFlag.get()
+        get() = activeSession != null
 
     @Volatile
     var currentRecordingNumber: String = ""
@@ -136,13 +168,7 @@ object CallRecorder {
         return ShizukuRecorderBridge.isReady() || hasRecordPermission(context)
     }
 
-    @Synchronized
     fun startRecording(context: Context, phoneNumber: String): Boolean {
-        if (recordingFlag.get()) {
-            Log.d(TAG, "Already recording")
-            return true
-        }
-
         val appContext = context.applicationContext
         val shizukuReady = ShizukuRecorderBridge.isReady()
         val hasMicPerm = hasRecordPermission(appContext)
@@ -152,21 +178,39 @@ object CallRecorder {
         }
 
         val cleanNumber = phoneNumber.replace(Regex("[^0-9+]"), "").ifEmpty { "Unknown" }
-        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-        val fileName = "REC_${cleanNumber}_${timestamp}.m4a"
+        val startMs = System.currentTimeMillis()
+        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date(startMs))
+        val uniqueSuffix = UUID.randomUUID().toString().replace("-", "").take(8)
+        val fileName = "REC_${timestamp}_${uniqueSuffix}.m4a"
         val tempFile = File(appContext.cacheDir, fileName)
         if (tempFile.exists()) tempFile.delete()
 
-        lastSavedIdentifier = null
-        lastFailureMessage = null
-        currentRecordingNumber = cleanNumber
-        currentRecordingStartTime = System.currentTimeMillis()
-        recordingFlag.set(true)
+        val previousToWait: RecordingSession?
+        val session: RecordingSession
+        synchronized(stateLock) {
+            if (activeSession != null) {
+                Log.d(TAG, "Already recording")
+                return true
+            }
+            previousToWait = finishingSession
+            session = RecordingSession(
+                id = sessionSeq.incrementAndGet(),
+                cleanNumber = cleanNumber,
+                startTimeMs = startMs,
+                tempFile = tempFile,
+                fileName = fileName,
+            )
+            activeSession = session
+            lastSavedIdentifier = null
+            lastFailureMessage = null
+            currentRecordingNumber = cleanNumber
+            currentRecordingStartTime = startMs
+        }
 
         val thread = Thread({
-            runRecordingSession(appContext, tempFile, fileName, shizukuReady, hasMicPerm)
-        }, "CallRecorderThread")
-        workerThread = thread
+            runRecordingSession(appContext, session, previousToWait, shizukuReady, hasMicPerm)
+        }, "CallRecorderThread-${session.id}")
+        session.workerThread = thread
         thread.start()
 
         Log.i(TAG, "Call recording session started: $fileName (shizukuReady=$shizukuReady)")
@@ -174,46 +218,62 @@ object CallRecorder {
         return true
     }
 
-    @Synchronized
-    fun stopRecording(context: Context? = null): String? {
-        if (!recordingFlag.get() && workerThread == null) {
-            return lastSavedIdentifier
-        }
-        recordingFlag.set(false)
-
-        val remote = activeRemoteService
-        if (remote != null) {
-            Thread({
-                try {
-                    remote.stopCapture()
-                } catch (_: Exception) {}
-            }, "ShizukuStopCapture").start()
-        }
-
-        val thread = workerThread
-        if (thread != null && thread !== Thread.currentThread()) {
-            try {
-                thread.join(3500L)
-            } catch (e: InterruptedException) {
-                Log.w(TAG, "Interrupted waiting for CallRecorderThread: ${e.message}")
+    /**
+     * Signals the active recording session to stop without blocking the caller or main thread.
+     * Pipe closure and remote Shizuku capture teardown are dispatched asynchronously, while
+     * [onStopped] runs once final encoding and file persistence complete.
+     */
+    fun stopRecording(context: Context? = null, onStopped: (() -> Unit)? = null): String? {
+        val sessionToStop: RecordingSession?
+        val savedSnapshot: String?
+        var callbackRegistered = false
+        synchronized(stateLock) {
+            val current = activeSession
+            if (current != null) {
+                activeSession = null
+                finishingSession = current
+                current.stopRequested.set(true)
+                if (onStopped != null) {
+                    current.stoppedCallbacks.add(onStopped)
+                    callbackRegistered = true
+                }
+                currentRecordingNumber = ""
+                currentRecordingStartTime = 0L
+                sessionToStop = current
+                savedSnapshot = lastSavedIdentifier
+            } else {
+                val draining = finishingSession
+                if (draining != null && onStopped != null) {
+                    draining.stoppedCallbacks.add(onStopped)
+                    callbackRegistered = true
+                }
+                sessionToStop = null
+                savedSnapshot = lastSavedIdentifier
             }
         }
-        try {
-            activeReadPipe?.close()
-        } catch (_: Exception) {}
-        activeReadPipe = null
-        activeRemoteService = null
-        workerThread = null
-        currentRecordingNumber = ""
-        currentRecordingStartTime = 0L
-        notifyStateChanged()
-        return lastSavedIdentifier
+
+        if (sessionToStop != null) {
+            val remote = sessionToStop.remoteService
+            val pipe = sessionToStop.readPipe
+            stopExecutor.execute {
+                try {
+                    remote?.stopCapture()
+                } catch (_: Exception) {}
+                try {
+                    pipe?.close()
+                } catch (_: Exception) {}
+            }
+            notifyStateChanged()
+        } else if (onStopped != null && !callbackRegistered) {
+            onStopped()
+        }
+        return savedSnapshot
     }
 
     private fun runRecordingSession(
         appContext: Context,
-        tempFile: File,
-        fileName: String,
+        session: RecordingSession,
+        previousSessionToWait: RecordingSession?,
         shizukuReady: Boolean,
         hasMicPerm: Boolean,
     ) {
@@ -223,55 +283,92 @@ object CallRecorder {
         var silencedByOs = false
 
         try {
+            if (previousSessionToWait != null && !session.stopRequested.get()) {
+                val prevThread = previousSessionToWait.workerThread
+                if (prevThread != null && prevThread !== Thread.currentThread() && prevThread.isAlive) {
+                    try {
+                        prevThread.join(2500L)
+                    } catch (_: InterruptedException) {}
+                }
+            }
+
+            if (session.stopRequested.get()) return
+
             if (shizukuReady) {
-                val shizukuResult = tryShizukuCapture(appContext, tempFile)
+                val shizukuResult = tryShizukuCapture(appContext, session)
                 if (shizukuResult != null) {
                     usedShizuku = true
                     totalSamples = shizukuResult.totalSamples
                     overallPeak = shizukuResult.peak
                     silencedByOs = shizukuResult.silenced
-                } else if (tempFile.exists()) {
-                    tempFile.delete()
+                } else if (session.tempFile.exists()) {
+                    session.tempFile.delete()
                 }
             }
 
-            if (!usedShizuku && recordingFlag.get() && hasMicPerm) {
-                val directResult = tryDirectAudioRecordCapture(appContext, tempFile)
+            if (!usedShizuku && !session.stopRequested.get() && hasMicPerm) {
+                val directResult = tryDirectAudioRecordCapture(appContext, session)
                 if (directResult != null) {
                     totalSamples = directResult.totalSamples
                     overallPeak = directResult.peak
                     silencedByOs = directResult.silenced
                 }
-            } else if (!usedShizuku && recordingFlag.get() && !hasMicPerm) {
+            } else if (!usedShizuku && !session.stopRequested.get() && !hasMicPerm) {
                 notifyError("Start Shizuku or grant microphone permission to record calls")
             }
         } catch (e: Exception) {
             Log.e(TAG, "Recording session failed: ${e.message}", e)
             notifyError("Call recording failed: ${e.message ?: "unknown error"}")
         } finally {
-            recordingFlag.set(false)
-            activeRemoteService = null
             try {
-                activeReadPipe?.close()
+                session.readPipe?.close()
             } catch (_: Exception) {}
-            activeReadPipe = null
-            currentRecordingNumber = ""
-            currentRecordingStartTime = 0L
+            session.readPipe = null
+            session.remoteService = null
 
             Log.i(
                 TAG,
                 "Finished recording session: shizuku=$usedShizuku, samples=$totalSamples, peak=$overallPeak, silenced=$silencedByOs"
             )
 
-            lastSavedIdentifier = if (overallPeak == 0 && totalSamples > 0L && (!usedShizuku || silencedByOs)) {
+            val savedPath = if (overallPeak == 0 && totalSamples > 0L && (!usedShizuku || silencedByOs)) {
                 Log.w(TAG, "Discarding silent recording (silencedByOs=$silencedByOs, shizuku=$usedShizuku)")
                 try {
-                    if (tempFile.exists()) tempFile.delete()
+                    if (session.tempFile.exists()) session.tempFile.delete()
                 } catch (_: Exception) {}
                 notifyError("Call audio blocked by Android — start Shizuku to record calls")
                 null
             } else {
-                publishRecordingFile(appContext, tempFile, fileName, overallPeak)
+                saveToPrivateStorage(
+                    appContext = appContext,
+                    tempFile = session.tempFile,
+                    fileName = session.fileName,
+                    cleanNumber = session.cleanNumber,
+                    startTimeMs = session.startTimeMs,
+                    overallPeak = overallPeak,
+                )
+            }
+
+            val callbacks: List<() -> Unit>
+            synchronized(stateLock) {
+                if (activeSession === session) {
+                    activeSession = null
+                    currentRecordingNumber = ""
+                    currentRecordingStartTime = 0L
+                }
+                if (finishingSession === session) {
+                    finishingSession = null
+                }
+                if (savedPath != null) {
+                    lastSavedIdentifier = savedPath
+                }
+                callbacks = session.stoppedCallbacks.toList()
+                session.stoppedCallbacks.clear()
+            }
+            for (cb in callbacks) {
+                try {
+                    cb()
+                } catch (_: Exception) {}
             }
             notifyStateChanged()
         }
@@ -283,13 +380,13 @@ object CallRecorder {
         val silenced: Boolean,
     )
 
-    private fun tryShizukuCapture(appContext: Context, tempFile: File): CaptureSummary? {
+    private fun tryShizukuCapture(appContext: Context, session: RecordingSession): CaptureSummary? {
         val svc = ShizukuRecorderBridge.getServiceBlocking(appContext, timeoutMs = 2500L)
         if (svc == null) {
             Log.w(TAG, "Shizuku UserService unavailable after bind wait")
             return null
         }
-        if (!recordingFlag.get()) return null
+        if (session.stopRequested.get()) return null
 
         val pipe: Array<ParcelFileDescriptor> = try {
             ParcelFileDescriptor.createPipe()
@@ -300,8 +397,8 @@ object CallRecorder {
 
         val readFd = pipe[0]
         val writeFd = pipe[1]
-        activeReadPipe = readFd
-        activeRemoteService = svc
+        session.readPipe = readFd
+        session.remoteService = svc
 
         val actualRate = try {
             svc.startCapture(writeFd, SHIZUKU_PREFERRED_SAMPLE_RATE)
@@ -325,8 +422,8 @@ object CallRecorder {
             try {
                 readFd.close()
             } catch (_: Exception) {}
-            activeReadPipe = null
-            activeRemoteService = null
+            session.readPipe = null
+            session.remoteService = null
             return null
         }
 
@@ -339,7 +436,7 @@ object CallRecorder {
 
         var totalSamplesWritten = 0L
         var overallPeak = 0
-        val encoder = AacM4aWriter(tempFile, actualRate)
+        val encoder = AacM4aWriter(session.tempFile, actualRate)
 
         try {
             encoder.open()
@@ -349,11 +446,11 @@ object CallRecorder {
             var hasCarryByte = false
             var carryByte = 0
 
-            while (recordingFlag.get()) {
+            while (!session.stopRequested.get()) {
                 val readBytes = try {
                     input.read(byteBuffer)
                 } catch (e: IOException) {
-                    if (recordingFlag.get()) {
+                    if (!session.stopRequested.get()) {
                         Log.w(TAG, "Shizuku pipe read ended: ${e.message}")
                     }
                     break
@@ -406,8 +503,8 @@ object CallRecorder {
             encoder.abort()
             return null
         } finally {
-            activeReadPipe = null
-            activeRemoteService = null
+            session.readPipe = null
+            session.remoteService = null
         }
 
         val remoteSilenced = try {
@@ -422,7 +519,7 @@ object CallRecorder {
         )
     }
 
-    private fun tryDirectAudioRecordCapture(appContext: Context, tempFile: File): CaptureSummary? {
+    private fun tryDirectAudioRecordCapture(appContext: Context, session: RecordingSession): CaptureSummary? {
         val sampleRate = chooseSupportedSampleRate()
         val sources = candidateAudioSources(appContext)
         val initialCapture = openBestAudioRecord(sampleRate, sources)
@@ -437,7 +534,7 @@ object CallRecorder {
         var totalSamplesWritten = 0L
         var overallPeak = 0
         var everSilenced = false
-        val encoder = AacM4aWriter(tempFile, sampleRate)
+        val encoder = AacM4aWriter(session.tempFile, sampleRate)
 
         try {
             encoder.open()
@@ -447,7 +544,7 @@ object CallRecorder {
                 (sampleRate * 1.2 / pcmShorts.size).toInt().coerceAtLeast(20)
             val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
-            while (recordingFlag.get()) {
+            while (!session.stopRequested.get()) {
                 val activeAr = audioRecord ?: break
                 val readShorts = activeAr.read(pcmShorts, 0, pcmShorts.size)
                 if (readShorts <= 0) {
@@ -765,11 +862,69 @@ object CallRecorder {
         } catch (_: Exception) {}
     }
 
-    private fun publishRecordingFile(
+    private fun privateRecordingsDir(context: Context): File =
+        File(context.filesDir, PRIVATE_RECORDINGS_DIR).apply {
+            if (!exists()) mkdirs()
+        }
+
+    private fun legacyRecordingDirs(context: Context): List<File> = buildList {
+        add(File(context.getExternalFilesDir(null), "Recordings"))
+        add(File(context.getExternalFilesDir(Environment.DIRECTORY_MUSIC), FOLDER_NAME))
+        @Suppress("DEPRECATION")
+        add(
+            File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC),
+                FOLDER_NAME
+            )
+        )
+    }
+
+    private fun isCanonicalChild(file: File, dir: File): Boolean {
+        return try {
+            val fileCanonical = file.canonicalFile
+            val dirCanonical = dir.canonicalFile
+            fileCanonical.parentFile == dirCanonical
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun readPrivateIndex(context: Context): JSONObject {
+        val file = File(privateRecordingsDir(context), INDEX_FILE_NAME)
+        if (!file.exists()) return JSONObject()
+        return try {
+            JSONObject(file.readText(Charsets.UTF_8))
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed reading private recordings index: ${e.message}")
+            JSONObject()
+        }
+    }
+
+    private fun writePrivateIndex(context: Context, index: JSONObject) {
+        val dir = privateRecordingsDir(context)
+        val target = File(dir, INDEX_FILE_NAME)
+        val tmp = File(dir, "$INDEX_FILE_NAME.tmp")
+        try {
+            tmp.writeText(index.toString(), Charsets.UTF_8)
+            if (!tmp.renameTo(target)) {
+                tmp.copyTo(target, overwrite = true)
+                tmp.delete()
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed writing private recordings index: ${e.message}")
+            try {
+                if (tmp.exists()) tmp.delete()
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun saveToPrivateStorage(
         appContext: Context,
         tempFile: File,
         fileName: String,
-        overallPeak: Int
+        cleanNumber: String,
+        startTimeMs: Long,
+        overallPeak: Int,
     ): String? {
         if (!tempFile.exists() || tempFile.length() <= 512L) {
             Log.w(TAG, "Discarding empty recording temp file: ${tempFile.name}")
@@ -779,69 +934,39 @@ object CallRecorder {
             return null
         }
 
-        val durationMs = extractDurationMs(tempFile)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val resolver = appContext.contentResolver
-            val relPath = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                "${Environment.DIRECTORY_RECORDINGS}/$FOLDER_NAME"
-            } else {
-                "${Environment.DIRECTORY_MUSIC}/$FOLDER_NAME"
-            }
-            val values = ContentValues().apply {
-                put(MediaStore.Audio.Media.DISPLAY_NAME, fileName)
-                put(MediaStore.Audio.Media.MIME_TYPE, "audio/mp4")
-                put(MediaStore.Audio.Media.RELATIVE_PATH, relPath)
-                put(MediaStore.Audio.Media.IS_MUSIC, 0)
-                put(MediaStore.Audio.Media.IS_PENDING, 1)
-                if (durationMs > 0L) {
-                    put(MediaStore.Audio.Media.DURATION, durationMs)
-                }
-            }
-            var uri: Uri? = null
-            try {
-                uri = resolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values)
-                    ?: throw IllegalStateException("MediaStore insert returned null")
-                resolver.openOutputStream(uri, "w")?.use { out ->
-                    tempFile.inputStream().use { input ->
-                        input.copyTo(out)
-                    }
-                } ?: throw IllegalStateException("openOutputStream returned null")
-
-                val doneValues = ContentValues().apply {
-                    put(MediaStore.Audio.Media.IS_PENDING, 0)
-                }
-                resolver.update(uri, doneValues, null, null)
-                tempFile.delete()
-                Log.i(
-                    TAG,
-                    "Call recording published to MediaStore: $uri (duration=${durationMs}ms, peak=$overallPeak)"
-                )
-                return uri.toString()
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to publish recording to MediaStore: ${e.message}", e)
-                if (uri != null) {
-                    try {
-                        resolver.delete(uri, null, null)
-                    } catch (_: Exception) {}
-                }
-            }
-        }
-
-        val targetDir = legacyPublicDir(appContext)
-        val destFile = File(targetDir, fileName)
+        val destDir = privateRecordingsDir(appContext)
+        val destFile = File(destDir, fileName)
         return try {
-            tempFile.copyTo(destFile, overwrite = true)
-            tempFile.delete()
-            MediaScannerConnection.scanFile(
-                appContext,
-                arrayOf(destFile.absolutePath),
-                arrayOf("audio/mp4"),
-                null
+            if (!tempFile.renameTo(destFile)) {
+                tempFile.copyTo(destFile, overwrite = true)
+                tempFile.delete()
+            }
+            val durationMs = extractDurationMs(destFile)
+            synchronized(indexLock) {
+                val index = readPrivateIndex(appContext)
+                index.put(
+                    fileName,
+                    JSONObject().apply {
+                        put("number", cleanNumber)
+                        put("timestamp", startTimeMs)
+                        put("durationMs", durationMs)
+                    }
+                )
+                writePrivateIndex(appContext, index)
+            }
+            Log.i(
+                TAG,
+                "Call recording stored privately: ${destFile.name} (duration=${durationMs}ms, peak=$overallPeak)"
             )
-            Log.i(TAG, "Call recording saved to file: ${destFile.absolutePath} (peak=$overallPeak)")
             destFile.absolutePath
         } catch (e: Exception) {
-            Log.e(TAG, "Failed saving recording file: ${e.message}")
+            Log.e(TAG, "Failed saving private recording file: ${e.message}", e)
+            try {
+                if (destFile.exists()) destFile.delete()
+            } catch (_: Exception) {}
+            try {
+                if (tempFile.exists()) tempFile.delete()
+            } catch (_: Exception) {}
             null
         }
     }
@@ -861,26 +986,6 @@ object CallRecorder {
         }
     }
 
-    private fun legacyPublicDir(context: Context): File {
-        val hasLegacyWrite = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE
-        ) == PackageManager.PERMISSION_GRANTED
-        if (hasLegacyWrite) {
-            @Suppress("DEPRECATION")
-            val publicMusic = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC),
-                FOLDER_NAME
-            )
-            if (publicMusic.exists() || publicMusic.mkdirs()) {
-                return publicMusic
-            }
-        }
-        return File(context.getExternalFilesDir(Environment.DIRECTORY_MUSIC), FOLDER_NAME).apply {
-            if (!exists()) mkdirs()
-        }
-    }
-
     private fun matchesPhoneFilter(fileNumber: String, cleanFilter: String?): Boolean {
         if (cleanFilter.isNullOrEmpty()) return true
         val fileCleanNumber = fileNumber.replace(Regex("[^0-9]"), "")
@@ -894,7 +999,7 @@ object CallRecorder {
         }
     }
 
-    private fun parseNumberFromFileName(fileName: String): String {
+    private fun parseLegacyNumberFromFileName(fileName: String): String {
         val base = fileName.substringBeforeLast('.')
         val parts = base.split("_")
         return if (parts.size >= 2) parts[1] else "Unknown"
@@ -908,6 +1013,24 @@ object CallRecorder {
         val cleanFilter = phoneNumber?.replace(Regex("[^0-9]"), "")
         val seenNames = mutableSetOf<String>()
 
+        // 1. App-private recordings directory + private metadata index (new storage)
+        val privateDir = privateRecordingsDir(context)
+        val indexSnapshot = synchronized(indexLock) { readPrivateIndex(context) }
+        val privateFiles = privateDir.listFiles { f ->
+            f.isFile && f.extension.equals("m4a", ignoreCase = true) && f.length() > 0L
+        }
+        if (privateFiles != null) {
+            for (f in privateFiles) {
+                if (!seenNames.add(f.name)) continue
+                val meta = indexSnapshot.optJSONObject(f.name)
+                val number = meta?.optString("number")?.takeIf { it.isNotBlank() } ?: "Unknown"
+                val ts = meta?.optLong("timestamp", 0L)?.takeIf { it > 0L } ?: f.lastModified()
+                if (!matchesPhoneFilter(number, cleanFilter)) continue
+                onMatch(f.name, f.absolutePath, number, ts, f.length())
+            }
+        }
+
+        // 2. Legacy MediaStore items created by earlier app versions (read-only lookup)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val projection = arrayOf(
@@ -944,7 +1067,7 @@ object CallRecorder {
                         val size = cursor.getLong(sizeIdx)
                         if (size <= 0L) continue
 
-                        val number = parseNumberFromFileName(fileName)
+                        val number = parseLegacyNumberFromFileName(fileName)
                         if (!matchesPhoneFilter(number, cleanFilter)) continue
 
                         val id = cursor.getLong(idIdx)
@@ -962,25 +1085,15 @@ object CallRecorder {
             }
         }
 
-        val dirs = buildList {
-            add(File(context.getExternalFilesDir(null), "Recordings"))
-            add(File(context.getExternalFilesDir(Environment.DIRECTORY_MUSIC), FOLDER_NAME))
-            @Suppress("DEPRECATION")
-            add(
-                File(
-                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC),
-                    FOLDER_NAME
-                )
-            )
-        }
-        for (dir in dirs) {
+        // 3. Legacy filesystem directories from earlier versions (read-only lookup)
+        for (dir in legacyRecordingDirs(context)) {
             if (!dir.exists() || !dir.isDirectory) continue
             val files = dir.listFiles { f ->
                 f.isFile && f.extension.equals("m4a", ignoreCase = true) && f.length() > 0L
             } ?: continue
             for (f in files) {
                 if (!seenNames.add(f.name)) continue
-                val number = parseNumberFromFileName(f.name)
+                val number = parseLegacyNumberFromFileName(f.name)
                 if (!matchesPhoneFilter(number, cleanFilter)) continue
                 onMatch(f.name, f.absolutePath, number, f.lastModified(), f.length())
             }
@@ -989,7 +1102,7 @@ object CallRecorder {
 
     /**
      * Lists all recordings for a given phone number or all recordings.
-     * Queries both MediaStore (Media folder) and legacy app-private recordings.
+     * Queries app-private storage plus legacy directories from earlier versions.
      */
     fun getRecordings(context: Context, phoneNumber: String? = null): List<Map<String, Any>> {
         val results = mutableListOf<Map<String, Any>>()
@@ -1018,14 +1131,82 @@ object CallRecorder {
         return numbers.toList()
     }
 
+    private fun resolveAuthorizedRecording(context: Context, filePath: String): AuthorizedRecording? {
+        if (filePath.isBlank()) return null
+        if (filePath.startsWith("content://")) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+            val uri = try {
+                Uri.parse(filePath)
+            } catch (_: Exception) {
+                return null
+            }
+            if (uri.authority != MediaStore.AUTHORITY) return null
+            return try {
+                val projection = arrayOf(
+                    MediaStore.Audio.Media.DISPLAY_NAME,
+                    MediaStore.Audio.Media.RELATIVE_PATH,
+                )
+                context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+                    if (!cursor.moveToFirst()) return null
+                    val nameIdx = cursor.getColumnIndex(MediaStore.Audio.Media.DISPLAY_NAME)
+                    val relIdx = cursor.getColumnIndex(MediaStore.Audio.Media.RELATIVE_PATH)
+                    val name = if (nameIdx != -1) cursor.getString(nameIdx).orEmpty() else ""
+                    val relPath = if (relIdx != -1) cursor.getString(relIdx).orEmpty() else ""
+                    val validName = name.startsWith("REC_") && name.endsWith(".m4a", ignoreCase = true)
+                    val validPath = relPath.contains(FOLDER_NAME, ignoreCase = true)
+                    if (validName && validPath) {
+                        AuthorizedRecording.MediaStoreItem(uri, name)
+                    } else {
+                        null
+                    }
+                }
+            } catch (_: Exception) {
+                null
+            }
+        }
+
+        val candidate = File(filePath)
+        if (!candidate.exists() || !candidate.isFile) return null
+        if (!candidate.name.startsWith("REC_") || !candidate.extension.equals("m4a", ignoreCase = true)) {
+            return null
+        }
+
+        val privateDir = privateRecordingsDir(context)
+        if (isCanonicalChild(candidate, privateDir)) {
+            return AuthorizedRecording.LocalFile(candidate.canonicalFile, isPrivate = true)
+        }
+        for (legacyDir in legacyRecordingDirs(context)) {
+            if (legacyDir.exists() && isCanonicalChild(candidate, legacyDir)) {
+                return AuthorizedRecording.LocalFile(candidate.canonicalFile, isPrivate = false)
+            }
+        }
+        return null
+    }
+
     fun deleteRecording(context: Context, filePath: String): Boolean {
+        val authorized = resolveAuthorizedRecording(context, filePath)
+        if (authorized == null) {
+            Log.w(TAG, "Rejected delete outside authorized recording locations")
+            return false
+        }
         return try {
-            if (filePath.startsWith("content://")) {
-                val deleted = context.contentResolver.delete(Uri.parse(filePath), null, null)
-                deleted > 0
-            } else {
-                val f = File(filePath)
-                if (f.exists()) f.delete() else false
+            when (authorized) {
+                is AuthorizedRecording.MediaStoreItem -> {
+                    context.contentResolver.delete(authorized.uri, null, null) > 0
+                }
+                is AuthorizedRecording.LocalFile -> {
+                    val deleted = authorized.file.delete()
+                    if (deleted && authorized.isPrivate) {
+                        synchronized(indexLock) {
+                            val index = readPrivateIndex(context)
+                            if (index.has(authorized.file.name)) {
+                                index.remove(authorized.file.name)
+                                writePrivateIndex(context, index)
+                            }
+                        }
+                    }
+                    deleted
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to delete recording: ${e.message}")
@@ -1034,16 +1215,37 @@ object CallRecorder {
     }
 
     fun shareRecording(context: Context, filePath: String): Boolean {
+        val authorized = resolveAuthorizedRecording(context, filePath)
+        if (authorized == null) {
+            Log.w(TAG, "Rejected share outside authorized recording locations")
+            return false
+        }
         return try {
-            if (!filePath.startsWith("content://")) return false
-            val uri = Uri.parse(filePath)
+            val (shareUri, displayName) = when (authorized) {
+                is AuthorizedRecording.MediaStoreItem -> authorized.uri to authorized.displayName
+                is AuthorizedRecording.LocalFile -> {
+                    val providerUri = FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.recordings_provider",
+                        authorized.file,
+                    )
+                    providerUri to authorized.file.name
+                }
+            }
             val sendIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "audio/mp4"
-                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_STREAM, shareUri)
+                clipData = ClipData.newUri(context.contentResolver, displayName, shareUri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            val chooser = Intent.createChooser(sendIntent, "Share call recording").apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val chooser = Intent.createChooser(
+                sendIntent,
+                context.getString(R.string.native_share_call_recording),
+            ).apply {
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (context !is Activity) {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
             }
             context.startActivity(chooser)
             true

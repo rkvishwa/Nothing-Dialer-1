@@ -1845,7 +1845,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callRecordingSaveInfo =>
-      'Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).';
+      'Recordings are stored privately inside the app and can be played or shared from call history.';
 
   @override
   String get callRecordingPermissionHint =>
@@ -1942,6 +1942,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get earpiece => 'Earpiece';
+
+  @override
+  String get callRecordingContactsPermissionRequired =>
+      'Contacts permission is required to pick saved contacts.';
+
+  @override
+  String get routeToVoicemail => 'Route to voicemail';
+
+  @override
+  String get routeToVoicemailOn =>
+      'On — calls from this contact go straight to voicemail/busy';
+
+  @override
+  String get voicemailStatusOff => 'Off';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).

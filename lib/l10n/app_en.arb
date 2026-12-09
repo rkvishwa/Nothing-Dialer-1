@@ -787,7 +787,7 @@
   "callRecording": "Call recording",
   "callRecordingSubtitle": "Auto-record rules, Shizuku audio setup",
   "callRecordingTitle": "Call Recording",
-  "callRecordingSaveInfo": "Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).",
+  "callRecordingSaveInfo": "Recordings are stored privately inside the app and can be played or shared from call history.",
   "callRecordingPermissionHint": "Enable Shizuku or Microphone permission for call recording.",
   "callRecordingRefreshTooltip": "Refresh",
   "shizukuStatusActive": "Shizuku active (two-way audio ready)",
@@ -830,5 +830,9 @@
   "callRecordingAddCustomSubtitle": "Add custom phone number",
   "callRecordingNoMatchingContacts": "No matching contacts found",
   "unableToPlayRecording": "Unable to play recording",
-  "earpiece": "Earpiece"
+  "earpiece": "Earpiece",
+  "callRecordingContactsPermissionRequired": "Contacts permission is required to pick saved contacts.",
+  "routeToVoicemail": "Route to voicemail",
+  "routeToVoicemailOn": "On — calls from this contact go straight to voicemail/busy",
+  "voicemailStatusOff": "Off"
 }

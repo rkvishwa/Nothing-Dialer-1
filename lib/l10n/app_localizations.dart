@@ -152,7 +152,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -160,7 +161,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3630,7 +3633,7 @@ abstract class AppLocalizations {
   /// No description provided for @callRecordingSaveInfo.
   ///
   /// In en, this message translates to:
-  /// **'Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).'**
+  /// **'Recordings are stored privately inside the app and can be played or shared from call history.'**
   String get callRecordingSaveInfo;
 
   /// No description provided for @callRecordingPermissionHint.
@@ -3800,6 +3803,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earpiece'**
   String get earpiece;
+
+  /// No description provided for @callRecordingContactsPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts permission is required to pick saved contacts.'**
+  String get callRecordingContactsPermissionRequired;
+
+  /// No description provided for @routeToVoicemail.
+  ///
+  /// In en, this message translates to:
+  /// **'Route to voicemail'**
+  String get routeToVoicemail;
+
+  /// No description provided for @routeToVoicemailOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On — calls from this contact go straight to voicemail/busy'**
+  String get routeToVoicemailOn;
+
+  /// No description provided for @voicemailStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get voicemailStatusOff;
 }
 
 class _AppLocalizationsDelegate
