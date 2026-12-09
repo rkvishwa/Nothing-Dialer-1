@@ -29,10 +29,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/play_store_review.dart';
 import '../services/appearance_reset.dart';
 import '../services/call_display_prefs.dart';
+import '../services/incoming_ui_prefs.dart';
 import '../services/contact_photo_style.dart';
 import '../services/contacts_cache.dart';
 import '../services/dialer_contacts_loader.dart';
 import 'call_display_settings_sheet.dart';
+import 'incoming_ui_settings_sheet.dart';
 import 'contact_photo_settings_sheet.dart';
 
 enum _ColorSlot { background, accent }
@@ -104,6 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   int _torchOngoingInterval = 500;
 
   CallDisplaySettings _callDisplaySettings = const CallDisplaySettings();
+  IncomingUiSettings _incomingUiSettings = const IncomingUiSettings();
 
   bool _searchOpen = false;
   final TextEditingController _searchController = TextEditingController();
@@ -268,6 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       _simCards = simCards;
       _simIconColors = simIconColors;
       _callDisplaySettings = loadCallDisplaySettingsFromPrefs(prefs);
+      _incomingUiSettings = loadIncomingUiSettingsFromPrefs(prefs);
       _contactPhotoMode = ContactPhotoMode.fromPref(
         prefs.getString(kContactPhotoModePrefKey),
       );
@@ -461,6 +465,21 @@ class _SettingsScreenState extends State<SettingsScreen>
       context,
       initial: _callDisplaySettings,
       onSave: _saveCallDisplaySettings,
+    );
+  }
+
+  Future<void> _saveIncomingUiSettings(IncomingUiSettings settings) async {
+    final prefs = await SharedPreferences.getInstance();
+    await saveIncomingUiSettingsToPrefs(prefs, settings);
+    if (!mounted) return;
+    setState(() => _incomingUiSettings = settings);
+  }
+
+  void _showIncomingUiSettingsSheet() {
+    showIncomingUiSettingsSheet(
+      context,
+      initial: _incomingUiSettings,
+      onSave: _saveIncomingUiSettings,
     );
   }
 
@@ -1750,6 +1769,22 @@ class _SettingsScreenState extends State<SettingsScreen>
         showDarkAccent ||
         showAppIcon;
 
+    final incomingUiSubtitle = incomingUiSettingsSubtitle(
+      l10n,
+      _incomingUiSettings,
+    );
+    final showIncomingUi = !kIsWeb &&
+        Platform.isAndroid &&
+        _showSettingsItem(l10n.inCallScreenSection, [
+          l10n.incomingUi,
+          incomingUiSubtitle,
+          l10n.incomingUiWhenLocked,
+          l10n.incomingUiWhenUnlocked,
+          l10n.incomingUiStyleFullscreen,
+          l10n.incomingUiStylePopup,
+          l10n.calling,
+          l10n.general,
+        ]);
     final showAnswerMethod = _showSettingsItem(l10n.inCallScreenSection, [
       l10n.answerMethod,
       answerSubtitle,
@@ -1787,6 +1822,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.general,
     ]);
     final showInCall =
+        showIncomingUi ||
         showAnswerMethod ||
         showCallBackground ||
         showCallDisplay ||
@@ -2225,6 +2261,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                           ],
                           if (showInCall) ...[
                             _SectionHeader(title: l10n.inCallScreenSection),
+                            if (showIncomingUi)
+                              _SettingsTile(
+                                icon: Icons.phone_callback_outlined,
+                                title: l10n.incomingUi,
+                                subtitle: incomingUiSubtitle,
+                                onTap: _showIncomingUiSettingsSheet,
+                              ),
                             if (showAnswerMethod)
                               _SettingsTile(
                                 icon: Icons.phone_callback_rounded,

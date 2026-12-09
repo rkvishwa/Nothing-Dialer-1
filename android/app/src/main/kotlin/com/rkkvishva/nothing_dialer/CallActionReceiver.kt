@@ -69,9 +69,17 @@ class CallActionReceiver : BroadcastReceiver() {
 
         when (action) {
             ACTION_ANSWER -> {
-                if (currentCall.state != Call.STATE_RINGING) return
+                val service = GlyphInCallService.instance
+                val ringing = service?.ringingCall() ?: currentCall
+                if (ringing.state != Call.STATE_RINGING &&
+                    !GlyphInCallService.isRingingState(ringing.state)
+                ) return
                 Log.d(TAG, "Answering call via notification action")
-                currentCall.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+                if (service != null) {
+                    service.answerCall(ringing)
+                } else {
+                    ringing.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+                }
 
                 val inCallIntent = Intent(context, InCallActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -81,18 +89,28 @@ class CallActionReceiver : BroadcastReceiver() {
                 context.startActivity(inCallIntent)
             }
             ACTION_DECLINE -> {
-                if (currentCall.state != Call.STATE_RINGING) return
+                val service = GlyphInCallService.instance
+                val ringing = service?.ringingCall() ?: currentCall
+                if (!GlyphInCallService.isRingingState(ringing.state)) return
                 Log.d(TAG, "Declining call via notification action")
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                    currentCall.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+                if (service != null) {
+                    service.rejectCall(ringing)
+                } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                    ringing.reject(android.telecom.Call.REJECT_REASON_DECLINED)
                 } else {
                     @Suppress("DEPRECATION")
-                    currentCall.reject(false, null)
+                    ringing.reject(false, null)
                 }
             }
             ACTION_HANGUP -> {
                 Log.d(TAG, "Hanging up call via notification action")
-                currentCall.disconnect()
+                // During call waiting, currentCall is the ringing caller. End
+                // should hang up the call already connected, not that one.
+                val service = GlyphInCallService.instance
+                val target = service?.liveCalls()?.firstOrNull {
+                    !GlyphInCallService.isRingingState(it.state)
+                } ?: currentCall
+                target.disconnect()
             }
             ACTION_TOGGLE_MUTE -> {
                 val service = GlyphInCallService.instance

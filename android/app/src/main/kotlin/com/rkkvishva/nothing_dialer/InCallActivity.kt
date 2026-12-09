@@ -88,6 +88,14 @@ class InCallActivity : Activity() {
             return !userLeftCallUi
         }
 
+        /** Incoming / call-waiting UI is actually on screen, not just an ongoing call. */
+        fun isIncomingUiVisible(): Boolean {
+            val instance = activeInstance ?: return false
+            if (instance.isFinishing || !instance.incomingUiVisible) return false
+            val pm = instance.getSystemService(POWER_SERVICE) as PowerManager
+            return pm.isInteractive
+        }
+
         fun notifyFontConfigChanged() {
             DialerTypefaces.invalidateCache()
             activeInstance?.refreshFontTypefaces()
@@ -140,7 +148,10 @@ class InCallActivity : Activity() {
     private lateinit var incomingOverlay: FrameLayout
     private lateinit var incomingContent: LinearLayout
     private var incomingHeaderText: TextView? = null
+    private var incomingNameText: TextView? = null
     private var incomingNumberText: TextView? = null
+    @Volatile
+    private var incomingUiVisible = false
     private var incomingAvatarContainer: FrameLayout? = null
     private var incomingAvatarImageView: ImageView? = null
     private var incomingAvatarText: TextView? = null
@@ -312,9 +323,11 @@ class InCallActivity : Activity() {
 
     private enum class CallDisplayPhase { INCOMING, OUTGOING, INCALL }
 
-    private fun callDisplayPhase(state: Int): CallDisplayPhase = when (state) {
-        Call.STATE_RINGING -> CallDisplayPhase.INCOMING
-        Call.STATE_CONNECTING, Call.STATE_DIALING, Call.STATE_SELECT_PHONE_ACCOUNT -> CallDisplayPhase.OUTGOING
+    private fun callDisplayPhase(state: Int): CallDisplayPhase = when {
+        GlyphInCallService.isRingingState(state) -> CallDisplayPhase.INCOMING
+        state == Call.STATE_CONNECTING ||
+            state == Call.STATE_DIALING ||
+            state == Call.STATE_SELECT_PHONE_ACCOUNT -> CallDisplayPhase.OUTGOING
         else -> CallDisplayPhase.INCALL
     }
 
@@ -502,6 +515,7 @@ class InCallActivity : Activity() {
                 android.text.Html.FROM_HTML_MODE_LEGACY,
             )
         }
+        incomingNameText?.text = contactName ?: number
         incomingNumberText?.let { numView ->
             if (contactName != null && !shouldHideContactNumber(phase)) {
                 numView.text = getString(R.string.in_call_mobile_number, number)
@@ -514,7 +528,14 @@ class InCallActivity : Activity() {
 
     private fun bindToCurrentCall(call: Call?) {
         if (boundCall === call) {
-            if (call != null) syncCallTimer(call, call.state)
+            // Same call can move from a non-ringing state to ringing without a
+            // new callback landing here. Refreshing only the timer left call
+            // waiting on the previous caller's screen.
+            if (call != null && call.state != Call.STATE_SELECT_PHONE_ACCOUNT) {
+                updateUI(call, call.state)
+            } else if (call != null) {
+                syncCallTimer(call, call.state)
+            }
             return
         }
         try {
@@ -561,14 +582,17 @@ class InCallActivity : Activity() {
         }
     }
 
-    private fun releaseProximityWakeLock() {
+    private fun releaseProximityWakeLock(waitForFar: Boolean = true) {
         if (proximityWakeLock?.isHeld == true) {
-            Log.d(TAG, "Releasing proximity wake lock")
-            // RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY (flag 1) tells the system to wait
-            // until the sensor reports "far" before actually turning the screen on.
-            // This avoids a flash-on-then-off glitch when the phone is still near
-            // the ear at the moment we release (e.g. call disconnected).
-            proximityWakeLock?.release(1 /* RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY */)
+            Log.d(TAG, "Releasing proximity wake lock waitForFar=$waitForFar")
+            if (waitForFar) {
+                // Wait until the sensor reports "far" before turning the screen on.
+                // This avoids a flash when the phone is still against the ear as a
+                // call ends. Call waiting must NOT wait — the new caller has to show.
+                proximityWakeLock?.release(PowerManager.RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY)
+            } else {
+                proximityWakeLock?.release()
+            }
         }
     }
 
@@ -585,7 +609,7 @@ class InCallActivity : Activity() {
         if (shouldSupportProximity && isReceiver) {
             acquireProximityWakeLock()
         } else {
-            releaseProximityWakeLock()
+            releaseProximityWakeLock(waitForFar = !GlyphInCallService.isRingingState(state))
         }
     }
 
@@ -658,16 +682,87 @@ class InCallActivity : Activity() {
         }
     }
 
+    /**
+     * Show [call] as the incoming / call-waiting screen, even if this activity
+     * was paused (proximity) and had stopped listening for current-call changes.
+     * Returns true when the answer/decline UI is up.
+     */
+    fun presentIncomingCall(call: Call): Boolean {
+        if (isDestroyed || isFinishing) return false
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            runOnUiThread { presentIncomingCall(call) }
+            return incomingUiVisible
+        }
+        if (!::incomingOverlay.isInitialized || !::statusText.isInitialized) return false
+        Log.d(TAG, "presentIncomingCall state=${call.state}")
+        userLeftCallUi = false
+        if (boundCall !== call) {
+            try {
+                boundCall?.unregisterCallback(callCallback)
+            } catch (_: Exception) {
+            }
+            boundCall = call
+            try {
+                call.registerCallback(callCallback)
+            } catch (_: Exception) {
+            }
+        }
+        selectedSimLabel = getSimLabelForCall(call)
+        val audioState = GlyphInCallService.latestAudioState ?: GlyphInCallService.instance?.callAudioState
+        isMuted = audioState?.isMuted ?: false
+        currentRoute = audioState?.route ?: CallAudioState.ROUTE_EARPIECE
+        updateControlStates()
+        updateUI(call, call.state)
+        if (GlyphInCallService.isRingingState(call.state)) {
+            wakeScreenForIncoming()
+        }
+        return incomingUiVisible
+    }
+
+    private fun incomingTarget(): Call? =
+        GlyphInCallService.instance?.ringingCall() ?: boundCall ?: GlyphInCallService.currentCall
+
+    /** Keep the waiting caller on screen instead of painting the call we're already in. */
+    private fun preferOtherRingingCall(call: Call, state: Int): Boolean {
+        if (GlyphInCallService.isRingingState(state)) return false
+        if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) return false
+        val waiting = GlyphInCallService.instance?.ringingCall() ?: return false
+        if (waiting === call) return false
+        presentIncomingCall(waiting)
+        return true
+    }
+
+    private fun showRingingUi() {
+        statusText.text = getString(R.string.in_call_incoming)
+        isCallActive = false
+        isIncoming = true
+        showIncomingOverlay()
+        val call = boundCall
+        if (call != null && GlyphInCallService.instance?.hasOtherLiveCall(call) == true) {
+            wakeScreenForIncoming()
+        }
+    }
+
     private fun updateUI(call: Call, state: Int) {
+        if (GlyphInCallService.isRingingState(state) && boundCall !== call) {
+            presentIncomingCall(call)
+            return
+        }
         if (boundCall != null && boundCall !== call) {
             // A stale callback from a call we already left must not reset the
             // timer of the call now on screen.
             if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) {
+                val waiting = GlyphInCallService.instance?.ringingCall()
+                if (waiting != null && waiting !== call) {
+                    presentIncomingCall(waiting)
+                    return
+                }
                 val current = GlyphInCallService.currentCall
                 if (current != null && current !== call) bindToCurrentCall(current)
             }
             return
         }
+        if (preferOtherRingingCall(call, state)) return
 
         when (state) {
             Call.STATE_SELECT_PHONE_ACCOUNT -> {
@@ -681,12 +776,7 @@ class InCallActivity : Activity() {
                 isIncoming = false
                 hideIncomingOverlay()
             }
-            Call.STATE_RINGING -> {
-                statusText.text = getString(R.string.in_call_incoming)
-                isCallActive = false
-                isIncoming = true
-                showIncomingOverlay()
-            }
+            Call.STATE_RINGING -> showRingingUi()
             Call.STATE_HOLDING -> {
                 statusText.text = getString(R.string.in_call_on_hold)
                 isCallActive = true
@@ -700,6 +790,17 @@ class InCallActivity : Activity() {
                 hideIncomingOverlay()
             }
             Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> {
+                val service = GlyphInCallService.instance
+                val waiting = service?.ringingCall()
+                if (waiting != null && waiting !== call) {
+                    presentIncomingCall(waiting)
+                    return
+                }
+                val replacement = service?.liveCalls()?.firstOrNull { it !== call }
+                if (replacement != null) {
+                    bindToCurrentCall(replacement)
+                    return
+                }
                 val activeCurrentCall = GlyphInCallService.currentCall
                 if (activeCurrentCall != null && activeCurrentCall !== call) {
                     bindToCurrentCall(activeCurrentCall)
@@ -716,14 +817,42 @@ class InCallActivity : Activity() {
                 }
                 statusText.text = if (isChangingSim) getString(R.string.in_call_switching_sim) else getString(R.string.in_call_call_ended)
                 isCallActive = false
-                if (!isChangingSim && GlyphInCallService.currentCall == null) {
-                    handler.postDelayed({ finish() }, 1200)
+                val stillUp = service?.liveCalls()?.any { it !== call } == true
+                if (!isChangingSim && !stillUp && GlyphInCallService.currentCall == null) {
+                    handler.postDelayed({
+                        if (GlyphInCallService.instance?.liveCalls().isNullOrEmpty()) finish()
+                    }, 1200)
                 }
             }
+            else -> if (GlyphInCallService.isRingingState(state)) showRingingUi()
         }
         syncCallTimer(call, state)
         applyCallDisplayPrivacy(state)
         updateProximityWakeLock(state)
+    }
+
+    private fun wakeScreenForIncoming() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+            )
+        }
+        try {
+            val pm = getSystemService(POWER_SERVICE) as PowerManager
+            @Suppress("DEPRECATION")
+            val wake = pm.newWakeLock(
+                PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                "NothingDialer:IncomingCall"
+            )
+            wake.acquire(4_000L)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to wake screen for incoming call", e)
+        }
     }
 
     private fun showNativeSimPicker() {
@@ -1080,10 +1209,22 @@ class InCallActivity : Activity() {
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         // True navigation away (Home / Recents / another app) — not proximity blank.
+        if (incomingUiVisible && isIncoming) {
+            userLeftCallUi = true
+            expectingUi = false
+            GlyphInCallService.instance?.refreshForegroundNotification()
+            finish()
+            return
+        }
+        if (GlyphInCallService.instance?.ringingCall() != null && !isIncoming) {
+            // Active call + call waiting: show the heads-up, keep this screen alive.
+            GlyphInCallService.instance?.refreshForegroundNotification()
+            return
+        }
         userLeftCallUi = true
         expectingUi = false
         GlyphInCallService.instance?.refreshForegroundNotification()
-        if (!isIncoming) finish()
+        finish()
     }
 
     // ── Incoming Call Overlay ─────────────────────────────────────────────────
@@ -1171,15 +1312,16 @@ class InCallActivity : Activity() {
         incomingAvatarContainer?.addView(incomingAvatarText)
         content.addView(incomingAvatarContainer)
 
-        // Amma (Name)
-        content.addView(TextView(this).apply {
+        // Caller name. Kept so call waiting can replace whoever was on screen first.
+        incomingNameText = TextView(this).apply {
             text = contactName ?: number
             setTextColor(theme.onSurface)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
             DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(16) }
-        })
+        }
+        content.addView(incomingNameText)
 
         // Mobile number subtitle (saved contacts only)
         incomingNumberText = TextView(this).apply {
@@ -1257,18 +1399,20 @@ class InCallActivity : Activity() {
                         setPadding(dp(24), dp(16), dp(24), dp(16))
                         setOnClickListener {
                             if (index < msgs.size - 1) {
+                                val target = incomingTarget()
                                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                                    GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+                                    target?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
                                 } else {
                                     @Suppress("DEPRECATION")
-                                    GlyphInCallService.currentCall?.reject(true, msg)
+                                    target?.reject(true, msg)
                                 }
                             } else {
+                                val target = incomingTarget()
                                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-                                    GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+                                    target?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
                                 } else {
                                     @Suppress("DEPRECATION")
-                                    GlyphInCallService.currentCall?.reject(false, null)
+                                    target?.reject(false, null)
                                 }
                             }
                             dismiss()
@@ -1717,24 +1861,36 @@ class InCallActivity : Activity() {
     private fun showIncomingOverlay() {
         if (::incomingOverlay.isInitialized) {
             applyCallDisplayPrivacy(Call.STATE_RINGING)
+            incomingOverlay.bringToFront()
             incomingOverlay.visibility = View.VISIBLE
+            incomingUiVisible = true
+            GlyphInCallService.instance?.refreshForegroundNotification()
         }
     }
 
     private fun hideIncomingOverlay() {
         if (::incomingOverlay.isInitialized) incomingOverlay.visibility = View.GONE
+        incomingUiVisible = false
     }
 
     private fun answerCall() {
-        GlyphInCallService.currentCall?.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+        val service = GlyphInCallService.instance
+        if (service != null) {
+            service.answerCall(incomingTarget())
+        } else {
+            incomingTarget()?.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+        }
     }
 
     private fun declineCall() {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-            GlyphInCallService.currentCall?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
+        val service = GlyphInCallService.instance
+        if (service != null) {
+            service.rejectCall(incomingTarget())
+        } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            incomingTarget()?.reject(android.telecom.Call.REJECT_REASON_DECLINED)
         } else {
             @Suppress("DEPRECATION")
-            GlyphInCallService.currentCall?.reject(false, null)
+            incomingTarget()?.reject(false, null)
         }
     }
 

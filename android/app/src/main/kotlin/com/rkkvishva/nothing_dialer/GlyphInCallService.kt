@@ -1,5 +1,6 @@
 package com.rkkvishva.nothing_dialer
 
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -92,6 +93,13 @@ class GlyphInCallService : InCallService() {
             connectedAtByCall.remove(call)
         }
 
+        /** Ringing, including call-waiting's simulated ring on API 30+. */
+        fun isRingingState(state: Int): Boolean {
+            if (state == Call.STATE_RINGING) return true
+            // Call.STATE_SIMULATED_RINGING == 13. Avoid the field so older APIs don't crash.
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && state == 13
+        }
+
         private fun bestAnswerTime(call: Call, observedAt: Long): Long {
             val connect = platformConnectTime(call) ?: return observedAt
             val delta = observedAt - connect
@@ -150,6 +158,60 @@ class GlyphInCallService : InCallService() {
 
     private val callCallbacks = mutableMapOf<Call, Call.Callback>()
     private val activeCalls = mutableListOf<Call>()
+    /** Ringing call we already forced a heads-up for, so later updates stay quiet. */
+    private var alertedIncomingCall: Call? = null
+
+    fun ringingCall(): Call? = activeCalls.lastOrNull { isRingingState(it.state) }
+
+    fun liveCalls(): List<Call> = activeCalls.filter { isLiveState(it.state) }
+
+    fun hasOtherLiveCall(call: Call): Boolean =
+        activeCalls.any { it !== call && isLiveState(it.state) }
+
+    private fun isLiveState(state: Int): Boolean = when (state) {
+        Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> false
+        else -> true
+    }
+
+    /**
+     * Answer [call], or the ringing call if omitted. An already-connected call
+     * is put on hold first — answering call waiting without that drops the
+     * new call on most networks.
+     */
+    fun answerCall(call: Call? = null) {
+        val target = call ?: ringingCall() ?: currentCall ?: return
+        for (other in activeCalls.toList()) {
+            if (other === target) continue
+            when (other.state) {
+                Call.STATE_ACTIVE, Call.STATE_DIALING, Call.STATE_CONNECTING -> {
+                    try {
+                        other.hold()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "hold before answer failed", e)
+                    }
+                }
+            }
+        }
+        try {
+            target.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+        } catch (e: Exception) {
+            Log.e(TAG, "answer failed", e)
+        }
+    }
+
+    fun rejectCall(call: Call? = null) {
+        val target = call ?: ringingCall() ?: currentCall ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                target.reject(Call.REJECT_REASON_DECLINED)
+            } else {
+                @Suppress("DEPRECATION")
+                target.reject(false, null)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "reject failed", e)
+        }
+    }
 
     private data class CallRingMeta(var everRang: Boolean, var everActive: Boolean)
     private val callRingMeta = mutableMapOf<Call, CallRingMeta>()
@@ -199,7 +261,17 @@ class GlyphInCallService : InCallService() {
             // Show the call screen before any contact lookup. PhoneLookup scans
             // the address book and was blocking this callback, so the incoming
             // UI waited until that query finished.
-            launchInCallActivity()
+            if (isRingingState(call.state)) {
+                if (shouldLaunchIncomingFullScreen(call)) {
+                    launchInCallActivity()
+                } else {
+                    InCallActivity.expectingUi = false
+                    updateForegroundNotification(call.state)
+                    pushCallStateToFlutter()
+                }
+            } else {
+                launchInCallActivity()
+            }
             val number = call.details?.handle?.schemeSpecificPart
             thread(name = "in-call-contact", isDaemon = true) {
                 if (!number.isNullOrBlank()) {
@@ -212,17 +284,41 @@ class GlyphInCallService : InCallService() {
             }
         }
 
-        // If neither the call UI nor the main app appears, fall back to the popup card.
-        if (call.state == Call.STATE_RINGING) {
+        if (isRingingState(call.state)) {
+            surfaceRingingCall(call)
+        }
+
+        // If the call screen never actually shows this caller, fall back to the
+        // heads-up. expectingUi alone must not block that — it stays true when
+        // the activity is already up for another call and never resumes again.
+        if (isRingingState(call.state)) {
             Handler(Looper.getMainLooper()).postDelayed({
-                if (currentCall === call &&
-                    call.state == Call.STATE_RINGING &&
-                    shouldShowIncomingPopup()
-                ) {
+                if (isRingingState(call.state) && !InCallActivity.isIncomingUiVisible()) {
                     InCallActivity.expectingUi = false
-                    updateForegroundNotification(Call.STATE_RINGING)
+                    updateForegroundNotification(call.state)
                 }
             }, 900L)
+        }
+    }
+
+    /**
+     * Make a ringing call visible while another call is already up.
+     * The in-call screen unregisters its listener in onPause (proximity blanks
+     * the screen during a call), so setCurrentCall alone never reaches the UI.
+     */
+    private fun surfaceRingingCall(call: Call) {
+        if (!isRingingState(call.state)) return
+        Log.d(TAG, "surfaceRingingCall: otherLive=${hasOtherLiveCall(call)}")
+        if (currentCall !== call) setCurrentCall(call)
+        val activity = InCallActivity.activeInstance
+        val presented = activity?.presentIncomingCall(call) == true
+        if (!presented || !InCallActivity.isCallScreenShowing()) {
+            if (shouldLaunchIncomingFullScreen(call)) {
+                launchInCallActivity()
+            }
+        }
+        if (!InCallActivity.isIncomingUiVisible()) {
+            updateForegroundNotification(call.state)
         }
     }
 
@@ -232,11 +328,45 @@ class GlyphInCallService : InCallService() {
     }
 
     /**
-     * Heads-up CallStyle card only when the user is outside both the full-screen
-     * call UI and the main dialer (which already shows the green ongoing-call bar).
+     * Heads-up CallStyle card when the incoming caller is not already on screen.
+     * An ongoing call (or the dialer sitting on top of one) used to suppress
+     * this, so call waiting never appeared.
      */
+    private fun isKeyguardLocked(): Boolean {
+        val km = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        return km.isKeyguardLocked
+    }
+
+    /** Launch full-screen incoming UI instead of the heads-up card. */
+    private fun shouldLaunchIncomingFullScreen(call: Call): Boolean {
+        if (MainActivity.isAppInForeground) return false
+        if (hasOtherLiveCall(call)) return true
+        if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) return false
+        return true
+    }
+
     private fun shouldShowIncomingPopup(): Boolean {
-        return !InCallActivity.isCallScreenShowing() && !MainActivity.isAppInForeground
+        if (InCallActivity.isIncomingUiVisible()) return false
+        val ringing = ringingCall()
+        if (ringing != null && hasOtherLiveCall(ringing)) return true
+        if (MainActivity.isAppInForeground) return true
+        if (InCallActivity.userLeftCallUi) return true
+        if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) {
+            return !InCallActivity.isCallScreenShowing()
+        }
+        // Full-screen preference: heads-up only if the activity never appeared.
+        return !InCallActivity.isCallScreenShowing() && !InCallActivity.expectingUi
+    }
+
+    /**
+     * Full-screen intent promotes the heads-up into [InCallActivity]. Use only
+     * when the user wanted full screen but the activity did not show (e.g. locked).
+     */
+    private fun shouldAttachFullScreenIntent(): Boolean {
+        if (MainActivity.isAppInForeground) return false
+        if (InCallActivity.userLeftCallUi) return false
+        if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) return false
+        return isKeyguardLocked()
     }
 
     private fun updateForegroundNotification(reportedState: Int) {
@@ -262,7 +392,7 @@ class GlyphInCallService : InCallService() {
         )
 
         val showIncomingPopup =
-            state == Call.STATE_RINGING && shouldShowIncomingPopup()
+            isRingingState(state) && shouldShowIncomingPopup()
 
         val channelId = if (showIncomingPopup) "incoming_call" else "ongoing_call"
         
@@ -273,9 +403,13 @@ class GlyphInCallService : InCallService() {
             Notification.Builder(this)
         }
         
+        // Re-alert only the first time this ringing call is shown. Later
+        // updates (mute, route) must not buzz again. onlyAlertOnce on the
+        // existing ongoing-call notification would swallow call waiting entirely.
+        val alertNow = showIncomingPopup && alertedIncomingCall !== call
         builder.setSmallIcon(android.R.drawable.sym_action_call)
                .setOngoing(true)
-               .setOnlyAlertOnce(true)
+               .setOnlyAlertOnce(!alertNow)
                .setCategory(Notification.CATEGORY_CALL)
 
         val timerWhen = if (state == Call.STATE_ACTIVE || state == Call.STATE_HOLDING) {
@@ -285,7 +419,7 @@ class GlyphInCallService : InCallService() {
             0L
         }
 
-        if (state == Call.STATE_RINGING) {
+        if (isRingingState(state)) {
             val handle = call.details?.handle
             val number = handle?.schemeSpecificPart ?: "Unknown"
             val contactName = ContactLookup.peekName(number)
@@ -314,8 +448,9 @@ class GlyphInCallService : InCallService() {
             )
 
             if (showIncomingPopup) {
-                // User is elsewhere — show the system incoming call card / heads-up.
-                builder.setFullScreenIntent(pendingIntent, true)
+                if (shouldAttachFullScreenIntent()) {
+                    builder.setFullScreenIntent(pendingIntent, true)
+                }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     val person = android.app.Person.Builder()
@@ -469,6 +604,24 @@ class GlyphInCallService : InCallService() {
 
         val notification = builder.build()
 
+        if (alertNow) {
+            alertedIncomingCall = call
+            // Replacing the ongoing-call notification in place does not heads-up.
+            // Drop it so the incoming CallStyle card is posted as a new alert.
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                } else {
+                    @Suppress("DEPRECATION")
+                    stopForeground(true)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Resetting call notification for incoming alert failed", e)
+            }
+        } else if (!showIncomingPopup) {
+            alertedIncomingCall = null
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(101, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL)
         } else {
@@ -495,12 +648,19 @@ class GlyphInCallService : InCallService() {
 
         callCallbacks.remove(call)?.let { call.unregisterCallback(it) }
         activeCalls.remove(call)
+        if (alertedIncomingCall === call) alertedIncomingCall = null
         forgetCallTiming(call)
         if (activeCalls.isNotEmpty()) {
             val nextCall = activeCalls.last()
             setCurrentCall(nextCall)
             handleCallState(nextCall.state)
-            launchInCallActivity()
+            if (isRingingState(nextCall.state)) {
+                if (shouldLaunchIncomingFullScreen(nextCall)) {
+                    launchInCallActivity()
+                }
+            } else {
+                launchInCallActivity()
+            }
         } else {
             setCurrentCall(null)
             sendGlyphCommand("lightsOff")
@@ -527,6 +687,9 @@ class GlyphInCallService : InCallService() {
             )
             if (!ussd) {
                 noteCallTiming(call, state)
+                if (isRingingState(state)) {
+                    surfaceRingingCall(call)
+                }
                 handleCallState(state)
             }
         }

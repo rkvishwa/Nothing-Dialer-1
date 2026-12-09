@@ -503,6 +503,39 @@ class AppLocalizationsPa extends AppLocalizations {
   String get callDisplaySubtitleSimHiddenInCall => 'ਕਾਲ ਦੌਰਾਨ ਸਿਮ ਲੁਕਾਇਆ ਗਿਆ';
 
   @override
+  String get incomingUi => 'Incoming call';
+
+  @override
+  String get incomingUiSubtitleDefault =>
+      'Full screen when locked and unlocked';
+
+  @override
+  String get incomingUiSheetTitle => 'Incoming call';
+
+  @override
+  String get incomingUiWhenLocked => 'When phone is locked';
+
+  @override
+  String get incomingUiWhenUnlocked => 'On home screen or in other apps';
+
+  @override
+  String get incomingUiWhenUnlockedSubtitle =>
+      'While you are inside Nothing Dialer, incoming calls always appear as the popup.';
+
+  @override
+  String get incomingUiStyleFullscreen => 'Full screen';
+
+  @override
+  String get incomingUiStyleFullscreenSubtitle =>
+      'Answer over the lock screen or current app';
+
+  @override
+  String get incomingUiStylePopup => 'Popup';
+
+  @override
+  String get incomingUiStylePopupSubtitle => 'Top card with answer and decline';
+
+  @override
   String get callDisplaySheetTitle => 'ਡਿਸਪਲੇ ਨੂੰ ਕਾਲ ਕਰੋ';
 
   @override

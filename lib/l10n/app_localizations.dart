@@ -1185,6 +1185,66 @@ abstract class AppLocalizations {
   /// **'SIM hidden during call'**
   String get callDisplaySubtitleSimHiddenInCall;
 
+  /// No description provided for @incomingUi.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get incomingUi;
+
+  /// No description provided for @incomingUiSubtitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen when locked and unlocked'**
+  String get incomingUiSubtitleDefault;
+
+  /// No description provided for @incomingUiSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get incomingUiSheetTitle;
+
+  /// No description provided for @incomingUiWhenLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'When phone is locked'**
+  String get incomingUiWhenLocked;
+
+  /// No description provided for @incomingUiWhenUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'On home screen or in other apps'**
+  String get incomingUiWhenUnlocked;
+
+  /// No description provided for @incomingUiWhenUnlockedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While you are inside Nothing Dialer, incoming calls always appear as the popup.'**
+  String get incomingUiWhenUnlockedSubtitle;
+
+  /// No description provided for @incomingUiStyleFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get incomingUiStyleFullscreen;
+
+  /// No description provided for @incomingUiStyleFullscreenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer over the lock screen or current app'**
+  String get incomingUiStyleFullscreenSubtitle;
+
+  /// No description provided for @incomingUiStylePopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Popup'**
+  String get incomingUiStylePopup;
+
+  /// No description provided for @incomingUiStylePopupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top card with answer and decline'**
+  String get incomingUiStylePopupSubtitle;
+
   /// No description provided for @callDisplaySheetTitle.
   ///
   /// In en, this message translates to:
