@@ -2055,11 +2055,11 @@ abstract class AppLocalizations {
   /// **'Show mail-synced contacts'**
   String get showMailSyncedContacts;
 
-  /// No description provided for @showMailSyncedContactsSubtitle.
+  /// No description provided for @showMailSyncedContactsInfoBody.
   ///
   /// In en, this message translates to:
-  /// **'Include people added from email with no phone number. Turning this off opens the Contacts list faster.'**
-  String get showMailSyncedContactsSubtitle;
+  /// **'Include people added from email with no phone number.'**
+  String get showMailSyncedContactsInfoBody;
 
   /// No description provided for @voiceSearch.
   ///

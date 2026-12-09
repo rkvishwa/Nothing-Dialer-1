@@ -984,8 +984,8 @@ class AppLocalizationsKy extends AppLocalizations {
   String get showMailSyncedContacts => 'Show mail-synced contacts';
 
   @override
-  String get showMailSyncedContactsSubtitle =>
-      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+  String get showMailSyncedContactsInfoBody =>
+      'Include people added from email with no phone number.';
 
   @override
   String get voiceSearch => 'Үн менен издөө';

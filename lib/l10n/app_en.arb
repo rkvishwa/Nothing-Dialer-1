@@ -387,7 +387,7 @@
   "recentsSearchShowContacts": "Show contacts in search",
   "recentsSearchShowContactsSubtitle": "While searching Recents, also show matching people from your address book below call history results.",
   "showMailSyncedContacts": "Show mail-synced contacts",
-  "showMailSyncedContactsSubtitle": "Include people added from email with no phone number. Turning this off opens the Contacts list faster.",
+  "showMailSyncedContactsInfoBody": "Include people added from email with no phone number.",
   "voiceSearch": "Voice search",
   "createNewContact": "Create new contact",
   "callError": "Call error: {error}",

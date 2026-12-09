@@ -1875,11 +1875,7 @@ class _SettingsScreenState extends State<SettingsScreen>
 
     final showMailSyncedContacts = _showSettingsItem(
       l10n.contactsAndRecentsSection,
-      [
-        l10n.showMailSyncedContacts,
-        l10n.showMailSyncedContactsSubtitle,
-        l10n.contacts,
-      ],
+      [l10n.showMailSyncedContacts, l10n.contacts],
     );
 
     final showFrequentMax = _showSettingsItem(l10n.contactsAndRecentsSection, [
@@ -2402,7 +2398,6 @@ class _SettingsScreenState extends State<SettingsScreen>
                               _SettingsSwitchTile(
                                 icon: Icons.mark_email_unread_outlined,
                                 title: l10n.showMailSyncedContacts,
-                                subtitle: l10n.showMailSyncedContactsSubtitle,
                                 value: _showMailSyncedContacts,
                                 onChanged: _saveShowMailSyncedContacts,
                               ),
@@ -3886,6 +3881,24 @@ class _SettingsScreenState extends State<SettingsScreen>
               const SizedBox(height: 8),
               Text(
                 l10n.recentsSearchShowContactsSubtitle,
+                style: TextStyle(
+                  color: scheme.onSurfaceVariant,
+                  fontSize: 15,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.showMailSyncedContacts,
+                style: TextStyle(
+                  color: scheme.onSurface,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.showMailSyncedContactsInfoBody,
                 style: TextStyle(
                   color: scheme.onSurfaceVariant,
                   fontSize: 15,
