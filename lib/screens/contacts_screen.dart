@@ -11,6 +11,7 @@ import '../services/contact_photo_cache.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
 import '../services/dialer_contacts_loader.dart';
+import '../services/japanese_contact_sort.dart';
 import '../services/voice_search.dart';
 import '../widgets/contact_avatar.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -132,18 +133,29 @@ class _ContactsScreenState extends State<ContactsScreen> {
   }
 
   void _rebuildFlatList(List<Contact> contacts, String query) {
+    final appLocale = Localizations.localeOf(context);
+    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    final japaneseSort = shouldUseJapaneseContactSort(
+      appLocale: appLocale,
+      deviceLocale: deviceLocale,
+    );
     final rows = <Map<String, dynamic>>[
       for (final c in contacts)
         <String, dynamic>{
           'id': c.id,
           'displayName': c.displayName,
+          'phoneticName': contactPhoneticReading(c),
           'phones': c.phones.map((p) => p.number).join(' '),
         },
     ];
     // Group on this isolate. Sending the whole address book through
     // compute() copied every row and made the page hitch.
     final flatMaps = contactsComputeMain(
-      ContactsComputeArgs(rows: rows, query: query),
+      ContactsComputeArgs(
+        rows: rows,
+        query: query,
+        japaneseSort: japaneseSort,
+      ),
     );
     if (!mounted) return;
     final byId = {for (final c in contacts) c.id: c};

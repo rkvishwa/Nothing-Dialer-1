@@ -12,6 +12,7 @@ import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
 import '../services/contact_by_phone.dart';
 import '../services/dialer_contacts_loader.dart';
+import '../services/japanese_contact_sort.dart';
 import '../services/contact_photo_style.dart';
 import '../services/favourites_manager.dart';
 import '../services/recents_compute.dart';
@@ -470,28 +471,33 @@ class _RecentsScreenState extends State<RecentsScreen>
       if (!mounted || generation != _contactSearchGeneration) return;
 
       final contacts = allContacts.where((c) => c.phones.isNotEmpty).toList();
-      final sorted = [...contacts]
-        ..sort(
-          (a, b) => a.displayName.toLowerCase().compareTo(
-            b.displayName.toLowerCase(),
-          ),
-        );
-      final rows = sorted
+      final appLocale = Localizations.localeOf(context);
+      final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+      final japaneseSort = shouldUseJapaneseContactSort(
+        appLocale: appLocale,
+        deviceLocale: deviceLocale,
+      );
+      final rows = contacts
           .map(
             (c) => <String, dynamic>{
               'id': c.id,
               'displayName': c.displayName,
+              'phoneticName': contactPhoneticReading(c),
               'phones': c.phones.map((p) => p.number).join(' '),
             },
           )
           .toList();
       final flatMaps = await compute(
         contactsComputeMain,
-        ContactsComputeArgs(rows: rows, query: query),
+        ContactsComputeArgs(
+          rows: rows,
+          query: query,
+          japaneseSort: japaneseSort,
+        ),
       );
       if (!mounted || generation != _contactSearchGeneration) return;
 
-      final byId = {for (final c in sorted) c.id: c};
+      final byId = {for (final c in contacts) c.id: c};
       final hits = <Contact>[];
       for (final m in flatMaps) {
         if (m['kind'] == 'contact_id') {

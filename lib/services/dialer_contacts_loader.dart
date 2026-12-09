@@ -46,6 +46,7 @@ class DialerContactsLoader {
       final id = item['id']?.toString();
       if (id == null || id.isEmpty) continue;
       final name = item['displayName']?.toString() ?? '';
+      final phonetic = item['phoneticName']?.toString().trim() ?? '';
       final phonesRaw = item['phones'];
       final numbers = <String>[];
       if (phonesRaw is List) {
@@ -58,6 +59,7 @@ class DialerContactsLoader {
         Contact(
           id: id,
           displayName: name,
+          name: Name(lastPhonetic: phonetic),
           phones: numbers.map((n) => Phone(n)).toList(),
         ),
       );

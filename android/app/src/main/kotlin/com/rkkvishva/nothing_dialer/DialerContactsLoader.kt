@@ -3,6 +3,7 @@ package com.rkkvishva.nothing_dialer
 import android.content.Context
 import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.ContactsContract.Contacts
 
 /**
  * Fast contact list for the dialer: phones from [Phone.CONTENT_URI], optionally
@@ -56,11 +57,32 @@ object DialerContactsLoader {
             }
         }
 
+        if (byId.isNotEmpty()) {
+            context.contentResolver.query(
+                Contacts.CONTENT_URI,
+                arrayOf(Contacts._ID, Contacts.PHONETIC_NAME),
+                null,
+                null,
+                null,
+            )?.use { cursor ->
+                val idIdx = cursor.getColumnIndex(Contacts._ID)
+                val phonIdx = cursor.getColumnIndex(Contacts.PHONETIC_NAME)
+                if (idIdx < 0 || phonIdx < 0) return@use
+                while (cursor.moveToNext()) {
+                    val id = cursor.getString(idIdx) ?: continue
+                    val entry = byId[id] ?: continue
+                    val phon = cursor.getString(phonIdx).orEmpty().trim()
+                    if (phon.isNotEmpty()) entry.phoneticName = phon
+                }
+            }
+        }
+
         return byId.values
             .map { entry ->
                 mapOf(
                     "id" to entry.id,
                     "displayName" to entry.displayName,
+                    "phoneticName" to entry.phoneticName,
                     "phones" to entry.phones.distinct(),
                 )
             }
@@ -72,6 +94,7 @@ object DialerContactsLoader {
     private data class Entry(
         val id: String,
         var displayName: String,
+        var phoneticName: String = "",
         val phones: MutableList<String> = mutableListOf(),
     )
 }
