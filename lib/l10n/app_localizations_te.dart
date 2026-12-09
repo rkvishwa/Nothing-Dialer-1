@@ -953,6 +953,13 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇటీవలి వాటిని శోధిస్తున్నప్పుడు, కాల్ చరిత్ర ఫలితాల క్రింద మీ చిరునామా పుస్తకం నుండి సరిపోలే వ్యక్తులను కూడా చూపండి.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'వాయిస్ శోధన';
 
   @override

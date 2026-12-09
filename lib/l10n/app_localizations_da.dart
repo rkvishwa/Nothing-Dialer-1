@@ -947,6 +947,13 @@ class AppLocalizationsDa extends AppLocalizations {
       'Mens du søger i Seneste, kan du også vise matchende personer fra din adressebog under resultaterne af opkaldshistorikken.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Stemmesøgning';
 
   @override

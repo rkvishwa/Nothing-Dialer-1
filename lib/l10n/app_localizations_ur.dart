@@ -945,6 +945,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'حالیہ تلاش کرتے وقت، کال ہسٹری کے نتائج کے نیچے اپنی ایڈریس بک سے مماثل لوگوں کو بھی دکھائیں۔';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'صوتی تلاش';
 
   @override

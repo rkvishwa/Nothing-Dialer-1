@@ -947,6 +947,13 @@ class AppLocalizationsAf extends AppLocalizations {
       'Terwyl jy Recents soek, wys ook passende mense uit jou adresboek onder oproepgeskiedenisresultate.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Stemsoektog';
 
   @override

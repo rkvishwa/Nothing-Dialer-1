@@ -948,6 +948,13 @@ class AppLocalizationsKy extends AppLocalizations {
       'Акыркыларды издеп жатканда, чалуулар таржымалынын жыйынтыктарынын ылдыйында даректер китебиңизден дал келген адамдарды да көрсөтүңүз.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Үн менен издөө';
 
   @override

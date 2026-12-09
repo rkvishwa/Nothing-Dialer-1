@@ -943,6 +943,13 @@ class AppLocalizationsSi extends AppLocalizations {
       'මෑත කාලීන සෙවීමේදී, ඇමතුම් ඉතිහාස ප්‍රතිඵලවලට පහළින් ඔබේ ලිපින පොතෙන් ගැළපෙන පුද්ගලයන් ද පෙන්වන්න.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'හඬ සෙවීම';
 
   @override

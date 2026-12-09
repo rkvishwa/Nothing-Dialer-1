@@ -123,6 +123,9 @@ final ValueNotifier<bool> recentsSearchShowContactsNotifier = ValueNotifier(
   true,
 );
 
+/// When true, the Contacts list includes mail-synced people with no phone number.
+final ValueNotifier<bool> showMailSyncedContactsNotifier = ValueNotifier(false);
+
 /// Torch blink (independent of Glyph): `off` | `interval`
 final ValueNotifier<String> torchIncomingModeNotifier = ValueNotifier('off');
 final ValueNotifier<int> torchIncomingIntervalNotifier = ValueNotifier(500);
@@ -247,6 +250,9 @@ Future<void> loadAppSettingsFromPrefs() async {
 
   recentsSearchShowContactsNotifier.value =
       prefs.getBool('recents_search_show_contacts') ?? true;
+
+  showMailSyncedContactsNotifier.value =
+      prefs.getBool('show_mail_synced_contacts') ?? false;
 
   var torchIncomingMode = prefs.getString('torch_incoming_mode') ?? 'off';
   if (torchIncomingMode != 'off' && torchIncomingMode != 'interval') {

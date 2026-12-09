@@ -957,6 +957,13 @@ class AppLocalizationsFil extends AppLocalizations {
       'Habang naghahanap ng Recents, ipakita din ang mga tumutugmang tao mula sa iyong address book sa ibaba ng mga resulta ng history ng tawag.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Paghahanap gamit ang boses';
 
   @override

@@ -946,6 +946,13 @@ class AppLocalizationsIs extends AppLocalizations {
       'Þegar þú leitar að Nýlegum skaltu einnig sýna samsvarandi fólk úr netfangaskránni þinni fyrir neðan niðurstöður símtalaferils.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Raddleit';
 
   @override

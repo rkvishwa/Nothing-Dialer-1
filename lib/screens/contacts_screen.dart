@@ -10,6 +10,7 @@ import '../main.dart' as main_app;
 import '../services/contact_photo_cache.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
+import '../services/dialer_contacts_loader.dart';
 import '../services/voice_search.dart';
 import '../widgets/contact_avatar.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -113,10 +114,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     try {
       final contacts = await ContactsCache.load(
         forceRefresh: forceRefresh,
-        fetch: () => FlutterContacts.getContacts(
-          withProperties: true,
-          withThumbnail: false,
-        ),
+        fetch: DialerContactsLoader.fetchForCache,
       );
       if (!mounted) return;
       _totalContactsOnDevice = contacts.length;

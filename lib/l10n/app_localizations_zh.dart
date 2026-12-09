@@ -913,6 +913,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '搜索“最近通话”时，还会在通话记录结果下方显示地址簿中的匹配人员。';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => '语音搜索';
 
   @override

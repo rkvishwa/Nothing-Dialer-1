@@ -919,6 +919,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '최근 항목을 검색하는 동안 통화 기록 결과 아래에 주소록에서 일치하는 사람도 표시됩니다.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => '음성 검색';
 
   @override

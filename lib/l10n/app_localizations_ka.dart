@@ -948,6 +948,13 @@ class AppLocalizationsKa extends AppLocalizations {
       'უახლესი ამბების ძიებისას, ასევე აჩვენეთ შესაბამისი ადამიანები თქვენი მისამართების წიგნიდან ზარების ისტორიის შედეგების ქვემოთ.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ხმოვანი ძებნა';
 
   @override

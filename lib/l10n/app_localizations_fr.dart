@@ -959,6 +959,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lors de la recherche de messages récents, affichez également les personnes correspondantes de votre carnet d\'adresses sous les résultats de l\'historique des appels.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Recherche vocale';
 
   @override

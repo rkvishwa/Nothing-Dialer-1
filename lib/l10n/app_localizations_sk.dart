@@ -955,6 +955,13 @@ class AppLocalizationsSk extends AppLocalizations {
       'Pri vyhľadávaní Nedávne môžete pod výsledkami histórie hovorov zobraziť aj zhodných ľudí z vášho adresára.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Hlasové vyhľadávanie';
 
   @override

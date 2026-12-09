@@ -141,6 +141,19 @@ class MainActivity : FlutterActivity() {
                 }
 
                 // ── SIM Management ──────────────────────────────────────
+                "listDialerContacts" -> {
+                    val args = call.arguments as? Map<*, *>
+                    val includeMailSynced =
+                        args?.get("includeMailSynced") as? Boolean ?: false
+                    try {
+                        result.success(
+                            DialerContactsLoader.list(this@MainActivity, includeMailSynced),
+                        )
+                    } catch (e: Exception) {
+                        Log.e(TAG, "listDialerContacts failed", e)
+                        result.error("CONTACTS", e.message, null)
+                    }
+                }
                 "getSimCards" -> {
                     result.success(getSimCards())
                 }

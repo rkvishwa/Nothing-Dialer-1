@@ -1989,6 +1989,18 @@ abstract class AppLocalizations {
   /// **'While searching Recents, also show matching people from your address book below call history results.'**
   String get recentsSearchShowContactsSubtitle;
 
+  /// No description provided for @showMailSyncedContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show mail-synced contacts'**
+  String get showMailSyncedContacts;
+
+  /// No description provided for @showMailSyncedContactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include people added from email with no phone number. Turning this off opens the Contacts list faster.'**
+  String get showMailSyncedContactsSubtitle;
+
   /// No description provided for @voiceSearch.
   ///
   /// In en, this message translates to:

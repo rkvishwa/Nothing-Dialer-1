@@ -956,6 +956,13 @@ class AppLocalizationsRo extends AppLocalizations {
       'În timp ce căutați Recente, afișați și persoanele care se potrivesc din agenda dvs. sub rezultatele istoricului apelurilor.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Căutare vocală';
 
   @override

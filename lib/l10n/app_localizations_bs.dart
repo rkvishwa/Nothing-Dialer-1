@@ -951,6 +951,13 @@ class AppLocalizationsBs extends AppLocalizations {
       'Dok pretražujete Nedavno, također prikažite odgovarajuće osobe iz vašeg adresara ispod rezultata historije poziva.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Glasovna pretraga';
 
   @override

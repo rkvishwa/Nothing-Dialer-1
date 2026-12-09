@@ -959,6 +959,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zeigen Sie bei der Suche nach „Letzte“ auch übereinstimmende Personen aus Ihrem Adressbuch unter den Ergebnissen der Anrufliste an.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Sprachsuche';
 
   @override

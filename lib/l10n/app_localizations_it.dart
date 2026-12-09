@@ -959,6 +959,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Durante la ricerca di Recenti, mostra anche le persone corrispondenti dalla tua rubrica sotto i risultati della cronologia delle chiamate.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Ricerca vocale';
 
   @override

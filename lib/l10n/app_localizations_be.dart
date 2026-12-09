@@ -947,6 +947,13 @@ class AppLocalizationsBe extends AppLocalizations {
       'Падчас пошуку \"Нядаўнія\" таксама паказвайце адпаведных людзей з вашай адраснай кнігі пад вынікамі гісторыі выклікаў.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Галасавы пошук';
 
   @override

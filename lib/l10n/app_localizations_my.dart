@@ -961,6 +961,13 @@ class AppLocalizationsMy extends AppLocalizations {
       'မကြာသေးမီက ရှာဖွေနေစဉ် ခေါ်ဆိုမှုမှတ်တမ်းရလဒ်များအောက်ရှိ သင့်လိပ်စာစာအုပ်မှ ကိုက်ညီသောလူများကိုလည်း ပြသပါ။';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'အသံရှာဖွေမှု';
 
   @override

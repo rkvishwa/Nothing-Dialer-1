@@ -942,6 +942,13 @@ class AppLocalizationsKm extends AppLocalizations {
       'ពេលកំពុងស្វែងរកថ្មីៗ បង្ហាញអ្នកដែលត្រូវគ្នាពីសៀវភៅអាសយដ្ឋានរបស់អ្នកខាងក្រោមលទ្ធផលប្រវត្តិការហៅទូរសព្ទ។';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ការស្វែងរកសំឡេង';
 
   @override

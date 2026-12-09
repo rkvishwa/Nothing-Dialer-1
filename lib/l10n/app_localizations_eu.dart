@@ -954,6 +954,13 @@ class AppLocalizationsEu extends AppLocalizations {
       'Azkenak bilatzen ari zaren bitartean, deien historiako emaitzen azpian zure helbide-liburuko bat datozen pertsonak ere erakutsi.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Ahots bilaketa';
 
   @override

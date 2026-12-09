@@ -948,6 +948,13 @@ class AppLocalizationsSl extends AppLocalizations {
       'Med iskanjem nedavnih prikaži tudi ujemajoče se osebe iz imenika pod rezultati zgodovine klicev.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Glasovno iskanje';
 
   @override

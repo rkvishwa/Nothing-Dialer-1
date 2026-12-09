@@ -958,6 +958,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'சமீபத்தியவற்றைத் தேடும் போது, ​​உங்கள் முகவரிப் புத்தகத்திலிருந்து பொருந்தும் நபர்களை, அழைப்பு வரலாற்று முடிவுகளுக்குக் கீழே காட்டவும்.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'குரல் தேடல்';
 
   @override

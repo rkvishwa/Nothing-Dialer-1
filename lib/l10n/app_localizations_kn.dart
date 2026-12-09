@@ -955,6 +955,13 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇತ್ತೀಚಿನವುಗಳನ್ನು ಹುಡುಕುತ್ತಿರುವಾಗ, ಕರೆ ಇತಿಹಾಸದ ಫಲಿತಾಂಶಗಳ ಕೆಳಗೆ ನಿಮ್ಮ ವಿಳಾಸ ಪುಸ್ತಕದಿಂದ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಜನರನ್ನು ಸಹ ತೋರಿಸಿ.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ಧ್ವನಿ ಹುಡುಕಾಟ';
 
   @override

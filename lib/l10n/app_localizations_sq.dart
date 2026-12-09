@@ -956,6 +956,13 @@ class AppLocalizationsSq extends AppLocalizations {
       'Ndërsa kërkoni \"Të fundit\", shfaqni gjithashtu personat që përputhen nga libri juaj i adresave më poshtë rezultatet e historikut të telefonatave.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Kërkimi me zë';
 
   @override

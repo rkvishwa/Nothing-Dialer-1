@@ -943,6 +943,13 @@ class AppLocalizationsBn extends AppLocalizations {
       'সাম্প্রতিক অনুসন্ধান করার সময়, কল ইতিহাসের ফলাফলের নীচে আপনার ঠিকানা বই থেকে মিলিত ব্যক্তিদেরও দেখান।';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ভয়েস অনুসন্ধান';
 
   @override

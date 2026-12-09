@@ -955,6 +955,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Terwijl u naar Recent zoekt, kunt u ook overeenkomende personen uit uw adresboek weergeven onder de resultaten van de belgeschiedenis.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Gesproken zoekopdracht';
 
   @override

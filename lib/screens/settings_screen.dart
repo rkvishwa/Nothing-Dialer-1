@@ -30,6 +30,8 @@ import '../services/play_store_review.dart';
 import '../services/appearance_reset.dart';
 import '../services/call_display_prefs.dart';
 import '../services/contact_photo_style.dart';
+import '../services/contacts_cache.dart';
+import '../services/dialer_contacts_loader.dart';
 import 'call_display_settings_sheet.dart';
 import 'contact_photo_settings_sheet.dart';
 
@@ -85,6 +87,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   String _frequentContactsPeriod = 'year';
   int _frequentContactsMax = 5;
   bool _recentsSearchShowContacts = true;
+  bool _showMailSyncedContacts = false;
 
   String _defaultSimMode = kDefaultSimModeAsk;
   int? _defaultSimIndex;
@@ -256,6 +259,8 @@ class _SettingsScreenState extends State<SettingsScreen>
       _frequentContactsMax = _readFrequentContactsMaxFromPrefs(prefs);
       _recentsSearchShowContacts =
           prefs.getBool('recents_search_show_contacts') ?? true;
+      _showMailSyncedContacts =
+          prefs.getBool(kShowMailSyncedContactsPrefKey) ?? false;
 
       _defaultSimMode =
           prefs.getString(kDefaultSimModeKey) ?? kDefaultSimModeAsk;
@@ -311,6 +316,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     main_app.torchOngoingIntervalNotifier.value = _torchOngoingInterval;
     main_app.recentsSearchShowContactsNotifier.value =
         _recentsSearchShowContacts;
+    main_app.showMailSyncedContactsNotifier.value = _showMailSyncedContacts;
     _publishSimIconColors();
   }
 
@@ -430,6 +436,17 @@ class _SettingsScreenState extends State<SettingsScreen>
     if (!mounted) return;
     setState(() => _recentsSearchShowContacts = value);
     main_app.recentsSearchShowContactsNotifier.value = value;
+  }
+
+  Future<void> _saveShowMailSyncedContacts(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(kShowMailSyncedContactsPrefKey, value);
+    if (!mounted) return;
+    setState(() => _showMailSyncedContacts = value);
+    main_app.showMailSyncedContactsNotifier.value = value;
+    ContactsCache.invalidate();
+    main_app.contactsRefreshTickNotifier.value++;
+    main_app.recentsRefreshTickNotifier.value++;
   }
 
   Future<void> _saveCallDisplaySettings(CallDisplaySettings settings) async {
@@ -1820,6 +1837,15 @@ class _SettingsScreenState extends State<SettingsScreen>
       ],
     );
 
+    final showMailSyncedContacts = _showSettingsItem(
+      l10n.contactsAndRecentsSection,
+      [
+        l10n.showMailSyncedContacts,
+        l10n.showMailSyncedContactsSubtitle,
+        l10n.contacts,
+      ],
+    );
+
     final showFrequentMax = _showSettingsItem(l10n.contactsAndRecentsSection, [
       l10n.frequentlyContactedHeader,
       frequentMaxSubtitle,
@@ -1834,7 +1860,10 @@ class _SettingsScreenState extends State<SettingsScreen>
           l10n.frequentlyContacted,
         ]);
     final showContactsRecents =
-        showRecentsContacts || showFrequentMax || showFrequentPeriod;
+        showRecentsContacts ||
+        showMailSyncedContacts ||
+        showFrequentMax ||
+        showFrequentPeriod;
 
     final showTorchIncoming = _showSettingsItem(l10n.torchBlink, [
       l10n.torchIncomingCall,
@@ -2325,6 +2354,14 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 title: l10n.recentsSearchShowContacts,
                                 value: _recentsSearchShowContacts,
                                 onChanged: _saveRecentsSearchShowContacts,
+                              ),
+                            if (showMailSyncedContacts)
+                              _SettingsSwitchTile(
+                                icon: Icons.mark_email_unread_outlined,
+                                title: l10n.showMailSyncedContacts,
+                                subtitle: l10n.showMailSyncedContactsSubtitle,
+                                value: _showMailSyncedContacts,
+                                onChanged: _saveShowMailSyncedContacts,
                               ),
                             if (showFrequentMax)
                               _SettingsTile(

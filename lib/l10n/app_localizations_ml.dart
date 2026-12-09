@@ -956,6 +956,13 @@ class AppLocalizationsMl extends AppLocalizations {
       'സമീപകാലങ്ങൾ തിരയുമ്പോൾ, കോൾ ചരിത്ര ഫലങ്ങൾക്ക് താഴെ നിങ്ങളുടെ വിലാസ പുസ്തകത്തിൽ നിന്ന് പൊരുത്തപ്പെടുന്ന ആളുകളെ കാണിക്കുക.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ശബ്ദ തിരയൽ';
 
   @override

@@ -7,6 +7,8 @@ import 'package:nothing_dialer/l10n/app_localizations.dart';
 import 'sim_picker_sheet.dart';
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
+import '../services/contacts_cache.dart';
+import '../services/dialer_contacts_loader.dart';
 import '../widgets/dialer_font_scope.dart';
 
 final _nonDigit = RegExp(r'\D');
@@ -169,7 +171,9 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     if (!mounted) return;
     if (!status.isGranted) return;
 
-    final contacts = await FlutterContacts.getContacts(withProperties: true);
+    final contacts = await ContactsCache.load(
+      fetch: DialerContactsLoader.fetchForCache,
+    );
     if (!mounted) return;
 
     final indexed = <_IndexedContact>[];

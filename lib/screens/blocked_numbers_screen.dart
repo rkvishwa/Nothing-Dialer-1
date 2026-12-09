@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -7,6 +6,8 @@ import 'package:nothing_dialer/l10n/app_localizations.dart';
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../services/blocking_manager.dart';
+import '../services/contacts_cache.dart';
+import '../services/dialer_contacts_loader.dart';
 import '../widgets/dialer_font_scope.dart';
 
 class BlockedNumbersScreen extends StatefulWidget {
@@ -75,7 +76,9 @@ class _BlockedNumbersScreenState extends State<BlockedNumbersScreen> {
       return;
     }
 
-    final contacts = await FlutterContacts.getContacts(withProperties: true);
+    final contacts = await ContactsCache.load(
+      fetch: DialerContactsLoader.fetchForCache,
+    );
     final exact = <String, String>{};
     final suffix = <String, String>{};
 

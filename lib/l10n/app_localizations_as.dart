@@ -942,6 +942,13 @@ class AppLocalizationsAs extends AppLocalizations {
       'শেহতীয়া সন্ধান কৰাৰ সময়ত, কল ইতিহাসৰ ফলাফলৰ তলত আপোনাৰ ঠিকনা পুথিৰ পৰা মিল থকা লোককো দেখুৱাওক।';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'কণ্ঠৰ সন্ধান';
 
   @override

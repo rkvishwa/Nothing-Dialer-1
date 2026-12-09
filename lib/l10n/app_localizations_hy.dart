@@ -952,6 +952,13 @@ class AppLocalizationsHy extends AppLocalizations {
       '«Վերջիններ» որոնելիս, զանգերի պատմության արդյունքների տակ ցույց տվեք նաև ձեր հասցեագրքից համապատասխան մարդկանց:';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Ձայնային որոնում';
 
   @override

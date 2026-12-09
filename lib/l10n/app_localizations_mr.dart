@@ -942,6 +942,13 @@ class AppLocalizationsMr extends AppLocalizations {
       'अलीकडील शोधत असताना, कॉल इतिहास परिणामांच्या खाली तुमच्या ॲड्रेस बुकमधून जुळणारे लोक देखील दाखवा.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'व्हॉइस शोध';
 
   @override

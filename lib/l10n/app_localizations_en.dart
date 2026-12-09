@@ -944,6 +944,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'While searching Recents, also show matching people from your address book below call history results.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Voice search';
 
   @override

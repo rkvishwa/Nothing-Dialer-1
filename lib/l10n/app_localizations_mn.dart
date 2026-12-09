@@ -954,6 +954,13 @@ class AppLocalizationsMn extends AppLocalizations {
       'Саяхныг хайж байхдаа мөн дуудлагын түүхийн үр дүнгийн доор хаягийн дэвтэртээ тохирох хүмүүсийг харуул.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Дуут хайлт';
 
   @override

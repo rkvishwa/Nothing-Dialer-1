@@ -953,6 +953,13 @@ class AppLocalizationsMk extends AppLocalizations {
       'Додека пребарувате Неодамнешни, прикажувајте и соодветни луѓе од вашиот адресар под резултатите од историјата на повици.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Гласовно пребарување';
 
   @override

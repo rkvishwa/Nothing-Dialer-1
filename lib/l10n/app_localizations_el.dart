@@ -958,6 +958,13 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κατά την αναζήτηση στα Πρόσφατα, εμφανίστε επίσης άτομα που ταιριάζουν από το βιβλίο διευθύνσεών σας κάτω από τα αποτελέσματα του ιστορικού κλήσεων.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Φωνητική αναζήτηση';
 
   @override

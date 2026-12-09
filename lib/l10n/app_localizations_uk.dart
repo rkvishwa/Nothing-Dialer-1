@@ -955,6 +955,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Під час пошуку «Останні» також показуйте відповідних людей із вашої адресної книги під результатами історії викликів.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Голосовий пошук';
 
   @override

@@ -932,6 +932,13 @@ class AppLocalizationsHe extends AppLocalizations {
       'בזמן חיפוש אחרונים, הצג גם אנשים תואמים מפנקס הכתובות שלך מתחת לתוצאות היסטוריית השיחות.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'חיפוש קולי';
 
   @override

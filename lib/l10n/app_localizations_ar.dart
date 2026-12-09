@@ -946,6 +946,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'أثناء البحث في الآونة الأخيرة، قم أيضًا بإظهار الأشخاص المطابقين من دفتر العناوين الخاص بك أسفل نتائج سجل المكالمات.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'البحث الصوتي';
 
   @override

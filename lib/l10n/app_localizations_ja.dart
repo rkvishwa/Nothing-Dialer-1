@@ -920,6 +920,13 @@ class AppLocalizationsJa extends AppLocalizations {
       '[最近] を検索しているときに、通話履歴の結果の下にアドレス帳にある一致するユーザーも表示されます。';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => '音声検索';
 
   @override

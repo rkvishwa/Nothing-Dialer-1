@@ -11,6 +11,7 @@ import '../services/blocking_manager.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
 import '../services/contact_by_phone.dart';
+import '../services/dialer_contacts_loader.dart';
 import '../services/contact_photo_style.dart';
 import '../services/favourites_manager.dart';
 import '../services/recents_compute.dart';
@@ -182,12 +183,7 @@ class _RecentsScreenState extends State<RecentsScreen>
     final status = await Permission.contacts.request();
     if (!status.isGranted) return;
     try {
-      await ContactsCache.load(
-        fetch: () => FlutterContacts.getContacts(
-          withProperties: true,
-          withThumbnail: false,
-        ),
-      );
+      await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
       if (mounted) setState(() {});
     } catch (_) {
       // Recents remains usable with initials when contacts are unavailable.
@@ -406,12 +402,7 @@ class _RecentsScreenState extends State<RecentsScreen>
     final status = await Permission.contacts.status;
     if (!status.isGranted) return null;
     try {
-      return await ContactsCache.load(
-        fetch: () => FlutterContacts.getContacts(
-          withProperties: true,
-          withThumbnail: false,
-        ),
-      );
+      return await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
     } catch (_) {
       return null;
     }
@@ -474,12 +465,8 @@ class _RecentsScreenState extends State<RecentsScreen>
     }
 
     try {
-      final allContacts = await ContactsCache.load(
-        fetch: () => FlutterContacts.getContacts(
-          withProperties: true,
-          withThumbnail: false,
-        ),
-      );
+      final allContacts =
+          await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
       if (!mounted || generation != _contactSearchGeneration) return;
 
       final contacts = allContacts.where((c) => c.phones.isNotEmpty).toList();
@@ -1226,18 +1213,13 @@ class _RecentsScreenState extends State<RecentsScreen>
                 onPressed: () async {
                   Navigator.pop(context);
                   try {
-                    // Look for contact and block all numbers
-                    final contacts = await FlutterContacts.getContacts(
-                      withProperties: true,
+                    final contacts = await ContactsCache.load(
+                      fetch: DialerContactsLoader.fetchForCache,
                     );
-                    final target = _normalise(group.number);
-                    Contact? matchedContact;
-                    for (var c in contacts) {
-                      if (c.phones.any((p) => _normalise(p.number) == target)) {
-                        matchedContact = c;
-                        break;
-                      }
-                    }
+                    final matchedContact = findContactByPhone(
+                      group.number,
+                      contacts: contacts,
+                    );
 
                     if (matchedContact != null) {
                       debugPrint(
@@ -1292,44 +1274,12 @@ class _RecentsScreenState extends State<RecentsScreen>
   }
 
   Future<void> _handleContactAction(_GroupedCall group) async {
-    final normalizedTarget = _normalise(group.number);
-    final targetSuffix = normalizedTarget.length > 7
-        ? normalizedTarget.substring(normalizedTarget.length - 7)
-        : normalizedTarget;
-
-    final contacts = await FlutterContacts.getContacts(
-      withProperties: true,
-      withPhoto: true,
-    );
-
     Contact? found;
-
-      // Pass 1: Exact normalized number match
-      for (final c in contacts) {
-        if (c.phones.any((p) => _normalise(p.number) == normalizedTarget)) {
-          found = c;
-          break;
-        }
-      }
-
-      // Pass 2: Suffix-based match (handles country code differences)
-      if (found == null && targetSuffix.isNotEmpty) {
-        for (final c in contacts) {
-          if (c.phones.any((p) {
-            final normalizedPhone = _normalise(p.number);
-            if (normalizedPhone.isEmpty) return false;
-            return normalizedPhone.endsWith(targetSuffix) ||
-                targetSuffix.endsWith(normalizedPhone);
-          })) {
-            found = c;
-            break;
-          }
-        }
-      }
-
-      // Pass 3: Match by display name (handles Google account contacts
-      // where the call log has the name from Android's caller ID but
-      // the number format differs between accounts)
+    try {
+      final contacts = await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
+      found = findContactByPhone(group.number, contacts: contacts);
       if (found == null && group.name.trim().isNotEmpty) {
         final lowerName = group.name.toLowerCase().trim();
         for (final c in contacts) {
@@ -1339,6 +1289,9 @@ class _RecentsScreenState extends State<RecentsScreen>
           }
         }
       }
+    } catch (_) {
+      // Fall through to insert / not-found handling below.
+    }
 
     if (!mounted) return;
     if (found != null) {
@@ -1368,17 +1321,10 @@ class _RecentsScreenState extends State<RecentsScreen>
   Future<void> _unblockNumber(String number) async {
     final l10n = AppLocalizations.of(context);
     try {
-      // 1. Find if this number belongs to a contact
-      final contacts = await FlutterContacts.getContacts(withProperties: true);
-      final target = _normalise(number);
-      Contact? matchedContact;
-
-      for (var c in contacts) {
-        if (c.phones.any((p) => _normalise(p.number) == target)) {
-          matchedContact = c;
-          break;
-        }
-      }
+      final contacts = await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
+      final matchedContact = findContactByPhone(number, contacts: contacts);
 
       if (matchedContact != null) {
         debugPrint(
@@ -1427,10 +1373,6 @@ class _RecentsScreenState extends State<RecentsScreen>
     }
     _loadCallLog(); // Refresh list after deletion
   }
-
-  /// Normalise a number string to just digits for comparison.
-  String _normalise(String? number) =>
-      (number ?? '').replaceAll(RegExp(r'[^\d+]'), '');
 
   Color _callTypeColor(CallType? type) {
     switch (type) {

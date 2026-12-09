@@ -953,6 +953,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Saat mencari Terbaru, tampilkan juga orang yang cocok dari buku alamat Anda di bawah hasil riwayat panggilan.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Pencarian suara';
 
   @override

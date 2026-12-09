@@ -951,6 +951,13 @@ class AppLocalizationsCy extends AppLocalizations {
       'Wrth chwilio Diweddar, hefyd dangoswch baru pobl o\'ch llyfr cyfeiriadau isod canlyniadau hanes galwadau.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Chwiliad llais';
 
   @override

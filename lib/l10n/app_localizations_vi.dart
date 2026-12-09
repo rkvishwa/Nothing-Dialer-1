@@ -942,6 +942,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Trong khi tìm kiếm Gần đây, cũng hiển thị những người phù hợp từ sổ địa chỉ của bạn bên dưới kết quả lịch sử cuộc gọi.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Tìm kiếm bằng giọng nói';
 
   @override

@@ -949,6 +949,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'При поиске в «Недавних» под результатами истории вызовов также отображаются подходящие люди из вашей адресной книги.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Голосовой поиск';
 
   @override

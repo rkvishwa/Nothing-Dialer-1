@@ -962,6 +962,13 @@ class AppLocalizationsUz extends AppLocalizations {
       'Oxirgilarni qidirayotganda, shuningdek, qo\'ng\'iroqlar tarixi natijalari ostida manzillar kitobingizdan mos keladigan odamlarni ko\'rsating.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Ovozli qidiruv';
 
   @override

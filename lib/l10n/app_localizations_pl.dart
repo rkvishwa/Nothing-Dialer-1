@@ -960,6 +960,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Podczas wyszukiwania Ostatnich możesz także wyświetlać pasujące osoby z Twojej książki adresowej pod wynikami historii połączeń.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Wyszukiwanie głosowe';
 
   @override

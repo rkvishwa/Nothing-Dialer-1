@@ -945,6 +945,13 @@ class AppLocalizationsNb extends AppLocalizations {
       'Mens du søker i Nylige, kan du også vise samsvarende personer fra adresseboken din under anropsloggresultatene.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Stemmesøk';
 
   @override

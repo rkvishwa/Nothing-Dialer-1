@@ -940,6 +940,13 @@ class AppLocalizationsLo extends AppLocalizations {
       'ໃນຂະນະທີ່ຊອກຫາຫຼ້າສຸດ, ໃຫ້ສະແດງຄົນທີ່ກົງກັນຈາກປຶ້ມທີ່ຢູ່ຂອງທ່ານຢູ່ລຸ່ມຜົນການຊອກຫາປະຫວັດການໂທ.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ຄົ້ນຫາດ້ວຍສຽງ';
 
   @override

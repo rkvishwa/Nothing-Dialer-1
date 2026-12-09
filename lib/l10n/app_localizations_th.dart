@@ -943,6 +943,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'ขณะค้นหาล่าสุด ให้แสดงบุคคลที่ตรงกันจากสมุดที่อยู่ของคุณด้านล่างผลลัพธ์ประวัติการโทร';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ค้นหาด้วยเสียง';
 
   @override

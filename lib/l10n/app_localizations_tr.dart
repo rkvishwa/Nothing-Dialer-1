@@ -953,6 +953,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Son Kullanılanlar\'da arama yaparken, arama geçmişi sonuçlarının altında adres defterinizdeki eşleşen kişileri de gösterin.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Sesli arama';
 
   @override

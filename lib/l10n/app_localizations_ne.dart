@@ -944,6 +944,13 @@ class AppLocalizationsNe extends AppLocalizations {
       'भर्खरको खोजी गर्दा, कल इतिहास परिणामहरू तल तपाईंको ठेगाना पुस्तिकाबाट मिल्दो व्यक्तिहरू पनि देखाउनुहोस्।';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'आवाज खोज';
 
   @override

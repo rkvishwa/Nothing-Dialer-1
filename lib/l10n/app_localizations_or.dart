@@ -950,6 +950,13 @@ class AppLocalizationsOr extends AppLocalizations {
       'Recents ସନ୍ଧାନ କରିବାବେଳେ, କଲ୍ ଇତିହାସ ଫଳାଫଳ ତଳେ ଆପଣଙ୍କ ଠିକଣା ପୁସ୍ତକରୁ ମେଳ ଖାଉଥିବା ଲୋକଙ୍କୁ ମଧ୍ୟ ଦେଖାନ୍ତୁ |';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'ଭଏସ୍ ସନ୍ଧାନ |';
 
   @override

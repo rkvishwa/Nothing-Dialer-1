@@ -954,6 +954,13 @@ class AppLocalizationsGl extends AppLocalizations {
       'Mentres buscas Recentes, amosa tamén as persoas coincidentes da túa axenda de enderezos debaixo dos resultados do historial de chamadas.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Busca por voz';
 
   @override

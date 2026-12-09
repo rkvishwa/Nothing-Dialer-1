@@ -12,6 +12,7 @@ import '../services/favourites_manager.dart';
 import '../services/app_font_config.dart';
 import '../services/contact_by_phone.dart';
 import '../services/contacts_cache.dart';
+import '../services/dialer_contacts_loader.dart';
 import '../widgets/contact_avatar.dart';
 import '../widgets/dialer_font_scope.dart';
 
@@ -40,12 +41,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     final status = await Permission.contacts.request();
     if (!status.isGranted) return;
     try {
-      await ContactsCache.load(
-        fetch: () => FlutterContacts.getContacts(
-          withProperties: true,
-          withThumbnail: false,
-        ),
-      );
+      await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
       if (mounted) setState(() {});
     } catch (_) {
       // Favourites remains usable with initials when contacts are unavailable.
@@ -237,9 +233,8 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
       return;
     }
 
-    final contacts = await FlutterContacts.getContacts(
-      withProperties: true,
-      withThumbnail: false,
+    final contacts = await ContactsCache.load(
+      fetch: DialerContactsLoader.fetchForCache,
     );
     if (!mounted) return;
 

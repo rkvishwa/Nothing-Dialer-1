@@ -954,6 +954,13 @@ class AppLocalizationsBg extends AppLocalizations {
       'Докато търсите Скорошни, покажете и съвпадащи хора от вашата адресна книга под резултатите от историята на обажданията.';
 
   @override
+  String get showMailSyncedContacts => 'Show mail-synced contacts';
+
+  @override
+  String get showMailSyncedContactsSubtitle =>
+      'Include people added from email with no phone number. Turning this off opens the Contacts list faster.';
+
+  @override
   String get voiceSearch => 'Гласово търсене';
 
   @override
