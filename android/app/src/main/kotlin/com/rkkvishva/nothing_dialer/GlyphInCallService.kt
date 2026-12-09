@@ -44,6 +44,8 @@ class GlyphInCallService : InCallService() {
         const val TAG = "GlyphInCallService"
         const val ENGINE_ID = "nothing_dialer_engine"
         const val GLYPH_CHANNEL = "nothing_dialer/glyph"
+        /** Heads-up for a caller who rings while another call is already up. */
+        private const val CALL_WAITING_NOTIFICATION_ID = 102
 
         var currentCall: Call? = null
             private set
@@ -160,6 +162,8 @@ class GlyphInCallService : InCallService() {
     private val activeCalls = mutableListOf<Call>()
     /** Ringing call we already forced a heads-up for, so later updates stay quiet. */
     private var alertedIncomingCall: Call? = null
+    /** Call-waiting caller currently shown as a popup, not on the full-screen UI. */
+    private var waitingPopupCall: Call? = null
 
     fun ringingCall(): Call? = activeCalls.lastOrNull { isRingingState(it.state) }
 
@@ -239,7 +243,12 @@ class GlyphInCallService : InCallService() {
         if (!activeCalls.contains(call)) {
             activeCalls.add(call)
         }
-        setCurrentCall(call)
+        // Call waiting stays a heads-up. Switching currentCall here would replace
+        // the call already on screen with the full incoming UI.
+        val callWaiting = isRingingState(call.state) && hasOtherLiveCall(call)
+        if (!callWaiting) {
+            setCurrentCall(call)
+        }
 
         callRingMeta[call] = CallRingMeta(
             everRang = call.state == Call.STATE_RINGING,
@@ -302,13 +311,23 @@ class GlyphInCallService : InCallService() {
     }
 
     /**
-     * Make a ringing call visible while another call is already up.
-     * The in-call screen unregisters its listener in onPause (proximity blanks
-     * the screen during a call), so setCurrentCall alone never reaches the UI.
+     * A call that rings while another call is up uses the heads-up card only.
+     * The first incoming call still follows the full-screen / popup setting.
      */
     private fun surfaceRingingCall(call: Call) {
         if (!isRingingState(call.state)) return
-        Log.d(TAG, "surfaceRingingCall: otherLive=${hasOtherLiveCall(call)}")
+        if (hasOtherLiveCall(call)) {
+            Log.d(TAG, "surfaceRingingCall: call waiting, popup only")
+            if (currentCall === call) {
+                val ongoing = activeCalls.lastOrNull {
+                    it !== call && isLiveState(it.state) && !isRingingState(it.state)
+                }
+                if (ongoing != null) setCurrentCall(ongoing)
+            }
+            showCallWaitingPopup(call)
+            return
+        }
+        cancelCallWaitingPopup()
         if (currentCall !== call) setCurrentCall(call)
         val activity = InCallActivity.activeInstance
         val presented = activity?.presentIncomingCall(call) == true
@@ -320,6 +339,95 @@ class GlyphInCallService : InCallService() {
         if (!InCallActivity.isIncomingUiVisible()) {
             updateForegroundNotification(call.state)
         }
+    }
+
+    /** Same CallStyle heads-up used for a normal incoming popup. No full-screen intent. */
+    private fun showCallWaitingPopup(call: Call) {
+        if (!isRingingState(call.state)) {
+            if (waitingPopupCall === call) cancelCallWaitingPopup()
+            return
+        }
+        val alertNow = waitingPopupCall !== call
+        val handle = call.details?.handle
+        val number = handle?.schemeSpecificPart ?: "Unknown"
+        val contactName = ContactLookup.peekName(number)
+        val title = contactName ?: number
+        val text = if (contactName != null) "Incoming call from $number" else "Incoming call"
+
+        val contentIntent = PendingIntent.getActivity(
+            this,
+            6,
+            Intent(this, InCallActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val answerPending = PendingIntent.getBroadcast(
+            this,
+            1,
+            Intent(this, CallActionReceiver::class.java).apply {
+                action = CallActionReceiver.ACTION_ANSWER
+            },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val declinePending = PendingIntent.getBroadcast(
+            this,
+            2,
+            Intent(this, CallActionReceiver::class.java).apply {
+                action = CallActionReceiver.ACTION_DECLINE
+            },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, "incoming_call")
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        builder.setSmallIcon(android.R.drawable.sym_action_call)
+            .setOngoing(true)
+            .setOnlyAlertOnce(!alertNow)
+            .setCategory(Notification.CATEGORY_CALL)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setContentIntent(contentIntent)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val person = android.app.Person.Builder()
+                .setName(title)
+                .setImportant(true)
+                .build()
+            builder.style = Notification.CallStyle.forIncomingCall(
+                person,
+                declinePending,
+                answerPending,
+            )
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            builder.addAction(
+                Notification.Action.Builder(R.drawable.ic_call_end, "Decline", declinePending).build()
+            )
+            builder.addAction(
+                Notification.Action.Builder(R.drawable.ic_call_end, "Answer", answerPending).build()
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            builder.addAction(R.drawable.ic_call_end, "Decline", declinePending)
+            @Suppress("DEPRECATION")
+            builder.addAction(R.drawable.ic_call_end, "Answer", answerPending)
+        }
+
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        manager.notify(CALL_WAITING_NOTIFICATION_ID, builder.build())
+        waitingPopupCall = call
+    }
+
+    private fun cancelCallWaitingPopup() {
+        waitingPopupCall = null
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+        manager.cancel(CALL_WAITING_NOTIFICATION_ID)
     }
 
     fun refreshForegroundNotification() {
@@ -339,8 +447,8 @@ class GlyphInCallService : InCallService() {
 
     /** Launch full-screen incoming UI instead of the heads-up card. */
     private fun shouldLaunchIncomingFullScreen(call: Call): Boolean {
+        if (hasOtherLiveCall(call)) return false
         if (MainActivity.isAppInForeground) return false
-        if (hasOtherLiveCall(call)) return true
         if (IncomingUiPrefs.wantsPopup(this, isKeyguardLocked())) return false
         return true
     }
@@ -649,6 +757,7 @@ class GlyphInCallService : InCallService() {
         callCallbacks.remove(call)?.let { call.unregisterCallback(it) }
         activeCalls.remove(call)
         if (alertedIncomingCall === call) alertedIncomingCall = null
+        if (waitingPopupCall === call) cancelCallWaitingPopup()
         forgetCallTiming(call)
         if (activeCalls.isNotEmpty()) {
             val nextCall = activeCalls.last()
@@ -689,6 +798,12 @@ class GlyphInCallService : InCallService() {
                 noteCallTiming(call, state)
                 if (isRingingState(state)) {
                     surfaceRingingCall(call)
+                } else if (waitingPopupCall === call) {
+                    cancelCallWaitingPopup()
+                    if (state == Call.STATE_ACTIVE) {
+                        setCurrentCall(call)
+                        launchInCallActivity()
+                    }
                 }
                 handleCallState(state)
             }

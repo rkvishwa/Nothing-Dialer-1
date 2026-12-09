@@ -694,6 +694,12 @@ class InCallActivity : Activity() {
             return incomingUiVisible
         }
         if (!::incomingOverlay.isInitialized || !::statusText.isInitialized) return false
+        // Already on a call: the new caller stays a heads-up, not this full screen.
+        if (GlyphInCallService.isRingingState(call.state) &&
+            GlyphInCallService.instance?.hasOtherLiveCall(call) == true
+        ) {
+            return false
+        }
         Log.d(TAG, "presentIncomingCall state=${call.state}")
         userLeftCallUi = false
         if (boundCall !== call) {
@@ -722,29 +728,31 @@ class InCallActivity : Activity() {
     private fun incomingTarget(): Call? =
         GlyphInCallService.instance?.ringingCall() ?: boundCall ?: GlyphInCallService.currentCall
 
-    /** Keep the waiting caller on screen instead of painting the call we're already in. */
-    private fun preferOtherRingingCall(call: Call, state: Int): Boolean {
-        if (GlyphInCallService.isRingingState(state)) return false
-        if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) return false
-        val waiting = GlyphInCallService.instance?.ringingCall() ?: return false
-        if (waiting === call) return false
-        presentIncomingCall(waiting)
-        return true
-    }
-
-    private fun showRingingUi() {
+    /**
+     * @return true when this ringing call is call waiting and the screen was
+     * left on the call already in progress.
+     */
+    private fun showRingingUi(call: Call): Boolean {
+        val service = GlyphInCallService.instance
+        if (service?.hasOtherLiveCall(call) == true) {
+            val ongoing = service.liveCalls().firstOrNull {
+                it !== call && !GlyphInCallService.isRingingState(it.state)
+            }
+            if (ongoing != null) {
+                bindToCurrentCall(ongoing)
+                return true
+            }
+        }
         statusText.text = getString(R.string.in_call_incoming)
         isCallActive = false
         isIncoming = true
         showIncomingOverlay()
-        val call = boundCall
-        if (call != null && GlyphInCallService.instance?.hasOtherLiveCall(call) == true) {
-            wakeScreenForIncoming()
-        }
+        return false
     }
 
     private fun updateUI(call: Call, state: Int) {
         if (GlyphInCallService.isRingingState(state) && boundCall !== call) {
+            if (GlyphInCallService.instance?.hasOtherLiveCall(call) == true) return
             presentIncomingCall(call)
             return
         }
@@ -752,7 +760,15 @@ class InCallActivity : Activity() {
             // A stale callback from a call we already left must not reset the
             // timer of the call now on screen.
             if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) {
-                val waiting = GlyphInCallService.instance?.ringingCall()
+                val service = GlyphInCallService.instance
+                val ongoing = service?.liveCalls()?.firstOrNull {
+                    it !== call && !GlyphInCallService.isRingingState(it.state)
+                }
+                if (ongoing != null) {
+                    bindToCurrentCall(ongoing)
+                    return
+                }
+                val waiting = service?.ringingCall()
                 if (waiting != null && waiting !== call) {
                     presentIncomingCall(waiting)
                     return
@@ -762,8 +778,6 @@ class InCallActivity : Activity() {
             }
             return
         }
-        if (preferOtherRingingCall(call, state)) return
-
         when (state) {
             Call.STATE_SELECT_PHONE_ACCOUNT -> {
                 statusText.text = getString(R.string.in_call_select_sim)
@@ -776,7 +790,7 @@ class InCallActivity : Activity() {
                 isIncoming = false
                 hideIncomingOverlay()
             }
-            Call.STATE_RINGING -> showRingingUi()
+            Call.STATE_RINGING -> if (showRingingUi(call)) return
             Call.STATE_HOLDING -> {
                 statusText.text = getString(R.string.in_call_on_hold)
                 isCallActive = true
@@ -791,6 +805,13 @@ class InCallActivity : Activity() {
             }
             Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING -> {
                 val service = GlyphInCallService.instance
+                val ongoing = service?.liveCalls()?.firstOrNull {
+                    it !== call && !GlyphInCallService.isRingingState(it.state)
+                }
+                if (ongoing != null) {
+                    bindToCurrentCall(ongoing)
+                    return
+                }
                 val waiting = service?.ringingCall()
                 if (waiting != null && waiting !== call) {
                     presentIncomingCall(waiting)
@@ -824,7 +845,7 @@ class InCallActivity : Activity() {
                     }, 1200)
                 }
             }
-            else -> if (GlyphInCallService.isRingingState(state)) showRingingUi()
+            else -> if (GlyphInCallService.isRingingState(state) && showRingingUi(call)) return
         }
         syncCallTimer(call, state)
         applyCallDisplayPrivacy(state)
@@ -1095,8 +1116,8 @@ class InCallActivity : Activity() {
                 speakerLabel.text = getString(R.string.in_call_speaker)
             }
             else -> {
-                speakerIcon.setImageResource(R.drawable.ic_phone_in_talk)
-                speakerLabel.text = getString(R.string.in_call_phone)
+                speakerIcon.setImageResource(R.drawable.ic_speaker)
+                speakerLabel.text = getString(R.string.in_call_speaker)
             }
         }
     }
@@ -1214,11 +1235,6 @@ class InCallActivity : Activity() {
             expectingUi = false
             GlyphInCallService.instance?.refreshForegroundNotification()
             finish()
-            return
-        }
-        if (GlyphInCallService.instance?.ringingCall() != null && !isIncoming) {
-            // Active call + call waiting: show the heads-up, keep this screen alive.
-            GlyphInCallService.instance?.refreshForegroundNotification()
             return
         }
         userLeftCallUi = true
@@ -2138,7 +2154,7 @@ class InCallActivity : Activity() {
         keypadBtn = k.first; keypadIcon = k.second; keypadLabel = k.third
         row.addView(wrap(keypadBtn, keypadLabel))
 
-        val s = makeBtn(R.drawable.ic_phone_in_talk, getString(R.string.in_call_phone), theme) { showAudioPicker() }
+        val s = makeBtn(R.drawable.ic_speaker, getString(R.string.in_call_speaker), theme) { showAudioPicker() }
         speakerBtn = s.first; speakerIcon = s.second; speakerLabel = s.third
         row.addView(wrap(speakerBtn, speakerLabel))
 
