@@ -131,22 +131,8 @@ class AvatarShapeClipper extends CustomClipper<Path> {
     final h = rect.height;
     path.moveTo(w / 2, rect.top);
     path.lineTo(rect.right, h * 0.14);
-    path.cubicTo(
-      rect.right,
-      h * 0.52,
-      w * 0.72,
-      h * 0.88,
-      w / 2,
-      rect.bottom,
-    );
-    path.cubicTo(
-      w * 0.28,
-      h * 0.88,
-      rect.left,
-      h * 0.52,
-      rect.left,
-      h * 0.14,
-    );
+    path.cubicTo(rect.right, h * 0.52, w * 0.72, h * 0.88, w / 2, rect.bottom);
+    path.cubicTo(w * 0.28, h * 0.88, rect.left, h * 0.52, rect.left, h * 0.14);
     path.close();
     return path;
   }
@@ -157,6 +143,9 @@ class AvatarShapeClipper extends CustomClipper<Path> {
   }
 }
 
+const int _maxCachedBorders = 64;
+final Map<String, ShapeBorder> _borderCache = <String, ShapeBorder>{};
+
 /// Outline shape matching [AvatarShapeClipper] for borders.
 ShapeBorder avatarShapeBorder(
   ContactAvatarShape shape, {
@@ -164,31 +153,43 @@ ShapeBorder avatarShapeBorder(
   required Color outlineColor,
   double width = 1.5,
 }) {
+  final key =
+      '${shape.index}:${style.index}:${outlineColor.toARGB32()}:${width.toStringAsFixed(2)}';
+  final cached = _borderCache[key];
+  if (cached != null) return cached;
+
   final side = BorderSide(color: outlineColor, width: width);
+  final ShapeBorder border;
   if (style == ContactAvatarStyle.nothing) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+    border = _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+  } else {
+    switch (shape) {
+      case ContactAvatarShape.circle:
+        border = CircleBorder(side: side);
+      case ContactAvatarShape.roundedSquare:
+        border = RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(8),
+        );
+      case ContactAvatarShape.squircle:
+        border = RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(18),
+        );
+      case ContactAvatarShape.diamond:
+      case ContactAvatarShape.hexagon:
+      case ContactAvatarShape.octagon:
+      case ContactAvatarShape.star:
+      case ContactAvatarShape.shield:
+      case ContactAvatarShape.pentagon:
+        border = _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+    }
   }
-  switch (shape) {
-    case ContactAvatarShape.circle:
-      return CircleBorder(side: side);
-    case ContactAvatarShape.roundedSquare:
-      return RoundedRectangleBorder(
-        side: side,
-        borderRadius: BorderRadius.circular(8),
-      );
-    case ContactAvatarShape.squircle:
-      return RoundedRectangleBorder(
-        side: side,
-        borderRadius: BorderRadius.circular(18),
-      );
-    case ContactAvatarShape.diamond:
-    case ContactAvatarShape.hexagon:
-    case ContactAvatarShape.octagon:
-    case ContactAvatarShape.star:
-    case ContactAvatarShape.shield:
-    case ContactAvatarShape.pentagon:
-      return _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+  if (_borderCache.length >= _maxCachedBorders) {
+    _borderCache.remove(_borderCache.keys.first);
   }
+  _borderCache[key] = border;
+  return border;
 }
 
 class _AvatarPathShapeBorder extends OutlinedBorder {
@@ -207,12 +208,18 @@ class _AvatarPathShapeBorder extends OutlinedBorder {
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
     final inner = rect.deflate(side.width / 2);
-    return AvatarShapeClipper(shape, style: style).getClip(inner.size).shift(inner.topLeft);
+    return AvatarShapeClipper(
+      shape,
+      style: style,
+    ).getClip(inner.size).shift(inner.topLeft);
   }
 
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
-    return AvatarShapeClipper(shape, style: style).getClip(rect.size).shift(rect.topLeft);
+    return AvatarShapeClipper(
+      shape,
+      style: style,
+    ).getClip(rect.size).shift(rect.topLeft);
   }
 
   @override
@@ -224,11 +231,19 @@ class _AvatarPathShapeBorder extends OutlinedBorder {
 
   @override
   ShapeBorder scale(double t) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side.scale(t));
+    return _AvatarPathShapeBorder(
+      shape: shape,
+      style: style,
+      side: side.scale(t),
+    );
   }
 
   @override
   OutlinedBorder copyWith({BorderSide? side}) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side ?? this.side);
+    return _AvatarPathShapeBorder(
+      shape: shape,
+      style: style,
+      side: side ?? this.side,
+    );
   }
 }

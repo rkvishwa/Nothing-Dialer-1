@@ -76,4 +76,9 @@
     <string name="quick_reply_in_bus">In bus</string>
     <string name="quick_reply_write_own">Write your own...</string>
     <string name="native_no_speech_recognizer">No speech recognizer installed on this device. Install Google app or enable Device Speech Services.</string>
+    <string name="native_secret_code_failed">Secret code cannot be launched directly on this Android version</string>
+    <string name="native_share_call_recording">Share call recording</string>
+    <string name="native_mmi_confirm_title">Confirm carrier code</string>
+    <string name="native_mmi_confirm_message">Send code %1$s to your carrier or SIM?</string>
+    <string name="native_mmi_confirm_send">Send</string>
 </resources>

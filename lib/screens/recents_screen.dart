@@ -122,7 +122,6 @@ class _RecentsScreenState extends State<RecentsScreen>
   Map<String, Contact> _cachedContactSearchById = const {};
 
   static final RegExp _nonDigitRegex = RegExp(r'\D');
-  static final RegExp _normaliseRegex = RegExp(r'[^\d+]');
   static const _channel = MethodChannel('nothing_dialer/control');
 
   @override
@@ -458,7 +457,7 @@ class _RecentsScreenState extends State<RecentsScreen>
       debugPrint(
         'RecentsScreen: compute failed, rebuilding on UI isolate: $e\n$st',
       );
-      output = await recentsComputeMain(args);
+      output = recentsComputeMain(args);
     }
     if (!mounted) return;
     setState(() {
@@ -473,7 +472,9 @@ class _RecentsScreenState extends State<RecentsScreen>
     final status = await Permission.contacts.status;
     if (!status.isGranted) return null;
     try {
-      return await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
+      return await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
     } catch (_) {
       return null;
     }
@@ -538,8 +539,9 @@ class _RecentsScreenState extends State<RecentsScreen>
     }
 
     try {
-      final allContacts =
-          await ContactsCache.load(fetch: DialerContactsLoader.fetchForCache);
+      final allContacts = await ContactsCache.load(
+        fetch: DialerContactsLoader.fetchForCache,
+      );
       if (!mounted || generation != _contactSearchGeneration) return;
 
       final appLocale = Localizations.localeOf(context);
@@ -718,8 +720,9 @@ class _RecentsScreenState extends State<RecentsScreen>
         _contactSearchHits.isNotEmpty;
     final hasRecents = _recentsSearchHasMatches;
     final recentsCount = hasRecents ? _flatItems.length : 1;
-    final contactsSectionCount =
-        showContacts ? (1 + _contactSearchHits.length) : 0;
+    final contactsSectionCount = showContacts
+        ? (1 + _contactSearchHits.length)
+        : 0;
     final totalCount = recentsCount + contactsSectionCount;
 
     return ListView.builder(
@@ -961,91 +964,95 @@ class _RecentsScreenState extends State<RecentsScreen>
                 valueListenable: main_app.recentsAvatarSizeScaleNotifier,
                 builder: (context, avatarScale, _) {
                   final favAvatarBase = 56.0;
-                  final stripHeight =
-                      math.max(96.0, favAvatarBase * avatarScale + 40);
+                  final stripHeight = math.max(
+                    96.0,
+                    favAvatarBase * avatarScale + 40,
+                  );
                   return SizedBox(
-                height: stripHeight,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  itemCount: favs.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 16),
-                  itemBuilder: (context, i) {
-                    final e = favs[i];
-                    final display = e.name.isNotEmpty ? e.name : e.number;
-                    final matchedContact = findContactByPhone(e.number);
-                    final syn = _GroupedCall(
-                      name: e.name,
-                      number: e.number,
-                      callType: CallType.outgoing,
-                      count: 1,
-                      timestamp: DateTime.now().millisecondsSinceEpoch,
-                      duration: 0,
-                      simDisplayName: null,
-                      relativeTime: '',
-                      entryRelativeTimes: const [''],
-                      entries: <CallLogEntry>[],
-                    );
-                    final itemWidth =
-                        math.max(68.0, favAvatarBase * avatarScale + 8);
-                    return SizedBox(
-                      width: itemWidth,
-                      child: GestureDetector(
-                        onLongPressStart: (details) {
-                          _showOptions(
-                            syn,
-                            details.globalPosition,
-                            fromFavouriteStrip: true,
-                          );
-                        },
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(12),
-                            onTap: () => _call(e.number),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                ContactAvatarSlot(
-                                  baseSize: favAvatarBase,
-                                  surface: ContactAvatarSurface.recents,
-                                  child: ContactAvatar(
-                                    contactId: e.id.isNotEmpty
-                                        ? e.id
-                                        : (matchedContact?.id ?? ''),
-                                    displayName: display,
-                                    size: favAvatarBase,
-                                    thumbnail: matchedContact?.thumbnail,
-                                    photo: matchedContact?.photo,
-                                    fontSizeFactor: 0.38,
-                                    surface: ContactAvatarSurface.recents,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  display,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: context.dialerTextStyle(
-                                    DialerFontRole.primary,
-                                    TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurface,
-                                      fontSize: 12,
+                    height: stripHeight,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      itemCount: favs.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 16),
+                      itemBuilder: (context, i) {
+                        final e = favs[i];
+                        final display = e.name.isNotEmpty ? e.name : e.number;
+                        final matchedContact = findContactByPhone(e.number);
+                        final syn = _GroupedCall(
+                          name: e.name,
+                          number: e.number,
+                          callType: CallType.outgoing,
+                          count: 1,
+                          timestamp: DateTime.now().millisecondsSinceEpoch,
+                          duration: 0,
+                          simDisplayName: null,
+                          relativeTime: '',
+                          entryRelativeTimes: const [''],
+                          entries: <CallLogEntry>[],
+                        );
+                        final itemWidth = math.max(
+                          68.0,
+                          favAvatarBase * avatarScale + 8,
+                        );
+                        return SizedBox(
+                          width: itemWidth,
+                          child: GestureDetector(
+                            onLongPressStart: (details) {
+                              _showOptions(
+                                syn,
+                                details.globalPosition,
+                                fromFavouriteStrip: true,
+                              );
+                            },
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () => _call(e.number),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ContactAvatarSlot(
+                                      baseSize: favAvatarBase,
+                                      surface: ContactAvatarSurface.recents,
+                                      child: ContactAvatar(
+                                        contactId: e.id.isNotEmpty
+                                            ? e.id
+                                            : (matchedContact?.id ?? ''),
+                                        displayName: display,
+                                        size: favAvatarBase,
+                                        thumbnail: matchedContact?.thumbnail,
+                                        photo: matchedContact?.photo,
+                                        fontSizeFactor: 0.38,
+                                        surface: ContactAvatarSurface.recents,
+                                      ),
                                     ),
-                                  ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      display,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                      style: context.dialerTextStyle(
+                                        DialerFontRole.primary,
+                                        TextStyle(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              );
+                        );
+                      },
+                    ),
+                  );
                 },
               ),
             ],
@@ -1405,9 +1412,7 @@ class _RecentsScreenState extends State<RecentsScreen>
     if (found != null) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => ContactDetailScreen(contact: found!),
-        ),
+        MaterialPageRoute(builder: (_) => ContactDetailScreen(contact: found!)),
       );
     } else if (group.name.isEmpty) {
       await FlutterContacts.openExternalInsert(
@@ -2181,7 +2186,9 @@ class _CallTileState extends State<_CallTile>
                                 if (mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(l10n.couldNotPlaceVideoCall),
+                                      content: Text(
+                                        l10n.couldNotPlaceVideoCall,
+                                      ),
                                       backgroundColor: Theme.of(
                                         context,
                                       ).colorScheme.surfaceContainerHighest,

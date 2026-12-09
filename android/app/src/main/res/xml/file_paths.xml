@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="call_recordings"
+        path="recordings/" />
+    <external-files-path
+        name="legacy_app_recordings"
+        path="Recordings/" />
+    <external-files-path
+        name="legacy_app_music"
+        path="Music/Nothing Dialer/" />
+    <external-path
+        name="legacy_public_music"
+        path="Music/Nothing Dialer/" />
+</paths>

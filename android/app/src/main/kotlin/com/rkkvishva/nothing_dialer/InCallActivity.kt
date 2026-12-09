@@ -34,14 +34,11 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
 import android.content.IntentFilter
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import android.os.PowerManager
 import android.view.KeyEvent
 import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
@@ -3664,8 +3661,12 @@ class InCallActivity : Activity() {
         }
         opt(recLabel) {
             if (CallRecorder.isRecording) {
-                CallRecorder.stopRecording(this@InCallActivity)
-                GlyphInCallService.instance?.refreshForegroundNotification()
+                val svc = GlyphInCallService.instance
+                if (svc != null) {
+                    svc.stopActiveRecording(manual = true)
+                } else {
+                    CallRecorder.stopRecording(this@InCallActivity)
+                }
             } else if (!isCallActive) {
                 if (isArmed) {
                     GlyphInCallService.instance?.setManualRecordArmed(boundCall, false)
@@ -3727,9 +3728,12 @@ class InCallActivity : Activity() {
             return
         }
         val number = call.details?.handle?.schemeSpecificPart ?: ""
-        GlyphInCallService.instance?.prepareForRecording()
-        val ok = CallRecorder.startRecording(this@InCallActivity, number)
-        GlyphInCallService.instance?.refreshForegroundNotification()
+        val svc = GlyphInCallService.instance
+        val ok = if (svc != null) {
+            svc.startRecordingForCall(call, numberOverride = number)
+        } else {
+            CallRecorder.startRecording(this@InCallActivity, number)
+        }
         if (!ok) {
             Toast.makeText(this, getString(R.string.in_call_recording_failed), Toast.LENGTH_SHORT).show()
         }

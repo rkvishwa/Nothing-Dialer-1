@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
-import 'package:share_plus/share_plus.dart';
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 
@@ -257,14 +256,21 @@ class _InlineCallPlayerState extends State<InlineCallPlayer> {
             tooltip: AppLocalizations.of(context).share,
             visualDensity: VisualDensity.compact,
             onPressed: () async {
-              if (widget.recordingPath.startsWith('content://')) {
-                await const MethodChannel(
-                  'nothing_dialer/recording',
-                ).invokeMethod('shareRecording', {
-                  'path': widget.recordingPath,
-                });
-              } else {
-                await Share.shareXFiles([XFile(widget.recordingPath)]);
+              final ok =
+                  await const MethodChannel(
+                    'nothing_dialer/recording',
+                  ).invokeMethod<bool>('shareRecording', {
+                    'path': widget.recordingPath,
+                  }) ??
+                  false;
+              if (!ok && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      AppLocalizations.of(context).unableToPlayRecording,
+                    ),
+                  ),
+                );
               }
             },
           ),

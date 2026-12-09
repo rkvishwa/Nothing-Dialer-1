@@ -1,9 +1,14 @@
 import 'package:call_log/call_log.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:nothing_dialer/services/contacts_compute.dart';
 import 'package:nothing_dialer/services/recents_compute.dart';
 
 void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+  });
+
   group('recentsComputeMain', () {
     const labels = RecentsTimeLabels(
       today: 'Today',
@@ -74,7 +79,7 @@ void main() {
           ),
         ];
 
-        final out = await recentsComputeMain(
+        final out = recentsComputeMain(
           RecentsComputeArgs(
             allEntries: entries,
             recentsFilter: 'all',

@@ -8,7 +8,6 @@ List<Contact>? _indexedContacts;
 Map<String, Contact> _contactsByNumber = const {};
 Map<String, Contact> _contactsBySuffix = const {};
 final Map<String, Contact?> _lookupCache = <String, Contact?>{};
-final RegExp _nonDigitRegex = RegExp(r'\D');
 const int _maxLookupCacheEntries = 512;
 
 /// Clears the cached phone lookup maps so invalidated contact lists can be GC'd.
