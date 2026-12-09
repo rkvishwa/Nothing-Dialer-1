@@ -36,6 +36,7 @@ import '../services/dialer_contacts_loader.dart';
 import 'call_display_settings_sheet.dart';
 import 'incoming_ui_settings_sheet.dart';
 import 'contact_photo_settings_sheet.dart';
+import 'call_recording_settings_sheet.dart';
 
 enum _ColorSlot { background, accent }
 
@@ -1849,8 +1850,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.soundsAndVibrationSubtitle,
       l10n.calling,
     ]);
-    final showSimAndCalls =
-        showDefaultSim || showSimIconColors || showSounds;
+    final showSimAndCalls = showDefaultSim || showSimIconColors || showSounds;
 
     final showFavourites = _showSettingsItem(l10n.callListsSection, [
       l10n.allFavourites,
@@ -1864,14 +1864,12 @@ class _SettingsScreenState extends State<SettingsScreen>
     ]);
     final showCallLists = showFavourites || showBlocked;
 
-    final showRecentsContacts = _showSettingsItem(
-      l10n.contactsAndRecentsSection,
-      [
-        l10n.recentsSearchShowContacts,
-        l10n.recentsSearchShowContactsSubtitle,
-        l10n.recentsSearchSection,
-      ],
-    );
+    final showRecentsContacts =
+        _showSettingsItem(l10n.contactsAndRecentsSection, [
+          l10n.recentsSearchShowContacts,
+          l10n.recentsSearchShowContactsSubtitle,
+          l10n.recentsSearchSection,
+        ]);
 
     final showMailSyncedContacts = _showSettingsItem(
       l10n.contactsAndRecentsSection,
@@ -2184,8 +2182,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                                   icon: Icons.language_rounded,
                                   title: l10n.language,
                                   subtitle: subtitle,
-                                  onTap: () =>
-                                      showLanguagePickerSheet(context),
+                                  onTap: () => showLanguagePickerSheet(context),
                                 );
                               },
                             ),
@@ -2207,8 +2204,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                                     icon: Icons.text_fields_rounded,
                                     title: l10n.font,
                                     subtitle: _fontSubtitle(context),
-                                    onTap: () =>
-                                        showFontSettingsSheet(context),
+                                    onTap: () => showFontSettingsSheet(context),
                                   );
                                 },
                               ),
@@ -2296,6 +2292,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                           ],
                           if (showSimAndCalls) ...[
                             _SectionHeader(title: l10n.simAndCallsSection),
+                            _SettingsTile(
+                              icon: Icons.mic_none_outlined,
+                              title: l10n.callRecording,
+                              subtitle: l10n.callRecordingSubtitle,
+                              onTap: () =>
+                                  showCallRecordingSettingsSheet(context),
+                            ),
                             if (showDefaultSim)
                               _SettingsTile(
                                 icon: Icons.sim_card_rounded,

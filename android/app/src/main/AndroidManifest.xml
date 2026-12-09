@@ -18,6 +18,7 @@
     <!-- Foreground service for background InCallService resilience -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- Bluetooth audio routing (Android 12+) -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Read phone contacts for Contacts tab -->
@@ -29,6 +30,9 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <!-- Call audio recording & audio routing -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
@@ -293,7 +297,7 @@
             android:name=".GlyphInCallService"
             android:permission="android.permission.BIND_INCALL_SERVICE"
             android:exported="true"
-            android:foregroundServiceType="phoneCall">
+            android:foregroundServiceType="phoneCall|microphone">
             <intent-filter>
                 <action android:name="android.telecom.InCallService" />
             </intent-filter>
@@ -316,6 +320,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Shizuku binder provider for call audio capture when Shizuku is active -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
         <!-- Flutter embedding meta-data -->
         <meta-data
             android:name="flutterEmbedding"
@@ -323,6 +336,7 @@
     </application>
 
     <queries>
+        <package android:name="moe.shizuku.privileged.api" />
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT" />
             <data android:mimeType="text/plain" />

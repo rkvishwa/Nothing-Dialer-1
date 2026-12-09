@@ -33,63 +33,77 @@ class NotoFontPack {
 
   /// Families covering scripts used by [AppLocalizations.supportedLocales].
   static List<TextStyle> get _packStyles => [
-        GoogleFonts.notoSans(),
-        GoogleFonts.notoSansArabic(),
-        GoogleFonts.notoSansDevanagari(),
-        GoogleFonts.notoSansTamil(),
-        GoogleFonts.notoSansTelugu(),
-        GoogleFonts.notoSansKannada(),
-        GoogleFonts.notoSansMalayalam(),
-        GoogleFonts.notoSansGujarati(),
-        GoogleFonts.notoSansGurmukhi(),
-        GoogleFonts.notoSansBengali(),
-        GoogleFonts.notoSansSinhala(),
-        GoogleFonts.notoSansThai(),
-        GoogleFonts.notoSansHebrew(),
-        GoogleFonts.notoSansSc(),
-        GoogleFonts.notoSansTc(),
-        GoogleFonts.notoSansJp(),
-        GoogleFonts.notoSansKr(),
-        GoogleFonts.notoSansArmenian(),
-        GoogleFonts.notoSansGeorgian(),
-        GoogleFonts.notoSansKhmer(),
-        GoogleFonts.notoSansLao(),
-        GoogleFonts.notoSansMyanmar(),
-      ];
+    GoogleFonts.notoSans(),
+    GoogleFonts.notoSansArabic(),
+    GoogleFonts.notoSansDevanagari(),
+    GoogleFonts.notoSansTamil(),
+    GoogleFonts.notoSansTelugu(),
+    GoogleFonts.notoSansKannada(),
+    GoogleFonts.notoSansMalayalam(),
+    GoogleFonts.notoSansGujarati(),
+    GoogleFonts.notoSansGurmukhi(),
+    GoogleFonts.notoSansBengali(),
+    GoogleFonts.notoSansSinhala(),
+    GoogleFonts.notoSansThai(),
+    GoogleFonts.notoSansHebrew(),
+    GoogleFonts.notoSansSc(),
+    GoogleFonts.notoSansTc(),
+    GoogleFonts.notoSansJp(),
+    GoogleFonts.notoSansKr(),
+    GoogleFonts.notoSansArmenian(),
+    GoogleFonts.notoSansGeorgian(),
+    GoogleFonts.notoSansKhmer(),
+    GoogleFonts.notoSansLao(),
+    GoogleFonts.notoSansMyanmar(),
+  ];
 
   /// Fallback chain after a successful download (plus platform generics).
-  static List<String> get fallbackFamilies => [
-        'Noto Sans',
-        'Noto Sans Arabic',
-        'Noto Sans Devanagari',
-        'Noto Sans Tamil',
-        'Noto Sans Telugu',
-        'Noto Sans Kannada',
-        'Noto Sans Malayalam',
-        'Noto Sans Gujarati',
-        'Noto Sans Gurmukhi',
-        'Noto Sans Bengali',
-        'Noto Sans Sinhala',
-        'Noto Sans Thai',
-        'Noto Sans Hebrew',
-        'Noto Sans SC',
-        'Noto Sans TC',
-        'Noto Sans JP',
-        'Noto Sans KR',
-        'Noto Sans Armenian',
-        'Noto Sans Georgian',
-        'Noto Sans Khmer',
-        'Noto Sans Lao',
-        'Noto Sans Myanmar',
-        'Roboto',
-        'sans-serif',
-      ];
+  static const List<String> fallbackFamilies = <String>[
+    'Noto Sans',
+    'Noto Sans Arabic',
+    'Noto Sans Devanagari',
+    'Noto Sans Tamil',
+    'Noto Sans Telugu',
+    'Noto Sans Kannada',
+    'Noto Sans Malayalam',
+    'Noto Sans Gujarati',
+    'Noto Sans Gurmukhi',
+    'Noto Sans Bengali',
+    'Noto Sans Sinhala',
+    'Noto Sans Thai',
+    'Noto Sans Hebrew',
+    'Noto Sans SC',
+    'Noto Sans TC',
+    'Noto Sans JP',
+    'Noto Sans KR',
+    'Noto Sans Armenian',
+    'Noto Sans Georgian',
+    'Noto Sans Khmer',
+    'Noto Sans Lao',
+    'Noto Sans Myanmar',
+    'Roboto',
+    'sans-serif',
+  ];
+
+  static final Map<int, String?> _fontFamilyCache = <int, String?>{};
+
+  static String? _cachedNotoFamily(FontWeight? weight, FontStyle? style) {
+    final key = Object.hash(weight, style);
+    if (_fontFamilyCache.containsKey(key)) {
+      return _fontFamilyCache[key];
+    }
+    final family = GoogleFonts.notoSans(
+      fontWeight: weight,
+      fontStyle: style,
+    ).fontFamily;
+    _fontFamilyCache[key] = family;
+    return family;
+  }
 
   static TextStyle textStyle({TextStyle? base}) {
     final b = base ?? const TextStyle();
-    return GoogleFonts.notoSans(
-      textStyle: b,
-    ).copyWith(
+    return b.copyWith(
+      fontFamily: _cachedNotoFamily(b.fontWeight, b.fontStyle),
       fontFamilyFallback: fallbackFamilies,
     );
   }

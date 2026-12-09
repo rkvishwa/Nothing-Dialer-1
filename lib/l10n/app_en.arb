@@ -736,6 +736,35 @@
   },
   "inCallCallFrom": "Call from",
   "inCallUnknown": "Unknown",
+  "inCallRecord": "Record call",
+  "inCallStopRecording": "Stop recording",
+  "inCallRecordWhenAnswered": "Record when answered",
+  "inCallCancelRecordOnAnswer": "Cancel record on answer",
+  "inCallRecordingScheduled": "Recording will start after call is picked up",
+  "inCallRecordingCancelled": "Scheduled recording cancelled",
+  "inCallRecordingFailed": "Unable to start call recording",
+  "inCallRecordingMicRequired": "Microphone permission is required to record calls",
+  "inCallHold": "Hold",
+  "inCallUnhold": "Unhold",
+  "inCallOnHold": "On hold",
+  "inCallSwap": "Swap",
+  "inCallSwapCalls": "Swap calls",
+  "inCallMerge": "Merge",
+  "inCallMergeCalls": "Merge calls",
+  "inCallConference": "Conference call",
+  "inCallConferenceParticipants": "{count} participants",
+  "@inCallConferenceParticipants": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "inCallManageConference": "Manage conference",
+  "inCallSplit": "Split",
+  "inCallEndCall": "End",
+  "inCallEndAndAnswer": "End & answer",
+  "inCallHoldAndAnswer": "Hold & answer",
+  "inCallActive": "Active",
+  "inCallCurrentCallWillHold": "Answering puts current call on hold",
 
   "selectContactRingtone": "Select contact ringtone",
   "speakToSearchPrompt": "Speak to search",
@@ -754,5 +783,52 @@
   "resetCustomizationInfoBody": "These return to their defaults:\n\n• Language (device default)\n• Theme, background, accent, and call background colors\n• Fonts and app icon\n• SIM badge colors and styles\n• Answer method\n• Torch blink during calls\n• Glyph calling and in-call animations\n• Frequently contacted (count and time period)\n\nNot changed: default SIM, blocked numbers, recents search, and favourites.",
   "resetCustomizationConfirmTitle": "Reset customization?",
   "resetCustomizationConfirmBody": "Selected settings will return to their defaults. Default SIM, blocked numbers, recents, and favourites stay as they are.",
-  "resetCustomizationDone": "Settings reset to defaults"
+  "resetCustomizationDone": "Settings reset to defaults",
+  "callRecording": "Call recording",
+  "callRecordingSubtitle": "Auto-record rules, Shizuku audio setup",
+  "callRecordingTitle": "Call Recording",
+  "callRecordingSaveInfo": "Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).",
+  "callRecordingPermissionHint": "Enable Shizuku or Microphone permission for call recording.",
+  "callRecordingRefreshTooltip": "Refresh",
+  "shizukuStatusActive": "Shizuku active (two-way audio ready)",
+  "shizukuStatusPermissionNeeded": "Shizuku permission needed",
+  "shizukuActionAllow": "Allow",
+  "shizukuStatusStopped": "Shizuku stopped — tap Start in Shizuku",
+  "shizukuActionOpen": "Open",
+  "shizukuStatusRequired": "Shizuku required for call audio",
+  "shizukuActionGet": "Get",
+  "callRecordingModeOff": "Off",
+  "callRecordingModeOffSubtitle": "Manual recording only via the More menu during calls",
+  "callRecordingModeAll": "Record All Calls",
+  "callRecordingModeAllSubtitle": "Automatically records every connected call silently",
+  "callRecordingModeUnsaved": "Record Unsaved Numbers",
+  "callRecordingModeUnsavedSubtitle": "Automatically records calls from numbers not in your contacts",
+  "callRecordingModeSelected": "Record Selected Numbers",
+  "callRecordingModeSelectedSubtitle": "Automatically records calls from saved contacts or numbers you select",
+  "callRecordingSelectedNumbersCount": "Selected Numbers ({count})",
+  "@callRecordingSelectedNumbersCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "callRecordingSelectContacts": "Select contacts",
+  "callRecordingNoNumbersSelected": "No numbers selected yet. Tap \"Select contacts\" above.",
+  "callRecordingSelectContactsTitle": "Select Contacts",
+  "callRecordingSaveCount": "Save ({count})",
+  "@callRecordingSaveCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "callRecordingSearchHint": "Search saved contacts or enter number",
+  "callRecordingAddNumber": "Add \"{number}\"",
+  "@callRecordingAddNumber": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "callRecordingAddCustomSubtitle": "Add custom phone number",
+  "callRecordingNoMatchingContacts": "No matching contacts found",
+  "unableToPlayRecording": "Unable to play recording",
+  "earpiece": "Earpiece"
 }

@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognizerIntent
 import android.provider.Settings
 import android.telecom.Call
@@ -17,8 +19,10 @@ import android.telecom.TelecomManager
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
+import com.rkkvishva.nothing_dialer.shizuku.ShizukuRecorderBridge
 import io.flutter.embedding.android.FlutterActivity
 import java.util.Locale
+import java.util.concurrent.Executors
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -42,6 +46,20 @@ class MainActivity : FlutterActivity() {
 
         @Volatile
         var pendingLaunchTab: String? = null
+
+        private val ioExecutor = Executors.newFixedThreadPool(4)
+        private val mainHandler = Handler(Looper.getMainLooper())
+    }
+
+    private fun <T> runAsyncResult(result: MethodChannel.Result, work: () -> T) {
+        ioExecutor.execute {
+            try {
+                val value = work()
+                mainHandler.post { result.success(value) }
+            } catch (e: Exception) {
+                mainHandler.post { result.error("IO_ERROR", e.message, null) }
+            }
+        }
     }
 
     private var methodChannel: MethodChannel? = null
@@ -112,6 +130,112 @@ class MainActivity : FlutterActivity() {
                     result.success(
                         packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
                     )
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        // ── Call Recording Channel ──
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "nothing_dialer/recording"
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "startRecording" -> {
+                    val number = call.argument<String>("number") ?: ""
+                    val activeCall = GlyphInCallService.currentCall
+                    if (activeCall != null && activeCall.state != Call.STATE_ACTIVE) {
+                        GlyphInCallService.instance?.setManualRecordArmed(activeCall, true)
+                        result.success(false)
+                    } else {
+                        GlyphInCallService.instance?.prepareForRecording()
+                        val ok = CallRecorder.startRecording(this, number)
+                        GlyphInCallService.instance?.refreshForegroundNotification()
+                        result.success(ok)
+                    }
+                }
+                "stopRecording" -> {
+                    val f = CallRecorder.stopRecording(this)
+                    GlyphInCallService.instance?.refreshForegroundNotification()
+                    result.success(f)
+                }
+                "isRecording" -> {
+                    result.success(CallRecorder.isRecording)
+                }
+                "getRecordings" -> {
+                    val number = call.argument<String>("number")
+                    val appCtx = applicationContext
+                    runAsyncResult(result) {
+                        CallRecorder.getRecordings(appCtx, number)
+                    }
+                }
+                "getRecordedNumbers" -> {
+                    val appCtx = applicationContext
+                    runAsyncResult(result) {
+                        CallRecorder.getRecordedNumbers(appCtx)
+                    }
+                }
+                "deleteRecording" -> {
+                    val path = call.argument<String>("path") ?: ""
+                    val ok = CallRecorder.deleteRecording(this, path)
+                    result.success(ok)
+                }
+                "shareRecording" -> {
+                    val path = call.argument<String>("path") ?: ""
+                    val ok = CallRecorder.shareRecording(this, path)
+                    result.success(ok)
+                }
+                "getRecordingEngineStatus" -> {
+                    val status = ShizukuRecorderBridge.getStatusMap(this).toMutableMap()
+                    status["microphoneGranted"] = CallRecorder.hasRecordPermission(this)
+                    result.success(status)
+                }
+                "requestShizukuPermission" -> {
+                    ShizukuRecorderBridge.requestPermission { granted ->
+                        result.success(granted)
+                    }
+                }
+                "openShizukuApp" -> {
+                    result.success(ShizukuRecorderBridge.openShizukuApp(this))
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        // ── Native Audio Player Channel ──
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "nothing_dialer/player"
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "playAudio" -> {
+                    val path = call.argument<String>("path") ?: ""
+                    val speaker = call.argument<Boolean>("speaker") ?: true
+                    val pos = call.argument<Int>("positionMs") ?: 0
+                    val ok = NativeAudioPlayer.play(this, path, speaker, pos)
+                    result.success(ok)
+                }
+                "pauseAudio" -> {
+                    result.success(NativeAudioPlayer.pause())
+                }
+                "seekAudio" -> {
+                    val pos = call.argument<Int>("positionMs") ?: 0
+                    result.success(NativeAudioPlayer.seek(pos))
+                }
+                "stopAudio" -> {
+                    val path = call.argument<String>("path")
+                    result.success(NativeAudioPlayer.stop(path, this))
+                }
+                "setAudioRoute" -> {
+                    val speaker = call.argument<Boolean>("speaker") ?: true
+                    result.success(NativeAudioPlayer.setAudioRoute(this, speaker))
+                }
+                "getPlaybackState" -> {
+                    result.success(NativeAudioPlayer.getPlaybackState())
+                }
+                "getAudioDuration" -> {
+                    val path = call.argument<String>("path") ?: ""
+                    result.success(NativeAudioPlayer.getAudioDuration(this, path))
                 }
                 else -> result.notImplemented()
             }
@@ -233,20 +357,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "getCallState" -> {
-                    val currentCall = GlyphInCallService.currentCall
-                    if (currentCall != null) {
-                        val handle = currentCall.details?.handle
-                        val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-                        val contactName = getContactName(number)
-                        result.success(mapOf(
-                            "state" to currentCall.state,
-                            "number" to number,
-                            "contactName" to contactName,
-                            "simLabel" to getSimLabelForCall(currentCall)
-                        ))
-                    } else {
-                        result.success(null)
-                    }
+                    result.success(GlyphInCallService.buildFlutterCallState(this@MainActivity))
                 }
                 "returnToCall" -> {
                     val intent = Intent(this@MainActivity, InCallActivity::class.java).apply {
@@ -352,13 +463,14 @@ class MainActivity : FlutterActivity() {
                     if (contactId.isNullOrBlank()) {
                         result.error("INVALID_ARGS", "Missing contact ID", null)
                     } else {
-                        result.success(
+                        val appCtx = applicationContext
+                        runAsyncResult(result) {
                             ContactPhotoHelper.loadContactPhotoBytes(
-                                this@MainActivity,
+                                appCtx,
                                 contactId,
                                 preferFullPhoto,
-                            ),
-                        )
+                            )
+                        }
                     }
                 }
                 "listRingtones" -> {
@@ -546,6 +658,66 @@ class MainActivity : FlutterActivity() {
                         result.error("INVALID_ARGS", "Contact ID is null", null)
                     }
                 }
+                "getContactSendToVoicemail" -> {
+                    val contactId = (call.arguments as? Map<*, *>)?.get("contactId") as? String
+                    if (contactId.isNullOrBlank()) {
+                        result.success(false)
+                    } else {
+                        var sendToVm = false
+                        try {
+                            val uri = android.net.Uri.withAppendedPath(
+                                android.provider.ContactsContract.Contacts.CONTENT_URI,
+                                contactId
+                            )
+                            contentResolver.query(
+                                uri,
+                                arrayOf(android.provider.ContactsContract.Contacts.SEND_TO_VOICEMAIL),
+                                null,
+                                null,
+                                null
+                            )?.use { cursor ->
+                                if (cursor.moveToFirst()) {
+                                    val idx = cursor.getColumnIndex(
+                                        android.provider.ContactsContract.Contacts.SEND_TO_VOICEMAIL
+                                    )
+                                    if (idx != -1) {
+                                        sendToVm = cursor.getInt(idx) == 1
+                                    }
+                                }
+                            }
+                        } catch (_: Exception) {}
+                        result.success(sendToVm)
+                    }
+                }
+                "setContactSendToVoicemail" -> {
+                    val args = call.arguments as? Map<*, *>
+                    val contactId = args?.get("contactId") as? String
+                    val enabled = args?.get("enabled") as? Boolean ?: false
+                    if (contactId.isNullOrBlank()) {
+                        result.error("INVALID_ARGS", "Contact ID is null", null)
+                    } else {
+                        try {
+                            val intVal = if (enabled) 1 else 0
+                            val values = android.content.ContentValues().apply {
+                                put(android.provider.ContactsContract.Contacts.SEND_TO_VOICEMAIL, intVal)
+                            }
+                            val contactUri = android.net.Uri.withAppendedPath(
+                                android.provider.ContactsContract.Contacts.CONTENT_URI,
+                                contactId
+                            )
+                            contentResolver.update(contactUri, values, null, null)
+                            contentResolver.update(
+                                android.provider.ContactsContract.RawContacts.CONTENT_URI,
+                                values,
+                                "${android.provider.ContactsContract.RawContacts.CONTACT_ID} = ?",
+                                arrayOf(contactId)
+                            )
+                            result.success(enabled)
+                        } catch (e: Exception) {
+                            result.error("SET_VOICEMAIL_FAILED", e.message, null)
+                        }
+                    }
+                }
                 "startVoiceSearch" -> {
                     voiceSearchResult = result
                     val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -608,17 +780,22 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun getSimLabelForCall(call: Call): String? {
-        val accountHandle = call.details?.accountHandle ?: return null
-        val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
-        return try {
-            tm.getPhoneAccount(accountHandle)?.label?.toString()
-        } catch (_: Exception) { null }
-    }
-
-    // ── Place Call (with SIM selection) ────────────────────────────────────────
+    // ── Place Call / USSD (with SIM selection) ────────────────────────────────
 
     private fun placeCallWithSim(number: String, simIndex: Int) {
+        dispatchDialNumber(number, simIndex)
+    }
+
+    // ── Legacy placeCall (no SIM selection) ────────────────────────────────────
+
+    private fun placeCall(number: String) {
+        dispatchDialNumber(number, null)
+    }
+
+    private fun dispatchDialNumber(rawNumber: String, simIndex: Int?) {
+        val number = rawNumber.trim()
+        if (number.isEmpty()) return
+
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
             != PackageManager.PERMISSION_GRANTED
         ) {
@@ -632,13 +809,45 @@ class MainActivity : FlutterActivity() {
             return
         }
 
+        val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
+        when (UssdHelper.classify(number)) {
+            UssdHelper.CodeKind.SECRET_CODE -> {
+                val ok = UssdHelper.triggerSecretCode(this, number)
+                if (!ok) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.native_secret_code_failed),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                return
+            }
+            UssdHelper.CodeKind.IMEI -> {
+                UssdHelper.showImeiInfo(this, resolvedSim)
+                return
+            }
+            UssdHelper.CodeKind.SUPPLEMENTARY_MMI,
+            UssdHelper.CodeKind.USSD -> {
+                val ok = UssdHelper.runSystemMmi(this, number, resolvedSim)
+                if (!ok) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.native_call_failed, number),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                return
+            }
+            UssdHelper.CodeKind.NORMAL_CALL -> Unit
+        }
+
         val uri = TelUris.fromNumber(number)
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
             val accounts = tm.callCapablePhoneAccounts
             val extras = Bundle()
-            if (simIndex in accounts.indices) {
+            if (simIndex != null && simIndex in accounts.indices) {
                 extras.putParcelable(
                     TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,
                     accounts[simIndex]
@@ -647,38 +856,6 @@ class MainActivity : FlutterActivity() {
             Log.d(TAG, "Placing call to $number with SIM $simIndex")
             saveLastDialedNumber(number)
             tm.placeCall(uri, extras)
-        } catch (e: SecurityException) {
-            Log.e(TAG, "placeCallWithSim SecurityException: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_phone_permission_required), Toast.LENGTH_SHORT).show()
-        } catch (e: Exception) {
-            Log.e(TAG, "placeCallWithSim error: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_call_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    // ── Legacy placeCall (no SIM selection) ────────────────────────────────────
-
-    private fun placeCall(number: String) {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            pendingCallNumber = number
-            pendingSimIndex = null
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.CALL_PHONE),
-                REQUEST_CALL_PHONE
-            )
-            return
-        }
-
-        val uri = TelUris.fromNumber(number)
-        val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
-
-        try {
-            Log.d(TAG, "Placing call to $number (no SIM specified)")
-            saveLastDialedNumber(number)
-            tm.placeCall(uri, Bundle())
         } catch (e: SecurityException) {
             Log.e(TAG, "placeCall SecurityException: ${e.message}")
             Toast.makeText(this, getString(R.string.native_phone_permission_required), Toast.LENGTH_SHORT).show()
@@ -723,11 +900,6 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-
-    // ── Contact Name Lookup ───────────────────────────────────────────────────
-
-    private fun getContactName(phoneNumber: String): String? =
-        ContactLookup.getContactName(this, phoneNumber)
 
     // ── Permission callbacks ──────────────────────────────────────────────────
 
@@ -860,17 +1032,21 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun extractTelNumber(data: android.net.Uri?): String {
+        if (data == null || data.scheme != "tel") return ""
+        val base = android.net.Uri.decode(data.schemeSpecificPart ?: "")
+        val fragment = data.fragment?.let { "#${android.net.Uri.decode(it)}" } ?: ""
+        return (base + fragment).trim()
+    }
+
     private fun handleDialpadIntent(intent: Intent?) {
         // Assistant / Gemini App Actions: place call directly (no dialpad).
         if (intent?.action == Intent.ACTION_CALL) {
-            val data = intent.data
-            if (data?.scheme == "tel") {
-                val number = android.net.Uri.decode(data.schemeSpecificPart ?: "").trim()
-                if (number.isNotEmpty()) {
-                    placeCallWithSim(number, 0)
-                }
-                return
+            val number = extractTelNumber(intent.data)
+            if (number.isNotEmpty()) {
+                placeCall(number)
             }
+            return
         }
 
         val isAddCallRequest = intent?.getBooleanExtra("EXTRA_SHOW_DIALPAD", false) == true
@@ -885,8 +1061,7 @@ class MainActivity : FlutterActivity() {
         }
 
         if (!isTelIntent) return
-        val number = android.net.Uri.decode(data?.schemeSpecificPart ?: "")
-        pendingDialpadNumber = number
+        pendingDialpadNumber = extractTelNumber(data)
         flushPendingDialpadRequest()
     }
 

@@ -34,13 +34,18 @@ val nothingGlyphKey = readNothingGlyphKey()
 
 android {
     namespace = "com.rkkvishva.nothing_dialer"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
+    }
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
     }
 
     defaultConfig {
@@ -97,4 +102,8 @@ dependencies {
     
     // Nothing Ketchum SDK for native Glyph control
     compileOnly(files("libs/KetchumSDK_Community_20250805.jar"))
+
+    // Shizuku SDK for privileged uid=2000 call audio capture when user enables Shizuku
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 }

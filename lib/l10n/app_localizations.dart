@@ -3387,6 +3387,150 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get inCallUnknown;
 
+  /// No description provided for @inCallRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record call'**
+  String get inCallRecord;
+
+  /// No description provided for @inCallStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get inCallStopRecording;
+
+  /// No description provided for @inCallRecordWhenAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Record when answered'**
+  String get inCallRecordWhenAnswered;
+
+  /// No description provided for @inCallCancelRecordOnAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel record on answer'**
+  String get inCallCancelRecordOnAnswer;
+
+  /// No description provided for @inCallRecordingScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording will start after call is picked up'**
+  String get inCallRecordingScheduled;
+
+  /// No description provided for @inCallRecordingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled recording cancelled'**
+  String get inCallRecordingCancelled;
+
+  /// No description provided for @inCallRecordingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to start call recording'**
+  String get inCallRecordingFailed;
+
+  /// No description provided for @inCallRecordingMicRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is required to record calls'**
+  String get inCallRecordingMicRequired;
+
+  /// No description provided for @inCallHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get inCallHold;
+
+  /// No description provided for @inCallUnhold.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhold'**
+  String get inCallUnhold;
+
+  /// No description provided for @inCallOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get inCallOnHold;
+
+  /// No description provided for @inCallSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get inCallSwap;
+
+  /// No description provided for @inCallSwapCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap calls'**
+  String get inCallSwapCalls;
+
+  /// No description provided for @inCallMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get inCallMerge;
+
+  /// No description provided for @inCallMergeCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge calls'**
+  String get inCallMergeCalls;
+
+  /// No description provided for @inCallConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Conference call'**
+  String get inCallConference;
+
+  /// No description provided for @inCallConferenceParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String inCallConferenceParticipants(int count);
+
+  /// No description provided for @inCallManageConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage conference'**
+  String get inCallManageConference;
+
+  /// No description provided for @inCallSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get inCallSplit;
+
+  /// No description provided for @inCallEndCall.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get inCallEndCall;
+
+  /// No description provided for @inCallEndAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'End & answer'**
+  String get inCallEndAndAnswer;
+
+  /// No description provided for @inCallHoldAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold & answer'**
+  String get inCallHoldAndAnswer;
+
+  /// No description provided for @inCallActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get inCallActive;
+
+  /// No description provided for @inCallCurrentCallWillHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Answering puts current call on hold'**
+  String get inCallCurrentCallWillHold;
+
   /// No description provided for @selectContactRingtone.
   ///
   /// In en, this message translates to:
@@ -3464,6 +3608,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings reset to defaults'**
   String get resetCustomizationDone;
+
+  /// No description provided for @callRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Call recording'**
+  String get callRecording;
+
+  /// No description provided for @callRecordingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-record rules, Shizuku audio setup'**
+  String get callRecordingSubtitle;
+
+  /// No description provided for @callRecordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Recording'**
+  String get callRecordingTitle;
+
+  /// No description provided for @callRecordingSaveInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings are saved in your device Media folder (Recordings / Music → Nothing Dialer).'**
+  String get callRecordingSaveInfo;
+
+  /// No description provided for @callRecordingPermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Shizuku or Microphone permission for call recording.'**
+  String get callRecordingPermissionHint;
+
+  /// No description provided for @callRecordingRefreshTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get callRecordingRefreshTooltip;
+
+  /// No description provided for @shizukuStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku active (two-way audio ready)'**
+  String get shizukuStatusActive;
+
+  /// No description provided for @shizukuStatusPermissionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku permission needed'**
+  String get shizukuStatusPermissionNeeded;
+
+  /// No description provided for @shizukuActionAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get shizukuActionAllow;
+
+  /// No description provided for @shizukuStatusStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku stopped — tap Start in Shizuku'**
+  String get shizukuStatusStopped;
+
+  /// No description provided for @shizukuActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get shizukuActionOpen;
+
+  /// No description provided for @shizukuStatusRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Shizuku required for call audio'**
+  String get shizukuStatusRequired;
+
+  /// No description provided for @shizukuActionGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get'**
+  String get shizukuActionGet;
+
+  /// No description provided for @callRecordingModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get callRecordingModeOff;
+
+  /// No description provided for @callRecordingModeOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual recording only via the More menu during calls'**
+  String get callRecordingModeOffSubtitle;
+
+  /// No description provided for @callRecordingModeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Record All Calls'**
+  String get callRecordingModeAll;
+
+  /// No description provided for @callRecordingModeAllSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically records every connected call silently'**
+  String get callRecordingModeAllSubtitle;
+
+  /// No description provided for @callRecordingModeUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Unsaved Numbers'**
+  String get callRecordingModeUnsaved;
+
+  /// No description provided for @callRecordingModeUnsavedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically records calls from numbers not in your contacts'**
+  String get callRecordingModeUnsavedSubtitle;
+
+  /// No description provided for @callRecordingModeSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Selected Numbers'**
+  String get callRecordingModeSelected;
+
+  /// No description provided for @callRecordingModeSelectedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically records calls from saved contacts or numbers you select'**
+  String get callRecordingModeSelectedSubtitle;
+
+  /// No description provided for @callRecordingSelectedNumbersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Numbers ({count})'**
+  String callRecordingSelectedNumbersCount(int count);
+
+  /// No description provided for @callRecordingSelectContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Select contacts'**
+  String get callRecordingSelectContacts;
+
+  /// No description provided for @callRecordingNoNumbersSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No numbers selected yet. Tap \"Select contacts\" above.'**
+  String get callRecordingNoNumbersSelected;
+
+  /// No description provided for @callRecordingSelectContactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Contacts'**
+  String get callRecordingSelectContactsTitle;
+
+  /// No description provided for @callRecordingSaveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save ({count})'**
+  String callRecordingSaveCount(int count);
+
+  /// No description provided for @callRecordingSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search saved contacts or enter number'**
+  String get callRecordingSearchHint;
+
+  /// No description provided for @callRecordingAddNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{number}\"'**
+  String callRecordingAddNumber(String number);
+
+  /// No description provided for @callRecordingAddCustomSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom phone number'**
+  String get callRecordingAddCustomSubtitle;
+
+  /// No description provided for @callRecordingNoMatchingContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching contacts found'**
+  String get callRecordingNoMatchingContacts;
+
+  /// No description provided for @unableToPlayRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to play recording'**
+  String get unableToPlayRecording;
+
+  /// No description provided for @earpiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Earpiece'**
+  String get earpiece;
 }
 
 class _AppLocalizationsDelegate

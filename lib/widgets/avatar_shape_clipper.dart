@@ -11,14 +11,33 @@ class AvatarShapeClipper extends CustomClipper<Path> {
   final ContactAvatarShape shape;
   final ContactAvatarStyle style;
 
+  static const int _maxCachedPaths = 128;
+  static final Map<
+    (ContactAvatarShape, ContactAvatarStyle, double, double),
+    Path
+  >
+  _pathCache = {};
+
   @override
   Path getClip(Size size) {
-    final rect = Offset.zero & size;
-    final path = _getBasePath(rect);
-    if (style == ContactAvatarStyle.nothing) {
-      return _pixelatePath(path, rect);
+    final key = (shape, style, size.width, size.height);
+    final existing = _pathCache.remove(key);
+    if (existing != null) {
+      _pathCache[key] = existing;
+      return existing;
     }
-    return path;
+
+    final rect = Offset.zero & size;
+    final base = _getBasePath(rect);
+    final computed = style == ContactAvatarStyle.nothing
+        ? _pixelatePath(base, rect)
+        : base;
+
+    if (_pathCache.length >= _maxCachedPaths) {
+      _pathCache.remove(_pathCache.keys.first);
+    }
+    _pathCache[key] = computed;
+    return computed;
   }
 
   Path _getBasePath(Rect rect) {
@@ -119,22 +138,8 @@ class AvatarShapeClipper extends CustomClipper<Path> {
     final h = rect.height;
     path.moveTo(w / 2, rect.top);
     path.lineTo(rect.right, h * 0.14);
-    path.cubicTo(
-      rect.right,
-      h * 0.52,
-      w * 0.72,
-      h * 0.88,
-      w / 2,
-      rect.bottom,
-    );
-    path.cubicTo(
-      w * 0.28,
-      h * 0.88,
-      rect.left,
-      h * 0.52,
-      rect.left,
-      h * 0.14,
-    );
+    path.cubicTo(rect.right, h * 0.52, w * 0.72, h * 0.88, w / 2, rect.bottom);
+    path.cubicTo(w * 0.28, h * 0.88, rect.left, h * 0.52, rect.left, h * 0.14);
     path.close();
     return path;
   }
@@ -145,6 +150,10 @@ class AvatarShapeClipper extends CustomClipper<Path> {
   }
 }
 
+const int _maxCachedBorders = 64;
+final Map<(ContactAvatarShape, ContactAvatarStyle, int, double), ShapeBorder>
+_shapeBorderCache = {};
+
 /// Outline shape matching [AvatarShapeClipper] for borders.
 ShapeBorder avatarShapeBorder(
   ContactAvatarShape shape, {
@@ -152,31 +161,46 @@ ShapeBorder avatarShapeBorder(
   required Color outlineColor,
   double width = 1.5,
 }) {
+  final key = (shape, style, outlineColor.toARGB32(), width);
+  final cached = _shapeBorderCache.remove(key);
+  if (cached != null) {
+    _shapeBorderCache[key] = cached;
+    return cached;
+  }
+
   final side = BorderSide(color: outlineColor, width: width);
+  final ShapeBorder border;
   if (style == ContactAvatarStyle.nothing) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+    border = _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+  } else {
+    switch (shape) {
+      case ContactAvatarShape.circle:
+        border = CircleBorder(side: side);
+      case ContactAvatarShape.roundedSquare:
+        border = RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(8),
+        );
+      case ContactAvatarShape.squircle:
+        border = RoundedRectangleBorder(
+          side: side,
+          borderRadius: BorderRadius.circular(18),
+        );
+      case ContactAvatarShape.diamond:
+      case ContactAvatarShape.hexagon:
+      case ContactAvatarShape.octagon:
+      case ContactAvatarShape.star:
+      case ContactAvatarShape.shield:
+      case ContactAvatarShape.pentagon:
+        border = _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+    }
   }
-  switch (shape) {
-    case ContactAvatarShape.circle:
-      return CircleBorder(side: side);
-    case ContactAvatarShape.roundedSquare:
-      return RoundedRectangleBorder(
-        side: side,
-        borderRadius: BorderRadius.circular(8),
-      );
-    case ContactAvatarShape.squircle:
-      return RoundedRectangleBorder(
-        side: side,
-        borderRadius: BorderRadius.circular(18),
-      );
-    case ContactAvatarShape.diamond:
-    case ContactAvatarShape.hexagon:
-    case ContactAvatarShape.octagon:
-    case ContactAvatarShape.star:
-    case ContactAvatarShape.shield:
-    case ContactAvatarShape.pentagon:
-      return _AvatarPathShapeBorder(shape: shape, style: style, side: side);
+
+  if (_shapeBorderCache.length >= _maxCachedBorders) {
+    _shapeBorderCache.remove(_shapeBorderCache.keys.first);
   }
+  _shapeBorderCache[key] = border;
+  return border;
 }
 
 class _AvatarPathShapeBorder extends OutlinedBorder {
@@ -195,12 +219,14 @@ class _AvatarPathShapeBorder extends OutlinedBorder {
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
     final inner = rect.deflate(side.width / 2);
-    return AvatarShapeClipper(shape, style: style).getClip(inner.size).shift(inner.topLeft);
+    final base = AvatarShapeClipper(shape, style: style).getClip(inner.size);
+    return inner.topLeft == Offset.zero ? base : base.shift(inner.topLeft);
   }
 
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
-    return AvatarShapeClipper(shape, style: style).getClip(rect.size).shift(rect.topLeft);
+    final base = AvatarShapeClipper(shape, style: style).getClip(rect.size);
+    return rect.topLeft == Offset.zero ? base : base.shift(rect.topLeft);
   }
 
   @override
@@ -212,11 +238,31 @@ class _AvatarPathShapeBorder extends OutlinedBorder {
 
   @override
   ShapeBorder scale(double t) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side.scale(t));
+    return _AvatarPathShapeBorder(
+      shape: shape,
+      style: style,
+      side: side.scale(t),
+    );
   }
 
   @override
   OutlinedBorder copyWith({BorderSide? side}) {
-    return _AvatarPathShapeBorder(shape: shape, style: style, side: side ?? this.side);
+    return _AvatarPathShapeBorder(
+      shape: shape,
+      style: style,
+      side: side ?? this.side,
+    );
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is _AvatarPathShapeBorder &&
+        other.shape == shape &&
+        other.style == style &&
+        other.side == side;
+  }
+
+  @override
+  int get hashCode => Object.hash(shape, style, side);
 }
