@@ -827,5 +827,30 @@
   "quickReplyCallLater": "I'll call you later.",
   "quickReplyInBus": "In bus",
   "quickReplyWriteOwn": "Write your own...",
-  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services."
+  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services.",
+  "inCallHold": "Hold",
+  "inCallUnhold": "Unhold",
+  "inCallSwap": "Swap",
+  "inCallSwapCalls": "Swap calls",
+  "inCallMerge": "Merge",
+  "inCallMergeCalls": "Merge calls",
+  "inCallConference": "Conference call",
+  "inCallConferenceParticipants": "{count} participants",
+  "@inCallConferenceParticipants": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "inCallManageConference": "Manage conference",
+  "inCallSplit": "Split",
+  "inCallEndAndAnswer": "End & answer",
+  "inCallHoldAndAnswer": "Hold & answer",
+  "inCallActive": "Active",
+  "inCallCurrentCallWillHold": "Answering puts current call on hold",
+  "notifMultiCallCount": "{count} calls · Tap to return",
+  "@notifMultiCallCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }
