@@ -1609,31 +1609,45 @@ class _RecentsScreenState extends State<RecentsScreen>
     );
   }
 
+  Future<void> _invokeRecentsCall(
+    String number,
+    int simIndex, {
+    bool video = false,
+  }) async {
+    try {
+      await _channel.invokeMethod(
+        video ? 'placeVideoCall' : 'placeCallWithSim',
+        {'number': number, 'simIndex': simIndex},
+      );
+    } on PlatformException catch (e) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        final msg = video
+            ? (e.message?.isNotEmpty == true
+                  ? e.message!
+                  : l10n.couldNotPlaceVideoCall)
+            : l10n.callError(e.message ?? '');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            backgroundColor: Theme.of(
+              context,
+            ).colorScheme.surfaceContainerHighest,
+          ),
+        );
+      }
+    }
+  }
+
   void importFloatingDialpad(String number) {
     // Show the floating dialpad directly from recents screen
     showFloatingDialpad(
       context,
       initialDigits: number,
-      onCall: (digits, simIndex) async {
-        try {
-          await _channel.invokeMethod('placeCallWithSim', {
-            'number': digits,
-            'simIndex': simIndex,
-          });
-        } on PlatformException catch (e) {
-          if (mounted) {
-            final l10n = AppLocalizations.of(context);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.callError(e.message ?? '')),
-                backgroundColor: Theme.of(
-                  context,
-                ).colorScheme.surfaceContainerHighest,
-              ),
-            );
-          }
-        }
-      },
+      onCall: (digits, simIndex) =>
+          _invokeRecentsCall(digits, simIndex, video: false),
+      onVideoCall: (digits, simIndex) =>
+          _invokeRecentsCall(digits, simIndex, video: true),
     );
   }
 }
@@ -2069,14 +2083,32 @@ class _CallTileState extends State<_CallTile>
                         icon: Icons.videocam_outlined,
                         label: l10n.videoCall,
                         onTap: () async {
+                          final simIndex = await showSimPicker(context);
+                          if (simIndex == null || !mounted) return;
                           const channel = MethodChannel(
                             'nothing_dialer/control',
                           );
                           try {
                             await channel.invokeMethod('placeVideoCall', {
                               'number': group.number,
+                              'simIndex': simIndex,
                             });
-                          } catch (e) {
+                          } on PlatformException catch (e) {
+                            if (mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    e.message?.isNotEmpty == true
+                                        ? e.message!
+                                        : l10n.couldNotPlaceVideoCall,
+                                  ),
+                                  backgroundColor: Theme.of(
+                                    context,
+                                  ).colorScheme.surfaceContainerHighest,
+                                ),
+                              );
+                            }
+                          } catch (_) {
                             if (mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(

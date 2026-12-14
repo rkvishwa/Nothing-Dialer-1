@@ -17,6 +17,7 @@ import android.telecom.CallAudioState
 import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
+import android.telecom.VideoProfile
 import android.util.Log
 import java.util.IdentityHashMap
 import kotlin.concurrent.thread
@@ -169,6 +170,7 @@ class GlyphInCallService : InCallService() {
 
     private val callCallbacks = mutableMapOf<Call, Call.Callback>()
     private val activeCalls = mutableListOf<Call>()
+    private val autoSpeakerVideoCalls = mutableSetOf<Call>()
     /** Ringing call we already forced a heads-up for, so later updates stay quiet. */
     private var alertedIncomingCall: Call? = null
     /** Call-waiting caller currently shown as a popup, not on the full-screen UI. */
@@ -212,7 +214,7 @@ class GlyphInCallService : InCallService() {
      * is put on hold first — answering call waiting without that drops the
      * new call on most networks.
      */
-    fun answerCall(call: Call? = null) {
+    fun answerCall(call: Call? = null, requestedVideoState: Int? = null) {
         val target = call ?: ringingCall() ?: currentCall ?: return
         for (other in activeCalls.toList()) {
             if (other === target) continue
@@ -226,8 +228,16 @@ class GlyphInCallService : InCallService() {
                 }
             }
         }
+        val answerVideoState = requestedVideoState ?: if (
+            CallVideoController.isVideoCall(target) &&
+            CallVideoController.hasCameraPermission(this)
+        ) {
+            VideoProfile.STATE_BIDIRECTIONAL
+        } else {
+            VideoProfile.STATE_AUDIO_ONLY
+        }
         try {
-            target.answer(android.telecom.VideoProfile.STATE_AUDIO_ONLY)
+            target.answer(answerVideoState)
         } catch (e: Exception) {
             Log.e(TAG, "answer failed", e)
         }
@@ -421,7 +431,12 @@ class GlyphInCallService : InCallService() {
         val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
         val contactName = ContactLookup.peekName(number)
         val title = contactName ?: number
-        val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else getString(R.string.in_call_incoming)
+        val incomingDefault = if (CallVideoController.isVideoCall(call)) {
+            getString(R.string.in_call_incoming_video)
+        } else {
+            getString(R.string.in_call_incoming)
+        }
+        val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else incomingDefault
 
         val contentIntent = inCallContentPendingIntent()
         val answerPending = inCallAnswerPendingIntent()
@@ -779,7 +794,12 @@ class GlyphInCallService : InCallService() {
             val contactName = ContactLookup.peekName(number)
 
             val title = contactName ?: number
-            val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else getString(R.string.in_call_incoming)
+            val incomingDefault = if (CallVideoController.isVideoCall(call)) {
+                getString(R.string.in_call_incoming_video)
+            } else {
+                getString(R.string.in_call_incoming)
+            }
+            val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else incomingDefault
 
             builder.setContentTitle(title)
                    .setContentText(text)
@@ -994,6 +1014,7 @@ class GlyphInCallService : InCallService() {
 
         callCallbacks.remove(call)?.let { call.unregisterCallback(it) }
         activeCalls.remove(call)
+        autoSpeakerVideoCalls.remove(call)
         if (alertedIncomingCall === call) alertedIncomingCall = null
         val waiting = waitingPopupCall
         if (waiting === call || (waiting != null && !hasOtherLiveCall(waiting))) {
@@ -1079,6 +1100,35 @@ class GlyphInCallService : InCallService() {
                 updateForegroundNotification(call.state)
             }
         }
+
+        override fun onVideoCallChanged(call: Call, videoCall: InCallService.VideoCall?) {
+            if (call === currentCall) {
+                maybeAutoSpeakerForVideo(call)
+                pushCallStateToFlutter()
+                updateForegroundNotification(call.state)
+            }
+        }
+    }
+
+    private fun maybeAutoSpeakerForVideo(call: Call) {
+        if (!CallVideoController.isVideoCall(call)) return
+        if (call.state != Call.STATE_DIALING &&
+            call.state != Call.STATE_CONNECTING &&
+            call.state != Call.STATE_ACTIVE
+        ) {
+            return
+        }
+        if (!autoSpeakerVideoCalls.add(call)) return
+        val audioState = latestAudioState ?: callAudioState ?: return
+        if (audioState.route == CallAudioState.ROUTE_EARPIECE &&
+            (audioState.supportedRouteMask and CallAudioState.ROUTE_SPEAKER) != 0
+        ) {
+            try {
+                setAudioRoute(CallAudioState.ROUTE_SPEAKER)
+            } catch (e: Exception) {
+                Log.w(TAG, "Auto speaker route for video failed: ${e.message}")
+            }
+        }
     }
 
     override fun onSilenceRinger() {
@@ -1127,6 +1177,7 @@ class GlyphInCallService : InCallService() {
             Call.STATE_DIALING -> {
                 Log.d(TAG, "handleCallState: state=$state -> lightsOnOutgoing")
                 sendGlyphCommand("lightsOnOutgoing")
+                currentCall?.let { maybeAutoSpeakerForVideo(it) }
             }
             Call.STATE_RINGING -> {
                 Log.d(TAG, "handleCallState: state=$state -> lightsOnIncoming")
@@ -1136,6 +1187,7 @@ class GlyphInCallService : InCallService() {
             Call.STATE_ACTIVE -> {
                 Log.d(TAG, "handleCallState: state=$state -> lightsOnActiveCall")
                 sendGlyphCommand("lightsOnActiveCall")
+                currentCall?.let { maybeAutoSpeakerForVideo(it) }
             }
 
             Call.STATE_DISCONNECTED,
