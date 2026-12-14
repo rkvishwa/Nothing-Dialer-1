@@ -7,6 +7,9 @@ final RegExp _nonDigitRegex = RegExp(r'\D');
 List<Contact>? _indexedContacts;
 Map<String, Contact> _contactsByNumber = const {};
 Map<String, Contact> _contactsBySuffix = const {};
+final Map<String, Contact?> _lookupCache = <String, Contact?>{};
+final RegExp _nonDigitRegex = RegExp(r'\D');
+const int _maxLookupCacheEntries = 512;
 
 /// Clears the cached phone lookup maps so invalidated contact lists can be GC'd.
 void clearContactPhoneIndex() {
@@ -42,6 +45,7 @@ void _ensurePhoneIndex(List<Contact> contacts) {
   _indexedContacts = contacts;
   _contactsByNumber = byNumber;
   _contactsBySuffix = bySuffix;
+  _lookupCache.clear();
 }
 
 /// Finds a contact in [ContactsCache] by phone number (exact or suffix match).
@@ -50,13 +54,27 @@ Contact? findContactByPhone(String number, {List<Contact>? contacts}) {
   if (list == null || list.isEmpty) return null;
   _ensurePhoneIndex(list);
 
-  final target = normalizePhoneForLookup(number);
-  if (target.isEmpty) return null;
-  final exact = _contactsByNumber[target];
-  if (exact != null) return exact;
+  if (_lookupCache.containsKey(number)) {
+    return _lookupCache[number];
+  }
 
-  final targetSuffix = target.length > 7
-      ? target.substring(target.length - 7)
-      : target;
-  return targetSuffix.isEmpty ? null : _contactsBySuffix[targetSuffix];
+  final target = normalizePhoneForLookup(number);
+  Contact? resolved;
+  if (target.isNotEmpty) {
+    resolved = _contactsByNumber[target];
+    if (resolved == null) {
+      final targetSuffix = target.length > 7
+          ? target.substring(target.length - 7)
+          : target;
+      if (targetSuffix.isNotEmpty) {
+        resolved = _contactsBySuffix[targetSuffix];
+      }
+    }
+  }
+
+  if (_lookupCache.length >= _maxLookupCacheEntries) {
+    _lookupCache.clear();
+  }
+  _lookupCache[number] = resolved;
+  return resolved;
 }

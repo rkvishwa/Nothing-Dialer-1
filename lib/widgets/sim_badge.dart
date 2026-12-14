@@ -25,10 +25,7 @@ class SimBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: SimCardPainter(
-        color: style.shapeColor,
-        filled: style.filled,
-      ),
+      painter: SimCardPainter(color: style.shapeColor, filled: style.filled),
       child: SizedBox(
         width: width,
         height: height,
@@ -93,50 +90,45 @@ class SimIconListLeading extends StatelessWidget {
 }
 
 class SimCardPainter extends CustomPainter {
-  SimCardPainter({required this.color, this.filled = false});
+  SimCardPainter({required this.color, this.filled = false})
+    : _paint = Paint()
+        ..color = color
+        ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = filled ? 0.0 : 1.2
+        ..strokeJoin = StrokeJoin.round;
 
   final Color color;
   final bool filled;
+  final Paint _paint;
+
+  static final Map<(double, double), Path> _pathCache = {};
+
+  static Path _pathForSize(Size size) {
+    final key = (size.width, size.height);
+    return _pathCache.putIfAbsent(key, () {
+      const double cutSize = 6.0;
+      const double r = 3.0;
+      return Path()
+        ..moveTo(cutSize, 0)
+        ..lineTo(size.width - r, 0)
+        ..quadraticBezierTo(size.width, 0, size.width, r)
+        ..lineTo(size.width, size.height - r)
+        ..quadraticBezierTo(
+          size.width,
+          size.height,
+          size.width - r,
+          size.height,
+        )
+        ..lineTo(r, size.height)
+        ..quadraticBezierTo(0, size.height, 0, size.height - r)
+        ..lineTo(0, cutSize)
+        ..close();
+    });
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path();
-    const double cutSize = 6.0;
-    const double r = 3.0;
-
-    path.moveTo(cutSize, 0);
-    path.lineTo(size.width - r, 0);
-    path.quadraticBezierTo(size.width, 0, size.width, r);
-    path.lineTo(size.width, size.height - r);
-    path.quadraticBezierTo(
-      size.width,
-      size.height,
-      size.width - r,
-      size.height,
-    );
-    path.lineTo(r, size.height);
-    path.quadraticBezierTo(0, size.height, 0, size.height - r);
-    path.lineTo(0, cutSize);
-    path.close();
-
-    if (filled) {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.fill
-          ..strokeJoin = StrokeJoin.round,
-      );
-    } else {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
-          ..strokeJoin = StrokeJoin.round,
-      );
-    }
+    canvas.drawPath(_pathForSize(size), _paint);
   }
 
   @override

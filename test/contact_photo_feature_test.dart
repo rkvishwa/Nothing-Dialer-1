@@ -48,6 +48,14 @@ void main() {
       );
       expect(findContactByPhone('12345', contacts: contacts), isNull);
     });
+
+    test('invalidates lookup cache when contact list changes', () {
+      final updated = [
+        Contact(id: 'c', displayName: 'Cara', phones: [Phone('12345')]),
+      ];
+      expect(findContactByPhone('12345', contacts: contacts), isNull);
+      expect(findContactByPhone('12345', contacts: updated)?.id, 'c');
+    });
   });
 
   group('avatar shape paths', () {
@@ -72,6 +80,30 @@ void main() {
       ).getClip(size);
       expect(path.contains(const Offset(1, 1)), isFalse);
       expect(path.contains(const Offset(50, 1)), isTrue);
+    });
+
+    test('reuses cached path and border instances for identical inputs', () {
+      final pathA = AvatarShapeClipper(
+        ContactAvatarShape.hexagon,
+        style: ContactAvatarStyle.nothing,
+      ).getClip(size);
+      final pathB = AvatarShapeClipper(
+        ContactAvatarShape.hexagon,
+        style: ContactAvatarStyle.nothing,
+      ).getClip(size);
+      expect(identical(pathA, pathB), isTrue);
+
+      final borderA = avatarShapeBorder(
+        ContactAvatarShape.circle,
+        style: ContactAvatarStyle.nothing,
+        outlineColor: const Color(0xFF888888),
+      );
+      final borderB = avatarShapeBorder(
+        ContactAvatarShape.circle,
+        style: ContactAvatarStyle.nothing,
+        outlineColor: const Color(0xFF888888),
+      );
+      expect(identical(borderA, borderB), isTrue);
     });
   });
 
