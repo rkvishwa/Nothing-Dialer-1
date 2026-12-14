@@ -1873,6 +1873,55 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       '此设备上未安装语音识别器。请安装 Google 应用或启用 Device Speech Services。';
+
+  @override
+  String get inCallHold => 'Hold';
+
+  @override
+  String get inCallUnhold => 'Unhold';
+
+  @override
+  String get inCallSwap => 'Swap';
+
+  @override
+  String get inCallSwapCalls => 'Swap calls';
+
+  @override
+  String get inCallMerge => 'Merge';
+
+  @override
+  String get inCallMergeCalls => 'Merge calls';
+
+  @override
+  String get inCallConference => 'Conference call';
+
+  @override
+  String inCallConferenceParticipants(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get inCallManageConference => 'Manage conference';
+
+  @override
+  String get inCallSplit => 'Split';
+
+  @override
+  String get inCallEndAndAnswer => 'End & answer';
+
+  @override
+  String get inCallHoldAndAnswer => 'Hold & answer';
+
+  @override
+  String get inCallActive => 'Active';
+
+  @override
+  String get inCallCurrentCallWillHold => 'Answering puts current call on hold';
+
+  @override
+  String notifMultiCallCount(int count) {
+    return '$count calls · Tap to return';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).

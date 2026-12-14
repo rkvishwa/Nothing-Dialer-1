@@ -266,24 +266,9 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "getCallState" -> {
-                    val currentCall = GlyphInCallService.currentCall
-                    if (currentCall != null) {
-                        val callState = currentCall.state
-                        val handle = currentCall.details?.handle
-                        val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-                        val simLabel = getSimLabelForCall(currentCall)
-                        val appCtx = applicationContext
-                        runOnIo(result, "CALL_STATE") {
-                            val contactName = ContactLookup.getContactName(appCtx, number)
-                            mapOf(
-                                "state" to callState,
-                                "number" to number,
-                                "contactName" to contactName,
-                                "simLabel" to simLabel,
-                            )
-                        }
-                    } else {
-                        result.success(null)
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_STATE") {
+                        GlyphInCallService.buildFlutterCallState(appCtx)
                     }
                 }
                 "returnToCall" -> {

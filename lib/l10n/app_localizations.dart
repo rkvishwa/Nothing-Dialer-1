@@ -152,7 +152,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -160,7 +161,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3776,6 +3779,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.'**
   String get nativeNoSpeechRecognizer;
+
+  /// No description provided for @inCallHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get inCallHold;
+
+  /// No description provided for @inCallUnhold.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhold'**
+  String get inCallUnhold;
+
+  /// No description provided for @inCallSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get inCallSwap;
+
+  /// No description provided for @inCallSwapCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap calls'**
+  String get inCallSwapCalls;
+
+  /// No description provided for @inCallMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get inCallMerge;
+
+  /// No description provided for @inCallMergeCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge calls'**
+  String get inCallMergeCalls;
+
+  /// No description provided for @inCallConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Conference call'**
+  String get inCallConference;
+
+  /// No description provided for @inCallConferenceParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String inCallConferenceParticipants(int count);
+
+  /// No description provided for @inCallManageConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage conference'**
+  String get inCallManageConference;
+
+  /// No description provided for @inCallSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get inCallSplit;
+
+  /// No description provided for @inCallEndAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'End & answer'**
+  String get inCallEndAndAnswer;
+
+  /// No description provided for @inCallHoldAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold & answer'**
+  String get inCallHoldAndAnswer;
+
+  /// No description provided for @inCallActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get inCallActive;
+
+  /// No description provided for @inCallCurrentCallWillHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Answering puts current call on hold'**
+  String get inCallCurrentCallWillHold;
+
+  /// No description provided for @notifMultiCallCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} calls · Tap to return'**
+  String notifMultiCallCount(int count);
 }
 
 class _AppLocalizationsDelegate
