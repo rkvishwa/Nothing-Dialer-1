@@ -3528,6 +3528,90 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get inCallUnknown;
 
+  /// No description provided for @inCallVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get inCallVideo;
+
+  /// No description provided for @inCallVideoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get inCallVideoCall;
+
+  /// No description provided for @inCallVideoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera off'**
+  String get inCallVideoOff;
+
+  /// No description provided for @inCallVideoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera on'**
+  String get inCallVideoOn;
+
+  /// No description provided for @inCallSwapCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap camera'**
+  String get inCallSwapCamera;
+
+  /// No description provided for @inCallIncomingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming video call'**
+  String get inCallIncomingVideo;
+
+  /// No description provided for @inCallAnswerVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get inCallAnswerVideo;
+
+  /// No description provided for @inCallAnswerVoiceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice only'**
+  String get inCallAnswerVoiceOnly;
+
+  /// No description provided for @inCallVideoUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to video call?'**
+  String get inCallVideoUpgradeTitle;
+
+  /// No description provided for @inCallVideoUpgradeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person wants to turn on video for this call.'**
+  String get inCallVideoUpgradeMessage;
+
+  /// No description provided for @inCallAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get inCallAccept;
+
+  /// No description provided for @inCallCameraPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission is required for video calls'**
+  String get inCallCameraPermissionRequired;
+
+  /// No description provided for @inCallVideoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier video calling is not supported on this SIM or call'**
+  String get inCallVideoUnavailable;
+
+  /// No description provided for @inCallVideoDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Video request could not be completed'**
+  String get inCallVideoDeclined;
+
   /// No description provided for @selectContactRingtone.
   ///
   /// In en, this message translates to:

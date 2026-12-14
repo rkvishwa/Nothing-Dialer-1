@@ -16,9 +16,11 @@ import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import android.telecom.VideoProfile
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -39,6 +41,7 @@ class MainActivity : FlutterActivity() {
         const val REQUEST_CALL_PHONE = 1002
         const val REQUEST_PICK_RINGTONE = 1003
         const val REQUEST_VOICE_SEARCH = 1004
+        const val REQUEST_VIDEO_CALL = 1005
         const val EXTRA_OPEN_TAB = "open_tab"
 
         var isAppInForeground = false
@@ -81,6 +84,7 @@ class MainActivity : FlutterActivity() {
     private var methodChannel: MethodChannel? = null
     private var pendingCallNumber: String? = null
     private var pendingSimIndex: Int? = null
+    private var pendingCallIsVideo: Boolean = false
     private var pendingDialpadNumber: String? = null
     private var isDartReadyForDialpad = false
     private var ringtoneResult: MethodChannel.Result? = null
@@ -468,12 +472,18 @@ class MainActivity : FlutterActivity() {
                         result.error("INVALID_NUMBER", "Number is empty", null)
                     }
                 }
+                "canPlaceVideoCall" -> {
+                    val args = call.arguments as? Map<*, *>
+                    val simIndex = (args?.get("simIndex") as? Number)?.toInt()
+                    val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
+                    result.success(CallVideoController.isVideoCallingSupported(this, resolvedSim))
+                }
                 "placeVideoCall" -> {
                     val args = call.arguments as? Map<*, *>
-                    val number = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
+                    val number = (args?.get("number") as? String ?: (call.arguments as? String) ?: "").trim()
+                    val simIndex = (args?.get("simIndex") as? Number)?.toInt()
                     if (number.isNotEmpty()) {
-                        placeVideoCall(number)
-                        result.success(true)
+                        placeVideoCall(number, simIndex, result)
                     } else {
                         result.error("INVALID_NUMBER", "Number is empty", null)
                     }
@@ -751,17 +761,50 @@ class MainActivity : FlutterActivity() {
 
     // ── Place Video Call ───────────────────────────────────────────────────────
 
-    private fun placeVideoCall(number: String) {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
+    private fun placeVideoCall(
+        rawNumber: String,
+        simIndex: Int? = null,
+        channelResult: MethodChannel.Result? = null,
+    ) {
+        val number = rawNumber.trim()
+        if (number.isEmpty()) {
+            channelResult?.error("INVALID_NUMBER", "Number is empty", null)
+            return
+        }
+
+        val missing = buildList {
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CALL_PHONE)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.CALL_PHONE)
+            }
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.CAMERA)
+            }
+        }
+        if (missing.isNotEmpty()) {
             pendingCallNumber = number
-            pendingSimIndex = null
+            pendingSimIndex = simIndex
+            pendingCallIsVideo = true
             ActivityCompat.requestPermissions(
                 this,
-                arrayOf(Manifest.permission.CALL_PHONE),
-                REQUEST_CALL_PHONE
+                missing.toTypedArray(),
+                REQUEST_VIDEO_CALL
             )
+            channelResult?.success(true)
+            return
+        }
+
+        val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
+        if (!CallVideoController.isVideoCallingSupported(this, resolvedSim)) {
+            val msg = getString(R.string.in_call_video_unavailable)
+            if (channelResult != null) {
+                channelResult.error("VIDEO_UNAVAILABLE", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
             return
         }
 
@@ -769,18 +812,40 @@ class MainActivity : FlutterActivity() {
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
+            val accounts = tm.callCapablePhoneAccounts
             val extras = Bundle().apply {
-                putInt(TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE, android.telecom.VideoProfile.STATE_BIDIRECTIONAL)
+                putInt(
+                    TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE,
+                    VideoProfile.STATE_BIDIRECTIONAL,
+                )
+                putBoolean(TelecomManager.EXTRA_START_CALL_WITH_SPEAKERPHONE, true)
+                if (resolvedSim != null && resolvedSim in accounts.indices) {
+                    putParcelable(
+                        TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,
+                        accounts[resolvedSim],
+                    )
+                }
             }
-            Log.d(TAG, "Placing video call to $number")
+            Log.d(TAG, "Placing video call to $number (sim=$resolvedSim)")
             saveLastDialedNumber(number)
             tm.placeCall(uri, extras)
+            channelResult?.success(true)
         } catch (e: SecurityException) {
             Log.e(TAG, "placeVideoCall SecurityException: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_phone_permission_required), Toast.LENGTH_SHORT).show()
+            val msg = getString(R.string.native_phone_permission_required)
+            if (channelResult != null) {
+                channelResult.error("PERMISSION_DENIED", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         } catch (e: Exception) {
             Log.e(TAG, "placeVideoCall error: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_call_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
+            val msg = getString(R.string.native_call_failed, e.message ?: "")
+            if (channelResult != null) {
+                channelResult.error("CALL_FAILED", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -798,23 +863,44 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQUEST_CALL_PHONE) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                val number = pendingCallNumber
-                val simIdx = pendingSimIndex
-                if (number != null) {
-                    if (simIdx != null) {
-                        placeCallWithSim(number, simIdx)
-                    } else {
-                        placeCall(number)
+        when (requestCode) {
+            REQUEST_CALL_PHONE -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    val number = pendingCallNumber
+                    val simIdx = pendingSimIndex
+                    if (number != null) {
+                        if (simIdx != null) {
+                            placeCallWithSim(number, simIdx)
+                        } else {
+                            placeCall(number)
+                        }
                     }
+                } else {
+                    Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
                 }
                 pendingCallNumber = null
                 pendingSimIndex = null
-            } else {
-                Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
+                pendingCallIsVideo = false
+            }
+            REQUEST_VIDEO_CALL -> {
+                val number = pendingCallNumber
+                val simIdx = pendingSimIndex
+                val wasVideo = pendingCallIsVideo
                 pendingCallNumber = null
                 pendingSimIndex = null
+                pendingCallIsVideo = false
+
+                val callGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) ==
+                    PackageManager.PERMISSION_GRANTED
+                val cameraGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
+                    PackageManager.PERMISSION_GRANTED
+                if (wasVideo && number != null && callGranted && cameraGranted) {
+                    placeVideoCall(number, simIdx, null)
+                } else if (!callGranted) {
+                    Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
+                } else if (!cameraGranted) {
+                    Toast.makeText(this, getString(R.string.in_call_camera_permission_required), Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

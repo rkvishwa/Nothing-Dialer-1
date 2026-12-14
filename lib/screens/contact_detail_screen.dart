@@ -371,7 +371,7 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
 
   static const _channel = MethodChannel('nothing_dialer/control');
 
-  Future<void> _call(String number) async {
+  Future<void> _placeCall(String number, {bool video = false}) async {
     HapticFeedback.mediumImpact();
 
     int? simIndex;
@@ -392,16 +392,21 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
     if (simIndex == null || !mounted) return;
 
     try {
-      await _channel.invokeMethod('placeCallWithSim', {
-        'number': number,
-        'simIndex': simIndex,
-      });
+      await _channel.invokeMethod(
+        video ? 'placeVideoCall' : 'placeCallWithSim',
+        {'number': number, 'simIndex': simIndex},
+      );
     } on PlatformException catch (e) {
       if (mounted) {
         final l10n = AppLocalizations.of(context);
+        final msg = video
+            ? (e.message?.isNotEmpty == true
+                  ? e.message!
+                  : l10n.couldNotPlaceVideoCall)
+            : l10n.callError(e.message ?? '');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.callError(e.message ?? '')),
+            content: Text(msg),
             backgroundColor: Theme.of(
               context,
             ).colorScheme.surfaceContainerHighest,
@@ -410,6 +415,10 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
       }
     }
   }
+
+  Future<void> _call(String number) => _placeCall(number, video: false);
+
+  Future<void> _videoCall(String number) => _placeCall(number, video: true);
 
   Future<void> _message(String number) async {
     try {
@@ -1069,26 +1078,57 @@ class _ContactDetailScreenState extends State<ContactDetailScreen> {
                         ),
                         IconButton(
                           tooltip: l10n.copyNumber,
+                          constraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 36,
+                          ),
+                          padding: const EdgeInsets.all(6),
                           icon: Icon(
                             Icons.copy_rounded,
                             color: Theme.of(context).colorScheme.onSurface,
-                            size: 22,
+                            size: 20,
                           ),
                           onPressed: () => _copyNumber(phone.number),
                         ),
                         IconButton(
+                          tooltip: l10n.callTypeOutgoing,
+                          constraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 36,
+                          ),
+                          padding: const EdgeInsets.all(6),
                           icon: Icon(
                             Icons.call_outlined,
                             color: Theme.of(context).colorScheme.onSurface,
-                            size: 24,
+                            size: 22,
                           ),
                           onPressed: () => _call(phone.number),
                         ),
                         IconButton(
+                          tooltip: l10n.videoCall,
+                          constraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 36,
+                          ),
+                          padding: const EdgeInsets.all(6),
+                          icon: Icon(
+                            Icons.videocam_outlined,
+                            color: Theme.of(context).colorScheme.onSurface,
+                            size: 22,
+                          ),
+                          onPressed: () => _videoCall(phone.number),
+                        ),
+                        IconButton(
+                          tooltip: l10n.message,
+                          constraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 36,
+                          ),
+                          padding: const EdgeInsets.all(6),
                           icon: Icon(
                             Icons.message_outlined,
                             color: Theme.of(context).colorScheme.onSurface,
-                            size: 22,
+                            size: 20,
                           ),
                           onPressed: () => _message(phone.number),
                         ),

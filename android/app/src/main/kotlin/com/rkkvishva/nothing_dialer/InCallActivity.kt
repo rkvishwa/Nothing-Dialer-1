@@ -1,12 +1,20 @@
 package com.rkkvishva.nothing_dialer
 
+import android.Manifest
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Dialog
+import android.app.PictureInPictureParams
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Outline
 import android.graphics.Paint
+import android.graphics.SurfaceTexture
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -21,29 +29,33 @@ import android.telecom.TelecomManager
 import android.telecom.VideoProfile
 import android.text.TextUtils
 import android.util.Log
+import android.util.Rational
 import android.util.TypedValue
 import android.view.Gravity
-import android.view.KeyEvent
 import android.view.MotionEvent
+import kotlin.concurrent.thread
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
-import android.view.animation.LinearInterpolator
-import kotlin.concurrent.thread
 import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
 import android.content.IntentFilter
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.view.KeyEvent
+import android.view.Surface
+import android.view.TextureView
+import android.view.ViewOutlineProvider
+import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -67,10 +79,15 @@ class InCallActivity : Activity() {
         const val TAG = "InCallActivity"
         const val EXTRA_ANSWER_CALL = "com.rkkvishva.nothing_dialer.EXTRA_ANSWER_CALL"
         const val EXTRA_SHOW_IN_CALL_DIALPAD = "com.rkkvishva.nothing_dialer.EXTRA_SHOW_IN_CALL_DIALPAD"
+        private const val REQUEST_CAMERA_PERMISSION = 2002
         // Static handler that survives activity destroy — used for SIM switch redial
         private val simSwitchHandler = Handler(Looper.getMainLooper())
+
         @Volatile
         var activeInstance: InCallActivity? = null
+
+        @Volatile
+        var isUiResumed: Boolean = false
 
         /**
          * Set when we are about to / just launched the call UI so the incoming
@@ -86,6 +103,11 @@ class InCallActivity : Activity() {
         @Volatile
         var userLeftCallUi: Boolean = false
 
+        fun isCurrentlyResumed(): Boolean {
+            val instance = activeInstance ?: return false
+            return isUiResumed && !instance.isFinishing && !instance.isDestroyed
+        }
+
         /**
          * Full-screen call UI is showing (or launching), so the incoming
          * CallStyle popup card should be suppressed.
@@ -94,7 +116,6 @@ class InCallActivity : Activity() {
             if (expectingUi) return true
             val instance = activeInstance ?: return false
             if (instance.isFinishing) return false
-            // Still "showing" while paused by proximity; only leave after userLeftCallUi.
             return !userLeftCallUi
         }
 
@@ -148,6 +169,19 @@ class InCallActivity : Activity() {
     private lateinit var avatarGroupIcon: ImageView
     private lateinit var callPhotoBackgroundView: ImageView
     private lateinit var callPhotoScrimView: View
+    private lateinit var videoStageContainer: FrameLayout
+    private lateinit var remoteVideoView: TextureView
+    private lateinit var localPreviewCard: FrameLayout
+    private lateinit var localVideoView: TextureView
+    private lateinit var videoTopScrim: View
+    private lateinit var videoBottomScrim: View
+    private lateinit var videoActionBar: LinearLayout
+    private lateinit var videoCameraToggleBtn: LinearLayout
+    private lateinit var videoCameraToggleIcon: ImageView
+    private lateinit var videoCameraToggleLabel: TextView
+    private lateinit var swapCameraBtn: LinearLayout
+    private lateinit var swapCameraIcon: ImageView
+    private lateinit var swapCameraLabel: TextView
     private lateinit var nameText: TextView
     private lateinit var numberText: TextView
     private lateinit var simLabel: TextView
@@ -208,8 +242,15 @@ class InCallActivity : Activity() {
     private var btnAnswerLayout: LinearLayout? = null
     private var btnAnswerLabel: TextView? = null
     private var incomingAnswerControls: View? = null
+    private var answerVoiceOnlyBtn: LinearLayout? = null
     private lateinit var endAndAnswerBtn: LinearLayout
     private lateinit var endAndAnswerLabel: TextView
+
+    // Video calling controller & state
+    private lateinit var videoController: CallVideoController
+    private var pendingAnswerVideoAfterCameraPerm = false
+    private var videoControlsHidden = false
+    private var isInPipMode = false
 
     // State
     private lateinit var themeColors: ThemeColors
@@ -245,11 +286,8 @@ class InCallActivity : Activity() {
         }
     }
 
-    // Proximity sensor — PROXIMITY_SCREEN_OFF_WAKE_LOCK does all the heavy
-    // lifting: when acquired it turns the screen off when the sensor reports
-    // "near" and back on when it reports "far".  We must NOT release it in
-    // onPause because Android fires onPause when the screen goes off, which
-    // would immediately undo the blanking.
+    // Proximity sensor — PROXIMITY_SCREEN_OFF_WAKE_LOCK turns screen off on "near"
+    // and back on on "far". Never release in onPause (screen-off triggers onPause).
     private var proximityWakeLock: PowerManager.WakeLock? = null
     private var proximitySensorManager: SensorManager? = null
     private var hasProximitySensor = false
@@ -307,6 +345,15 @@ class InCallActivity : Activity() {
                     updateControlStates()
                     updateSecondaryCallBanner()
                     updateConferenceUi()
+                    syncVideoCallState()
+                }
+            }
+        }
+
+        override fun onVideoCallChanged(call: Call, videoCall: android.telecom.InCallService.VideoCall?) {
+            runOnUiThread {
+                if (!isDestroyed && boundCall === call) {
+                    syncVideoCallState()
                 }
             }
         }
@@ -336,6 +383,48 @@ class InCallActivity : Activity() {
 
     private val callsChangedListener: () -> Unit = {
         runOnUiThread { refreshMultiCallUi() }
+    }
+
+    private val videoControllerListener = object : CallVideoController.Listener {
+        override fun onVideoStateUpdated() {
+            runOnUiThread {
+                if (!isDestroyed) updateVideoUiState()
+            }
+        }
+
+        override fun onPeerDimensionsChanged(width: Int, height: Int) {
+            runOnUiThread {
+                if (!isDestroyed) updateRemoteVideoAspect(width, height)
+            }
+        }
+
+        override fun onSessionModifyRequested(requestedProfile: VideoProfile) {
+            runOnUiThread {
+                if (!isDestroyed && !isFinishing) {
+                    handleIncomingVideoSessionRequest(requestedProfile)
+                }
+            }
+        }
+
+        override fun onSessionModifyFailed(status: Int) {
+            runOnUiThread {
+                if (!isDestroyed) {
+                    Toast.makeText(
+                        this@InCallActivity,
+                        getString(R.string.in_call_video_declined),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            }
+        }
+
+        override fun onCameraPermissionRequired() {
+            runOnUiThread {
+                if (!isDestroyed && !isFinishing) {
+                    requestCameraPermissionForVideo()
+                }
+            }
+        }
     }
 
     private val timerRunnable = object : Runnable {
@@ -381,19 +470,16 @@ class InCallActivity : Activity() {
                     WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
             )
         }
-        // NOTE: intentionally NOT setting FLAG_KEEP_SCREEN_ON here.
-        // That flag fights the proximity wake-lock and prevents the screen
-        // from turning off when the phone is held to the ear.
 
-        
         // Keep call UI chrome LTR (controls, keypad, answer/decline). Locale
         // strings still resolve; Hebrew/Arabic text uses normal bidi shaping.
         window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
-
         themeColors = ThemeColors.get(this)
         applyEdgeToEdge(themeColors)
+        videoController = CallVideoController(this, videoControllerListener)
 
         buildUI(themeColors)
+        videoController.setDisplayRotation(currentDisplayRotation())
         buildIncomingOverlay(themeColors)
         applyCallScreenInsets()
         applyEdgeToEdge(themeColors)
@@ -421,6 +507,7 @@ class InCallActivity : Activity() {
         if (!GlyphInCallService.audioStateListeners.contains(audioStateListener)) {
             GlyphInCallService.audioStateListeners.add(audioStateListener)
         }
+
         bindToCurrentCall(call)
         activeInstance = this
         refreshFontTypefaces()
@@ -460,6 +547,8 @@ class InCallActivity : Activity() {
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
+
+    private fun formatDuration(elapsedSec: Long): String = formatCallDuration(elapsedSec)
 
     private fun getContactName(phoneNumber: String): String? =
         ContactLookup.peekName(phoneNumber)
@@ -593,7 +682,17 @@ class InCallActivity : Activity() {
         }
 
         applyIncomingOverlayPrivacy(state, info.number, info.contactName, info.isConference)
-        applyContactPhotoUi(info.number, info.contactName, info.isConference)
+        val isVideo = CallVideoController.isVideoCall(call) && !GlyphInCallService.isRingingState(state)
+        if (isVideo) {
+            contactPhotoLoadGeneration++
+            loadingContactPhotoKey = null
+            callPhotoBackgroundView.setImageDrawable(null)
+            callPhotoBackgroundView.visibility = View.GONE
+            callPhotoScrimView.visibility = View.GONE
+            avatarContainer.visibility = View.GONE
+        } else {
+            applyContactPhotoUi(info.number, info.contactName, info.isConference)
+        }
         if (!info.isConference) {
             resolveContactNameAsync(info.number, state)
         }
@@ -643,7 +742,8 @@ class InCallActivity : Activity() {
         val key = "$number|$mode|$shape|$style|$placement"
         val syncGeneration = ContactsSyncState.generation
         if (loadedContactPhotoKey == key &&
-            loadedContactPhotoSyncGeneration == syncGeneration) {
+            loadedContactPhotoSyncGeneration == syncGeneration
+        ) {
             applyLoadedContactPhoto(loadedContactPhoto, mode, shape, style)
             return
         }
@@ -668,7 +768,6 @@ class InCallActivity : Activity() {
                 applyLoadedContactPhoto(bitmap, mode, shape, style)
             }
         }.apply { isDaemon = true }.start()
-
     }
 
     private fun showConferenceAvatarFallback() {
@@ -792,8 +891,15 @@ class InCallActivity : Activity() {
         isConference: Boolean = false,
     ) {
         val phase = callDisplayPhase(state)
+        val incomingVideo = CallVideoController.isVideoCall(boundCall)
         incomingHeaderText?.let { header ->
-            val headerText = if (shouldHideCallingSim(phase) || selectedSimLabel == null) {
+            val headerText = if (incomingVideo) {
+                if (shouldHideCallingSim(phase) || selectedSimLabel == null) {
+                    getString(R.string.in_call_incoming_video)
+                } else {
+                    "${getString(R.string.in_call_incoming_video)} · ${getString(R.string.in_call_calling_via, selectedSimLabel)}"
+                }
+            } else if (shouldHideCallingSim(phase) || selectedSimLabel == null) {
                 getString(R.string.in_call_call_from)
             } else {
                 getString(R.string.in_call_call_via_from, selectedSimLabel)
@@ -821,6 +927,9 @@ class InCallActivity : Activity() {
             } catch (_: Exception) {
             }
             boundCall = null
+            if (::videoController.isInitialized) {
+                videoController.syncCall(null)
+            }
             if (!isChangingSim) {
                 dismissActiveDialog()
                 finish()
@@ -856,6 +965,7 @@ class InCallActivity : Activity() {
             syncCallTimer(call, call.state)
         }
         refreshMultiCallUi()
+        syncVideoCallState()
     }
 
     private fun refreshMultiCallUi() {
@@ -866,6 +976,7 @@ class InCallActivity : Activity() {
         if (isIncoming) {
             updateIncomingMultiCallUi()
         }
+        syncVideoCallState()
         boundCall?.let { updateProximityWakeLock(it.state) }
     }
 
@@ -892,7 +1003,7 @@ class InCallActivity : Activity() {
             (secondary.state == Call.STATE_ACTIVE || secondary.state == Call.STATE_HOLDING)
         ) {
             val elapsed = ((System.currentTimeMillis() - connectTime) / 1000L).coerceAtLeast(0L)
-            " · ${formatCallDuration(elapsed)}"
+            " · ${formatDuration(elapsed)}"
         } else {
             ""
         }
@@ -943,6 +1054,7 @@ class InCallActivity : Activity() {
 
         incomingOngoingBanner.visibility = if (hasOngoing) View.VISIBLE else View.GONE
         endAndAnswerBtn.visibility = if (hasOngoing) View.VISIBLE else View.GONE
+        answerVoiceOnlyBtn?.visibility = if (CallVideoController.isVideoCall(boundCall)) View.VISIBLE else View.GONE
 
         if (hasOngoing) {
             val activeOrFirst = ongoing.firstOrNull { it.state == Call.STATE_ACTIVE } ?: ongoing.first()
@@ -957,7 +1069,7 @@ class InCallActivity : Activity() {
                 (activeOrFirst.state == Call.STATE_ACTIVE || activeOrFirst.state == Call.STATE_HOLDING)
             ) {
                 val elapsed = ((System.currentTimeMillis() - connectTime) / 1000L).coerceAtLeast(0L)
-                " · ${formatCallDuration(elapsed)}"
+                " · ${formatDuration(elapsed)}"
             } else {
                 ""
             }
@@ -980,7 +1092,7 @@ class InCallActivity : Activity() {
             btnAnswerLabel?.text = getString(R.string.in_call_answer)
         }
 
-        // Adjust incoming avatar and name size slightly when call-waiting banner is shown.
+        // Adjust incoming avatar and name size slightly when call-waiting banner is shown
         incomingAvatarContainer?.let { container ->
             val targetSize = dp(if (hasOngoing) 84 else 110)
             val targetTop = dp(if (hasOngoing) 12 else 24)
@@ -1034,20 +1146,20 @@ class InCallActivity : Activity() {
     }
 
     private fun updateProximityWakeLock(state: Int) {
+        val videoActive = CallVideoController.isVideoCall(boundCall)
         val anyRinging = GlyphInCallService.getTopLevelCalls().any { it.state == Call.STATE_RINGING }
-        val shouldSupportProximity = !anyRinging && when (state) {
+        val shouldSupportProximity = !videoActive && !anyRinging && when (state) {
             Call.STATE_ACTIVE, Call.STATE_DIALING, Call.STATE_CONNECTING -> true
             else -> false
         }
 
-        // We only use proximity if NOT on speaker and NOT on bluetooth
         val isReceiver = currentRoute == CallAudioState.ROUTE_EARPIECE ||
             currentRoute == CallAudioState.ROUTE_WIRED_HEADSET
 
         if (shouldSupportProximity && isReceiver) {
             acquireProximityWakeLock()
         } else {
-            releaseProximityWakeLock(waitForFar = !GlyphInCallService.isRingingState(state))
+            releaseProximityWakeLock(waitForFar = !videoActive && !GlyphInCallService.isRingingState(state))
         }
         syncEndCallKeepScreenOn()
     }
@@ -1108,10 +1220,6 @@ class InCallActivity : Activity() {
                 handler.post(timerRunnable)
             } else {
                 renderCallDuration(call)
-            updateSecondaryCallBanner()
-            if (isIncoming) {
-                updateIncomingMultiCallUi()
-            }
             }
             return
         }
@@ -1119,10 +1227,6 @@ class InCallActivity : Activity() {
         val ended = state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING
         if (ended) {
             renderCallDuration(call)
-            updateSecondaryCallBanner()
-            if (isIncoming) {
-                updateIncomingMultiCallUi()
-            }
         } else if (::durationText.isInitialized) {
             durationText.text = ""
             durationText.visibility = View.GONE
@@ -1333,6 +1437,7 @@ class InCallActivity : Activity() {
         updateControlStates()
         updateSecondaryCallBanner()
         updateConferenceUi()
+        syncVideoCallState()
         if (isIncoming) {
             updateIncomingMultiCallUi()
         }
@@ -1431,7 +1536,6 @@ class InCallActivity : Activity() {
             isChangingSim = true
             setStatusBannerText(getString(R.string.in_call_switching_sim))
             call.disconnect()
-            // Use static handler that survives activity destroy
             finish()
             simSwitchHandler.postDelayed({
                 val uri = TelUris.fromNumber(number)
@@ -1446,8 +1550,6 @@ class InCallActivity : Activity() {
             }, 500)
         }
     }
-
-    // ── Shared styled SIM picker (matches Flutter sim_picker_sheet.dart) ──────
 
     private fun showStyledSimSheet(
         title: String,
@@ -1468,7 +1570,6 @@ class InCallActivity : Activity() {
             }
         }
 
-        // Drag handle
         sheet.addView(View(this).apply {
             background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply {
@@ -1476,7 +1577,6 @@ class InCallActivity : Activity() {
             }
         })
 
-        // Title
         sheet.addView(TextView(this).apply {
             text = title
             setTextColor(themeColors.onSurface)
@@ -1485,7 +1585,6 @@ class InCallActivity : Activity() {
             setPadding(dp(24), dp(16), dp(24), dp(8))
         })
 
-        // SIM options — colors from Flutter SIM icon settings
         for (i in labels.indices) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -1517,7 +1616,6 @@ class InCallActivity : Activity() {
             iconContainer.addView(simIcon)
             row.addView(iconContainer)
 
-            // Label + slot
             val textCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             textCol.addView(TextView(this).apply {
                 text = labels[i]
@@ -1535,7 +1633,6 @@ class InCallActivity : Activity() {
             sheet.addView(row)
         }
 
-        // Bottom padding
         sheet.addView(View(this).apply {
             layoutParams = LinearLayout.LayoutParams(0, dp(16))
         })
@@ -1634,6 +1731,7 @@ class InCallActivity : Activity() {
         val dialog = Dialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         activeDialog = dialog
+
         val sheet = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
@@ -1805,6 +1903,7 @@ class InCallActivity : Activity() {
         loadedContactPhotoKey = null
         loadedContactPhoto = null
         loadedContactPhotoSyncGeneration = -1L
+        isUiResumed = false
         if (activeInstance === this) activeInstance = null
         if (!isChangingConfigurations) {
             expectingUi = false
@@ -1813,11 +1912,12 @@ class InCallActivity : Activity() {
         timerRunning = false
         handler.removeCallbacksAndMessages(null)
         try { boundCall?.unregisterCallback(callCallback) } catch (_: Exception) {}
+        if (::videoController.isInitialized) {
+            videoController.detach()
+        }
         GlyphInCallService.currentCallListeners.remove(currentCallListener)
         GlyphInCallService.callsChangedListeners.remove(callsChangedListener)
         GlyphInCallService.audioStateListeners.remove(audioStateListener)
-        // Final cleanup — always release the wake lock when the activity is
-        // truly destroyed so we never leak it.
         releaseProximityWakeLock()
         GlyphInCallService.instance?.refreshForegroundNotification()
         super.onDestroy()
@@ -1827,6 +1927,7 @@ class InCallActivity : Activity() {
         ensureCallUiOverKeyguard()
         super.onResume()
         LockscreenPopupActivity.dismissIfShowing()
+        isUiResumed = true
         expectingUi = false
         userLeftCallUi = false
         MainActivity.isAppInForeground = true
@@ -1846,9 +1947,6 @@ class InCallActivity : Activity() {
             currentRoute = latestAudio.route
             updateControlStates()
         }
-        // Re-acquire the proximity wake lock if we're in an active/dialing call
-        // on earpiece. This handles the case where the screen turned on (user
-        // pulled phone away) and onResume fired.
         val call = boundCall ?: GlyphInCallService.currentCall
         if (call != null) {
             updateProximityWakeLock(call.state)
@@ -1876,23 +1974,12 @@ class InCallActivity : Activity() {
         }
     }
 
-
     override fun onPause() {
         super.onPause()
-        if (isChangingSim) {
-            // Keep it foreground logically during brief SIM swap jump
-        } else {
+        isUiResumed = false
+        if (!isChangingSim) {
             MainActivity.isAppInForeground = false
         }
-        // IMPORTANT: Do NOT release the proximity wake lock here!
-        // When PROXIMITY_SCREEN_OFF_WAKE_LOCK blanks the screen, Android
-        // fires onPause. Releasing the lock here would immediately un-blank
-        // the screen, defeating the entire purpose. The wake lock is only
-        // released in onDestroy or when the call ends/audio route changes.
-        // Also do NOT treat this as "user left" — proximity pauses look the same.
-        GlyphInCallService.currentCallListeners.remove(currentCallListener)
-        GlyphInCallService.callsChangedListeners.remove(callsChangedListener)
-        GlyphInCallService.audioStateListeners.remove(audioStateListener)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -1992,10 +2079,11 @@ class InCallActivity : Activity() {
      * would otherwise block the proximity wake lock from blanking the screen.
      */
     private fun syncEndCallKeepScreenOn() {
-        val keep = hasProximitySensor &&
+        val videoKeepOn = CallVideoController.isVideoCall(boundCall)
+        val hardwareKeyKeep = hasProximitySensor &&
             !proximityNear &&
             HardwareCallKeys.endWithPower(this)
-        if (keep) {
+        if (videoKeepOn || hardwareKeyKeep) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -2049,18 +2137,64 @@ class InCallActivity : Activity() {
     }
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        // True navigation away (Home / Recents / another app) — not proximity blank.
-        if (incomingUiVisible && isIncoming) {
-            userLeftCallUi = true
-            expectingUi = false
-            GlyphInCallService.instance?.refreshForegroundNotification()
-            finish()
+        if (tryEnterVideoPip()) {
             return
         }
+        // True navigation away (Home / Recents / another app) — not proximity blank.
         userLeftCallUi = true
         expectingUi = false
         GlyphInCallService.instance?.refreshForegroundNotification()
         finish()
+    }
+
+    private fun tryEnterVideoPip(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        val call = boundCall ?: return false
+        if (call.state != Call.STATE_ACTIVE || !CallVideoController.isVideoCall(call)) return false
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return false
+        return try {
+            val pw = if (::videoController.isInitialized && videoController.peerWidth > 0) {
+                videoController.peerWidth
+            } else {
+                9
+            }
+            val ph = if (::videoController.isInitialized && videoController.peerHeight > 0) {
+                videoController.peerHeight
+            } else {
+                16
+            }
+            // Android PiP requires aspect ratio within [1/2.39, 2.39].
+            val rawRatio = pw.toFloat() / ph.toFloat()
+            val aspect = when {
+                rawRatio < 0.45f -> Rational(9, 20)
+                rawRatio > 2.2f -> Rational(20, 9)
+                else -> Rational(pw, ph)
+            }
+            enterPictureInPictureMode(
+                PictureInPictureParams.Builder()
+                    .setAspectRatio(aspect)
+                    .build(),
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "enterPictureInPictureMode failed: ${e.message}")
+            false
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(
+        isInPictureInPictureMode: Boolean,
+        newConfig: Configuration,
+    ) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        isInPipMode = isInPictureInPictureMode
+        updateVideoUiState()
+        if (::videoStageContainer.isInitialized && ::videoController.isInitialized) {
+            videoStageContainer.post {
+                if (!isDestroyed) {
+                    updateRemoteVideoAspect(videoController.peerWidth, videoController.peerHeight)
+                }
+            }
+        }
     }
 
     // ── Incoming Call Overlay ─────────────────────────────────────────────────
@@ -2069,7 +2203,7 @@ class InCallActivity : Activity() {
         incomingOverlay = FrameLayout(this).apply {
             setBackgroundColor(theme.background)
             visibility = View.GONE
-            isClickable = true  // consume touch events
+            isClickable = true
         }
 
         incomingPhotoBackgroundView = ImageView(this).apply {
@@ -2189,14 +2323,16 @@ class InCallActivity : Activity() {
         }
         infoBox.addView(incomingHeaderText)
 
-        // ── Avatar ──
         val avatarSize = dp(110)
         incomingAvatarContainer = ContactAvatarFrameLayout(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 setColor(theme.surfaceContainerHigh)
             }
-            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(24) }
+            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(24)
+            }
         }
         incomingAvatarImageView = ImageView(this).apply {
             layoutParams = FrameLayout.LayoutParams(
@@ -2244,7 +2380,6 @@ class InCallActivity : Activity() {
         }
         infoBox.addView(incomingNameText)
 
-        // Mobile number subtitle (saved contacts only)
         incomingNumberText = TextView(this).apply {
             text = if (info.contactName != null) getString(R.string.in_call_mobile_number, info.number) else ""
             setTextColor(theme.onSurfaceVariant)
@@ -2284,7 +2419,6 @@ class InCallActivity : Activity() {
             }
         }
 
-        // ── Message Button ──
         val msgButton = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -2293,19 +2427,17 @@ class InCallActivity : Activity() {
                 cornerRadius = dp(24).toFloat()
             }
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46)).apply {
-                marginStart = dp(6)
                 marginEnd = dp(6)
+                marginStart = dp(6)
             }
             setPadding(dp(18), 0, dp(20), 0)
             setOnClickListener { showQuickResponseDialog(theme) }
         }
-
         msgButton.addView(ImageView(this).apply {
             setImageResource(android.R.drawable.sym_action_chat)
             setColorFilter(Color.parseColor("#D0BCFF"))
             layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { rightMargin = dp(8) }
         })
-
         msgButton.addView(TextView(this).apply {
             text = getString(R.string.in_call_message)
             setTextColor(theme.onSurfaceVariant)
@@ -2313,7 +2445,6 @@ class InCallActivity : Activity() {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
         })
-
         secondaryActionsRow.addView(msgButton)
 
         endAndAnswerBtn = LinearLayout(this).apply {
@@ -2348,6 +2479,37 @@ class InCallActivity : Activity() {
         endAndAnswerBtn.addView(endAndAnswerLabel)
         secondaryActionsRow.addView(endAndAnswerBtn)
 
+        val voiceOnlyBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(theme.surfaceContainer)
+                cornerRadius = dp(24).toFloat()
+            }
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46)).apply {
+                marginStart = dp(6)
+                marginEnd = dp(6)
+            }
+            setPadding(dp(18), 0, dp(20), 0)
+            setOnClickListener { answerVoiceOnlyCall() }
+        }
+        voiceOnlyBtn.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_handset_answer_bold)
+            setColorFilter(theme.onSurfaceVariant)
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { rightMargin = dp(8) }
+        })
+        voiceOnlyBtn.addView(TextView(this).apply {
+            text = getString(R.string.in_call_answer_voice_only)
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+        })
+        answerVoiceOnlyBtn = voiceOnlyBtn
+        secondaryActionsRow.addView(voiceOnlyBtn)
+
         content.addView(secondaryActionsRow)
 
         val answerControls = buildIncomingAnswerControls(theme)
@@ -2361,8 +2523,6 @@ class InCallActivity : Activity() {
         rootLayout.addView(incomingOverlay, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
-
-        applyCallDisplayPrivacy(Call.STATE_RINGING)
     }
 
     private fun showQuickResponseDialog(theme: ThemeColors) {
@@ -2375,7 +2535,6 @@ class InCallActivity : Activity() {
                     setColor(theme.surfaceContainer)
                     cornerRadius = dp(16).toFloat()
                 }
-
                 val msgs = arrayOf(
                     getString(R.string.quick_reply_in_class),
                     getString(R.string.quick_reply_call_back),
@@ -2390,6 +2549,7 @@ class InCallActivity : Activity() {
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
                         setPadding(dp(24), dp(16), dp(24), dp(16))
                         setOnClickListener {
+                            val call = boundCall ?: GlyphInCallService.currentCall
                             if (index < msgs.size - 1) {
                                 val target = incomingTarget()
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -2422,9 +2582,7 @@ class InCallActivity : Activity() {
         dialog.setOnDismissListener {
             if (activeDialog === dialog) activeDialog = null
         }
-        if (!isFinishing && !isDestroyed) {
-            dialog.show()
-        }
+        dialog.show()
     }
 
     private var appliedAnswerMethod: String? = null
@@ -2467,7 +2625,6 @@ class InCallActivity : Activity() {
             ).apply { leftMargin = dp(24); rightMargin = dp(24); bottomMargin = dp(52) }
         }
 
-        // Track Background
         val trackBg = FrameLayout(this).apply {
             background = GradientDrawable().apply {
                 setColor(theme.surfaceContainer)
@@ -2475,8 +2632,7 @@ class InCallActivity : Activity() {
             }
             layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
-        
-        // Decline text (Left)
+
         trackBg.addView(TextView(this).apply {
             text = getString(R.string.in_call_decline)
             setTextColor(theme.onSurface)
@@ -2486,8 +2642,7 @@ class InCallActivity : Activity() {
                 leftMargin = dp(32)
             }
         })
-        
-        // Answer text (Right)
+
         trackBg.addView(TextView(this).apply {
             text = getString(R.string.in_call_answer)
             setTextColor(theme.onSurface)
@@ -2498,11 +2653,10 @@ class InCallActivity : Activity() {
                 gravity = Gravity.END
             }
         })
-        
+
         container.addView(trackBg)
 
-        // Slide Handle
-        val handleSize = dp(74)
+        val handleSize = dp(72)
         val slideHandle = FrameLayout(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
@@ -2513,15 +2667,14 @@ class InCallActivity : Activity() {
             }
         }
         val phoneIcon = ImageView(this).apply {
-             setImageResource(R.drawable.ic_call_end) // standard phone icon base
-             setColorFilter(if (theme.isLight) theme.background else Color.parseColor("#34A853"))
-             rotation = 135f
-             layoutParams = FrameLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER }
+            setImageResource(R.drawable.ic_call_end)
+            setColorFilter(if (theme.isLight) theme.background else Color.parseColor("#34A853"))
+            rotation = 135f
+            layoutParams = FrameLayout.LayoutParams(dp(34), dp(34)).apply { gravity = Gravity.CENTER }
         }
         slideHandle.addView(phoneIcon)
         container.addView(slideHandle)
 
-        // Touch handling
         var startX = 0f
         var answered = false
         var isDragging = false
@@ -2530,18 +2683,18 @@ class InCallActivity : Activity() {
             if (trackW <= 0f) return@setOnTouchListener true
             val maxSlide = ((trackW / 2f) - (handleSize / 2f) - dp(8).toFloat()).coerceAtLeast(1f)
             when (event.action) {
-                MotionEvent.ACTION_DOWN -> { 
+                MotionEvent.ACTION_DOWN -> {
                     startX = event.rawX
                     answered = false
                     isDragging = true
-                    true 
+                    true
                 }
                 MotionEvent.ACTION_MOVE -> {
                     if (answered || !isDragging) return@setOnTouchListener true
                     val deltaX = event.rawX - startX
                     val clamped = deltaX.coerceIn(-maxSlide, maxSlide)
                     slideHandle.translationX = clamped
-                    
+
                     if (clamped < -maxSlide * 0.8f) { answered = true; declineCall() }
                     if (clamped > maxSlide * 0.8f) { answered = true; answerCall() }
                     true
@@ -2563,7 +2716,6 @@ class InCallActivity : Activity() {
     private fun buildHuaweiDragToAnswer(theme: ThemeColors): FrameLayout {
         val endpointSize = dp(60)
         val handleSize = dp(76)
-        // Smaller inset = endpoints sit nearer screen edges = wider gap from center handle.
         val endpointInset = dp(24)
         val trackHeight = dp(96)
         val snapThreshold = dp(24).toFloat()
@@ -2706,10 +2858,6 @@ class InCallActivity : Activity() {
         return track
     }
 
-    /**
-     * Horizontal dotted guides that pulse outward from the center handle toward
-     * the fixed answer/decline icons (Huawei-style affordance).
-     */
     private class HuaweiOutwardGuideLinesView(context: Context) : View(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
@@ -2820,7 +2968,6 @@ class InCallActivity : Activity() {
             ).apply { bottomMargin = dp(52) }
         }
 
-        // Decline
         val declineCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -2844,7 +2991,6 @@ class InCallActivity : Activity() {
         })
         row.addView(declineCol)
 
-        // Answer
         val answerCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -2894,18 +3040,48 @@ class InCallActivity : Activity() {
     }
 
     private fun answerCall() {
+        val target = incomingTarget()
+        if (CallVideoController.isVideoCall(target) && !CallVideoController.hasCameraPermission(this)) {
+            pendingAnswerVideoAfterCameraPerm = true
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.CAMERA),
+                REQUEST_CAMERA_PERMISSION,
+            )
+            return
+        }
         val service = GlyphInCallService.instance
         if (service != null) {
-            service.answerCall(incomingTarget())
+            service.answerCall(target)
         } else {
-            incomingTarget()?.answer(VideoProfile.STATE_AUDIO_ONLY)
+            val videoState = if (CallVideoController.isVideoCall(target) && CallVideoController.hasCameraPermission(this)) {
+                VideoProfile.STATE_BIDIRECTIONAL
+            } else {
+                VideoProfile.STATE_AUDIO_ONLY
+            }
+            target?.answer(videoState)
+        }
+    }
+
+    private fun answerVoiceOnlyCall() {
+        val target = incomingTarget() ?: return
+        val service = GlyphInCallService.instance
+        if (service != null) {
+            service.answerCall(target, VideoProfile.STATE_AUDIO_ONLY)
+        } else {
+            target.answer(VideoProfile.STATE_AUDIO_ONLY)
         }
     }
 
     private fun answerWaitingAndEndCurrent() {
         val ringing = incomingTarget() ?: return
-        GlyphInCallService.instance?.answerWaitingAndEndCurrent(ringing)
-            ?: ringing.answer(VideoProfile.STATE_AUDIO_ONLY)
+        val videoState = if (CallVideoController.isVideoCall(ringing) && CallVideoController.hasCameraPermission(this)) {
+            VideoProfile.STATE_BIDIRECTIONAL
+        } else {
+            VideoProfile.STATE_AUDIO_ONLY
+        }
+        GlyphInCallService.instance?.answerWaitingAndEndCurrent(ringing, videoState)
+            ?: ringing.answer(videoState)
     }
 
     private fun declineCall() {
@@ -2925,8 +3101,13 @@ class InCallActivity : Activity() {
     private fun toggleKeypad() {
         isKeypadVisible = !isKeypadVisible
         keypadContainer.visibility = if (isKeypadVisible) View.VISIBLE else View.GONE
+        if (isKeypadVisible && videoControlsHidden) {
+            videoControlsHidden = false
+            updateVideoUiState()
+        }
         updateKeypadBottomMargin()
         updateControlStates()
+        updateVideoUiState()
     }
 
     private fun updateKeypadBottomMargin() {
@@ -2980,7 +3161,6 @@ class InCallActivity : Activity() {
             ).apply { bottomMargin = dp(10) }
         }
 
-        // Close button at top left using a Unicode X
         val closeBtn = TextView(this).apply {
             text = "✕"
             setTextColor(theme.onSurfaceVariant)
@@ -3034,16 +3214,16 @@ class InCallActivity : Activity() {
                     gravity = Gravity.CENTER
                     background = GradientDrawable().apply {
                         shape = GradientDrawable.RECTANGLE
-                        cornerRadius = dp(35).toFloat()
+                        cornerRadius = dp(32).toFloat()
                         setColor(theme.surfaceContainer)
                     }
-                    layoutParams = LinearLayout.LayoutParams(0, dp(64), 1f).apply {
-                        setMargins(dp(6), dp(6), dp(6), dp(6))
+                    layoutParams = LinearLayout.LayoutParams(0, dp(60), 1f).apply {
+                        setMargins(dp(5), dp(5), dp(5), dp(5))
                     }
-                    
+
                     addView(TextView(this@InCallActivity).apply {
                         text = key; setTextColor(theme.onSurface)
-                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
                         DialerTypefaces.apply(this, DialerTypefaces.Role.dialKey)
                         gravity = Gravity.CENTER
                     })
@@ -3094,6 +3274,8 @@ class InCallActivity : Activity() {
         }
         rootLayout.addView(callPhotoBackgroundView)
         rootLayout.addView(callPhotoScrimView)
+
+        buildVideoStage(theme)
 
         mainContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3233,14 +3415,16 @@ class InCallActivity : Activity() {
         }
         topSection.addView(simLabel)
 
-        // Avatar
         val avatarSize = dp(104)
         avatarContainer = ContactAvatarFrameLayout(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 setColor(theme.surfaceContainerHigh)
             }
-            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(20) }
+            layoutParams = LinearLayout.LayoutParams(avatarSize, avatarSize).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dp(20)
+            }
         }
         avatarImageView = ImageView(this).apply {
             layoutParams = FrameLayout.LayoutParams(
@@ -3271,7 +3455,14 @@ class InCallActivity : Activity() {
             DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle); gravity = Gravity.CENTER
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14); leftMargin = dp(20); rightMargin = dp(20) }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(14)
+                leftMargin = dp(20)
+                rightMargin = dp(20)
+            }
         }
         topSection.addView(nameText)
 
@@ -3280,12 +3471,21 @@ class InCallActivity : Activity() {
             gravity = Gravity.CENTER; visibility = View.GONE
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4); leftMargin = dp(24); rightMargin = dp(24) }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(4)
+                leftMargin = dp(24)
+                rightMargin = dp(24)
+            }
         }
         topSection.addView(numberText)
 
         statusText = TextView(this).apply {
-            text = getString(R.string.in_call_calling); setTextColor(theme.onSurfaceVariant); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            text = getString(R.string.in_call_calling)
+            setTextColor(theme.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) }
         }
@@ -3332,7 +3532,11 @@ class InCallActivity : Activity() {
         topSection.addView(manageConferenceBtn)
 
         topScrollView.addView(topSection)
+        topSection.setOnClickListener { toggleVideoControlsVisibility() }
         mainContent.addView(topScrollView)
+
+        videoActionBar = buildVideoActionBar(theme)
+        mainContent.addView(videoActionBar)
 
         // ── Bottom Controls Container (3x2 grid + End Call) ──
         bottomControlsContainer = LinearLayout(this).apply {
@@ -3353,10 +3557,8 @@ class InCallActivity : Activity() {
         bottomControlsContainer.addView(buildEndCallButton(theme))
         mainContent.addView(bottomControlsContainer)
 
-        // Add main flow to root
         rootLayout.addView(mainContent, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
-        // Add keypad overlay on top of everything
         keypadContainer = buildKeypadSection(theme)
         rootLayout.addView(keypadContainer)
 
@@ -3601,9 +3803,7 @@ class InCallActivity : Activity() {
         dialog.setOnDismissListener {
             if (activeDialog === dialog) activeDialog = null
         }
-        if (!isFinishing && !isDestroyed) {
-            dialog.show()
-        }
+        dialog.show()
     }
 
     private fun showMoreMenu(theme: ThemeColors) {
@@ -3621,7 +3821,6 @@ class InCallActivity : Activity() {
             setPadding(dp(24), dp(16), dp(24), dp(32))
         }
 
-        // Handle
         sheet.addView(View(this).apply {
             background = GradientDrawable().apply { setColor(Color.parseColor("#49454F")); cornerRadius = dp(2).toFloat() }
             layoutParams = LinearLayout.LayoutParams(dp(32), dp(4)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(20) }
@@ -3686,6 +3885,15 @@ class InCallActivity : Activity() {
             opt(getString(R.string.in_call_change_sim)) { changeSim() }
         }
 
+        if (!CallVideoController.isVideoCall(call) && !GlyphInCallService.isConferenceCall(call)) {
+            opt(
+                getString(R.string.in_call_video_call),
+                enabled = CallVideoController.canUpgradeToVideo(call),
+            ) {
+                videoController.requestUpgradeToVideo()
+            }
+        }
+
         dialog.setContentView(sheet)
         dialog.window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -3698,6 +3906,462 @@ class InCallActivity : Activity() {
         if (!isFinishing && !isDestroyed) {
             dialog.show()
         }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            REQUEST_CAMERA_PERMISSION -> {
+                val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+                val pendingAns = pendingAnswerVideoAfterCameraPerm
+                pendingAnswerVideoAfterCameraPerm = false
+                if (pendingAns) {
+                    val target = incomingTarget()
+                    val videoState = if (granted) VideoProfile.STATE_BIDIRECTIONAL else VideoProfile.STATE_AUDIO_ONLY
+                    GlyphInCallService.instance?.answerCall(target, videoState) ?: target?.answer(videoState)
+                    if (!granted) {
+                        Toast.makeText(
+                            this,
+                            getString(R.string.in_call_camera_permission_required),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                    return
+                }
+                if (::videoController.isInitialized) {
+                    videoController.onCameraPermissionResult(granted)
+                }
+                if (!granted) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.in_call_camera_permission_required),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (::videoController.isInitialized) {
+            videoController.setDisplayRotation(currentDisplayRotation())
+            updateRemoteVideoAspect(videoController.peerWidth, videoController.peerHeight)
+        }
+    }
+
+    private fun currentDisplayRotation(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            display?.rotation ?: Surface.ROTATION_0
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.rotation
+        }
+    }
+
+    private fun requestCameraPermissionForVideo() {
+        if (CallVideoController.hasCameraPermission(this)) return
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.CAMERA),
+            REQUEST_CAMERA_PERMISSION,
+        )
+    }
+
+    private fun buildVideoStage(theme: ThemeColors) {
+        videoStageContainer = FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            visibility = View.GONE
+            setOnClickListener { toggleVideoControlsVisibility() }
+        }
+
+        remoteVideoView = TextureView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                Gravity.CENTER,
+            )
+            surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                    if (::videoController.isInitialized) {
+                        videoController.setDisplayTexture(surface)
+                        updateRemoteVideoAspect(videoController.peerWidth, videoController.peerHeight)
+                    }
+                }
+
+                override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
+
+                override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                    if (::videoController.isInitialized) {
+                        videoController.setDisplayTexture(null)
+                    }
+                    return true
+                }
+
+                override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+            }
+        }
+        videoStageContainer.addView(remoteVideoView)
+
+        videoTopScrim = View(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(Color.parseColor("#B3000000"), Color.TRANSPARENT),
+            )
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                dp(160),
+                Gravity.TOP,
+            )
+        }
+        videoStageContainer.addView(videoTopScrim)
+
+        videoBottomScrim = View(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.BOTTOM_TOP,
+                intArrayOf(Color.parseColor("#CC000000"), Color.TRANSPARENT),
+            )
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                dp(260),
+                Gravity.BOTTOM,
+            )
+        }
+        videoStageContainer.addView(videoBottomScrim)
+
+        localPreviewCard = FrameLayout(this).apply {
+            visibility = View.GONE
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#1C1B1F"))
+                cornerRadius = dp(16).toFloat()
+                setStroke(dp(1), Color.parseColor("#55FFFFFF"))
+            }
+            clipToOutline = true
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setRoundRect(0, 0, view.width, view.height, dp(16).toFloat())
+                }
+            }
+            layoutParams = FrameLayout.LayoutParams(dp(104), dp(156), Gravity.TOP or Gravity.END).apply {
+                topMargin = dp(48)
+                rightMargin = dp(16)
+            }
+            setOnClickListener {
+                if (::videoController.isInitialized) {
+                    videoController.swapCamera()
+                }
+            }
+        }
+
+        localVideoView = TextureView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            )
+            surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                    if (::videoController.isInitialized) {
+                        videoController.setPreviewTexture(surface)
+                    }
+                }
+
+                override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
+
+                override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                    if (::videoController.isInitialized) {
+                        videoController.setPreviewTexture(null)
+                    }
+                    return true
+                }
+
+                override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+            }
+        }
+        localPreviewCard.addView(localVideoView)
+        videoStageContainer.addView(localPreviewCard)
+
+        rootLayout.addView(
+            videoStageContainer,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+            ),
+        )
+    }
+
+    private fun buildVideoActionBar(theme: ThemeColors): LinearLayout {
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                bottomMargin = dp(10)
+            }
+        }
+
+        fun makeVideoChip(iconRes: Int, text: String, onClick: () -> Unit): Triple<LinearLayout, ImageView, TextView> {
+            val icon = ImageView(this).apply {
+                setImageResource(iconRes)
+                setColorFilter(Color.WHITE)
+                layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(8) }
+            }
+            val label = TextView(this).apply {
+                this.text = text
+                setTextColor(Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+            }
+            val pill = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    setColor(Color.parseColor("#991C1B1F"))
+                    cornerRadius = dp(22).toFloat()
+                    setStroke(dp(1), Color.parseColor("#44FFFFFF"))
+                }
+                setPadding(dp(14), dp(10), dp(16), dp(10))
+                addView(icon)
+                addView(label)
+                setOnClickListener { onClick() }
+            }
+            return Triple(pill, icon, label)
+        }
+
+        val cam = makeVideoChip(R.drawable.ic_videocam, getString(R.string.in_call_video_off)) {
+            if (::videoController.isInitialized) {
+                videoController.toggleLocalCamera()
+            }
+        }
+        videoCameraToggleBtn = cam.first
+        videoCameraToggleIcon = cam.second
+        videoCameraToggleLabel = cam.third
+        (videoCameraToggleBtn.layoutParams as? LinearLayout.LayoutParams)?.marginEnd = dp(10)
+        bar.addView(videoCameraToggleBtn)
+
+        val swap = makeVideoChip(R.drawable.ic_flip_camera_android, getString(R.string.in_call_swap_camera)) {
+            if (::videoController.isInitialized) {
+                videoController.swapCamera()
+            }
+        }
+        swapCameraBtn = swap.first
+        swapCameraIcon = swap.second
+        swapCameraLabel = swap.third
+        bar.addView(swapCameraBtn)
+
+        return bar
+    }
+
+    private fun syncVideoCallState() {
+        if (!::videoController.isInitialized) return
+        val call = boundCall
+        videoController.syncCall(call)
+        updateVideoUiState()
+    }
+
+    private fun updateVideoUiState() {
+        if (!::videoStageContainer.isInitialized) return
+        val call = boundCall
+        val state = call?.state ?: Call.STATE_DISCONNECTED
+        val isEnded = state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING
+        val isRinging = GlyphInCallService.isRingingState(state)
+        val isVideo = CallVideoController.isVideoCall(call) && !isRinging && !isEnded
+
+        if (!isVideo) {
+            videoControlsHidden = false
+            if (videoStageContainer.visibility != View.GONE) {
+                videoStageContainer.visibility = View.GONE
+            }
+            videoActionBar.visibility = View.GONE
+            localPreviewCard.visibility = View.GONE
+            topScrollView.visibility = View.VISIBLE
+            bottomControlsContainer.visibility = View.VISIBLE
+            nameText.setTextColor(themeColors.onSurface)
+            nameText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
+            numberText.setTextColor(themeColors.onSurfaceVariant)
+            simLabel.setTextColor(themeColors.onSurfaceVariant)
+            durationText.setTextColor(themeColors.onSurfaceVariant)
+            applyCallDisplayPrivacy(state)
+            updateProximityWakeLock(state)
+            return
+        }
+
+        if (videoStageContainer.visibility != View.VISIBLE) {
+            videoStageContainer.visibility = View.VISIBLE
+        }
+        avatarContainer.visibility = View.GONE
+        callPhotoBackgroundView.visibility = View.GONE
+        callPhotoScrimView.visibility = View.GONE
+
+        val txEnabled = CallVideoController.isTxEnabled(call)
+        val showLocalPreview = !isInPipMode && txEnabled && !isKeypadVisible && state != Call.STATE_HOLDING
+        localPreviewCard.visibility = if (showLocalPreview) View.VISIBLE else View.GONE
+
+        val canToggleControls = state == Call.STATE_ACTIVE && !isKeypadVisible
+        if (!canToggleControls) videoControlsHidden = false
+
+        val hideChrome = isInPipMode || videoControlsHidden
+        val chromeVis = if (hideChrome) View.INVISIBLE else View.VISIBLE
+        topScrollView.visibility = chromeVis
+        bottomControlsContainer.visibility = chromeVis
+        videoActionBar.visibility = if (hideChrome) View.GONE else View.VISIBLE
+        videoTopScrim.visibility = if (isInPipMode) View.GONE else View.VISIBLE
+        videoBottomScrim.visibility = if (isInPipMode) View.GONE else View.VISIBLE
+
+        nameText.setTextColor(Color.WHITE)
+        nameText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+        numberText.setTextColor(Color.parseColor("#E0E0E0"))
+        simLabel.setTextColor(Color.parseColor("#E0E0E0"))
+        durationText.setTextColor(Color.parseColor("#E0E0E0"))
+
+        videoCameraToggleIcon.setImageResource(
+            if (txEnabled) R.drawable.ic_videocam else R.drawable.ic_videocam_off,
+        )
+        videoCameraToggleLabel.text = getString(
+            if (txEnabled) R.string.in_call_video_off else R.string.in_call_video_on,
+        )
+        val canSwap = txEnabled && videoController.canSwapCamera()
+        swapCameraBtn.isEnabled = canSwap
+        swapCameraBtn.isClickable = canSwap
+        swapCameraBtn.alpha = if (canSwap) 1f else 0.42f
+
+        updateProximityWakeLock(state)
+    }
+
+    private fun toggleVideoControlsVisibility() {
+        val call = boundCall ?: return
+        if (!CallVideoController.isVideoCall(call) || call.state != Call.STATE_ACTIVE || isKeypadVisible) return
+        videoControlsHidden = !videoControlsHidden
+        updateVideoUiState()
+    }
+
+    private fun updateRemoteVideoAspect(peerW: Int, peerH: Int) {
+        if (!::remoteVideoView.isInitialized || !::videoStageContainer.isInitialized) return
+        val containerW = videoStageContainer.width
+        val containerH = videoStageContainer.height
+        if (containerW <= 0 || containerH <= 0 || peerW <= 0 || peerH <= 0) return
+
+        val containerRatio = containerW.toFloat() / containerH.toFloat()
+        val videoRatio = peerW.toFloat() / peerH.toFloat()
+        val targetW: Int
+        val targetH: Int
+        if (videoRatio > containerRatio) {
+            targetW = containerW
+            targetH = (containerW / videoRatio).toInt().coerceAtLeast(1)
+        } else {
+            targetH = containerH
+            targetW = (containerH * videoRatio).toInt().coerceAtLeast(1)
+        }
+        val lp = remoteVideoView.layoutParams as? FrameLayout.LayoutParams ?: return
+        if (lp.width != targetW || lp.height != targetH) {
+            lp.width = targetW
+            lp.height = targetH
+            lp.gravity = Gravity.CENTER
+            remoteVideoView.layoutParams = lp
+        }
+    }
+
+    private fun handleIncomingVideoSessionRequest(requestedProfile: VideoProfile) {
+        val call = boundCall ?: return
+        val requestedVideo = VideoProfile.isVideo(requestedProfile.videoState)
+        if (!requestedVideo) {
+            videoController.respondToUpgradeRequest(requestedProfile, acceptVideo = true)
+            updateVideoUiState()
+            return
+        }
+        if (CallVideoController.isVideoCall(call)) {
+            // Mirror/camera pause-resume update on an active video session.
+            videoController.respondToUpgradeRequest(requestedProfile, acceptVideo = true)
+            updateVideoUiState()
+            return
+        }
+
+        dismissActiveDialog()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        activeDialog = dialog
+
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(themeColors.surfaceContainer)
+                cornerRadius = dp(24).toFloat()
+            }
+            setPadding(dp(24), dp(22), dp(24), dp(20))
+        }
+        card.addView(TextView(this).apply {
+            text = getString(R.string.in_call_video_upgrade_title)
+            setTextColor(themeColors.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.pageTitle)
+        })
+        card.addView(TextView(this).apply {
+            text = getString(R.string.in_call_video_upgrade_message)
+            setTextColor(themeColors.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                topMargin = dp(8)
+                bottomMargin = dp(20)
+            }
+        })
+
+        val btnRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.END
+        }
+        btnRow.addView(TextView(this).apply {
+            text = getString(R.string.in_call_decline)
+            setTextColor(themeColors.onSurfaceVariant)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+            setPadding(dp(16), dp(10), dp(16), dp(10))
+            setOnClickListener {
+                dialog.dismiss()
+                videoController.respondToUpgradeRequest(requestedProfile, acceptVideo = false)
+            }
+        })
+        btnRow.addView(TextView(this).apply {
+            text = getString(R.string.in_call_accept)
+            setTextColor(Color.parseColor("#34A853"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+            setPadding(dp(16), dp(10), dp(16), dp(10))
+            setOnClickListener {
+                dialog.dismiss()
+                if (!CallVideoController.hasCameraPermission(this@InCallActivity)) {
+                    requestCameraPermissionForVideo()
+                }
+                videoController.respondToUpgradeRequest(requestedProfile, acceptVideo = true)
+                updateVideoUiState()
+            }
+        })
+        card.addView(btnRow)
+
+        dialog.setContentView(card)
+        dialog.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setGravity(Gravity.CENTER)
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }
+        dialog.setOnCancelListener {
+            videoController.respondToUpgradeRequest(requestedProfile, acceptVideo = false)
+        }
+        dialog.setOnDismissListener {
+            if (activeDialog === dialog) activeDialog = null
+        }
+        if (!isFinishing && !isDestroyed) dialog.show()
     }
 
     private fun launchAddCallDialpad() {
@@ -3717,7 +4381,6 @@ class InCallActivity : Activity() {
     }
 
     private fun applyEdgeToEdge(theme: ThemeColors) {
-        // Draw edge-to-edge with visible system bars over a solid call background.
         @Suppress("DEPRECATION")
         window.apply {
             clearFlags(
@@ -3758,6 +4421,16 @@ class InCallActivity : Activity() {
             mainContent.setPadding(0, bars.top, 0, lastBottomInset)
             if (::incomingContent.isInitialized) {
                 incomingContent.setPadding(0, bars.top, 0, lastBottomInset)
+            }
+            if (::localPreviewCard.isInitialized) {
+                val previewLp = localPreviewCard.layoutParams as? FrameLayout.LayoutParams
+                if (previewLp != null && previewLp.topMargin != bars.top + dp(12)) {
+                    previewLp.topMargin = bars.top + dp(12)
+                    localPreviewCard.layoutParams = previewLp
+                }
+            }
+            if (::videoController.isInitialized) {
+                updateRemoteVideoAspect(videoController.peerWidth, videoController.peerHeight)
             }
             updateKeypadBottomMargin()
             WindowInsetsCompat.CONSUMED

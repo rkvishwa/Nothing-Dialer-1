@@ -71,14 +71,18 @@ Future<void> showFloatingDialpad(
   BuildContext context, {
   String initialDigits = '',
   required Future<void> Function(String digits, int simIndex) onCall,
+  Future<void> Function(String digits, int simIndex)? onVideoCall,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     useSafeArea: true,
-    builder: (_) =>
-        _FloatingDialpad(initialDigits: initialDigits, onCall: onCall),
+    builder: (_) => _FloatingDialpad(
+      initialDigits: initialDigits,
+      onCall: onCall,
+      onVideoCall: onVideoCall,
+    ),
   );
 }
 
@@ -105,8 +109,13 @@ class _IndexedContact {
 class _FloatingDialpad extends StatefulWidget {
   final String initialDigits;
   final Future<void> Function(String digits, int simIndex) onCall;
+  final Future<void> Function(String digits, int simIndex)? onVideoCall;
 
-  const _FloatingDialpad({required this.initialDigits, required this.onCall});
+  const _FloatingDialpad({
+    required this.initialDigits,
+    required this.onCall,
+    this.onVideoCall,
+  });
 
   @override
   State<_FloatingDialpad> createState() => _FloatingDialpadState();
@@ -296,6 +305,12 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     _numberController.clear();
   }
 
+  bool _isUssdInput(String raw) {
+    final trimmed = raw.trim();
+    return trimmed.endsWith('#') &&
+        (trimmed.startsWith('*') || trimmed.startsWith('#'));
+  }
+
   Future<void> _placeCall() async {
     if (_numberController.text.isEmpty) {
       final prefs = await SharedPreferences.getInstance();
@@ -310,11 +325,21 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
       return;
     }
     HapticFeedback.heavyImpact();
-    await _dialNumber(_numberController.text);
+    await _dialNumber(_numberController.text, video: false);
   }
 
-  Future<void> _dialNumber(String number) async {
+  Future<void> _placeVideoCall() async {
+    final number = _numberController.text;
+    if (number.isEmpty || _isUssdInput(number) || widget.onVideoCall == null) {
+      return;
+    }
+    HapticFeedback.heavyImpact();
+    await _dialNumber(number, video: true);
+  }
+
+  Future<void> _dialNumber(String number, {bool video = false}) async {
     if (number.isEmpty || _calling) return;
+    if (video && (_isUssdInput(number) || widget.onVideoCall == null)) return;
 
     // Show SIM picker first
     final simIndex = await showSimPicker(context);
@@ -323,7 +348,8 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
 
     setState(() => _calling = true);
     try {
-      await widget.onCall(number, simIndex);
+      final action = video ? widget.onVideoCall! : widget.onCall;
+      await action(number, simIndex);
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('last_dialed_number', number);
     } finally {
@@ -767,13 +793,25 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
   }
 
   Widget _buildBottomRow(bool hasDigits) {
+    final l10n = AppLocalizations.of(context);
+    final videoEnabled =
+        hasDigits && !_calling && !_isUssdInput(_numberController.text);
+    final hasVideoAction = widget.onVideoCall != null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Call button
+          if (hasVideoAction) const SizedBox(width: 70),
           _CallButton(calling: _calling, enabled: hasDigits, onTap: _placeCall),
+          if (hasVideoAction) ...[
+            const SizedBox(width: 14),
+            _VideoCallButton(
+              enabled: videoEnabled,
+              tooltip: l10n.videoCall,
+              onTap: _placeVideoCall,
+            ),
+          ],
         ],
       ),
     );
@@ -942,6 +980,57 @@ class _CallButton extends StatelessWidget {
                       : Theme.of(context).colorScheme.onSurfaceVariant,
                   size: 32,
                 ),
+        ),
+      ),
+    );
+  }
+}
+
+class _VideoCallButton extends StatelessWidget {
+  final bool enabled;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  const _VideoCallButton({
+    required this.enabled,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: enabled ? onTap : null,
+          borderRadius: BorderRadius.circular(28),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: enabled
+                  ? cs.surfaceContainerHigh
+                  : cs.surfaceContainerHighest.withValues(alpha: 0.45),
+              border: Border.all(
+                color: enabled
+                    ? cs.outline.withValues(alpha: 0.35)
+                    : Colors.transparent,
+              ),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.videocam_outlined,
+              color: enabled
+                  ? cs.onSurface
+                  : cs.onSurfaceVariant.withValues(alpha: 0.5),
+              size: 24,
+            ),
+          ),
         ),
       ),
     );
