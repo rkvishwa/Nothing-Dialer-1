@@ -104,6 +104,7 @@ class _DialerShellState extends State<DialerShell>
     if (state == AppLifecycleState.resumed) {
       unawaited(_syncCallStateFromNative());
       ContactSyncListener.onAppResumed();
+      _maybeClearMissedNotifications(_currentIndex);
     }
   }
 

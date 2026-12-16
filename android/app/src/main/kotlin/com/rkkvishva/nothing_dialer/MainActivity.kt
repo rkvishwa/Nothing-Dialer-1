@@ -295,14 +295,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "clearMissedCalls" -> {
-                    MissedCallNotifier.cancel(this@MainActivity)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        try {
-                            (getSystemService(TELECOM_SERVICE) as TelecomManager)
-                                .cancelMissedCallsNotification()
-                        } catch (_: Exception) {
-                        }
-                    }
+                    MissedCallNotifier.clearAll(this@MainActivity)
                     result.success(null)
                 }
                 "consumePendingOpenTab" -> {
