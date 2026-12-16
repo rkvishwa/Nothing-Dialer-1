@@ -6,8 +6,10 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../services/blocking_manager.dart';
+import '../services/call_history_helpers.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
 import '../services/contact_by_phone.dart';
@@ -15,6 +17,7 @@ import '../services/dialer_contacts_loader.dart';
 import '../services/japanese_contact_sort.dart';
 import '../services/contact_photo_style.dart';
 import '../services/favourites_manager.dart';
+import '../services/native_call_log.dart';
 import '../services/recents_compute.dart';
 import '../services/l10n_format.dart';
 import '../services/voice_search.dart';
@@ -247,11 +250,19 @@ class _RecentsScreenState extends State<RecentsScreen>
   Future<void> _maybeReloadCallLogIfNewer() async {
     if (!mounted || _permissionDenied || _loading) return;
     try {
-      final fresh = await CallLog.get();
+      final summary = await NativeCallLog.getSummary();
       if (!mounted) return;
-      final list = fresh.toList()
-        ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
-      if (list.isEmpty) {
+      if (summary != null) {
+        if (summary.count == _entries.length &&
+            summary.latestTimestampMs == _lastMaxTimestampMs) {
+          return;
+        }
+        await _loadCallLog();
+        return;
+      }
+      final fresh = await NativeCallLog.query();
+      if (!mounted) return;
+      if (fresh.isEmpty) {
         if (_entries.isNotEmpty) {
           _entries = [];
           _lastMaxTimestampMs = null;
@@ -259,9 +270,9 @@ class _RecentsScreenState extends State<RecentsScreen>
         }
         return;
       }
-      final maxTs = list.first.timestamp;
-      if (maxTs != _lastMaxTimestampMs || list.length != _entries.length) {
-        _entries = list;
+      final maxTs = fresh.first.timestamp;
+      if (maxTs != _lastMaxTimestampMs || fresh.length != _entries.length) {
+        _entries = fresh;
         _lastMaxTimestampMs = maxTs;
         await _scheduleRebuild();
       }
@@ -315,7 +326,7 @@ class _RecentsScreenState extends State<RecentsScreen>
     }
 
     try {
-      final entries = await CallLog.get();
+      final entries = await NativeCallLog.query();
       await BlockingManager.refreshBlockedNumbers();
 
       if (!mounted || loadSerial != _callLogLoadSerial) return;
@@ -765,6 +776,7 @@ class _RecentsScreenState extends State<RecentsScreen>
         onLongPress: (Offset globalPosition) =>
             _showOptions(item, globalPosition),
         onContactActionTap: () => _handleContactAction(item),
+        onHistoryChanged: _loadCallLog,
       );
     }
     return const SizedBox.shrink();
@@ -1242,6 +1254,7 @@ class _RecentsScreenState extends State<RecentsScreen>
               ),
               TextButton(
                 onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
                   Navigator.pop(context);
                   try {
                     final contacts = await ContactsCache.load(
@@ -1267,17 +1280,17 @@ class _RecentsScreenState extends State<RecentsScreen>
                     }
 
                     if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
+                      messenger.showSnackBar(
                         SnackBar(
                           content: Text(l10n.blocked),
-                          backgroundColor: Color(0xFF333333),
+                          backgroundColor: const Color(0xFF333333),
                         ),
                       );
                       _loadCallLog();
                     }
                   } catch (e) {
                     if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
+                      messenger.showSnackBar(
                         SnackBar(
                           content: Text(l10n.couldNotBlock),
                           backgroundColor: const Color(0xFF333333),
@@ -1397,38 +1410,92 @@ class _RecentsScreenState extends State<RecentsScreen>
   }
 
   Future<void> _deleteCallLog(_GroupedCall group) async {
-    for (final entry in group.entries) {
-      if (entry.id != null) {
-        await CallLog.deleteCallLog(entry.id!);
+    final l10n = AppLocalizations.of(context);
+    if (group.entries.length > 1) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.confirmDeleteAllCalls),
+          content: Text(
+            l10n.recentsDeleteGroupConfirmBody(group.entries.length),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'select'),
+              child: Text(l10n.historySelectCalls),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'all'),
+              child: Text(
+                l10n.recentsDeleteGroupAll(group.entries.length),
+                style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+              ),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || choice == null) return;
+      if (choice == 'select') {
+        final display = group.name.trim().isNotEmpty ? group.name : null;
+        final deleted = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (_) => CallHistoryScreen(
+              number: group.number,
+              contactName: display,
+              initialSelectionMode: true,
+            ),
+          ),
+        );
+        if (deleted == true && mounted) {
+          await _loadCallLog();
+        }
+        return;
       }
     }
-    _loadCallLog(); // Refresh list after deletion
-  }
 
-  Color _callTypeColor(CallType? type) {
-    switch (type) {
-      case CallType.missed:
-      case CallType.rejected:
-        return const Color(0xFFFF453A); // red
-      case CallType.incoming:
-        return Color(0xFF30D158); // green
-      default:
-        return Theme.of(context).colorScheme.onSurfaceVariant;
+    final payload = group.entries
+        .where((e) => (e.id ?? '').trim().isNotEmpty)
+        .map(
+          (e) => {
+            'id': e.id,
+            'number': e.number ?? group.number,
+            'timestamp': e.timestamp ?? 0,
+            'duration': e.duration ?? 0,
+          },
+        )
+        .toList();
+    if (payload.isNotEmpty) {
+      try {
+        final res = await _channel.invokeMapMethod<String, dynamic>(
+          'deleteCallLogs',
+          {'entries': payload},
+        );
+        final deletedCount = (res?['deletedCount'] as num?)?.toInt() ?? 0;
+        if (mounted && deletedCount > 0) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.historyDeletedResult(deletedCount))),
+          );
+        }
+      } catch (e) {
+        debugPrint('RecentsScreen: deleteCallLogs failed: $e');
+      }
+    }
+    if (mounted) {
+      await _loadCallLog();
     }
   }
 
-  IconData _callTypeIcon(CallType? type) {
-    switch (type) {
-      case CallType.missed:
-        return Icons.call_missed;
-      case CallType.rejected:
-        return Icons.call_missed_outgoing;
-      case CallType.incoming:
-        return Icons.call_received;
-      default:
-        return Icons.call_made;
-    }
-  }
+  Color _callTypeColor(CallType? type) => callTypeVisualColor(
+    type,
+    defaultColor: Theme.of(context).colorScheme.onSurfaceVariant,
+  );
+
+  IconData _callTypeIcon(CallType? type) => callTypeIconData(type);
 
   // ── Build ───────────────────────────────────────────────────────────────────
 
@@ -1609,31 +1676,45 @@ class _RecentsScreenState extends State<RecentsScreen>
     );
   }
 
+  Future<void> _invokeRecentsCall(
+    String number,
+    int simIndex, {
+    bool video = false,
+  }) async {
+    try {
+      await _channel.invokeMethod(
+        video ? 'placeVideoCall' : 'placeCallWithSim',
+        {'number': number, 'simIndex': simIndex},
+      );
+    } on PlatformException catch (e) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        final msg = video
+            ? (e.message?.isNotEmpty == true
+                  ? e.message!
+                  : l10n.couldNotPlaceVideoCall)
+            : l10n.callError(e.message ?? '');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            backgroundColor: Theme.of(
+              context,
+            ).colorScheme.surfaceContainerHighest,
+          ),
+        );
+      }
+    }
+  }
+
   void importFloatingDialpad(String number) {
     // Show the floating dialpad directly from recents screen
     showFloatingDialpad(
       context,
       initialDigits: number,
-      onCall: (digits, simIndex) async {
-        try {
-          await _channel.invokeMethod('placeCallWithSim', {
-            'number': digits,
-            'simIndex': simIndex,
-          });
-        } on PlatformException catch (e) {
-          if (mounted) {
-            final l10n = AppLocalizations.of(context);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.callError(e.message ?? '')),
-                backgroundColor: Theme.of(
-                  context,
-                ).colorScheme.surfaceContainerHighest,
-              ),
-            );
-          }
-        }
-      },
+      onCall: (digits, simIndex) =>
+          _invokeRecentsCall(digits, simIndex, video: false),
+      onVideoCall: (digits, simIndex) =>
+          _invokeRecentsCall(digits, simIndex, video: true),
     );
   }
 }
@@ -1648,6 +1729,7 @@ class _CallTile extends StatefulWidget {
   final VoidCallback onCallTap;
   final void Function(Offset) onLongPress;
   final VoidCallback onContactActionTap;
+  final VoidCallback onHistoryChanged;
 
   const _CallTile({
     required this.group,
@@ -1657,6 +1739,7 @@ class _CallTile extends StatefulWidget {
     required this.onCallTap,
     required this.onLongPress,
     required this.onContactActionTap,
+    required this.onHistoryChanged,
   });
 
   @override
@@ -1703,6 +1786,65 @@ class _CallTileState extends State<_CallTile>
         _frequentTimesExpanded = false;
       }
     });
+  }
+
+  Widget _buildExpandedEntryDetailRow(
+    BuildContext context,
+    CallLogEntry entry,
+    String relativeTime,
+    AppLocalizations l10n,
+  ) {
+    final cs = Theme.of(context).colorScheme;
+    final locale = Localizations.localeOf(context).toString();
+    final dt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+    final clockTime = (entry.timestamp ?? 0) > 0
+        ? DateFormat.jm(locale).format(dt)
+        : '';
+    final typeText = callTypeLabel(l10n, entry.callType);
+    final outcome = callOutcomeDetailLabel(
+      l10n,
+      entry,
+      (sec) => CallHistoryHelpers.formatDurationLabel(l10n, sec),
+    );
+    final simName = entry.simDisplayName?.trim() ?? '';
+    final parts = <String>[
+      if (typeText.isNotEmpty) typeText,
+      if (clockTime.isNotEmpty) '$clockTime ($relativeTime)' else relativeTime,
+      if (outcome.isNotEmpty && outcome != typeText) outcome,
+      if (simName.isNotEmpty) simName,
+    ];
+    final entryColor = callTypeVisualColor(
+      entry.callType,
+      defaultColor: cs.onSurfaceVariant,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Row(
+        children: [
+          Icon(
+            callTypeIconData(entry.callType),
+            size: 14,
+            color: entryColor,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              parts.join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.dialerTextStyle(
+                DialerFontRole.secondary,
+                TextStyle(
+                  color: cs.onSurfaceVariant,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -2002,55 +2144,20 @@ class _CallTileState extends State<_CallTile>
                   ] else ...[
                     const SizedBox(height: 8),
                     for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
+                      _buildExpandedEntryDetailRow(
+                        context,
+                        group.entries[i],
+                        group.entryRelativeTimes[i],
+                        l10n,
                       ),
                   ],
                 ] else ...[
-                  if (group.entries.length > 1)
-                    for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      ),
-                  if (group.entries.length <= 1)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Text(
-                        group.entryRelativeTimes[0],
-                        style: context.dialerTextStyle(
-                          DialerFontRole.secondary,
-                          TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
+                  for (int i = 0; i < group.entries.length; i++)
+                    _buildExpandedEntryDetailRow(
+                      context,
+                      group.entries[i],
+                      group.entryRelativeTimes[i],
+                      l10n,
                     ),
                 ],
                 const SizedBox(height: 12),
@@ -2069,21 +2176,39 @@ class _CallTileState extends State<_CallTile>
                         icon: Icons.videocam_outlined,
                         label: l10n.videoCall,
                         onTap: () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final snackBg = Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest;
+                          final simIndex = await showSimPicker(context);
+                          if (simIndex == null || !mounted) return;
                           const channel = MethodChannel(
                             'nothing_dialer/control',
                           );
                           try {
                             await channel.invokeMethod('placeVideoCall', {
                               'number': group.number,
+                              'simIndex': simIndex,
                             });
-                          } catch (e) {
+                          } on PlatformException catch (e) {
                             if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    e.message?.isNotEmpty == true
+                                        ? e.message!
+                                        : l10n.couldNotPlaceVideoCall,
+                                  ),
+                                  backgroundColor: snackBg,
+                                ),
+                              );
+                            }
+                          } catch (_) {
+                            if (mounted) {
+                              messenger.showSnackBar(
                                 SnackBar(
                                   content: Text(l10n.couldNotPlaceVideoCall),
-                                  backgroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.surfaceContainerHighest,
+                                  backgroundColor: snackBg,
                                 ),
                               );
                             }
@@ -2100,6 +2225,10 @@ class _CallTileState extends State<_CallTile>
                         icon: Icons.chat_bubble_outline,
                         label: l10n.message,
                         onTap: () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final snackBg = Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest;
                           const channel = MethodChannel(
                             'nothing_dialer/control',
                           );
@@ -2109,12 +2238,10 @@ class _CallTileState extends State<_CallTile>
                             });
                           } catch (e) {
                             if (mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
+                              messenger.showSnackBar(
                                 SnackBar(
                                   content: Text(l10n.couldNotOpenMessaging),
-                                  backgroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.surfaceContainerHighest,
+                                  backgroundColor: snackBg,
                                 ),
                               );
                             }
@@ -2130,8 +2257,8 @@ class _CallTileState extends State<_CallTile>
                       _ActionItem(
                         icon: Icons.history,
                         label: l10n.history,
-                        onTap: () {
-                          Navigator.push(
+                        onTap: () async {
+                          final deleted = await Navigator.push<bool>(
                             context,
                             MaterialPageRoute(
                               builder: (_) => CallHistoryScreen(
@@ -2142,6 +2269,9 @@ class _CallTileState extends State<_CallTile>
                               ),
                             ),
                           );
+                          if (deleted == true && mounted) {
+                            widget.onHistoryChanged();
+                          }
                         },
                       ),
                       Divider(

@@ -11,14 +11,17 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognizerIntent
+import android.provider.CallLog
 import android.provider.Settings
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import android.telecom.VideoProfile
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -39,6 +42,8 @@ class MainActivity : FlutterActivity() {
         const val REQUEST_CALL_PHONE = 1002
         const val REQUEST_PICK_RINGTONE = 1003
         const val REQUEST_VOICE_SEARCH = 1004
+        const val REQUEST_VIDEO_CALL = 1005
+        const val REQUEST_WRITE_CALL_LOG_DELETE = 1006
         const val EXTRA_OPEN_TAB = "open_tab"
 
         var isAppInForeground = false
@@ -81,6 +86,7 @@ class MainActivity : FlutterActivity() {
     private var methodChannel: MethodChannel? = null
     private var pendingCallNumber: String? = null
     private var pendingSimIndex: Int? = null
+    private var pendingCallIsVideo: Boolean = false
     private var pendingDialpadNumber: String? = null
     private var isDartReadyForDialpad = false
     private var ringtoneResult: MethodChannel.Result? = null
@@ -88,6 +94,8 @@ class MainActivity : FlutterActivity() {
     private var defaultRingtoneBeforePick: android.net.Uri? = null
     private var voiceSearchResult: MethodChannel.Result? = null
     private var torchMethodChannel: MethodChannel? = null
+    private var pendingCallLogDeleteResult: MethodChannel.Result? = null
+    private var pendingCallLogDeleteEntries: List<Map<String, Any?>> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -266,24 +274,9 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "getCallState" -> {
-                    val currentCall = GlyphInCallService.currentCall
-                    if (currentCall != null) {
-                        val callState = currentCall.state
-                        val handle = currentCall.details?.handle
-                        val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-                        val simLabel = getSimLabelForCall(currentCall)
-                        val appCtx = applicationContext
-                        runOnIo(result, "CALL_STATE") {
-                            val contactName = ContactLookup.getContactName(appCtx, number)
-                            mapOf(
-                                "state" to callState,
-                                "number" to number,
-                                "contactName" to contactName,
-                                "simLabel" to simLabel,
-                            )
-                        }
-                    } else {
-                        result.success(null)
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_STATE") {
+                        GlyphInCallService.buildFlutterCallState(appCtx)
                     }
                 }
                 "returnToCall" -> {
@@ -302,14 +295,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "clearMissedCalls" -> {
-                    MissedCallNotifier.cancel(this@MainActivity)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        try {
-                            (getSystemService(TELECOM_SERVICE) as TelecomManager)
-                                .cancelMissedCallsNotification()
-                        } catch (_: Exception) {
-                        }
-                    }
+                    MissedCallNotifier.clearAll(this@MainActivity)
                     result.success(null)
                 }
                 "consumePendingOpenTab" -> {
@@ -483,12 +469,18 @@ class MainActivity : FlutterActivity() {
                         result.error("INVALID_NUMBER", "Number is empty", null)
                     }
                 }
+                "canPlaceVideoCall" -> {
+                    val args = call.arguments as? Map<*, *>
+                    val simIndex = (args?.get("simIndex") as? Number)?.toInt()
+                    val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
+                    result.success(CallVideoController.isVideoCallingSupported(this, resolvedSim))
+                }
                 "placeVideoCall" -> {
                     val args = call.arguments as? Map<*, *>
-                    val number = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
+                    val number = (args?.get("number") as? String ?: (call.arguments as? String) ?: "").trim()
+                    val simIndex = (args?.get("simIndex") as? Number)?.toInt()
                     if (number.isNotEmpty()) {
-                        placeVideoCall(number)
-                        result.success(true)
+                        placeVideoCall(number, simIndex, result)
                     } else {
                         result.error("INVALID_NUMBER", "Number is empty", null)
                     }
@@ -656,8 +648,82 @@ class MainActivity : FlutterActivity() {
                         voiceSearchResult = null
                     }
                 }
+                "getCallLogSummary" -> {
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_SUMMARY_FAILED") {
+                        CallLogHelper.getSummary(appCtx)
+                    }
+                }
+                "queryCallLogs" -> {
+                    val number = (call.arguments as? Map<*, *>)?.get("number") as? String
+                    val limit = ((call.arguments as? Map<*, *>)?.get("limit") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_QUERY_FAILED") {
+                        CallLogHelper.query(appCtx, numberFilter = number, limit = limit)
+                    }
+                }
+                "getVoiceMailNumber" -> {
+                    val simIndex = ((call.arguments as? Map<*, *>)?.get("simIndex") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "VOICEMAIL_LOOKUP_FAILED") {
+                        resolveVoiceMailNumber(appCtx, simIndex)
+                    }
+                }
+                "deleteCallLogs" -> {
+                    val rawEntries = (call.arguments as? Map<*, *>)?.get("entries") as? List<*>
+                    val entries = rawEntries
+                        ?.mapNotNull { item ->
+                            val m = item as? Map<*, *> ?: return@mapNotNull null
+                            mapOf(
+                                "id" to (m["id"]?.toString()),
+                                "number" to (m["number"]?.toString()),
+                                "timestamp" to ((m["timestamp"] as? Number)?.toLong()),
+                                "duration" to ((m["duration"] as? Number)?.toInt()),
+                            )
+                        }
+                        .orEmpty()
+                    if (entries.isEmpty()) {
+                        result.success(mapOf("deletedCount" to 0))
+                    } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_CALL_LOG)
+                        != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        pendingCallLogDeleteResult?.success(mapOf("deletedCount" to 0))
+                        pendingCallLogDeleteResult = result
+                        pendingCallLogDeleteEntries = entries
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.WRITE_CALL_LOG),
+                            REQUEST_WRITE_CALL_LOG_DELETE,
+                        )
+                    } else {
+                        performDeleteCallLogs(entries, result)
+                    }
+                }
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    private fun resolveVoiceMailNumber(context: Context, simIndex: Int?): String? {
+        try {
+            val tm = context.getSystemService(TELECOM_SERVICE) as TelecomManager
+            val accounts = tm.callCapablePhoneAccounts
+            val idx = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(context)
+            val handle = accounts.getOrNull(idx) ?: accounts.firstOrNull()
+            if (handle != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                val vm = tm.getVoiceMailNumber(handle)
+                if (!vm.isNullOrBlank()) return vm.trim()
+            }
+        } catch (_: SecurityException) {
+        } catch (_: Exception) {
+        }
+        return try {
+            val telephony = context.getSystemService(TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+            telephony?.voiceMailNumber?.trim()?.takeIf { it.isNotEmpty() }
+        } catch (_: SecurityException) {
+            null
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -766,17 +832,50 @@ class MainActivity : FlutterActivity() {
 
     // ── Place Video Call ───────────────────────────────────────────────────────
 
-    private fun placeVideoCall(number: String) {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
+    private fun placeVideoCall(
+        rawNumber: String,
+        simIndex: Int? = null,
+        channelResult: MethodChannel.Result? = null,
+    ) {
+        val number = rawNumber.trim()
+        if (number.isEmpty()) {
+            channelResult?.error("INVALID_NUMBER", "Number is empty", null)
+            return
+        }
+
+        val missing = buildList {
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CALL_PHONE)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.CALL_PHONE)
+            }
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                add(Manifest.permission.CAMERA)
+            }
+        }
+        if (missing.isNotEmpty()) {
             pendingCallNumber = number
-            pendingSimIndex = null
+            pendingSimIndex = simIndex
+            pendingCallIsVideo = true
             ActivityCompat.requestPermissions(
                 this,
-                arrayOf(Manifest.permission.CALL_PHONE),
-                REQUEST_CALL_PHONE
+                missing.toTypedArray(),
+                REQUEST_VIDEO_CALL
             )
+            channelResult?.success(true)
+            return
+        }
+
+        val resolvedSim = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(this)
+        if (!CallVideoController.isVideoCallingSupported(this, resolvedSim)) {
+            val msg = getString(R.string.in_call_video_unavailable)
+            if (channelResult != null) {
+                channelResult.error("VIDEO_UNAVAILABLE", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
             return
         }
 
@@ -784,18 +883,40 @@ class MainActivity : FlutterActivity() {
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
+            val accounts = tm.callCapablePhoneAccounts
             val extras = Bundle().apply {
-                putInt(TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE, android.telecom.VideoProfile.STATE_BIDIRECTIONAL)
+                putInt(
+                    TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE,
+                    VideoProfile.STATE_BIDIRECTIONAL,
+                )
+                putBoolean(TelecomManager.EXTRA_START_CALL_WITH_SPEAKERPHONE, true)
+                if (resolvedSim != null && resolvedSim in accounts.indices) {
+                    putParcelable(
+                        TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,
+                        accounts[resolvedSim],
+                    )
+                }
             }
-            Log.d(TAG, "Placing video call to $number")
+            Log.d(TAG, "Placing video call to $number (sim=$resolvedSim)")
             saveLastDialedNumber(number)
             tm.placeCall(uri, extras)
+            channelResult?.success(true)
         } catch (e: SecurityException) {
             Log.e(TAG, "placeVideoCall SecurityException: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_phone_permission_required), Toast.LENGTH_SHORT).show()
+            val msg = getString(R.string.native_phone_permission_required)
+            if (channelResult != null) {
+                channelResult.error("PERMISSION_DENIED", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         } catch (e: Exception) {
             Log.e(TAG, "placeVideoCall error: ${e.message}")
-            Toast.makeText(this, getString(R.string.native_call_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
+            val msg = getString(R.string.native_call_failed, e.message ?: "")
+            if (channelResult != null) {
+                channelResult.error("CALL_FAILED", msg, null)
+            } else {
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -813,23 +934,89 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQUEST_CALL_PHONE) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                val number = pendingCallNumber
-                val simIdx = pendingSimIndex
-                if (number != null) {
-                    if (simIdx != null) {
-                        placeCallWithSim(number, simIdx)
-                    } else {
-                        placeCall(number)
+        when (requestCode) {
+            REQUEST_CALL_PHONE -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    val number = pendingCallNumber
+                    val simIdx = pendingSimIndex
+                    if (number != null) {
+                        if (simIdx != null) {
+                            placeCallWithSim(number, simIdx)
+                        } else {
+                            placeCall(number)
+                        }
                     }
+                } else {
+                    Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
                 }
                 pendingCallNumber = null
                 pendingSimIndex = null
-            } else {
-                Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
+                pendingCallIsVideo = false
+            }
+            REQUEST_VIDEO_CALL -> {
+                val number = pendingCallNumber
+                val simIdx = pendingSimIndex
+                val wasVideo = pendingCallIsVideo
                 pendingCallNumber = null
                 pendingSimIndex = null
+                pendingCallIsVideo = false
+
+                val callGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) ==
+                    PackageManager.PERMISSION_GRANTED
+                val cameraGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
+                    PackageManager.PERMISSION_GRANTED
+                if (wasVideo && number != null && callGranted && cameraGranted) {
+                    placeVideoCall(number, simIdx, null)
+                } else if (!callGranted) {
+                    Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
+                } else if (!cameraGranted) {
+                    Toast.makeText(this, getString(R.string.in_call_camera_permission_required), Toast.LENGTH_SHORT).show()
+                }
+            }
+            REQUEST_WRITE_CALL_LOG_DELETE -> {
+                val res = pendingCallLogDeleteResult
+                val entries = pendingCallLogDeleteEntries
+                pendingCallLogDeleteResult = null
+                pendingCallLogDeleteEntries = emptyList()
+                val granted = grantResults.isNotEmpty() &&
+                    grantResults[0] == PackageManager.PERMISSION_GRANTED
+                if (res != null) {
+                    if (granted) {
+                        performDeleteCallLogs(entries, res)
+                    } else {
+                        res.success(mapOf("deletedCount" to 0))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun performDeleteCallLogs(
+        entries: List<Map<String, Any?>>,
+        result: MethodChannel.Result,
+    ) {
+        val appCtx = applicationContext
+        ioExecutor.execute {
+            val ids = entries
+                .mapNotNull { it["id"]?.toString()?.trim()?.takeIf { s -> s.isNotEmpty() } }
+                .distinct()
+            var deletedCount = 0
+            if (ids.isNotEmpty()) {
+                for (chunk in ids.chunked(100)) {
+                    val placeholders = chunk.joinToString(",") { "?" }
+                    try {
+                        deletedCount += appCtx.contentResolver.delete(
+                            CallLog.Calls.CONTENT_URI,
+                            "${CallLog.Calls._ID} IN ($placeholders)",
+                            chunk.toTypedArray(),
+                        )
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed deleting call log chunk: ${e.message}", e)
+                    }
+                }
+            }
+            mainHandler.post {
+                result.success(mapOf("deletedCount" to deletedCount))
             }
         }
     }

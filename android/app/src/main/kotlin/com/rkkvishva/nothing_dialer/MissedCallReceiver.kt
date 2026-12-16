@@ -1,16 +1,27 @@
 package com.rkkvishva.nothing_dialer
 
+import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.provider.CallLog
 import android.telecom.TelecomManager
 import android.util.Log
+import androidx.core.content.ContextCompat
 import java.util.concurrent.Executors
 
 /**
  * Default dialer: Telecom asks us to show the missed-call notification.
  */
 class MissedCallReceiver : BroadcastReceiver() {
+
+    private data class UnreadMissedSummary(
+        val unreadTotal: Int,
+        val distinctCallers: Int,
+        val matchingCallerCount: Int,
+        val latestDateMs: Long,
+    )
 
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action != TelecomManager.ACTION_SHOW_MISSED_CALLS_NOTIFICATION) return
@@ -23,21 +34,54 @@ class MissedCallReceiver : BroadcastReceiver() {
             return
         }
 
-        val count = intent.getIntExtra(TelecomManager.EXTRA_NOTIFICATION_COUNT, 1)
+        val countExtra = intent.getIntExtra(TelecomManager.EXTRA_NOTIFICATION_COUNT, 1)
             .coerceAtLeast(1)
-
-        if (!MissedCallDedupe.shouldShow(number)) {
-            Log.d(TAG, "Deduped missed notification for $number")
-            return
-        }
 
         val appCtx = context.applicationContext
         val pendingResult = goAsync()
         executor.execute {
             try {
+                val summary = queryUnreadMissedSummary(appCtx, number)
+                if (summary != null) {
+                    if (summary.unreadTotal == 0) {
+                        Log.d(TAG, "Ignoring SHOW_MISSED_CALLS_NOTIFICATION: 0 unread missed rows")
+                        return@execute
+                    }
+                    if (summary.latestDateMs > 0L &&
+                        System.currentTimeMillis() - summary.latestDateMs > STALE_BROADCAST_AGE_MS
+                    ) {
+                        Log.d(
+                            TAG,
+                            "Ignoring stale SHOW_MISSED_CALLS_NOTIFICATION (${summary.unreadTotal} old unread rows)",
+                        )
+                        MissedCallNotifier.markMissedCallsAsReadSync(appCtx)
+                        return@execute
+                    }
+                }
+
+                if (!MissedCallDedupe.shouldShow(number)) {
+                    Log.d(TAG, "Deduped missed notification for $number")
+                    return@execute
+                }
+
+                val isMultiCaller = (summary?.distinctCallers ?: 1) > 1
+                val displayCount = when {
+                    summary == null -> countExtra
+                    isMultiCaller -> summary.unreadTotal.coerceAtLeast(1)
+                    else -> summary.matchingCallerCount.coerceAtLeast(1)
+                }
                 val name = ContactLookup.getContactName(appCtx, number)
-                MissedCallNotifier.show(appCtx, number, name, count)
-                Log.d(TAG, "Posted missed call notification for $number (count=$count)")
+                MissedCallNotifier.show(
+                    appCtx,
+                    number,
+                    name,
+                    displayCount,
+                    multipleCallers = isMultiCaller,
+                )
+                Log.d(
+                    TAG,
+                    "Posted missed call notification for $number (count=$displayCount, multiCaller=$isMultiCaller)",
+                )
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to post missed call notification: ${e.message}")
             } finally {
@@ -46,8 +90,71 @@ class MissedCallReceiver : BroadcastReceiver() {
         }
     }
 
+    private fun queryUnreadMissedSummary(context: Context, targetNumber: String): UnreadMissedSummary? {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            return null
+        }
+        val targetDigits = targetNumber.filter { it.isDigit() }
+        var total = 0
+        var matchingCount = 0
+        var latestDateMs = 0L
+        val callers = HashSet<String>()
+
+        try {
+            context.contentResolver.query(
+                CallLog.Calls.CONTENT_URI,
+                arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.DATE),
+                "${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.NEW} = 1",
+                arrayOf(CallLog.Calls.MISSED_TYPE.toString()),
+                "${CallLog.Calls.DATE} DESC",
+            )?.use { cursor ->
+                val colNum = cursor.getColumnIndex(CallLog.Calls.NUMBER)
+                val colDate = cursor.getColumnIndex(CallLog.Calls.DATE)
+                while (cursor.moveToNext()) {
+                    total++
+                    val num = if (colNum >= 0) cursor.getString(colNum).orEmpty() else ""
+                    val digits = num.filter { it.isDigit() }
+                    val key = if (digits.length >= 9) digits.takeLast(9) else digits.ifEmpty { num }
+                    if (key.isNotEmpty()) callers.add(key)
+                    if (numbersMatch(num, targetNumber, targetDigits)) {
+                        matchingCount++
+                    }
+                    if (colDate >= 0) {
+                        val date = cursor.getLong(colDate)
+                        if (date > latestDateMs) latestDateMs = date
+                    }
+                }
+            }
+        } catch (_: SecurityException) {
+            return null
+        } catch (_: Exception) {
+            return null
+        }
+
+        return UnreadMissedSummary(
+            unreadTotal = total,
+            distinctCallers = callers.size,
+            matchingCallerCount = matchingCount,
+            latestDateMs = latestDateMs,
+        )
+    }
+
+    private fun numbersMatch(candidate: String, targetRaw: String, targetDigits: String): Boolean {
+        if (candidate.isBlank()) return false
+        if (candidate.trim().equals(targetRaw.trim(), ignoreCase = true)) return true
+        val candDigits = candidate.filter { it.isDigit() }
+        if (candDigits.isEmpty() || targetDigits.isEmpty()) return false
+        if (candDigits == targetDigits) return true
+        return candDigits.length >= 9 &&
+            targetDigits.length >= 9 &&
+            candDigits.takeLast(9) == targetDigits.takeLast(9)
+    }
+
     companion object {
         private const val TAG = "MissedCallReceiver"
+        private const val STALE_BROADCAST_AGE_MS = 5 * 60_000L
         private val executor = Executors.newSingleThreadExecutor()
     }
 }

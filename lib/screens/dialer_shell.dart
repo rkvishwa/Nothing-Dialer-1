@@ -17,6 +17,7 @@ import '../services/app_font_config.dart';
 import '../widgets/dialer_font_scope.dart';
 import '../widgets/settings_picker_sheet.dart';
 import '../widgets/ongoing_call_banner.dart';
+
 /// Root shell with bottom navigation: Recents | Contacts.
 /// The dial-pad is exposed via a floating action button that opens the
 /// advanced floating bottom-sheet dialpad.
@@ -53,6 +54,7 @@ class _DialerShellState extends State<DialerShell>
   static const _controlChannel = MethodChannel('nothing_dialer/control');
 
   Map<dynamic, dynamic>? _prevDialerCallState;
+  bool _isDialpadOpen = false;
 
   @override
   void initState() {
@@ -83,8 +85,9 @@ class _DialerShellState extends State<DialerShell>
 
   Future<void> _syncCallStateFromNative() async {
     try {
-      final state = await _controlChannel
-          .invokeMethod<Map<dynamic, dynamic>>('getCallState');
+      final state = await _controlChannel.invokeMethod<Map<dynamic, dynamic>>(
+        'getCallState',
+      );
       if (!mounted) return;
       main_app.dialerCallStateNotifier.value = state;
       _prevDialerCallState = state;
@@ -101,6 +104,7 @@ class _DialerShellState extends State<DialerShell>
     if (state == AppLifecycleState.resumed) {
       unawaited(_syncCallStateFromNative());
       ContactSyncListener.onAppResumed();
+      _maybeClearMissedNotifications(_currentIndex);
     }
   }
 
@@ -143,7 +147,9 @@ class _DialerShellState extends State<DialerShell>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    main_app.dialerCallStateNotifier.removeListener(_onDialerCallStateForRecents);
+    main_app.dialerCallStateNotifier.removeListener(
+      _onDialerCallStateForRecents,
+    );
     main_app.openDialpadRequestNotifier.removeListener(_onOpenDialpadRequest);
     _pageController.dispose();
     _fabCtrl?.dispose();
@@ -153,8 +159,13 @@ class _DialerShellState extends State<DialerShell>
   void _onOpenDialpadRequest() {
     final payload = main_app.openDialpadRequestNotifier.value;
     if (payload == null || !mounted) return;
-    _openDialpad(payload);
     main_app.openDialpadRequestNotifier.value = null;
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) {
+      Navigator.of(context).popUntil((r) => r.isFirst);
+    }
+    if (_isDialpadOpen) return;
+    _openDialpad(payload);
   }
 
   void _onTabTapped(int index) {
@@ -291,29 +302,47 @@ class _DialerShellState extends State<DialerShell>
     );
   }
 
+  Future<void> _invokeCallFromDialpad(
+    String digits,
+    int simIndex, {
+    bool video = false,
+  }) async {
+    try {
+      await _controlChannel.invokeMethod(
+        video ? 'placeVideoCall' : 'placeCallWithSim',
+        {'number': digits, 'simIndex': simIndex},
+      );
+    } on PlatformException catch (e) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        final msg = video
+            ? (e.message?.isNotEmpty == true
+                  ? e.message!
+                  : l10n.couldNotPlaceVideoCall)
+            : l10n.callError(e.message ?? '');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(msg),
+            backgroundColor: const Color(0xFF1E1E1E),
+          ),
+        );
+      }
+    }
+  }
+
   void _openDialpad([String initial = '']) {
+    if (_isDialpadOpen) return;
+    _isDialpadOpen = true;
     showFloatingDialpad(
       context,
       initialDigits: initial,
-      onCall: (digits, simIndex) async {
-        try {
-          await _controlChannel.invokeMethod('placeCallWithSim', {
-            'number': digits,
-            'simIndex': simIndex,
-          });
-        } on PlatformException catch (e) {
-          if (mounted) {
-            final l10n = AppLocalizations.of(context);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.callError(e.message ?? '')),
-                backgroundColor: const Color(0xFF1E1E1E),
-              ),
-            );
-          }
-        }
-      },
-    );
+      onCall: (digits, simIndex) =>
+          _invokeCallFromDialpad(digits, simIndex, video: false),
+      onVideoCall: (digits, simIndex) =>
+          _invokeCallFromDialpad(digits, simIndex, video: true),
+    ).whenComplete(() {
+      _isDialpadOpen = false;
+    });
   }
 
   @override
@@ -321,51 +350,53 @@ class _DialerShellState extends State<DialerShell>
     return DialerFontScope(
       surface: DialerFontSurface.shell,
       child: PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        if (_currentIndex == 1 && main_app.contactsSearchActiveNotifier.value) {
-          main_app.clearContactsSearchTickNotifier.value++;
-          return;
-        }
-        if (_currentIndex == 0 && main_app.recentsSearchActiveNotifier.value) {
-          main_app.clearRecentsSearchTickNotifier.value++;
-          return;
-        }
-        if (_currentIndex == 1) {
-          _onTabTapped(0);
-          return;
-        }
-        SystemNavigator.pop();
-      },
-      child: Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        extendBody: true,
-        appBar: _buildAppBar(),
-        body: Column(
-          children: [
-            const OngoingCallBanner(),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                onPageChanged: (index) {
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  setState(() => _currentIndex = index);
-                  _maybeClearMissedNotifications(index);
-                },
-                children: const [RecentsScreen(), ContactsScreen()],
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          if (_currentIndex == 1 &&
+              main_app.contactsSearchActiveNotifier.value) {
+            main_app.clearContactsSearchTickNotifier.value++;
+            return;
+          }
+          if (_currentIndex == 0 &&
+              main_app.recentsSearchActiveNotifier.value) {
+            main_app.clearRecentsSearchTickNotifier.value++;
+            return;
+          }
+          if (_currentIndex == 1) {
+            _onTabTapped(0);
+            return;
+          }
+          SystemNavigator.pop();
+        },
+        child: Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          extendBody: true,
+          appBar: _buildAppBar(),
+          body: Column(
+            children: [
+              const OngoingCallBanner(),
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: (index) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    setState(() => _currentIndex = index);
+                    _maybeClearMissedNotifications(index);
+                  },
+                  children: const [RecentsScreen(), ContactsScreen()],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
+          bottomNavigationBar: _buildBottomNav(),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
+          floatingActionButton: MediaQuery.viewInsetsOf(context).bottom > 0
+              ? const SizedBox.shrink()
+              : _buildFAB(),
         ),
-        bottomNavigationBar: _buildBottomNav(),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        floatingActionButton:
-            MediaQuery.viewInsetsOf(context).bottom > 0
-                ? const SizedBox.shrink()
-                : _buildFAB(),
       ),
-    ),
     );
   }
 
@@ -572,8 +603,9 @@ class _FilterOption extends StatelessWidget {
                           TextStyle(
                             color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 16,
-                            fontWeight:
-                                selected ? FontWeight.w600 : FontWeight.w400,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                           ),
                         ),
                       ),
@@ -583,7 +615,9 @@ class _FilterOption extends StatelessWidget {
                         style: context.dialerTextStyle(
                           DialerFontRole.secondary,
                           TextStyle(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                             fontSize: 13,
                           ),
                         ),

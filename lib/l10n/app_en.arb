@@ -691,6 +691,9 @@
   "aboutDescription": "Nothing Dialer is open source. If you are a developer, you are welcome to explore the code and contribute.",
   "aboutViewSource": "View on GitHub",
   "aboutRepositoryHost": "github.com/rkvishwa/Nothing-Dialer-1",
+  "aboutCreditsTitle": "Creator & contributors",
+  "aboutCreditsSubtitle": "Created by rkvishwa · Contributions by Bala",
+  "aboutContributorRepo": "Fork: github.com/Karthi1311/Nothing-Dialer-1",
   "aboutCouldNotOpenLink": "Could not open link",
   "reviewSection": "Review",
   "reviewDescription": "Enjoying Nothing Dialer? Your rating on Google Play helps others find the app.",
@@ -759,6 +762,20 @@
   },
   "inCallCallFrom": "Call from",
   "inCallUnknown": "Unknown",
+  "inCallVideo": "Video",
+  "inCallVideoCall": "Video call",
+  "inCallVideoOff": "Camera off",
+  "inCallVideoOn": "Camera on",
+  "inCallSwapCamera": "Swap camera",
+  "inCallIncomingVideo": "Incoming video call",
+  "inCallAnswerVideo": "Video",
+  "inCallAnswerVoiceOnly": "Voice only",
+  "inCallVideoUpgradeTitle": "Switch to video call?",
+  "inCallVideoUpgradeMessage": "The other person wants to turn on video for this call.",
+  "inCallAccept": "Accept",
+  "inCallCameraPermissionRequired": "Camera permission is required for video calls",
+  "inCallVideoUnavailable": "Carrier video calling is not supported on this SIM or call",
+  "inCallVideoDeclined": "Video request could not be completed",
 
   "selectContactRingtone": "Select contact ringtone",
   "speakToSearchPrompt": "Speak to search",
@@ -827,5 +844,87 @@
   "quickReplyCallLater": "I'll call you later.",
   "quickReplyInBus": "In bus",
   "quickReplyWriteOwn": "Write your own...",
-  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services."
+  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services.",
+  "inCallHold": "Hold",
+  "inCallUnhold": "Unhold",
+  "inCallSwap": "Swap",
+  "inCallSwapCalls": "Swap calls",
+  "inCallMerge": "Merge",
+  "inCallMergeCalls": "Merge calls",
+  "inCallConference": "Conference call",
+  "inCallConferenceParticipants": "{count} participants",
+  "@inCallConferenceParticipants": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "inCallManageConference": "Manage conference",
+  "inCallSplit": "Split",
+  "inCallEndAndAnswer": "End & answer",
+  "inCallHoldAndAnswer": "Hold & answer",
+  "inCallActive": "Active",
+  "inCallCurrentCallWillHold": "Answering puts current call on hold",
+  "notifMultiCallCount": "{count} calls · Tap to return",
+  "@notifMultiCallCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "durationHoursMinutesSeconds": "{hours}h {minutes}m {seconds}s",
+  "@durationHoursMinutesSeconds": {
+    "placeholders": {
+      "hours": {"type": "int"},
+      "minutes": {"type": "int"},
+      "seconds": {"type": "int"}
+    }
+  },
+  "historyTotalCalls": "{count, plural, =0{0 calls} =1{1 call} other{{count} calls}}",
+  "@historyTotalCalls": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historyTotalTalkTime": "Total talk time · {duration}",
+  "@historyTotalTalkTime": {
+    "placeholders": {
+      "duration": {"type": "String"}
+    }
+  },
+  "historyNotAnswered": "Not answered",
+  "historyWifiCall": "Wi-Fi",
+  "historyNoFilteredCalls": "No matching calls in this filter",
+  "historySelectCalls": "Select calls",
+  "historySelectedCount": "{count} selected",
+  "@historySelectedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historySelectAll": "Select all",
+  "historyDeselectAll": "Clear selection",
+  "historyDeleteSelectedConfirmTitle": "{count, plural, =1{Delete 1 call log?} other{Delete {count} call logs?}}",
+  "@historyDeleteSelectedConfirmTitle": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historyDeleteSelectedConfirmBody": "Selected call log entries will be permanently removed.",
+  "historyDeletedResult": "{count, plural, =1{Deleted 1 call} other{Deleted {count} calls}}",
+  "@historyDeletedResult": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "recentsDeleteGroupConfirmBody": "This entry has {count} calls. Select individual calls in History or delete all {count} calls.",
+  "@recentsDeleteGroupConfirmBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "recentsDeleteGroupAll": "Delete all ({count})",
+  "@recentsDeleteGroupAll": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

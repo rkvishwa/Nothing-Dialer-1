@@ -152,7 +152,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -160,7 +161,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3267,6 +3270,24 @@ abstract class AppLocalizations {
   /// **'github.com/rkvishwa/Nothing-Dialer-1'**
   String get aboutRepositoryHost;
 
+  /// No description provided for @aboutCreditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator & contributors'**
+  String get aboutCreditsTitle;
+
+  /// No description provided for @aboutCreditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by rkvishwa · Contributions by Bala'**
+  String get aboutCreditsSubtitle;
+
+  /// No description provided for @aboutContributorRepo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fork: github.com/Karthi1311/Nothing-Dialer-1'**
+  String get aboutContributorRepo;
+
   /// No description provided for @aboutCouldNotOpenLink.
   ///
   /// In en, this message translates to:
@@ -3525,6 +3546,90 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get inCallUnknown;
 
+  /// No description provided for @inCallVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get inCallVideo;
+
+  /// No description provided for @inCallVideoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get inCallVideoCall;
+
+  /// No description provided for @inCallVideoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera off'**
+  String get inCallVideoOff;
+
+  /// No description provided for @inCallVideoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera on'**
+  String get inCallVideoOn;
+
+  /// No description provided for @inCallSwapCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap camera'**
+  String get inCallSwapCamera;
+
+  /// No description provided for @inCallIncomingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming video call'**
+  String get inCallIncomingVideo;
+
+  /// No description provided for @inCallAnswerVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get inCallAnswerVideo;
+
+  /// No description provided for @inCallAnswerVoiceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice only'**
+  String get inCallAnswerVoiceOnly;
+
+  /// No description provided for @inCallVideoUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to video call?'**
+  String get inCallVideoUpgradeTitle;
+
+  /// No description provided for @inCallVideoUpgradeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The other person wants to turn on video for this call.'**
+  String get inCallVideoUpgradeMessage;
+
+  /// No description provided for @inCallAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get inCallAccept;
+
+  /// No description provided for @inCallCameraPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission is required for video calls'**
+  String get inCallCameraPermissionRequired;
+
+  /// No description provided for @inCallVideoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier video calling is not supported on this SIM or call'**
+  String get inCallVideoUnavailable;
+
+  /// No description provided for @inCallVideoDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Video request could not be completed'**
+  String get inCallVideoDeclined;
+
   /// No description provided for @selectContactRingtone.
   ///
   /// In en, this message translates to:
@@ -3776,6 +3881,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.'**
   String get nativeNoSpeechRecognizer;
+
+  /// No description provided for @inCallHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get inCallHold;
+
+  /// No description provided for @inCallUnhold.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhold'**
+  String get inCallUnhold;
+
+  /// No description provided for @inCallSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get inCallSwap;
+
+  /// No description provided for @inCallSwapCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap calls'**
+  String get inCallSwapCalls;
+
+  /// No description provided for @inCallMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get inCallMerge;
+
+  /// No description provided for @inCallMergeCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge calls'**
+  String get inCallMergeCalls;
+
+  /// No description provided for @inCallConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Conference call'**
+  String get inCallConference;
+
+  /// No description provided for @inCallConferenceParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} participants'**
+  String inCallConferenceParticipants(int count);
+
+  /// No description provided for @inCallManageConference.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage conference'**
+  String get inCallManageConference;
+
+  /// No description provided for @inCallSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get inCallSplit;
+
+  /// No description provided for @inCallEndAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'End & answer'**
+  String get inCallEndAndAnswer;
+
+  /// No description provided for @inCallHoldAndAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold & answer'**
+  String get inCallHoldAndAnswer;
+
+  /// No description provided for @inCallActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get inCallActive;
+
+  /// No description provided for @inCallCurrentCallWillHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Answering puts current call on hold'**
+  String get inCallCurrentCallWillHold;
+
+  /// No description provided for @notifMultiCallCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} calls · Tap to return'**
+  String notifMultiCallCount(int count);
+
+  /// No description provided for @durationHoursMinutesSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m {seconds}s'**
+  String durationHoursMinutesSeconds(int hours, int minutes, int seconds);
+
+  /// No description provided for @historyTotalCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 calls} =1{1 call} other{{count} calls}}'**
+  String historyTotalCalls(int count);
+
+  /// No description provided for @historyTotalTalkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total talk time · {duration}'**
+  String historyTotalTalkTime(String duration);
+
+  /// No description provided for @historyNotAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get historyNotAnswered;
+
+  /// No description provided for @historyWifiCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get historyWifiCall;
+
+  /// No description provided for @historyNoFilteredCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching calls in this filter'**
+  String get historyNoFilteredCalls;
+
+  /// No description provided for @historySelectCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Select calls'**
+  String get historySelectCalls;
+
+  /// No description provided for @historySelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String historySelectedCount(int count);
+
+  /// No description provided for @historySelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get historySelectAll;
+
+  /// No description provided for @historyDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get historyDeselectAll;
+
+  /// No description provided for @historyDeleteSelectedConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 call log?} other{Delete {count} call logs?}}'**
+  String historyDeleteSelectedConfirmTitle(int count);
+
+  /// No description provided for @historyDeleteSelectedConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected call log entries will be permanently removed.'**
+  String get historyDeleteSelectedConfirmBody;
+
+  /// No description provided for @historyDeletedResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Deleted 1 call} other{Deleted {count} calls}}'**
+  String historyDeletedResult(int count);
+
+  /// No description provided for @recentsDeleteGroupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has {count} calls. Select individual calls in History or delete all {count} calls.'**
+  String recentsDeleteGroupConfirmBody(int count);
+
+  /// No description provided for @recentsDeleteGroupAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all ({count})'**
+  String recentsDeleteGroupAll(int count);
 }
 
 class _AppLocalizationsDelegate

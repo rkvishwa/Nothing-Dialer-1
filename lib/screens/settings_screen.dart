@@ -41,6 +41,7 @@ import 'contact_photo_settings_sheet.dart';
 enum _ColorSlot { background, accent }
 
 const _kRepositoryUrl = 'https://github.com/rkvishwa/Nothing-Dialer-1';
+const _kContributorRepositoryUrl = 'https://github.com/Karthi1311/Nothing-Dialer-1';
 int _readFrequentContactsMaxFromPrefs(SharedPreferences prefs) {
   final stored = prefs.getInt('frequent_contacts_max');
   if (stored != null) return stored.clamp(0, 20);
@@ -1912,34 +1913,6 @@ class _SettingsScreenState extends State<SettingsScreen>
     main_app.inCallC1C4IntervalNotifier.value = value;
   }
 
-  Future<void> _saveGlyphBreathProgressDuration(int value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('glyph_breath_progress_duration', value);
-    setState(() => _glyphBreathProgressDuration = value);
-    main_app.glyphBreathProgressDurationNotifier.value = value;
-  }
-
-  Future<void> _saveGlyphBreathProgressInterval(int value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('glyph_breath_progress_interval', value);
-    setState(() => _glyphBreathProgressInterval = value);
-    main_app.glyphBreathProgressIntervalNotifier.value = value;
-  }
-
-  Future<void> _saveInCallBreathProgressDuration(int value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('in_call_breath_progress_duration', value);
-    setState(() => _inCallBreathProgressDuration = value);
-    main_app.inCallBreathProgressDurationNotifier.value = value;
-  }
-
-  Future<void> _saveInCallBreathProgressInterval(int value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('in_call_breath_progress_interval', value);
-    setState(() => _inCallBreathProgressInterval = value);
-    main_app.inCallBreathProgressIntervalNotifier.value = value;
-  }
-
   String _answerMethodSubtitle(AppLocalizations l10n) {
     switch (_answerMethod) {
       case 'button':
@@ -2371,7 +2344,13 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.aboutRepositoryHost,
       l10n.aboutDescription,
     ]);
-    final showAboutFeedback = showReviewTile || showGithubTile;
+    final showCreditsTile = _showSettingsItem(l10n.aboutFeedbackSection, [
+      l10n.aboutCreditsTitle,
+      l10n.aboutCreditsSubtitle,
+      l10n.aboutContributorRepo,
+    ]);
+    final showAboutFeedback =
+        showReviewTile || showGithubTile || showCreditsTile;
 
     final showResetCustomization = _showSettingsItem(l10n.resetCustomization, [
       l10n.resetCustomization,
@@ -3016,6 +2995,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 subtitle: l10n.aboutRepositoryHost,
                                 onTap: () => _openAboutRepository(l10n),
                               ),
+                            if (showCreditsTile)
+                              _SettingsTile(
+                                icon: Icons.group_outlined,
+                                title: l10n.aboutCreditsTitle,
+                                subtitle: l10n.aboutCreditsSubtitle,
+                                onTap: () => _openContributorRepository(l10n),
+                              ),
                           ],
                           const SizedBox(height: 32),
                         ],
@@ -3039,6 +3025,16 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   Future<void> _openAboutRepository(AppLocalizations l10n) async {
     final uri = Uri.parse(_kRepositoryUrl);
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.aboutCouldNotOpenLink)));
+    }
+  }
+
+  Future<void> _openContributorRepository(AppLocalizations l10n) async {
+    final uri = Uri.parse(_kContributorRepositoryUrl);
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!opened && mounted) {
       ScaffoldMessenger.of(
@@ -4332,6 +4328,15 @@ class _SettingsScreenState extends State<SettingsScreen>
                   height: 1.4,
                 ),
               ),
+              const SizedBox(height: 10),
+              Text(
+                l10n.aboutCreditsSubtitle,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 13.5,
+                  height: 1.35,
+                ),
+              ),
               const SizedBox(height: 16),
               Center(
                 child: TextButton(
@@ -4635,7 +4640,7 @@ void importMainAndUpdate(String style) {
   try {
     main_app.glyphAnimationStyleNotifier.value = style;
   } catch (e) {
-    print('Dialer: Error updating main notifier - $e');
+    debugPrint('Dialer: Error updating main notifier - $e');
   }
 }
 
@@ -4643,7 +4648,7 @@ void importMainAndInCallUpdate(String style) {
   try {
     main_app.inCallAnimationStyleNotifier.value = style;
   } catch (e) {
-    print('Dialer: Error updating in-call notifier - $e');
+    debugPrint('Dialer: Error updating in-call notifier - $e');
   }
 }
 
@@ -4686,7 +4691,7 @@ class _SettingsTile extends StatelessWidget {
   final VoidCallback onTap;
   final Color? previewColor;
 
-  _SettingsTile({
+  const _SettingsTile({
     required this.icon,
     required this.title,
     required this.subtitle,
