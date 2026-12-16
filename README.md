@@ -14,7 +14,7 @@ A full replacement dialer built for **Nothing Phone (1)**. It combines a clean, 
 
 **Current version:** 1.5.0+11 (see `pubspec.yaml`). **Release notes / changelog:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
-**Source:** [github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)
+**Source:** [github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1) · **Fork:** [github.com/Karthi1311/Nothing-Dialer-1](https://github.com/Karthi1311/Nothing-Dialer-1)
 
 ---
 
@@ -360,5 +360,7 @@ We welcome bug reports, translations, and pull requests. See **[CONTRIBUTING.md]
 ---
 
 ## License and attribution
+
+Created by **rkvishwa** ([github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)). Additional features and contributions (conference controls, carrier ViLTE video calling with camera swap & PiP, detailed call history with selected deletion, native SIM lookup, voicemail dialing) by **Bala** ([github.com/Karthi1311/Nothing-Dialer-1](https://github.com/Karthi1311/Nothing-Dialer-1)).
 
 Font files under `assets/fonts/` include their own license/readme where applicable. Nothing Dialer is not an official Nothing product; Glyph integration uses community SDK interfaces compatible with Nothing Phone (1).

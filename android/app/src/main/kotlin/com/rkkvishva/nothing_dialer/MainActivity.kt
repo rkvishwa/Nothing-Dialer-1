@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognizerIntent
+import android.provider.CallLog
 import android.provider.Settings
 import android.telecom.Call
 import android.telecom.CallAudioState
@@ -42,6 +43,7 @@ class MainActivity : FlutterActivity() {
         const val REQUEST_PICK_RINGTONE = 1003
         const val REQUEST_VOICE_SEARCH = 1004
         const val REQUEST_VIDEO_CALL = 1005
+        const val REQUEST_WRITE_CALL_LOG_DELETE = 1006
         const val EXTRA_OPEN_TAB = "open_tab"
 
         var isAppInForeground = false
@@ -92,6 +94,8 @@ class MainActivity : FlutterActivity() {
     private var defaultRingtoneBeforePick: android.net.Uri? = null
     private var voiceSearchResult: MethodChannel.Result? = null
     private var torchMethodChannel: MethodChannel? = null
+    private var pendingCallLogDeleteResult: MethodChannel.Result? = null
+    private var pendingCallLogDeleteEntries: List<Map<String, Any?>> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -651,8 +655,82 @@ class MainActivity : FlutterActivity() {
                         voiceSearchResult = null
                     }
                 }
+                "getCallLogSummary" -> {
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_SUMMARY_FAILED") {
+                        CallLogHelper.getSummary(appCtx)
+                    }
+                }
+                "queryCallLogs" -> {
+                    val number = (call.arguments as? Map<*, *>)?.get("number") as? String
+                    val limit = ((call.arguments as? Map<*, *>)?.get("limit") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_QUERY_FAILED") {
+                        CallLogHelper.query(appCtx, numberFilter = number, limit = limit)
+                    }
+                }
+                "getVoiceMailNumber" -> {
+                    val simIndex = ((call.arguments as? Map<*, *>)?.get("simIndex") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "VOICEMAIL_LOOKUP_FAILED") {
+                        resolveVoiceMailNumber(appCtx, simIndex)
+                    }
+                }
+                "deleteCallLogs" -> {
+                    val rawEntries = (call.arguments as? Map<*, *>)?.get("entries") as? List<*>
+                    val entries = rawEntries
+                        ?.mapNotNull { item ->
+                            val m = item as? Map<*, *> ?: return@mapNotNull null
+                            mapOf(
+                                "id" to (m["id"]?.toString()),
+                                "number" to (m["number"]?.toString()),
+                                "timestamp" to ((m["timestamp"] as? Number)?.toLong()),
+                                "duration" to ((m["duration"] as? Number)?.toInt()),
+                            )
+                        }
+                        .orEmpty()
+                    if (entries.isEmpty()) {
+                        result.success(mapOf("deletedCount" to 0))
+                    } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_CALL_LOG)
+                        != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        pendingCallLogDeleteResult?.success(mapOf("deletedCount" to 0))
+                        pendingCallLogDeleteResult = result
+                        pendingCallLogDeleteEntries = entries
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.WRITE_CALL_LOG),
+                            REQUEST_WRITE_CALL_LOG_DELETE,
+                        )
+                    } else {
+                        performDeleteCallLogs(entries, result)
+                    }
+                }
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    private fun resolveVoiceMailNumber(context: Context, simIndex: Int?): String? {
+        try {
+            val tm = context.getSystemService(TELECOM_SERVICE) as TelecomManager
+            val accounts = tm.callCapablePhoneAccounts
+            val idx = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(context)
+            val handle = accounts.getOrNull(idx) ?: accounts.firstOrNull()
+            if (handle != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                val vm = tm.getVoiceMailNumber(handle)
+                if (!vm.isNullOrBlank()) return vm.trim()
+            }
+        } catch (_: SecurityException) {
+        } catch (_: Exception) {
+        }
+        return try {
+            val telephony = context.getSystemService(TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+            telephony?.voiceMailNumber?.trim()?.takeIf { it.isNotEmpty() }
+        } catch (_: SecurityException) {
+            null
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -901,6 +979,51 @@ class MainActivity : FlutterActivity() {
                 } else if (!cameraGranted) {
                     Toast.makeText(this, getString(R.string.in_call_camera_permission_required), Toast.LENGTH_SHORT).show()
                 }
+            }
+            REQUEST_WRITE_CALL_LOG_DELETE -> {
+                val res = pendingCallLogDeleteResult
+                val entries = pendingCallLogDeleteEntries
+                pendingCallLogDeleteResult = null
+                pendingCallLogDeleteEntries = emptyList()
+                val granted = grantResults.isNotEmpty() &&
+                    grantResults[0] == PackageManager.PERMISSION_GRANTED
+                if (res != null) {
+                    if (granted) {
+                        performDeleteCallLogs(entries, res)
+                    } else {
+                        res.success(mapOf("deletedCount" to 0))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun performDeleteCallLogs(
+        entries: List<Map<String, Any?>>,
+        result: MethodChannel.Result,
+    ) {
+        val appCtx = applicationContext
+        ioExecutor.execute {
+            val ids = entries
+                .mapNotNull { it["id"]?.toString()?.trim()?.takeIf { s -> s.isNotEmpty() } }
+                .distinct()
+            var deletedCount = 0
+            if (ids.isNotEmpty()) {
+                for (chunk in ids.chunked(100)) {
+                    val placeholders = chunk.joinToString(",") { "?" }
+                    try {
+                        deletedCount += appCtx.contentResolver.delete(
+                            CallLog.Calls.CONTENT_URI,
+                            "${CallLog.Calls._ID} IN ($placeholders)",
+                            chunk.toTypedArray(),
+                        )
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed deleting call log chunk: ${e.message}", e)
+                    }
+                }
+            }
+            mainHandler.post {
+                result.success(mapOf("deletedCount" to deletedCount))
             }
         }
     }

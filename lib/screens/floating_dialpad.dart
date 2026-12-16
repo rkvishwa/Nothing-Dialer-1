@@ -9,6 +9,7 @@ import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../services/contacts_cache.dart';
 import '../services/dialer_contacts_loader.dart';
+import '../services/ussd_code.dart';
 import '../widgets/dialer_font_scope.dart';
 import '../widgets/dialpad_delete_button.dart';
 
@@ -106,6 +107,34 @@ class _IndexedContact {
   });
 }
 
+List<Contact>? _sharedDialpadSource;
+List<_IndexedContact> _sharedDialpadIndexed = const [];
+
+List<_IndexedContact> _indexContactsForDialpad(List<Contact> contacts) {
+  if (identical(_sharedDialpadSource, contacts)) {
+    return _sharedDialpadIndexed;
+  }
+  final indexed = <_IndexedContact>[];
+  for (final contact in contacts) {
+    final phoneEntries = <({String norm, String display})>[];
+    for (final phone in contact.phones) {
+      final norm = phone.number.replaceAll(_nonDigit, '');
+      if (norm.isEmpty) continue;
+      phoneEntries.add((norm: norm, display: phone.number));
+    }
+    indexed.add(
+      _IndexedContact(
+        contact: contact,
+        phones: phoneEntries,
+        t9Name: _nameToT9(contact.displayName),
+      ),
+    );
+  }
+  _sharedDialpadSource = contacts;
+  _sharedDialpadIndexed = indexed;
+  return indexed;
+}
+
 class _FloatingDialpad extends StatefulWidget {
   final String initialDigits;
   final Future<void> Function(String digits, int simIndex) onCall;
@@ -162,6 +191,11 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     super.initState();
     _numberController = TextEditingController(text: widget.initialDigits);
     _focusNode = FocusNode();
+    final snapshot = ContactsCache.snapshot;
+    if (snapshot != null) {
+      _indexedContacts = _indexContactsForDialpad(snapshot);
+      _contactsRequested = true;
+    }
   }
 
   void _invalidateMatchCache() {
@@ -171,12 +205,31 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
   }
 
   void _ensureContactsLoaded() {
+    final snapshot = ContactsCache.snapshot;
+    if (snapshot != null && !identical(_sharedDialpadSource, snapshot)) {
+      _indexedContacts = _indexContactsForDialpad(snapshot);
+      _invalidateMatchCache();
+      _contactsRequested = true;
+      return;
+    }
     if (_contactsRequested) return;
     _contactsRequested = true;
     _loadContactsIndexed();
   }
 
   Future<void> _loadContactsIndexed() async {
+    final snapshot = ContactsCache.snapshot;
+    if (snapshot != null) {
+      final indexed = _indexContactsForDialpad(snapshot);
+      if (mounted) {
+        setState(() {
+          _indexedContacts = indexed;
+          _invalidateMatchCache();
+        });
+      }
+      return;
+    }
+
     final status = await Permission.contacts.request();
     if (!mounted) return;
     if (!status.isGranted) return;
@@ -186,23 +239,7 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     );
     if (!mounted) return;
 
-    final indexed = <_IndexedContact>[];
-    for (final contact in contacts) {
-      final phoneEntries = <({String norm, String display})>[];
-      for (final phone in contact.phones) {
-        final norm = phone.number.replaceAll(_nonDigit, '');
-        if (norm.isEmpty) continue;
-        phoneEntries.add((norm: norm, display: phone.number));
-      }
-      indexed.add(
-        _IndexedContact(
-          contact: contact,
-          phones: phoneEntries,
-          t9Name: _nameToT9(contact.displayName),
-        ),
-      );
-    }
-
+    final indexed = _indexContactsForDialpad(contacts);
     if (mounted) {
       setState(() {
         _indexedContacts = indexed;
@@ -255,16 +292,36 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
       HapticFeedback.mediumImpact();
       _insertText('+');
     } else if (key == '1') {
-      // Long-press 1 → voicemail (placeholder)
+      // Long-press 1 → dial carrier voicemail for the selected/default SIM.
       HapticFeedback.heavyImpact();
+      _dialVoicemail();
+    }
+  }
+
+  Future<void> _dialVoicemail() async {
+    final simIndex = await showSimPicker(context);
+    if (simIndex == null || !mounted) return;
+    const channel = MethodChannel('nothing_dialer/control');
+    String? vmNumber;
+    try {
+      vmNumber = await channel.invokeMethod<String>('getVoiceMailNumber', {
+        'simIndex': simIndex,
+      });
+    } catch (_) {}
+
+    if (!mounted) return;
+    final cleaned = vmNumber?.trim() ?? '';
+    if (cleaned.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context).speedDialVoicemail),
-          backgroundColor: Color(0xFF1E1E1E),
-          duration: Duration(seconds: 2),
+          backgroundColor: const Color(0xFF1E1E1E),
+          duration: const Duration(seconds: 2),
         ),
       );
+      return;
     }
+    await widget.onCall(cleaned, simIndex);
   }
 
   void _onDelete() {
@@ -305,12 +362,6 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
     _numberController.clear();
   }
 
-  bool _isUssdInput(String raw) {
-    final trimmed = raw.trim();
-    return trimmed.endsWith('#') &&
-        (trimmed.startsWith('*') || trimmed.startsWith('#'));
-  }
-
   Future<void> _placeCall() async {
     if (_numberController.text.isEmpty) {
       final prefs = await SharedPreferences.getInstance();
@@ -330,7 +381,9 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
 
   Future<void> _placeVideoCall() async {
     final number = _numberController.text;
-    if (number.isEmpty || _isUssdInput(number) || widget.onVideoCall == null) {
+    if (number.isEmpty ||
+        isUssdOrMmiCode(number) ||
+        widget.onVideoCall == null) {
       return;
     }
     HapticFeedback.heavyImpact();
@@ -339,12 +392,19 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
 
   Future<void> _dialNumber(String number, {bool video = false}) async {
     if (number.isEmpty || _calling) return;
-    if (video && (_isUssdInput(number) || widget.onVideoCall == null)) return;
+    if (video && (isUssdOrMmiCode(number) || widget.onVideoCall == null))
+      return;
 
     // Show SIM picker first
     final simIndex = await showSimPicker(context);
     if (simIndex == null) return; // cancelled
     if (!mounted) return;
+
+    if (isUssdOrMmiCode(number)) {
+      Navigator.pop(context);
+      await widget.onCall(number, simIndex);
+      return;
+    }
 
     setState(() => _calling = true);
     try {
@@ -490,7 +550,9 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
                         style: context.dialerTextStyle(
                           DialerFontRole.secondary,
                           TextStyle(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                             fontSize: 14,
                           ),
                         ),
@@ -524,125 +586,127 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
+    final bottomPadding = MediaQuery.viewInsetsOf(context).bottom;
     return DialerFontScope(
       surface: DialerFontSurface.dialpad,
       child: ValueListenableBuilder<TextEditingValue>(
-      valueListenable: _numberController,
-      builder: (context, value, dialPadChild) {
-        final digits = value.text;
-        final hasDigits = digits.isNotEmpty;
-        if (hasDigits) {
-          _ensureContactsLoaded();
-        }
+        valueListenable: _numberController,
+        builder: (context, value, dialPadChild) {
+          final digits = value.text;
+          final hasDigits = digits.isNotEmpty;
+          if (hasDigits) {
+            _ensureContactsLoaded();
+          }
 
-        final matchedContacts = _findMatchesMemoized(digits);
+          final matchedContacts = _findMatchesMemoized(digits);
 
-        final sheetBody = SafeArea(
-          child: Column(
-            mainAxisSize: hasDigits ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (hasDigits) ...[
-                const SizedBox(height: 16),
-                Flexible(
-                  child: ListView.builder(
-                    itemCount: matchedContacts.length + 3,
-                    itemBuilder: (context, index) {
-                      if (index < matchedContacts.length) {
-                        return _buildContactOption(matchedContacts[index]);
-                      }
-                      final optionIndex = index - matchedContacts.length;
-                      if (optionIndex == 0) {
-                        return _buildTopOption(
-                          Icons.person_add_alt_1_outlined,
-                          AppLocalizations.of(context).createNewContact,
-                          () {
-                            Navigator.pop(context);
-                            FlutterContacts.openExternalInsert(
-                              Contact(phones: [Phone(digits)]),
-                            );
-                          },
-                        );
-                      } else if (optionIndex == 1) {
-                        return _buildTopOption(
-                          Icons.person_add_outlined,
-                          AppLocalizations.of(context).addToExistingContactAction,
-                          () {
-                            Navigator.pop(context);
-                            _channel
-                                .invokeMethod('addToExistingContact', {
-                                  'number': digits,
-                                })
-                                .catchError((_) {});
-                          },
-                        );
-                      } else {
-                        return _buildTopOption(
-                          Icons.chat_bubble_outline,
-                          AppLocalizations.of(context).sendMessage,
-                          () {
-                            Navigator.pop(context);
-                            _channel
-                                .invokeMethod('openSmsApp', {
-                                  'number': digits,
-                                })
-                                .catchError((_) {});
-                          },
-                        );
-                      }
-                    },
+          final sheetBody = SafeArea(
+            child: Column(
+              mainAxisSize: hasDigits ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (hasDigits) ...[
+                  const SizedBox(height: 16),
+                  Flexible(
+                    child: ListView.builder(
+                      itemCount: matchedContacts.length + 3,
+                      itemBuilder: (context, index) {
+                        if (index < matchedContacts.length) {
+                          return _buildContactOption(matchedContacts[index]);
+                        }
+                        final optionIndex = index - matchedContacts.length;
+                        if (optionIndex == 0) {
+                          return _buildTopOption(
+                            Icons.person_add_alt_1_outlined,
+                            AppLocalizations.of(context).createNewContact,
+                            () {
+                              Navigator.pop(context);
+                              FlutterContacts.openExternalInsert(
+                                Contact(phones: [Phone(digits)]),
+                              );
+                            },
+                          );
+                        } else if (optionIndex == 1) {
+                          return _buildTopOption(
+                            Icons.person_add_outlined,
+                            AppLocalizations.of(
+                              context,
+                            ).addToExistingContactAction,
+                            () {
+                              Navigator.pop(context);
+                              _channel
+                                  .invokeMethod('addToExistingContact', {
+                                    'number': digits,
+                                  })
+                                  .catchError((_) {});
+                            },
+                          );
+                        } else {
+                          return _buildTopOption(
+                            Icons.chat_bubble_outline,
+                            AppLocalizations.of(context).sendMessage,
+                            () {
+                              Navigator.pop(context);
+                              _channel
+                                  .invokeMethod('openSmsApp', {
+                                    'number': digits,
+                                  })
+                                  .catchError((_) {});
+                            },
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                Container(
+                  margin: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                  padding: EdgeInsets.only(bottom: bottomPadding),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _buildHandle(),
+                      _buildDisplay(digits),
+                      const SizedBox(height: 8),
+                      dialPadChild ?? _buildDialPad(),
+                      const SizedBox(height: 12),
+                      _buildBottomRow(hasDigits),
+                      const SizedBox(height: 20),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 12),
               ],
-              Container(
-                margin: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                padding: EdgeInsets.only(bottom: bottomPadding),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildHandle(),
-                    _buildDisplay(digits),
-                    const SizedBox(height: 8),
-                    dialPadChild ?? _buildDialPad(),
-                    const SizedBox(height: 12),
-                    _buildBottomRow(hasDigits),
-                    const SizedBox(height: 20),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
+            ),
+          );
 
-        if (hasDigits) {
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            height: MediaQuery.of(context).size.height,
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              borderRadius: BorderRadius.zero,
+          if (hasDigits) {
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              height: MediaQuery.sizeOf(context).height,
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: BorderRadius.zero,
+              ),
+              child: sheetBody,
+            );
+          }
+
+          return Container(
+            decoration: const BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
             ),
             child: sheetBody,
           );
-        }
-
-        return Container(
-          decoration: const BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: sheetBody,
-        );
-      },
-      child: RepaintBoundary(child: _buildDialPad()),
-    ),
+        },
+        child: RepaintBoundary(child: _buildDialPad()),
+      ),
     );
   }
 
@@ -795,7 +859,7 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
   Widget _buildBottomRow(bool hasDigits) {
     final l10n = AppLocalizations.of(context);
     final videoEnabled =
-        hasDigits && !_calling && !_isUssdInput(_numberController.text);
+        hasDigits && !_calling && !isUssdOrMmiCode(_numberController.text);
     final hasVideoAction = widget.onVideoCall != null;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -1029,48 +1093,6 @@ class _VideoCallButton extends StatelessWidget {
                   ? cs.onSurface
                   : cs.onSurfaceVariant.withValues(alpha: 0.5),
               size: 24,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _IconCircleButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  final double opacity;
-
-  const _IconCircleButton({
-    required this.icon,
-    required this.onTap,
-    this.opacity = 1.0,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(26),
-        child: Opacity(
-          opacity: opacity,
-          child: Container(
-            width: 52,
-            height: 52,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.transparent,
-            ),
-            alignment: Alignment.center,
-            child: Icon(
-              icon,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              size: 28,
             ),
           ),
         ),

@@ -691,6 +691,9 @@
   "aboutDescription": "Nothing Dialer is open source. If you are a developer, you are welcome to explore the code and contribute.",
   "aboutViewSource": "View on GitHub",
   "aboutRepositoryHost": "github.com/rkvishwa/Nothing-Dialer-1",
+  "aboutCreditsTitle": "Creator & contributors",
+  "aboutCreditsSubtitle": "Created by rkvishwa · Contributions by Bala",
+  "aboutContributorRepo": "Fork: github.com/Karthi1311/Nothing-Dialer-1",
   "aboutCouldNotOpenLink": "Could not open link",
   "reviewSection": "Review",
   "reviewDescription": "Enjoying Nothing Dialer? Your rating on Google Play helps others find the app.",
@@ -889,5 +892,39 @@
   },
   "historyNotAnswered": "Not answered",
   "historyWifiCall": "Wi-Fi",
-  "historyNoFilteredCalls": "No matching calls in this filter"
+  "historyNoFilteredCalls": "No matching calls in this filter",
+  "historySelectCalls": "Select calls",
+  "historySelectedCount": "{count} selected",
+  "@historySelectedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historySelectAll": "Select all",
+  "historyDeselectAll": "Clear selection",
+  "historyDeleteSelectedConfirmTitle": "{count, plural, =1{Delete 1 call log?} other{Delete {count} call logs?}}",
+  "@historyDeleteSelectedConfirmTitle": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historyDeleteSelectedConfirmBody": "Selected call log entries will be permanently removed.",
+  "historyDeletedResult": "{count, plural, =1{Deleted 1 call} other{Deleted {count} calls}}",
+  "@historyDeletedResult": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "recentsDeleteGroupConfirmBody": "This entry has {count} calls. Select individual calls in History or delete all {count} calls.",
+  "@recentsDeleteGroupConfirmBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "recentsDeleteGroupAll": "Delete all ({count})",
+  "@recentsDeleteGroupAll": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

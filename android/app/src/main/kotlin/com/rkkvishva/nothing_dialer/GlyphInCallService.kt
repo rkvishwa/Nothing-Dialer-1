@@ -286,6 +286,7 @@ class GlyphInCallService : InCallService() {
         pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
         pendingEndAndAnswerFallback = null
         pendingEndAndAnswerTarget = null
+        pendingEndAndAnswerVideoState = null
         activeForegroundId = null
         instance = null
         super.onDestroy()
@@ -293,6 +294,7 @@ class GlyphInCallService : InCallService() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingEndAndAnswerTarget: Pair<Call, Call>? = null
+    private var pendingEndAndAnswerVideoState: Int? = null
     private var pendingEndAndAnswerFallback: Runnable? = null
 
     fun canAddAnotherCall(): Boolean {
@@ -303,7 +305,10 @@ class GlyphInCallService : InCallService() {
         }
     }
 
-    fun answerWaitingAndEndCurrent(ringingCall: Call) {
+    fun answerWaitingAndEndCurrent(
+        ringingCall: Call,
+        requestedVideoState: Int? = null,
+    ) {
         val toEnd = topLevelCallsInternal().firstOrNull {
             it !== ringingCall && it.state == Call.STATE_ACTIVE
         } ?: topLevelCallsInternal().firstOrNull {
@@ -313,13 +318,23 @@ class GlyphInCallService : InCallService() {
                 it.state != Call.STATE_DISCONNECTING
         }
 
+        val answerVideoState = requestedVideoState ?: if (
+            CallVideoController.isVideoCall(ringingCall) &&
+            CallVideoController.hasCameraPermission(this)
+        ) {
+            VideoProfile.STATE_BIDIRECTIONAL
+        } else {
+            VideoProfile.STATE_AUDIO_ONLY
+        }
+
         if (toEnd == null) {
-            ringingCall.answer(VideoProfile.STATE_AUDIO_ONLY)
+            ringingCall.answer(answerVideoState)
             return
         }
 
         pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
         pendingEndAndAnswerTarget = toEnd to ringingCall
+        pendingEndAndAnswerVideoState = answerVideoState
 
         val fallback = Runnable {
             completePendingEndAndAnswer()
@@ -332,14 +347,16 @@ class GlyphInCallService : InCallService() {
 
     private fun completePendingEndAndAnswer() {
         val target = pendingEndAndAnswerTarget ?: return
+        val answerVideoState = pendingEndAndAnswerVideoState ?: VideoProfile.STATE_AUDIO_ONLY
         pendingEndAndAnswerTarget = null
+        pendingEndAndAnswerVideoState = null
         pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
         pendingEndAndAnswerFallback = null
 
         val ringingCall = target.second
         if (isRingingState(ringingCall.state)) {
             try {
-                ringingCall.answer(VideoProfile.STATE_AUDIO_ONLY)
+                ringingCall.answer(answerVideoState)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to answer waiting call after disconnect: ${e.message}")
             }
