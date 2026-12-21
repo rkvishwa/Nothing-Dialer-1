@@ -4,6 +4,7 @@ import android.Manifest
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Dialog
+import android.app.PictureInPictureParams
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Canvas
@@ -28,6 +29,7 @@ import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.text.TextUtils
 import android.util.Log
+import android.util.Rational
 import android.util.TypedValue
 import android.view.Gravity
 import kotlin.concurrent.thread
@@ -215,6 +217,7 @@ class InCallActivity : Activity() {
     private lateinit var videoController: CallVideoController
     private var pendingAnswerVideoAfterCameraPerm = false
     private var videoControlsHidden = false
+    private var isInPipMode = false
     private var activeVideoDialog: Dialog? = null
 
     // State
@@ -1615,6 +1618,9 @@ class InCallActivity : Activity() {
     override fun onBackPressed() { if (isIncoming) { /* ignore back during ringing */ } else { finish() } }
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
+        if (tryEnterVideoPip()) {
+            return
+        }
         // True navigation away (Home / Recents / another app) — not proximity blank.
         if (incomingUiVisible && isIncoming) {
             userLeftCallUi = true
@@ -1627,6 +1633,56 @@ class InCallActivity : Activity() {
         expectingUi = false
         GlyphInCallService.instance?.refreshForegroundNotification()
         finish()
+    }
+
+    private fun tryEnterVideoPip(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        val call = boundCall ?: return false
+        if (call.state != Call.STATE_ACTIVE || !CallVideoController.isVideoCall(call)) return false
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return false
+        return try {
+            val pw = if (::videoController.isInitialized && videoController.peerWidth > 0) {
+                videoController.peerWidth
+            } else {
+                9
+            }
+            val ph = if (::videoController.isInitialized && videoController.peerHeight > 0) {
+                videoController.peerHeight
+            } else {
+                16
+            }
+            // Android PiP requires aspect ratio within [1/2.39, 2.39].
+            val rawRatio = pw.toFloat() / ph.toFloat()
+            val aspect = when {
+                rawRatio < 0.45f -> Rational(9, 20)
+                rawRatio > 2.2f -> Rational(20, 9)
+                else -> Rational(pw, ph)
+            }
+            enterPictureInPictureMode(
+                PictureInPictureParams.Builder()
+                    .setAspectRatio(aspect)
+                    .build(),
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "enterPictureInPictureMode failed: ${e.message}")
+            false
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(
+        isInPictureInPictureMode: Boolean,
+        newConfig: Configuration,
+    ) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        isInPipMode = isInPictureInPictureMode
+        updateVideoUiState()
+        if (::videoStageContainer.isInitialized && ::videoController.isInitialized) {
+            videoStageContainer.post {
+                if (!isDestroyed) {
+                    updateRemoteVideoAspect(videoController.peerWidth, videoController.peerHeight)
+                }
+            }
+        }
     }
 
     // ── Incoming Call Overlay ─────────────────────────────────────────────────
@@ -3153,17 +3209,20 @@ class InCallActivity : Activity() {
         callPhotoScrimView.visibility = View.GONE
 
         val txEnabled = CallVideoController.isTxEnabled(call)
-        val showLocalPreview = txEnabled && !isKeypadVisible && state != Call.STATE_HOLDING
+        val showLocalPreview = !isInPipMode && txEnabled && !isKeypadVisible && state != Call.STATE_HOLDING
         localPreviewCard.visibility = if (showLocalPreview) View.VISIBLE else View.GONE
 
         val canToggleControls = state == Call.STATE_ACTIVE && !isKeypadVisible
         if (!canToggleControls) videoControlsHidden = false
 
-        val chromeVis = if (videoControlsHidden) View.INVISIBLE else View.VISIBLE
+        val hideChrome = isInPipMode || videoControlsHidden
+        val chromeVis = if (hideChrome) View.INVISIBLE else View.VISIBLE
         topSection.visibility = chromeVis
         controlsRowView.visibility = chromeVis
         endCallBtnView.visibility = chromeVis
-        videoActionBar.visibility = if (videoControlsHidden) View.GONE else View.VISIBLE
+        videoActionBar.visibility = if (hideChrome) View.GONE else View.VISIBLE
+        videoTopScrim.visibility = if (isInPipMode) View.GONE else View.VISIBLE
+        videoBottomScrim.visibility = if (isInPipMode) View.GONE else View.VISIBLE
 
         nameText.setTextColor(Color.WHITE)
         nameText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
