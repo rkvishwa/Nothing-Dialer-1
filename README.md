@@ -361,4 +361,6 @@ We welcome bug reports, translations, and pull requests. See **[CONTRIBUTING.md]
 
 ## License and attribution
 
+Created by **rkvishwa** ([github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)). Additional contributions by **Bala** ([github.com/Karthi1311](https://github.com/Karthi1311)).
+
 Font files under `assets/fonts/` include their own license/readme where applicable. Nothing Dialer is not an official Nothing product; Glyph integration uses community SDK interfaces compatible with Nothing Phone (1).

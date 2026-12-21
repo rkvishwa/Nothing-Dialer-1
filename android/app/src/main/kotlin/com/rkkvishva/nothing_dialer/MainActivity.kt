@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognizerIntent
+import android.provider.CallLog
 import android.provider.Settings
 import android.telecom.Call
 import android.telecom.CallAudioState
@@ -19,6 +20,7 @@ import android.telecom.TelecomManager
 import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -39,6 +41,7 @@ class MainActivity : FlutterActivity() {
         const val REQUEST_CALL_PHONE = 1002
         const val REQUEST_PICK_RINGTONE = 1003
         const val REQUEST_VOICE_SEARCH = 1004
+        const val REQUEST_WRITE_CALL_LOG_DELETE = 1006
         const val EXTRA_OPEN_TAB = "open_tab"
 
         var isAppInForeground = false
@@ -88,6 +91,8 @@ class MainActivity : FlutterActivity() {
     private var defaultRingtoneBeforePick: android.net.Uri? = null
     private var voiceSearchResult: MethodChannel.Result? = null
     private var torchMethodChannel: MethodChannel? = null
+    private var pendingCallLogDeleteResult: MethodChannel.Result? = null
+    private var pendingCallLogDeleteEntries: List<Map<String, Any?>> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -302,14 +307,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "clearMissedCalls" -> {
-                    MissedCallNotifier.cancel(this@MainActivity)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        try {
-                            (getSystemService(TELECOM_SERVICE) as TelecomManager)
-                                .cancelMissedCallsNotification()
-                        } catch (_: Exception) {
-                        }
-                    }
+                    MissedCallNotifier.clearAll(this@MainActivity)
                     result.success(null)
                 }
                 "consumePendingOpenTab" -> {
@@ -656,8 +654,82 @@ class MainActivity : FlutterActivity() {
                         voiceSearchResult = null
                     }
                 }
+                "getCallLogSummary" -> {
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_SUMMARY_FAILED") {
+                        CallLogHelper.getSummary(appCtx)
+                    }
+                }
+                "queryCallLogs" -> {
+                    val number = (call.arguments as? Map<*, *>)?.get("number") as? String
+                    val limit = ((call.arguments as? Map<*, *>)?.get("limit") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_LOG_QUERY_FAILED") {
+                        CallLogHelper.query(appCtx, numberFilter = number, limit = limit)
+                    }
+                }
+                "getVoiceMailNumber" -> {
+                    val simIndex = ((call.arguments as? Map<*, *>)?.get("simIndex") as? Number)?.toInt()
+                    val appCtx = applicationContext
+                    runOnIo(result, "VOICEMAIL_LOOKUP_FAILED") {
+                        resolveVoiceMailNumber(appCtx, simIndex)
+                    }
+                }
+                "deleteCallLogs" -> {
+                    val rawEntries = (call.arguments as? Map<*, *>)?.get("entries") as? List<*>
+                    val entries = rawEntries
+                        ?.mapNotNull { item ->
+                            val m = item as? Map<*, *> ?: return@mapNotNull null
+                            mapOf(
+                                "id" to (m["id"]?.toString()),
+                                "number" to (m["number"]?.toString()),
+                                "timestamp" to ((m["timestamp"] as? Number)?.toLong()),
+                                "duration" to ((m["duration"] as? Number)?.toInt()),
+                            )
+                        }
+                        .orEmpty()
+                    if (entries.isEmpty()) {
+                        result.success(mapOf("deletedCount" to 0))
+                    } else if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_CALL_LOG)
+                        != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        pendingCallLogDeleteResult?.success(mapOf("deletedCount" to 0))
+                        pendingCallLogDeleteResult = result
+                        pendingCallLogDeleteEntries = entries
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.WRITE_CALL_LOG),
+                            REQUEST_WRITE_CALL_LOG_DELETE,
+                        )
+                    } else {
+                        performDeleteCallLogs(entries, result)
+                    }
+                }
                 else -> result.notImplemented()
             }
+        }
+    }
+
+    private fun resolveVoiceMailNumber(context: Context, simIndex: Int?): String? {
+        try {
+            val tm = context.getSystemService(TELECOM_SERVICE) as TelecomManager
+            val accounts = tm.callCapablePhoneAccounts
+            val idx = simIndex ?: DefaultSimResolver.resolveSimIndexForOutgoing(context)
+            val handle = accounts.getOrNull(idx) ?: accounts.firstOrNull()
+            if (handle != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                val vm = tm.getVoiceMailNumber(handle)
+                if (!vm.isNullOrBlank()) return vm.trim()
+            }
+        } catch (_: SecurityException) {
+        } catch (_: Exception) {
+        }
+        return try {
+            val telephony = context.getSystemService(TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+            telephony?.voiceMailNumber?.trim()?.takeIf { it.isNotEmpty() }
+        } catch (_: SecurityException) {
+            null
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -752,9 +824,25 @@ class MainActivity : FlutterActivity() {
         val tm = getSystemService(TELECOM_SERVICE) as TelecomManager
 
         try {
-            Log.d(TAG, "Placing call to $number (no SIM specified)")
+            val extras = Bundle()
+            val fixedDefault = FlutterPrefs.getString(this, "default_sim_mode") == "fixed"
+            if (fixedDefault) {
+                val accounts = try {
+                    tm.callCapablePhoneAccounts
+                } catch (_: SecurityException) {
+                    emptyList()
+                }
+                val simIdx = DefaultSimResolver.resolveSimIndexForOutgoing(this)
+                if (simIdx in accounts.indices) {
+                    extras.putParcelable(
+                        TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,
+                        accounts[simIdx],
+                    )
+                }
+            }
+            Log.d(TAG, "Placing call to $number (fixedDefault=$fixedDefault)")
             saveLastDialedNumber(number)
-            tm.placeCall(uri, Bundle())
+            tm.placeCall(uri, extras)
         } catch (e: SecurityException) {
             Log.e(TAG, "placeCall SecurityException: ${e.message}")
             Toast.makeText(this, getString(R.string.native_phone_permission_required), Toast.LENGTH_SHORT).show()
@@ -830,6 +918,50 @@ class MainActivity : FlutterActivity() {
                 Toast.makeText(this, getString(R.string.native_call_permission_denied), Toast.LENGTH_SHORT).show()
                 pendingCallNumber = null
                 pendingSimIndex = null
+            }
+        } else if (requestCode == REQUEST_WRITE_CALL_LOG_DELETE) {
+            val res = pendingCallLogDeleteResult
+            val entries = pendingCallLogDeleteEntries
+            pendingCallLogDeleteResult = null
+            pendingCallLogDeleteEntries = emptyList()
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            if (res != null) {
+                if (granted) {
+                    performDeleteCallLogs(entries, res)
+                } else {
+                    res.success(mapOf("deletedCount" to 0))
+                }
+            }
+        }
+    }
+
+    private fun performDeleteCallLogs(
+        entries: List<Map<String, Any?>>,
+        result: MethodChannel.Result,
+    ) {
+        val appCtx = applicationContext
+        ioExecutor.execute {
+            val ids = entries
+                .mapNotNull { it["id"]?.toString()?.trim()?.takeIf { s -> s.isNotEmpty() } }
+                .distinct()
+            var deletedCount = 0
+            if (ids.isNotEmpty()) {
+                for (chunk in ids.chunked(100)) {
+                    val placeholders = chunk.joinToString(",") { "?" }
+                    try {
+                        deletedCount += appCtx.contentResolver.delete(
+                            CallLog.Calls.CONTENT_URI,
+                            "${CallLog.Calls._ID} IN ($placeholders)",
+                            chunk.toTypedArray(),
+                        )
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed deleting call log chunk: ${e.message}", e)
+                    }
+                }
+            }
+            mainHandler.post {
+                result.success(mapOf("deletedCount" to deletedCount))
             }
         }
     }
@@ -938,17 +1070,28 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun extractTelNumber(data: android.net.Uri?): String {
+        if (data == null || data.scheme != "tel") return ""
+        val base = android.net.Uri.decode(data.schemeSpecificPart ?: "")
+        val fragment = data.fragment?.let { "#${android.net.Uri.decode(it)}" } ?: ""
+        return (base + fragment).trim()
+    }
+
     private fun handleDialpadIntent(intent: Intent?) {
-        // Assistant / Gemini App Actions: place call directly (no dialpad).
+        // Assistant / Gemini App Actions: place normal voice calls directly,
+        // but prefill the dialpad for USSD/MMI/secret codes so external intents
+        // never auto-execute carrier or SIM-modifying sequences without confirmation.
         if (intent?.action == Intent.ACTION_CALL) {
-            val data = intent.data
-            if (data?.scheme == "tel") {
-                val number = android.net.Uri.decode(data.schemeSpecificPart ?: "").trim()
-                if (number.isNotEmpty()) {
-                    placeCallWithSim(number, 0)
+            val number = extractTelNumber(intent.data)
+            if (number.isNotEmpty()) {
+                if (TelUris.isUssdOrMmi(number)) {
+                    pendingDialpadNumber = number
+                    flushPendingDialpadRequest()
+                } else {
+                    placeCall(number)
                 }
-                return
             }
+            return
         }
 
         val isAddCallRequest = intent?.getBooleanExtra("EXTRA_SHOW_DIALPAD", false) == true
@@ -963,8 +1106,7 @@ class MainActivity : FlutterActivity() {
         }
 
         if (!isTelIntent) return
-        val number = android.net.Uri.decode(data?.schemeSpecificPart ?: "")
-        pendingDialpadNumber = number
+        pendingDialpadNumber = extractTelNumber(data)
         flushPendingDialpadRequest()
     }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:call_log/call_log.dart';
 import 'package:intl/intl.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -7,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
 import '../services/l10n_format.dart';
+import '../services/native_call_log.dart';
 import '../widgets/dialer_font_scope.dart';
 
 /// Grouped call entry — consecutive same-type calls merged with count.
@@ -29,11 +31,13 @@ class _HistoryGroup {
 class CallHistoryScreen extends StatefulWidget {
   final String number;
   final String? contactName;
+  final bool initialSelectionMode;
 
   const CallHistoryScreen({
     super.key,
     required this.number,
     this.contactName,
+    this.initialSelectionMode = false,
   });
 
   @override
@@ -41,21 +45,138 @@ class CallHistoryScreen extends StatefulWidget {
 }
 
 class _CallHistoryScreenState extends State<CallHistoryScreen> {
-  static final RegExp _nonDialCharsRegex = RegExp(r'[^\d+]');
+  static const _controlChannel = MethodChannel('nothing_dialer/control');
 
   List<CallLogEntry> _entries = [];
   List<Object> _flatItems = []; // String section header or _HistoryGroup
   String? _builtLocale;
   bool _loading = true;
+  bool _selectionMode = false;
+  bool _deleting = false;
+  bool _deletedAny = false;
+  final Set<String> _selectedKeys = <String>{};
 
   @override
   void initState() {
     super.initState();
+    _selectionMode = widget.initialSelectionMode;
     _loadHistory();
   }
 
-  String _normalise(String? number) =>
-      (number ?? '').replaceAll(_nonDialCharsRegex, '');
+  String _entryKey(CallLogEntry entry) =>
+      entry.id ??
+      '${entry.timestamp ?? 0}_${entry.number ?? ''}_${entry.duration ?? 0}';
+
+  void _enterSelectionMode([String? initialKey]) {
+    setState(() {
+      _selectionMode = true;
+      if (initialKey != null) {
+        _selectedKeys.add(initialKey);
+      }
+    });
+  }
+
+  void _exitSelectionMode() {
+    if (_deleting) return;
+    setState(() {
+      _selectionMode = false;
+      _selectedKeys.clear();
+    });
+  }
+
+  void _toggleSelection(String key) {
+    if (_deleting) return;
+    setState(() {
+      if (!_selectedKeys.add(key)) {
+        _selectedKeys.remove(key);
+      }
+    });
+  }
+
+  void _selectAllToggle() {
+    if (_deleting) return;
+    setState(() {
+      final allSelected =
+          _entries.isNotEmpty &&
+          _entries.every((e) => _selectedKeys.contains(_entryKey(e)));
+      if (allSelected) {
+        _selectedKeys.clear();
+      } else {
+        for (final e in _entries) {
+          _selectedKeys.add(_entryKey(e));
+        }
+      }
+    });
+  }
+
+  Future<void> _deleteSelectedEntries() async {
+    if (_deleting || _selectedKeys.isEmpty) return;
+    final toDelete = _entries
+        .where((e) => _selectedKeys.contains(_entryKey(e)))
+        .toList();
+    if (toDelete.isEmpty) return;
+
+    final l10n = AppLocalizations.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.historyDeleteSelectedConfirmTitle(toDelete.length)),
+        content: Text(l10n.historyDeleteSelectedConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.delete, style: TextStyle(color: cs.error)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _deleting = true);
+    try {
+      final payload = toDelete
+          .where((e) => (e.id ?? '').trim().isNotEmpty)
+          .map(
+            (e) => {
+              'id': e.id,
+              'number': e.number ?? widget.number,
+              'timestamp': e.timestamp ?? 0,
+              'duration': e.duration ?? 0,
+            },
+          )
+          .toList();
+
+      final res = await _controlChannel.invokeMapMethod<String, dynamic>(
+        'deleteCallLogs',
+        {'entries': payload},
+      );
+      final deletedCount = (res?['deletedCount'] as num?)?.toInt() ?? 0;
+      if (!mounted) return;
+      if (deletedCount > 0) {
+        _deletedAny = true;
+      }
+      _selectedKeys.clear();
+      _selectionMode = false;
+      await _loadHistory();
+      if (!mounted) return;
+      if (deletedCount > 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.historyDeletedResult(deletedCount))),
+        );
+      }
+    } catch (e) {
+      debugPrint('CallHistoryScreen: _deleteSelectedEntries failed: $e');
+    } finally {
+      if (mounted) {
+        setState(() => _deleting = false);
+      }
+    }
+  }
 
   Future<void> _loadHistory() async {
     try {
@@ -73,21 +194,14 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
         return;
       }
 
-      final all = await CallLog.get();
+      final filtered = await NativeCallLog.query(number: widget.number);
       if (!mounted) return;
-      final normalised = _normalise(widget.number);
-      final filtered = all
-          .where((e) => _normalise(e.number) == normalised)
-          .toList()
-        ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
 
-      if (mounted) {
-        setState(() {
-          _entries = filtered;
-          _builtLocale = null;
-          _loading = false;
-        });
-      }
+      setState(() {
+        _entries = filtered;
+        _builtLocale = null;
+        _loading = false;
+      });
     } catch (e) {
       debugPrint('CallHistoryScreen: _loadHistory failed: $e');
       if (mounted) {
@@ -212,56 +326,208 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
     final l10n = AppLocalizations.of(context);
     final title = widget.contactName ?? widget.number;
 
-    return DialerFontScope(
-      surface: DialerFontSurface.callHistory,
-      child: Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title,
-                style: context.dialerTextStyle(
-                    DialerFontRole.pageTitle,
-                    TextStyle(
+    final allSelected =
+        _entries.isNotEmpty &&
+        _entries.every((e) => _selectedKeys.contains(_entryKey(e)));
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_selectionMode) {
+          _exitSelectionMode();
+          return;
+        }
+        Navigator.pop(context, _deletedAny);
+      },
+      child: DialerFontScope(
+        surface: DialerFontSurface.callHistory,
+        child: Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          appBar: AppBar(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            elevation: 0,
+            leading: IconButton(
+              icon: Icon(
+                _selectionMode ? Icons.close : Icons.arrow_back,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+              onPressed: _selectionMode
+                  ? _exitSelectionMode
+                  : () => Navigator.pop(context, _deletedAny),
+            ),
+            title: _selectionMode
+                ? Text(
+                    l10n.historySelectedCount(_selectedKeys.length),
+                    style: context.dialerTextStyle(
+                      DialerFontRole.pageTitle,
+                      TextStyle(
                         color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 18,
-                        fontWeight: FontWeight.w500))),
-            if (widget.contactName != null)
-              Text(widget.number,
-                  style: context.dialerTextStyle(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: context.dialerTextStyle(
+                          DialerFontRole.pageTitle,
+                          TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      if (widget.contactName != null)
+                        Text(
+                          widget.number,
+                          style: context.dialerTextStyle(
+                            DialerFontRole.secondary,
+                            TextStyle(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            actions: [
+              if (_selectionMode && _entries.isNotEmpty) ...[
+                IconButton(
+                  tooltip: allSelected
+                      ? l10n.historyDeselectAll
+                      : l10n.historySelectAll,
+                  icon: Icon(
+                    allSelected ? Icons.deselect : Icons.select_all,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  onPressed: _selectAllToggle,
+                ),
+                IconButton(
+                  tooltip: l10n.delete,
+                  icon: Icon(
+                    Icons.delete_outline,
+                    color: _selectedKeys.isEmpty
+                        ? Theme.of(
+                            context,
+                          ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4)
+                        : Theme.of(context).colorScheme.error,
+                  ),
+                  onPressed: _selectedKeys.isEmpty || _deleting
+                      ? null
+                      : _deleteSelectedEntries,
+                ),
+              ] else if (!_loading && _entries.isNotEmpty)
+                IconButton(
+                  tooltip: l10n.historySelectCalls,
+                  icon: Icon(
+                    Icons.checklist,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  onPressed: () => _enterSelectionMode(),
+                ),
+            ],
+          ),
+          body: _loading
+              ? Center(
+                  child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    strokeWidth: 1.5,
+                  ),
+                )
+              : _entries.isEmpty
+              ? Center(
+                  child: Text(
+                    l10n.noCallHistoryFound,
+                    style: context.dialerTextStyle(
                       DialerFontRole.secondary,
                       TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 13))),
-          ],
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                )
+              : _selectionMode
+              ? _buildSelectionList(l10n)
+              : _buildGroupedList(l10n),
         ),
       ),
-      body: _loading
-          ? Center(
-              child: CircularProgressIndicator(
-                  color: Theme.of(context).colorScheme.onSurface,
-                  strokeWidth: 1.5))
-          : _entries.isEmpty
-              ? Center(
-                  child: Text(l10n.noCallHistoryFound,
-                      style: context.dialerTextStyle(
+    );
+  }
+
+  Widget _buildSelectionList(AppLocalizations l10n) {
+    final locale = Localizations.localeOf(context).toString();
+    final timeFmt = DateFormat.jm(locale);
+    final dateFmt = DateFormat.yMMMd(locale);
+    final cs = Theme.of(context).colorScheme;
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(top: 8, bottom: 24),
+      itemCount: _entries.length,
+      itemBuilder: (context, idx) {
+        final entry = _entries[idx];
+        final key = _entryKey(entry);
+        final selected = _selectedKeys.contains(key);
+        final dt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+        final timeStr = '${dateFmt.format(dt)} · ${timeFmt.format(dt)}';
+        final color = _callTypeColor(entry.callType);
+        final icon = _callTypeIcon(entry.callType);
+        final typeName = callTypeLabel(l10n, entry.callType);
+        final dur = _formatDuration(l10n, entry.duration);
+
+        return InkWell(
+          onTap: () => _toggleSelection(key),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                Checkbox(
+                  value: selected,
+                  onChanged: _deleting ? null : (_) => _toggleSelection(key),
+                ),
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: color, size: 18),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        typeName,
+                        style: context.dialerTextStyle(
+                          DialerFontRole.primary,
+                          TextStyle(color: cs.onSurface, fontSize: 15),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        dur.isNotEmpty ? '$timeStr · $dur' : timeStr,
+                        style: context.dialerTextStyle(
                           DialerFontRole.secondary,
-                          TextStyle(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant))))
-              : _buildGroupedList(l10n),
-      ),
+                          TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
