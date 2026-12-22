@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.CallLog
 import android.telecom.TelecomManager
 import android.util.Log
@@ -20,6 +21,8 @@ class MissedCallReceiver : BroadcastReceiver() {
         val unreadTotal: Int,
         val distinctCallers: Int,
         val matchingCallerCount: Int,
+        val matchingVoicemailCount: Int,
+        val allVoicemail: Boolean,
         val latestDateMs: Long,
     )
 
@@ -70,6 +73,12 @@ class MissedCallReceiver : BroadcastReceiver() {
                     isMultiCaller -> summary.unreadTotal.coerceAtLeast(1)
                     else -> summary.matchingCallerCount.coerceAtLeast(1)
                 }
+                val isDirectToVoicemail = summary != null && if (isMultiCaller) {
+                    summary.allVoicemail
+                } else {
+                    summary.matchingCallerCount > 0 &&
+                        summary.matchingVoicemailCount == summary.matchingCallerCount
+                }
                 val name = ContactLookup.getContactName(appCtx, number)
                 MissedCallNotifier.show(
                     appCtx,
@@ -77,10 +86,11 @@ class MissedCallReceiver : BroadcastReceiver() {
                     name,
                     displayCount,
                     multipleCallers = isMultiCaller,
+                    directToVoicemail = isDirectToVoicemail,
                 )
                 Log.d(
                     TAG,
-                    "Posted missed call notification for $number (count=$displayCount, multiCaller=$isMultiCaller)",
+                    "Posted missed call notification for $number (count=$displayCount, multiCaller=$isMultiCaller, voicemail=$isDirectToVoicemail)",
                 )
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to post missed call notification: ${e.message}")
@@ -98,28 +108,69 @@ class MissedCallReceiver : BroadcastReceiver() {
         }
         val targetDigits = targetNumber.filter { it.isDigit() }
         var total = 0
+        var voicemailTotal = 0
         var matchingCount = 0
+        var matchingVoicemailCount = 0
         var latestDateMs = 0L
         val callers = HashSet<String>()
+
+        val hasBlockReason = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        val projection = if (hasBlockReason) {
+            arrayOf(
+                CallLog.Calls.NUMBER,
+                CallLog.Calls.DATE,
+                CallLog.Calls.TYPE,
+                CallLog.Calls.BLOCK_REASON,
+            )
+        } else {
+            arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.DATE, CallLog.Calls.TYPE)
+        }
+        val selection = if (hasBlockReason) {
+            "(${CallLog.Calls.TYPE} = ? OR (${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.BLOCK_REASON} = ?)) AND ${CallLog.Calls.NEW} = 1"
+        } else {
+            "${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.NEW} = 1"
+        }
+        val selectionArgs = if (hasBlockReason) {
+            arrayOf(
+                CallLog.Calls.MISSED_TYPE.toString(),
+                CallLog.Calls.BLOCKED_TYPE.toString(),
+                CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL.toString(),
+            )
+        } else {
+            arrayOf(CallLog.Calls.MISSED_TYPE.toString())
+        }
 
         try {
             context.contentResolver.query(
                 CallLog.Calls.CONTENT_URI,
-                arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.DATE),
-                "${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.NEW} = 1",
-                arrayOf(CallLog.Calls.MISSED_TYPE.toString()),
+                projection,
+                selection,
+                selectionArgs,
                 "${CallLog.Calls.DATE} DESC",
             )?.use { cursor ->
                 val colNum = cursor.getColumnIndex(CallLog.Calls.NUMBER)
                 val colDate = cursor.getColumnIndex(CallLog.Calls.DATE)
+                val colType = cursor.getColumnIndex(CallLog.Calls.TYPE)
+                val colBlockReason = if (hasBlockReason) {
+                    cursor.getColumnIndex(CallLog.Calls.BLOCK_REASON)
+                } else {
+                    -1
+                }
                 while (cursor.moveToNext()) {
                     total++
+                    val isVoicemail = hasBlockReason &&
+                        colType >= 0 &&
+                        cursor.getInt(colType) == CallLog.Calls.BLOCKED_TYPE &&
+                        colBlockReason >= 0 &&
+                        cursor.getInt(colBlockReason) == CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL
+                    if (isVoicemail) voicemailTotal++
                     val num = if (colNum >= 0) cursor.getString(colNum).orEmpty() else ""
                     val digits = num.filter { it.isDigit() }
                     val key = if (digits.length >= 9) digits.takeLast(9) else digits.ifEmpty { num }
                     if (key.isNotEmpty()) callers.add(key)
                     if (numbersMatch(num, targetNumber, targetDigits)) {
                         matchingCount++
+                        if (isVoicemail) matchingVoicemailCount++
                     }
                     if (colDate >= 0) {
                         val date = cursor.getLong(colDate)
@@ -137,6 +188,8 @@ class MissedCallReceiver : BroadcastReceiver() {
             unreadTotal = total,
             distinctCallers = callers.size,
             matchingCallerCount = matchingCount,
+            matchingVoicemailCount = matchingVoicemailCount,
+            allVoicemail = total > 0 && voicemailTotal == total,
             latestDateMs = latestDateMs,
         )
     }

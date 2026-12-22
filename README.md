@@ -47,8 +47,8 @@ A full replacement dialer built for **Nothing Phone (1)**. It combines a clean, 
 - **SIM badges:** Optional per-SIM icon color and outline/fill style on history rows (Settings → **SIM icon colors**); follows light/dark theme colors.
 - **Per-entry actions:** Long-press menu for copy number, edit before call, add/remove favourites, block/unblock, and delete from call log.
 - **Refresh after calls:** Recents updates when a call ends and when returning to the app.
-- **Missed-call handling:** Native layer can surface missed-call notifications; opening Recents can clear missed-call notification state.
-- **Call history detail:** Drill into a number’s full history from grouped entries.
+- **Missed-call & voicemail handling:** Native layer surfaces missed-call notifications and **Sent to voicemail** alerts for contacts routed straight to voicemail (`BLOCK_REASON_DIRECT_TO_VOICEMAIL`), with **Call back** and **Message** actions; spam/regular blocked numbers remain silent, and opening Recents clears unread missed/voicemail states.
+- **Call history detail:** Drill into a number’s full history from grouped entries with native SQL CallLog filtering, exact SIM matching, and selected call-log deletion.
 
 ### Contacts
 
@@ -361,6 +361,6 @@ We welcome bug reports, translations, and pull requests. See **[CONTRIBUTING.md]
 
 ## License and attribution
 
-Created by **rkvishwa** ([github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)). Additional contributions by **Bala** ([github.com/Karthi1311](https://github.com/Karthi1311)).
+Created by **rkvishwa** ([github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)). Additional contributions (native CallLog SQL filtering & SIM matching, selected call-log deletion, `ACTION_CALL` default SIM & USSD guard, per-contact voicemail routing & direct-to-voicemail notifications, missed-call clearing) by **Bala** ([github.com/Karthi1311](https://github.com/Karthi1311)).
 
 Font files under `assets/fonts/` include their own license/readme where applicable. Nothing Dialer is not an official Nothing product; Glyph integration uses community SDK interfaces compatible with Nothing Phone (1).

@@ -41,6 +41,7 @@ object MissedCallNotifier {
         name: String?,
         count: Int,
         multipleCallers: Boolean = false,
+        directToVoicemail: Boolean = false,
     ) {
         val app = context.applicationContext
         ensureChannel(app)
@@ -51,10 +52,11 @@ object MissedCallNotifier {
         } else {
             callerLabel
         }
-        val text = if (count > 1) {
-            app.getString(R.string.missed_call_count, count)
-        } else {
-            app.getString(R.string.missed_call_single)
+        val text = when {
+            directToVoicemail && count > 1 -> app.getString(R.string.voicemail_call_count, count)
+            directToVoicemail -> app.getString(R.string.voicemail_call_single)
+            count > 1 -> app.getString(R.string.missed_call_count, count)
+            else -> app.getString(R.string.missed_call_single)
         }
         val subText = if (multipleCallers) callerLabel else number
 
@@ -181,16 +183,30 @@ object MissedCallNotifier {
                     put(CallLog.Calls.IS_READ, 1)
                 }
             }
-            val where = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                "${CallLog.Calls.TYPE} = ? AND (${CallLog.Calls.NEW} = 1 OR ${CallLog.Calls.IS_READ} = 0)"
+            val typeClause = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                "(${CallLog.Calls.TYPE} = ? OR (${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.BLOCK_REASON} = ?))"
             } else {
-                "${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.NEW} = 1"
+                "${CallLog.Calls.TYPE} = ?"
+            }
+            val where = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                "$typeClause AND (${CallLog.Calls.NEW} = 1 OR ${CallLog.Calls.IS_READ} = 0)"
+            } else {
+                "$typeClause AND ${CallLog.Calls.NEW} = 1"
+            }
+            val args = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                arrayOf(
+                    CallLog.Calls.MISSED_TYPE.toString(),
+                    CallLog.Calls.BLOCKED_TYPE.toString(),
+                    CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL.toString(),
+                )
+            } else {
+                arrayOf(CallLog.Calls.MISSED_TYPE.toString())
             }
             app.contentResolver.update(
                 CallLog.Calls.CONTENT_URI,
                 values,
                 where,
-                arrayOf(CallLog.Calls.MISSED_TYPE.toString()),
+                args,
             )
         } catch (e: Exception) {
             Log.w(TAG, "markMissedCallsAsReadSync failed: ${e.message}")
