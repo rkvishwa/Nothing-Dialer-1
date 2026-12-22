@@ -48,7 +48,8 @@ A full replacement dialer built for **Nothing Phone (1)**. It combines a clean, 
 - **Per-entry actions:** Long-press menu for copy number, edit before call, add/remove favourites, block/unblock, and delete from call log.
 - **Refresh after calls:** Recents updates when a call ends and when returning to the app.
 - **Missed-call handling:** Native layer can surface missed-call notifications; opening Recents can clear missed-call notification state.
-- **Call history detail:** Drill into a number’s full history from grouped entries.
+- **Call history detail:** Drill into a number’s full history from grouped entries, add **call notes**, and schedule **callback reminders** (`2 min`, `5 min`, `15 min`, `30 min`, `1 hr`, `Tonight`, `Custom mins`, `Custom` date/time).
+- **Call notes & Reminders (Settings → Call lists):** Dedicated searchable **Call notes** screen showing all notes saved during calls or Call History, plus a **Reminders** screen to view or cancel upcoming callback reminders.
 
 ### Contacts
 
@@ -360,5 +361,7 @@ We welcome bug reports, translations, and pull requests. See **[CONTRIBUTING.md]
 ---
 
 ## License and attribution
+
+Created by **rkvishwa** ([github.com/rkvishwa/Nothing-Dialer-1](https://github.com/rkvishwa/Nothing-Dialer-1)). Additional contributions (modern in-call quick note, call notes & callback reminders with central Settings screens) by **Bala** ([github.com/Karthi1311](https://github.com/Karthi1311)).
 
 Font files under `assets/fonts/` include their own license/readme where applicable. Nothing Dialer is not an official Nothing product; Glyph integration uses community SDK interfaces compatible with Nothing Phone (1).

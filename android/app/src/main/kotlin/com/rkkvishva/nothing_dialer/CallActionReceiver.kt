@@ -17,6 +17,8 @@ class CallActionReceiver : BroadcastReceiver() {
         const val ACTION_CYCLE_AUDIO_ROUTE = "com.nothing.dialer.ACTION_CYCLE_AUDIO_ROUTE"
         const val ACTION_MISSED_CALL_BACK = "com.nothing.dialer.ACTION_MISSED_CALL_BACK"
         const val ACTION_MISSED_MESSAGE = "com.nothing.dialer.ACTION_MISSED_MESSAGE"
+        const val ACTION_REMINDER_CALL_BACK = "com.nothing.dialer.ACTION_REMINDER_CALL_BACK"
+        const val ACTION_REMINDER_MESSAGE = "com.nothing.dialer.ACTION_REMINDER_MESSAGE"
         const val EXTRA_PHONE_NUMBER = "extra_phone_number"
     }
 
@@ -34,6 +36,14 @@ class CallActionReceiver : BroadcastReceiver() {
             ACTION_MISSED_MESSAGE -> {
                 val number = intent.getStringExtra(EXTRA_PHONE_NUMBER) ?: return
                 MissedCallNotifier.cancel(ctx)
+                openSms(ctx, number)
+            }
+            ACTION_REMINDER_CALL_BACK -> {
+                val number = intent.getStringExtra(EXTRA_PHONE_NUMBER) ?: return
+                OutgoingCallHelper.placeCallWithDefaultSim(ctx, number)
+            }
+            ACTION_REMINDER_MESSAGE -> {
+                val number = intent.getStringExtra(EXTRA_PHONE_NUMBER) ?: return
                 openSms(ctx, number)
             }
             else -> handleInCallAction(ctx, action)

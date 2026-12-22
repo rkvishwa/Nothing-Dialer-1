@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:call_log/call_log.dart';
 import 'package:intl/intl.dart';
 import 'package:nothing_dialer/l10n/app_localizations.dart';
@@ -6,6 +7,8 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../extensions/dialer_text_style.dart';
 import '../services/app_font_config.dart';
+import '../services/call_notes_service.dart';
+import '../services/call_reminder_service.dart';
 import '../services/l10n_format.dart';
 import '../widgets/dialer_font_scope.dart';
 
@@ -44,6 +47,8 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
   static final RegExp _nonDialCharsRegex = RegExp(r'[^\d+]');
 
   List<CallLogEntry> _entries = [];
+  List<CallNoteEntry> _notes = [];
+  List<CallReminderItem> _reminders = [];
   List<Object> _flatItems = []; // String section header or _HistoryGroup
   String? _builtLocale;
   bool _loading = true;
@@ -74,6 +79,8 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
       }
 
       final all = await CallLog.get();
+      final notes = await CallNotesService.getForNumber(widget.number);
+      final reminders = await CallReminderService.listForNumber(widget.number);
       if (!mounted) return;
       final normalised = _normalise(widget.number);
       final filtered = all
@@ -81,13 +88,13 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
           .toList()
         ..sort((a, b) => (b.timestamp ?? 0).compareTo(a.timestamp ?? 0));
 
-      if (mounted) {
-        setState(() {
-          _entries = filtered;
-          _builtLocale = null;
-          _loading = false;
-        });
-      }
+      setState(() {
+        _entries = filtered;
+        _notes = notes;
+        _reminders = reminders;
+        _builtLocale = null;
+        _loading = false;
+      });
     } catch (e) {
       debugPrint('CallHistoryScreen: _loadHistory failed: $e');
       if (mounted) {
@@ -205,6 +212,304 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
     return l10n.durationSeconds(s);
   }
 
+  Future<void> _openReminderSheet() async {
+    final l10n = AppLocalizations.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final noteCtrl = TextEditingController();
+    final now = DateTime.now();
+    final tonight = DateTime(now.year, now.month, now.day, 20, 0).isAfter(now)
+        ? DateTime(now.year, now.month, now.day, 20, 0)
+        : DateTime(now.year, now.month, now.day + 1, 9, 0);
+
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+              decoration: BoxDecoration(
+                color: Theme.of(ctx).colorScheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(26),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Remind to call back',
+                    style: TextStyle(
+                      color: cs.onSurface,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(
+                            ctx,
+                            DateTime.now().add(const Duration(minutes: 2)),
+                          ),
+                          child: const Text('2 min'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(
+                            ctx,
+                            DateTime.now().add(const Duration(minutes: 5)),
+                          ),
+                          child: const Text('5 min'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(
+                            ctx,
+                            DateTime.now().add(const Duration(minutes: 15)),
+                          ),
+                          child: const Text('15 min'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(
+                            ctx,
+                            DateTime.now().add(const Duration(minutes: 30)),
+                          ),
+                          child: const Text('30 min'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(
+                            ctx,
+                            DateTime.now().add(const Duration(hours: 1)),
+                          ),
+                          child: const Text('1 hr'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(ctx, tonight),
+                          child: const Text('Tonight'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.timer_outlined, size: 16),
+                          label: const Text('Custom mins'),
+                          onPressed: () async {
+                            final minsCtrl = TextEditingController();
+                            final mins = await showDialog<int>(
+                              context: ctx,
+                              builder: (dCtx) => AlertDialog(
+                                title: const Text('Remind in minutes'),
+                                content: TextField(
+                                  controller: minsCtrl,
+                                  autofocus: true,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  decoration: const InputDecoration(
+                                    hintText: 'e.g. 2, 5, 10, 45',
+                                    suffixText: 'min',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.pop(dCtx),
+                                    child: Text(l10n.cancel),
+                                  ),
+                                  FilledButton(
+                                    onPressed: () {
+                                      final v =
+                                          int.tryParse(minsCtrl.text.trim());
+                                      if (v != null && v > 0 && v <= 10080) {
+                                        Navigator.pop(dCtx, v);
+                                      }
+                                    },
+                                    child: Text(l10n.save),
+                                  ),
+                                ],
+                              ),
+                            );
+                            minsCtrl.dispose();
+                            if (mins != null && ctx.mounted) {
+                              Navigator.pop(
+                                ctx,
+                                DateTime.now().add(Duration(minutes: mins)),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.schedule_rounded, size: 16),
+                          label: const Text('Custom'),
+                          onPressed: () async {
+                            final d = await showDatePicker(
+                              context: ctx,
+                              firstDate: now,
+                              lastDate: now.add(const Duration(days: 365)),
+                              initialDate: now,
+                            );
+                            if (d == null || !ctx.mounted) return;
+                            final t = await showTimePicker(
+                              context: ctx,
+                              initialTime: TimeOfDay.fromDateTime(
+                                now.add(const Duration(minutes: 5)),
+                              ),
+                            );
+                            if (t == null || !ctx.mounted) return;
+                            Navigator.pop(
+                              ctx,
+                              DateTime(d.year, d.month, d.day, t.hour, t.minute),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: noteCtrl,
+                    decoration: const InputDecoration(
+                      hintText: 'Optional reminder note',
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final noteText = noteCtrl.text.trim();
+    noteCtrl.dispose();
+    if (picked == null || !mounted || !picked.isAfter(DateTime.now())) return;
+
+    await Permission.notification.request();
+    final created = await CallReminderService.schedule(
+      number: widget.number,
+      contactName: widget.contactName,
+      triggerAt: picked,
+      note: noteText.isEmpty ? null : noteText,
+    );
+    if (!mounted) return;
+    if (created != null) {
+      final fmt = DateFormat.MMMd().add_jm().format(picked);
+      setState(() => _reminders = [..._reminders, created]);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Reminder set for $fmt')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not schedule reminder')),
+      );
+    }
+  }
+
+  Future<void> _addOrEditNote([CallNoteEntry? existing]) async {
+    final l10n = AppLocalizations.of(context);
+    final ctrl = TextEditingController(text: existing?.text ?? '');
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(existing != null ? 'Edit note' : 'Add note'),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          maxLines: 4,
+          decoration: const InputDecoration(
+            hintText: 'Write a short note for this call',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          if (existing != null)
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, '__DELETE__'),
+              child: Text(
+                l10n.delete,
+                style: const TextStyle(color: Color(0xFFFF453A)),
+              ),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (result == null || !mounted) return;
+
+    if (result == '__DELETE__' || result.isEmpty) {
+      if (existing != null) {
+        await CallNotesService.delete(existing.key);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Note removed')),
+          );
+          await _loadHistory();
+        }
+      }
+      return;
+    }
+
+    final latestTs = existing?.timestampMs ??
+        (_entries.isNotEmpty
+            ? (_entries.first.timestamp ?? DateTime.now().millisecondsSinceEpoch)
+            : DateTime.now().millisecondsSinceEpoch);
+    final callLogId = existing != null && existing.key.startsWith('id:')
+        ? existing.key.substring(3)
+        : null;
+    final ok = await CallNotesService.save(
+      number: widget.number,
+      timestampMs: latestTs,
+      callLogId: callLogId,
+      text: result,
+    );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Note saved')),
+      );
+      await _loadHistory();
+    }
+  }
+
   // ── Build ───────────────────────────────────────────────────────────────
 
   @override
@@ -251,15 +556,41 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
               child: CircularProgressIndicator(
                   color: Theme.of(context).colorScheme.onSurface,
                   strokeWidth: 1.5))
-          : _entries.isEmpty
+          : _entries.isEmpty && _notes.isEmpty && _reminders.isEmpty
               ? Center(
-                  child: Text(l10n.noCallHistoryFound,
-                      style: context.dialerTextStyle(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.noCallHistoryFound,
+                        style: context.dialerTextStyle(
                           DialerFontRole.secondary,
                           TextStyle(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant))))
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.alarm_add_outlined, size: 16),
+                            label: const Text('Remind me'),
+                            onPressed: _openReminderSheet,
+                          ),
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.edit_note_rounded, size: 16),
+                            label: const Text('Add note'),
+                            onPressed: () => _addOrEditNote(),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                )
               : _buildGroupedList(l10n),
       ),
     );
@@ -269,12 +600,139 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
     final locale = Localizations.localeOf(context).toString();
     final flatItems = _ensureFlatItems(l10n, locale);
     final timeFmt = DateFormat.jm(locale);
+    final cs = Theme.of(context).colorScheme;
 
     return ListView.builder(
       padding: const EdgeInsets.only(top: 8, bottom: 24),
-      itemCount: flatItems.length,
+      itemCount: flatItems.length + 1,
       itemBuilder: (context, idx) {
-        final item = flatItems[idx];
+        if (idx == 0) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        icon: const Icon(Icons.alarm_add_outlined, size: 16),
+                        label: const Text('Remind me'),
+                        onPressed: _openReminderSheet,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        icon: const Icon(Icons.edit_note_rounded, size: 16),
+                        label: const Text('Add note'),
+                        onPressed: () => _addOrEditNote(),
+                      ),
+                    ),
+                  ],
+                ),
+                for (final r in _reminders) ...[
+                  const SizedBox(height: 6),
+                  InputChip(
+                    avatar: Icon(Icons.alarm_rounded, size: 16, color: cs.primary),
+                    label: Text(
+                      'Reminder · ${DateFormat.MMMd(locale).add_jm().format(DateTime.fromMillisecondsSinceEpoch(r.triggerAtMs))}',
+                    ),
+                    onDeleted: () async {
+                      await CallReminderService.cancel(r.id);
+                      if (mounted) {
+                        setState(
+                          () => _reminders =
+                              _reminders.where((x) => x.id != r.id).toList(),
+                        );
+                      }
+                    },
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ],
+                if (_notes.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    'SAVED NOTES',
+                    style: context.dialerTextStyle(
+                      DialerFontRole.sectionHeader,
+                      TextStyle(
+                        color: cs.onSurfaceVariant,
+                        fontSize: 12,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final n in _notes)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Material(
+                        color: cs.surfaceContainerHigh,
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => _addOrEditNote(n),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.edit_note_rounded,
+                                  size: 18,
+                                  color: cs.primary,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        n.text,
+                                        style: context.dialerTextStyle(
+                                          DialerFontRole.primary,
+                                          TextStyle(
+                                            color: cs.onSurface,
+                                            fontSize: 13.5,
+                                          ),
+                                        ),
+                                      ),
+                                      if (n.timestampMs > 0)
+                                        Text(
+                                          DateFormat.yMMMd(locale)
+                                              .add_jm()
+                                              .format(
+                                                DateTime.fromMillisecondsSinceEpoch(
+                                                  n.timestampMs,
+                                                ),
+                                              ),
+                                          style: context.dialerTextStyle(
+                                            DialerFontRole.secondary,
+                                            TextStyle(
+                                              color: cs.onSurfaceVariant,
+                                              fontSize: 11.5,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          );
+        }
+        final item = flatItems[idx - 1];
         if (item is String) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),

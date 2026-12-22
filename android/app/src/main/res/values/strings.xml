@@ -53,4 +53,21 @@
     <string name="quick_reply_in_bus">In bus</string>
     <string name="quick_reply_write_own">Write your own...</string>
     <string name="native_no_speech_recognizer">No speech recognizer installed on this device. Install Google app or enable Device Speech Services.</string>
+    <string name="reminder_notif_channel_name">Callback reminders</string>
+    <string name="reminder_notif_channel_desc">Scheduled reminders to call someone back</string>
+    <string name="reminder_notif_title">Call back %1$s</string>
+    <string name="reminder_notif_call_back">Call back</string>
+    <string name="reminder_notif_message">Message</string>
+    <string name="in_call_note_placeholder">Add quick note…</string>
+    <string name="in_call_note_dialog_title">Call note</string>
+    <string name="in_call_note_hint">Write a quick note for this call</string>
+    <string name="in_call_note_save">Save note</string>
+    <string name="in_call_note_saved">Note saved</string>
+    <string name="in_call_note_clear">Clear</string>
+    <string name="in_call_note_close_cd">Close call note</string>
+    <string name="in_call_note_chip_callback">Call back</string>
+    <string name="in_call_note_chip_followup">Follow up</string>
+    <string name="in_call_note_chip_order">Order #</string>
+    <string name="in_call_note_chip_email">Email me</string>
+    <string name="in_call_note_chip_meeting">Meeting</string>
 </resources>

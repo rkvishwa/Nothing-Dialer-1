@@ -53,6 +53,14 @@ object DialerTypefaces {
             return Typeface.DEFAULT
         }
         val assetPath = assetPathForChoice(choice, role) ?: return Typeface.DEFAULT
+        return loadAsset(context, assetPath)
+    }
+
+    /** Always loads bundled Nothing dot-matrix caps font for Call Note header. */
+    fun ndotCaps(context: Context): Typeface =
+        loadAsset(context, "flutter_assets/assets/fonts/Ndot55Caps-Regular.otf")
+
+    private fun loadAsset(context: Context, assetPath: String): Typeface {
         return cache.getOrPut(assetPath) {
             try {
                 Typeface.createFromAsset(context.assets, assetPath)

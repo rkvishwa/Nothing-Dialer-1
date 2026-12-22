@@ -4,6 +4,14 @@
 
 ---
 
+## Unreleased (Call notes, Reminders & In-Call Quick Note)
+
+### Highlights
+
+- **Call notes & Reminders:** Added modern in-call **Add quick note…** pill and **`CALL NOTE`** bottom sheet (dot-matrix handle, `NDot55Caps` header, quick-insert chips, `0 / 240` counter, `Clear`/`Save note`), dedicated **Settings → Call lists → Call notes** & **Reminders** screens, and `Remind me` quick timers (`2 min`, `5 min`, `15 min`, `30 min`, `1 hr`, `Tonight`, `Custom mins`, `Custom` date/time) wired directly on the `nothing_dialer/control` channel.
+
+---
+
 ## v1.5.6 (build 12)
 
 Current release in `pubspec.yaml`.

@@ -25,6 +25,7 @@
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <!-- Show ongoing call notification on Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Incoming call: full-screen UI over keyguard (OS typically fires when locked) -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -318,6 +319,14 @@
         <receiver
             android:name=".CallActionReceiver"
             android:exported="false" />
+
+        <receiver
+            android:name=".CallReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".MissedCallReceiver"
