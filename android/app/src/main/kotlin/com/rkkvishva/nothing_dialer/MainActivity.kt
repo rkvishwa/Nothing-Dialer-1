@@ -942,15 +942,16 @@ class MainActivity : FlutterActivity() {
     ) {
         val appCtx = applicationContext
         ioExecutor.execute {
-            val ids = entries
+            val requestedIds = entries
                 .mapNotNull { it["id"]?.toString()?.trim()?.takeIf { s -> s.isNotEmpty() } }
                 .distinct()
-            var deletedCount = 0
+            val ids = CallLogHelper.expandVoicemailRetryIds(appCtx, requestedIds)
+            var rawDeleted = 0
             if (ids.isNotEmpty()) {
                 for (chunk in ids.chunked(100)) {
                     val placeholders = chunk.joinToString(",") { "?" }
                     try {
-                        deletedCount += appCtx.contentResolver.delete(
+                        rawDeleted += appCtx.contentResolver.delete(
                             CallLog.Calls.CONTENT_URI,
                             "${CallLog.Calls._ID} IN ($placeholders)",
                             chunk.toTypedArray(),
@@ -959,6 +960,11 @@ class MainActivity : FlutterActivity() {
                         Log.e(TAG, "Failed deleting call log chunk: ${e.message}", e)
                     }
                 }
+            }
+            val deletedCount = if (ids.size > requestedIds.size) {
+                minOf(rawDeleted, requestedIds.size)
+            } else {
+                rawDeleted
             }
             mainHandler.post {
                 result.success(mapOf("deletedCount" to deletedCount))

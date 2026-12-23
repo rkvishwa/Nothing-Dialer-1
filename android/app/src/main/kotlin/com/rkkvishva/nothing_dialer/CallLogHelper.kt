@@ -91,6 +91,7 @@ object CallLogHelper {
         }.toTypedArray()
 
         val rows = ArrayList<Map<String, Any?>>()
+        val lastVoicemailDateByCaller = HashMap<String, Long>()
         try {
             context.contentResolver.query(
                 queryUri,
@@ -134,6 +135,16 @@ object CallLogHelper {
                     } else {
                         0
                     }
+                    val timestampMs = if (colDate >= 0) cursor.getLong(colDate) else 0L
+                    if (isDirectToVoicemail(rawCallType, blockReason, hasBlockReason)) {
+                        val dedupeKey = callerDedupeKey(number ?: matchedNum, phoneAccountId)
+                        val prevTs = lastVoicemailDateByCaller[dedupeKey]
+                        lastVoicemailDateByCaller[dedupeKey] = timestampMs
+                        if (prevTs != null && (prevTs - timestampMs) in 0..VOICEMAIL_RETRY_DEDUPE_WINDOW_MS) {
+                            // Collapse carrier/IMS retry bursts for the same direct-to-voicemail call.
+                            continue
+                        }
+                    }
                     val callType = resolveEffectiveCallType(
                         rawType = rawCallType,
                         blockReason = blockReason,
@@ -148,7 +159,7 @@ object CallLogHelper {
                             "formattedNumber" to if (colFormatted >= 0) cursor.getString(colFormatted) else null,
                             "callType" to callType,
                             "duration" to if (colDuration >= 0) cursor.getInt(colDuration) else 0,
-                            "timestamp" to if (colDate >= 0) cursor.getLong(colDate) else 0L,
+                            "timestamp" to timestampMs,
                             "cachedNumberType" to if (colNumType >= 0 && !cursor.isNull(colNumType)) cursor.getInt(colNumType) else null,
                             "cachedNumberLabel" to if (colNumLabel >= 0) cursor.getString(colNumLabel) else null,
                             "cachedMatchedNumber" to matchedNum,
@@ -238,6 +249,24 @@ object CallLogHelper {
         return accountLabels[phoneAccountId]
     }
 
+    internal const val VOICEMAIL_RETRY_DEDUPE_WINDOW_MS = 20_000L
+
+    internal fun isDirectToVoicemail(
+        rawType: Int,
+        blockReason: Int,
+        supportsBlockReason: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
+    ): Boolean =
+        supportsBlockReason &&
+            rawType == CallLog.Calls.BLOCKED_TYPE &&
+            blockReason == CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL
+
+    internal fun callerDedupeKey(number: String?, phoneAccountId: String? = null): String {
+        val raw = number?.trim().orEmpty()
+        val digits = normalizeDigits(raw)
+        val numKey = if (digits.length >= 9) digits.takeLast(9) else digits.ifEmpty { raw }
+        return if (phoneAccountId == null) numKey else "$numKey|${phoneAccountId.trim()}"
+    }
+
     /**
      * Direct-to-voicemail calls are stored as [CallLog.Calls.BLOCKED_TYPE] with
      * [CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL] on Android Q+. Present them
@@ -249,15 +278,156 @@ object CallLogHelper {
         blockReason: Int,
         supportsBlockReason: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
     ): Int =
-        if (
-            supportsBlockReason &&
-            rawType == CallLog.Calls.BLOCKED_TYPE &&
-            blockReason == CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL
-        ) {
+        if (isDirectToVoicemail(rawType, blockReason, supportsBlockReason)) {
             CallLog.Calls.MISSED_TYPE
         } else {
             rawType
         }
+
+    /**
+     * When deleting a collapsed direct-to-voicemail call-log row, include any
+     * chained carrier/IMS retry rows from the same burst so hidden duplicates
+     * do not resurface afterwards.
+     */
+    fun expandVoicemailRetryIds(context: Context, requestedIds: List<String>): List<String> {
+        if (requestedIds.isEmpty() ||
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
+            !hasReadCallLog(context)
+        ) {
+            return requestedIds
+        }
+
+        val expandedIds = LinkedHashSet(requestedIds)
+        val seedsByNumber = LinkedHashMap<String, MutableSet<String>>()
+        val seedProjection = arrayOf(
+            CallLog.Calls._ID,
+            CallLog.Calls.NUMBER,
+            CallLog.Calls.TYPE,
+            CallLog.Calls.BLOCK_REASON,
+            CallLog.Calls.PHONE_ACCOUNT_ID,
+        )
+
+        for (chunk in requestedIds.chunked(100)) {
+            val placeholders = chunk.joinToString(",") { "?" }
+            try {
+                context.contentResolver.query(
+                    CallLog.Calls.CONTENT_URI,
+                    seedProjection,
+                    "${CallLog.Calls._ID} IN ($placeholders)",
+                    chunk.toTypedArray(),
+                    null,
+                )?.use { cursor ->
+                    val colId = cursor.getColumnIndex(CallLog.Calls._ID)
+                    val colNum = cursor.getColumnIndex(CallLog.Calls.NUMBER)
+                    val colType = cursor.getColumnIndex(CallLog.Calls.TYPE)
+                    val colBlockReason = cursor.getColumnIndex(CallLog.Calls.BLOCK_REASON)
+                    val colAccountId = cursor.getColumnIndex(CallLog.Calls.PHONE_ACCOUNT_ID)
+                    while (cursor.moveToNext()) {
+                        val rawType = if (colType >= 0) cursor.getInt(colType) else 0
+                        val blockReason = if (colBlockReason >= 0 && !cursor.isNull(colBlockReason)) {
+                            cursor.getInt(colBlockReason)
+                        } else {
+                            0
+                        }
+                        if (!isDirectToVoicemail(rawType, blockReason, true)) continue
+                        val id = if (colId >= 0) cursor.getString(colId)?.trim().orEmpty() else ""
+                        val number = if (colNum >= 0) cursor.getString(colNum)?.trim().orEmpty() else ""
+                        val accountId = if (colAccountId >= 0) cursor.getString(colAccountId) else null
+                        if (id.isEmpty() || number.isEmpty()) continue
+                        val callerKey = callerDedupeKey(number, accountId)
+                        seedsByNumber.getOrPut(number) { LinkedHashSet() }.add("$callerKey#$id")
+                    }
+                }
+            } catch (_: SecurityException) {
+                return requestedIds
+            } catch (_: Exception) {
+                return requestedIds
+            }
+        }
+
+        if (seedsByNumber.isEmpty()) return requestedIds
+
+        val siblingProjection = arrayOf(
+            CallLog.Calls._ID,
+            CallLog.Calls.NUMBER,
+            CallLog.Calls.CACHED_MATCHED_NUMBER,
+            CallLog.Calls.DATE,
+            CallLog.Calls.PHONE_ACCOUNT_ID,
+        )
+        for ((number, seedTags) in seedsByNumber) {
+            val seedCallerKeys = seedTags.map { it.substringBefore('#') }.toSet()
+            val seedIds = seedTags.map { it.substringAfter('#') }.toSet()
+            val filterDigits = normalizeDigits(number)
+            val (numSelection, numArgs) = buildNumberSelection(number, filterDigits)
+            val where = buildString {
+                append("${CallLog.Calls.TYPE} = ? AND ${CallLog.Calls.BLOCK_REASON} = ?")
+                if (!numSelection.isNullOrEmpty()) {
+                    append(" AND ")
+                    append(numSelection)
+                }
+            }
+            val args = ArrayList<String>().apply {
+                add(CallLog.Calls.BLOCKED_TYPE.toString())
+                add(CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL.toString())
+                if (numArgs != null) addAll(numArgs)
+            }.toTypedArray()
+
+            val rowsByCaller = LinkedHashMap<String, MutableList<Pair<String, Long>>>()
+            try {
+                context.contentResolver.query(
+                    CallLog.Calls.CONTENT_URI,
+                    siblingProjection,
+                    where,
+                    args,
+                    "${CallLog.Calls.DATE} ASC",
+                )?.use { cursor ->
+                    val colId = cursor.getColumnIndex(CallLog.Calls._ID)
+                    val colNum = cursor.getColumnIndex(CallLog.Calls.NUMBER)
+                    val colMatched = cursor.getColumnIndex(CallLog.Calls.CACHED_MATCHED_NUMBER)
+                    val colDate = cursor.getColumnIndex(CallLog.Calls.DATE)
+                    val colAccountId = cursor.getColumnIndex(CallLog.Calls.PHONE_ACCOUNT_ID)
+                    while (cursor.moveToNext()) {
+                        val candNum = if (colNum >= 0) cursor.getString(colNum) else null
+                        val matchedNum = if (colMatched >= 0) cursor.getString(colMatched) else null
+                        if (!numbersMatch(candNum, number, filterDigits) &&
+                            !numbersMatch(matchedNum, number, filterDigits)
+                        ) {
+                            continue
+                        }
+                        val id = if (colId >= 0) cursor.getString(colId)?.trim().orEmpty() else ""
+                        if (id.isEmpty()) continue
+                        val accountId = if (colAccountId >= 0) cursor.getString(colAccountId) else null
+                        val callerKey = callerDedupeKey(candNum ?: matchedNum, accountId)
+                        if (callerKey !in seedCallerKeys) continue
+                        val dateMs = if (colDate >= 0) cursor.getLong(colDate) else 0L
+                        rowsByCaller.getOrPut(callerKey) { ArrayList() }.add(id to dateMs)
+                    }
+                }
+            } catch (_: SecurityException) {
+                return expandedIds.toList()
+            } catch (_: Exception) {
+                continue
+            }
+
+            for (callerRows in rowsByCaller.values) {
+                var cluster = ArrayList<String>()
+                var clusterHasSeed = false
+                var prevTs: Long? = null
+                for ((id, ts) in callerRows) {
+                    if (prevTs != null && (ts - prevTs) !in 0..VOICEMAIL_RETRY_DEDUPE_WINDOW_MS) {
+                        if (clusterHasSeed) expandedIds.addAll(cluster)
+                        cluster = ArrayList()
+                        clusterHasSeed = false
+                    }
+                    cluster.add(id)
+                    if (id in seedIds) clusterHasSeed = true
+                    prevTs = ts
+                }
+                if (clusterHasSeed) expandedIds.addAll(cluster)
+            }
+        }
+        return expandedIds.toList()
+    }
 
     private fun hasReadCallLog(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) ==
