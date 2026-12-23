@@ -72,19 +72,23 @@ object CallLogHelper {
             CallLog.Calls.CONTENT_URI
         }
 
-        val projection = arrayOf(
-            CallLog.Calls._ID,
-            CallLog.Calls.CACHED_NAME,
-            CallLog.Calls.NUMBER,
-            CallLog.Calls.CACHED_FORMATTED_NUMBER,
-            CallLog.Calls.TYPE,
-            CallLog.Calls.DURATION,
-            CallLog.Calls.DATE,
-            CallLog.Calls.CACHED_NUMBER_TYPE,
-            CallLog.Calls.CACHED_NUMBER_LABEL,
-            CallLog.Calls.CACHED_MATCHED_NUMBER,
-            CallLog.Calls.PHONE_ACCOUNT_ID,
-        )
+        val hasBlockReason = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        val projection = buildList {
+            add(CallLog.Calls._ID)
+            add(CallLog.Calls.CACHED_NAME)
+            add(CallLog.Calls.NUMBER)
+            add(CallLog.Calls.CACHED_FORMATTED_NUMBER)
+            add(CallLog.Calls.TYPE)
+            if (hasBlockReason) {
+                add(CallLog.Calls.BLOCK_REASON)
+            }
+            add(CallLog.Calls.DURATION)
+            add(CallLog.Calls.DATE)
+            add(CallLog.Calls.CACHED_NUMBER_TYPE)
+            add(CallLog.Calls.CACHED_NUMBER_LABEL)
+            add(CallLog.Calls.CACHED_MATCHED_NUMBER)
+            add(CallLog.Calls.PHONE_ACCOUNT_ID)
+        }.toTypedArray()
 
         val rows = ArrayList<Map<String, Any?>>()
         try {
@@ -100,6 +104,11 @@ object CallLogHelper {
                 val colNumber = cursor.getColumnIndex(CallLog.Calls.NUMBER)
                 val colFormatted = cursor.getColumnIndex(CallLog.Calls.CACHED_FORMATTED_NUMBER)
                 val colType = cursor.getColumnIndex(CallLog.Calls.TYPE)
+                val colBlockReason = if (hasBlockReason) {
+                    cursor.getColumnIndex(CallLog.Calls.BLOCK_REASON)
+                } else {
+                    -1
+                }
                 val colDuration = cursor.getColumnIndex(CallLog.Calls.DURATION)
                 val colDate = cursor.getColumnIndex(CallLog.Calls.DATE)
                 val colNumType = cursor.getColumnIndex(CallLog.Calls.CACHED_NUMBER_TYPE)
@@ -119,6 +128,17 @@ object CallLogHelper {
 
                     val phoneAccountId = if (colAccountId >= 0) cursor.getString(colAccountId) else null
                     val simDisplayName = resolveSimLabel(phoneAccountId, accountLabels)
+                    val rawCallType = if (colType >= 0) cursor.getInt(colType) else 0
+                    val blockReason = if (colBlockReason >= 0 && !cursor.isNull(colBlockReason)) {
+                        cursor.getInt(colBlockReason)
+                    } else {
+                        0
+                    }
+                    val callType = resolveEffectiveCallType(
+                        rawType = rawCallType,
+                        blockReason = blockReason,
+                        supportsBlockReason = hasBlockReason,
+                    )
 
                     rows.add(
                         hashMapOf(
@@ -126,7 +146,7 @@ object CallLogHelper {
                             "name" to if (colName >= 0) cursor.getString(colName) else null,
                             "number" to number,
                             "formattedNumber" to if (colFormatted >= 0) cursor.getString(colFormatted) else null,
-                            "callType" to if (colType >= 0) cursor.getInt(colType) else 0,
+                            "callType" to callType,
                             "duration" to if (colDuration >= 0) cursor.getInt(colDuration) else 0,
                             "timestamp" to if (colDate >= 0) cursor.getLong(colDate) else 0L,
                             "cachedNumberType" to if (colNumType >= 0 && !cursor.isNull(colNumType)) cursor.getInt(colNumType) else null,
@@ -217,6 +237,27 @@ object CallLogHelper {
         if (phoneAccountId.isNullOrBlank()) return null
         return accountLabels[phoneAccountId]
     }
+
+    /**
+     * Direct-to-voicemail calls are stored as [CallLog.Calls.BLOCKED_TYPE] with
+     * [CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL] on Android Q+. Present them
+     * as [CallLog.Calls.MISSED_TYPE] in call logs while keeping regular blocked/spam
+     * rows untouched.
+     */
+    internal fun resolveEffectiveCallType(
+        rawType: Int,
+        blockReason: Int,
+        supportsBlockReason: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
+    ): Int =
+        if (
+            supportsBlockReason &&
+            rawType == CallLog.Calls.BLOCKED_TYPE &&
+            blockReason == CallLog.Calls.BLOCK_REASON_DIRECT_TO_VOICEMAIL
+        ) {
+            CallLog.Calls.MISSED_TYPE
+        } else {
+            rawType
+        }
 
     private fun hasReadCallLog(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) ==
