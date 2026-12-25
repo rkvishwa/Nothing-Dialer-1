@@ -1793,6 +1793,51 @@ class AppLocalizationsKm extends AppLocalizations {
   String get inCallUnknown => 'មិនស្គាល់';
 
   @override
+  String get inCallVideo => 'Video';
+
+  @override
+  String get inCallVideoCall => 'Video call';
+
+  @override
+  String get inCallVideoOff => 'Camera off';
+
+  @override
+  String get inCallVideoOn => 'Camera on';
+
+  @override
+  String get inCallSwapCamera => 'Swap camera';
+
+  @override
+  String get inCallIncomingVideo => 'Incoming video call';
+
+  @override
+  String get inCallAnswerVideo => 'Video';
+
+  @override
+  String get inCallAnswerVoiceOnly => 'Voice only';
+
+  @override
+  String get inCallVideoUpgradeTitle => 'Switch to video call?';
+
+  @override
+  String get inCallVideoUpgradeMessage =>
+      'The other person wants to turn on video for this call.';
+
+  @override
+  String get inCallAccept => 'Accept';
+
+  @override
+  String get inCallCameraPermissionRequired =>
+      'Camera permission is required for video calls';
+
+  @override
+  String get inCallVideoUnavailable =>
+      'Carrier video calling is not supported on this SIM or call';
+
+  @override
+  String get inCallVideoDeclined => 'Video request could not be completed';
+
+  @override
   String get selectContactRingtone => 'ជ្រើសរើសសំឡេងរោទ៍ទំនាក់ទំនង';
 
   @override

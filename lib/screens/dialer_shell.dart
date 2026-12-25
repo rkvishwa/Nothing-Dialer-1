@@ -291,28 +291,39 @@ class _DialerShellState extends State<DialerShell>
     );
   }
 
+  Future<void> _invokeCallFromDialpad(
+    String digits,
+    int simIndex, {
+    bool video = false,
+  }) async {
+    try {
+      await _controlChannel.invokeMethod(
+        video ? 'placeVideoCall' : 'placeCallWithSim',
+        {'number': digits, 'simIndex': simIndex},
+      );
+    } on PlatformException catch (e) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        final msg = video
+            ? (e.message?.isNotEmpty == true
+                  ? e.message!
+                  : l10n.couldNotPlaceVideoCall)
+            : l10n.callError(e.message ?? '');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(msg), backgroundColor: const Color(0xFF1E1E1E)),
+        );
+      }
+    }
+  }
+
   void _openDialpad([String initial = '']) {
     showFloatingDialpad(
       context,
       initialDigits: initial,
-      onCall: (digits, simIndex) async {
-        try {
-          await _controlChannel.invokeMethod('placeCallWithSim', {
-            'number': digits,
-            'simIndex': simIndex,
-          });
-        } on PlatformException catch (e) {
-          if (mounted) {
-            final l10n = AppLocalizations.of(context);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.callError(e.message ?? '')),
-                backgroundColor: const Color(0xFF1E1E1E),
-              ),
-            );
-          }
-        }
-      },
+      onCall: (digits, simIndex) =>
+          _invokeCallFromDialpad(digits, simIndex, video: false),
+      onVideoCall: (digits, simIndex) =>
+          _invokeCallFromDialpad(digits, simIndex, video: true),
     );
   }
 
