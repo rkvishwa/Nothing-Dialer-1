@@ -4,6 +4,16 @@
 
 ---
 
+## v1.5.7+14 (Play Store branch — Unreleased)
+
+### Highlights
+
+- **Direct-to-voicemail notification fix:** Fixed silent drops when **Route to voicemail** is enabled on a contact — `MissedCallReceiver` now includes unread `BLOCKED_TYPE` rows with `BLOCK_REASON_DIRECT_TO_VOICEMAIL` (`mCallBlockReason = 2`) and posts **"Sent to voicemail"** (or count) alerts with **Call back** and **Message** actions while keeping spam/regular blocked numbers silent, and marks them read when clearing notifications / opening Recents.
+- **Call log & SIM reliability (from #11):** Native SQL `CallLog` filtering & exact SIM account matching, `ACTION_CALL` default SIM honoring & USSD guard, selected call-log deletion, and per-contact voicemail toggle.
+- **Contributor attribution:** Updated README attribution for **Bala**.
+
+---
+
 ## v1.5.6 (build 12)
 
 Current release in `pubspec.yaml`.

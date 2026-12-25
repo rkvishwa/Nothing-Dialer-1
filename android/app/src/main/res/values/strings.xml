@@ -43,6 +43,8 @@
     <string name="in_call_end">End</string>
     <string name="missed_call_single">Missed call</string>
     <string name="missed_call_count">%1$d missed calls</string>
+    <string name="voicemail_call_single">Sent to voicemail</string>
+    <string name="voicemail_call_count">%1$d sent to voicemail</string>
     <string name="missed_call_back">Call back</string>
     <string name="native_grant_phone_permission_callback">Grant phone permission to call back</string>
     <string name="native_cannot_place_call">Cannot place call</string>
