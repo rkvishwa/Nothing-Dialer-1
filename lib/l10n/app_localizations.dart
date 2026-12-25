@@ -3779,6 +3779,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.'**
   String get nativeNoSpeechRecognizer;
+
+  /// No description provided for @durationHoursMinutesSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m {seconds}s'**
+  String durationHoursMinutesSeconds(int hours, int minutes, int seconds);
+
+  /// No description provided for @historyTotalCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 calls} =1{1 call} other{{count} calls}}'**
+  String historyTotalCalls(int count);
+
+  /// No description provided for @historyTotalTalkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total talk time · {duration}'**
+  String historyTotalTalkTime(String duration);
+
+  /// No description provided for @historyNotAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get historyNotAnswered;
+
+  /// No description provided for @historyWifiCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get historyWifiCall;
+
+  /// No description provided for @historyNoFilteredCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching calls in this filter'**
+  String get historyNoFilteredCalls;
 }
 
 class _AppLocalizationsDelegate

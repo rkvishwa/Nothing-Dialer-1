@@ -125,6 +125,63 @@ String callTypeLabel(AppLocalizations l10n, CallType? type) {
   }
 }
 
+Color callTypeVisualColor(
+  CallType? type, {
+  required Color defaultColor,
+  Color? outgoingColor,
+}) {
+  switch (type) {
+    case CallType.missed:
+    case CallType.rejected:
+      return const Color(0xFFFF453A);
+    case CallType.incoming:
+    case CallType.wifiIncoming:
+      return const Color(0xFF30D158);
+    case CallType.outgoing:
+    case CallType.wifiOutgoing:
+      return outgoingColor ?? defaultColor;
+    default:
+      return defaultColor;
+  }
+}
+
+IconData callTypeIconData(CallType? type) {
+  switch (type) {
+    case CallType.missed:
+      return Icons.call_missed;
+    case CallType.rejected:
+      return Icons.call_missed_outgoing;
+    case CallType.incoming:
+    case CallType.wifiIncoming:
+      return Icons.call_received;
+    default:
+      return Icons.call_made;
+  }
+}
+
+bool isWifiCallType(CallType? type) =>
+    type == CallType.wifiIncoming || type == CallType.wifiOutgoing;
+
+String callOutcomeDetailLabel(
+  AppLocalizations l10n,
+  CallLogEntry entry,
+  String Function(int seconds) formatDuration,
+) {
+  final duration = entry.duration ?? 0;
+  if (duration > 0) return formatDuration(duration);
+  switch (entry.callType) {
+    case CallType.missed:
+      return l10n.callTypeMissed;
+    case CallType.rejected:
+      return l10n.callTypeRejected;
+    case CallType.outgoing:
+    case CallType.wifiOutgoing:
+      return l10n.historyNotAnswered;
+    default:
+      return formatDuration(0);
+  }
+}
+
 String answerMethodSubtitle(AppLocalizations l10n, String method) {
   switch (method) {
     case 'button':
