@@ -2,6 +2,7 @@ package com.rkkvishva.nothing_dialer
 
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.app.Dialog
 import android.graphics.Canvas
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -14,7 +15,14 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Build
 import android.telecom.Call
+import android.text.Editable
+import android.text.InputFilter
+import android.text.TextUtils
+import android.text.TextWatcher
+import android.view.HapticFeedbackConstants
+import android.view.Window
 import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 
 import android.telecom.CallAudioState
 import android.telecom.PhoneAccountHandle
@@ -38,9 +46,11 @@ import android.hardware.SensorManager
 import android.view.KeyEvent
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import android.view.MotionEvent
 import android.content.SharedPreferences
 import androidx.core.graphics.ColorUtils
@@ -156,6 +166,16 @@ class InCallActivity : Activity() {
     private lateinit var moreBtn: LinearLayout
     private lateinit var moreIcon: ImageView
     private lateinit var moreLabel: TextView
+
+    private lateinit var quickNotePill: LinearLayout
+    private lateinit var quickNoteLabel: TextView
+    private var quickNoteIcon: ImageView? = null
+    private var quickNoteSavedDot: View? = null
+    private var quickNoteChevron: TextView? = null
+    private var quickNoteIsLight: Boolean = false
+    private var currentCallNoteText: String = ""
+    private var currentCallStartMs: Long = 0L
+    private var quickNoteDialog: Dialog? = null
 
     // Keypad
     private var isKeypadVisible = false
@@ -646,6 +666,11 @@ class InCallActivity : Activity() {
             return
         }
         call.registerCallback(callCallback)
+        currentCallStartMs = call.details?.creationTimeMillis?.takeIf { it > 0 }
+            ?: System.currentTimeMillis()
+        val noteNum = call.details?.handle?.schemeSpecificPart ?: ""
+        currentCallNoteText = CallNotesStore.getNoteText(this, noteNum, currentCallStartMs).orEmpty()
+        updateQuickNotePill()
 
         selectedSimLabel = getSimLabelForCall(call)
 
@@ -1246,6 +1271,10 @@ class InCallActivity : Activity() {
     }
 
     override fun onDestroy() {
+        try {
+            quickNoteDialog?.dismiss()
+        } catch (_: Exception) {}
+        quickNoteDialog = null
         unregisterHardwareCallKeys()
         globalLayoutListener?.let { listener ->
             if (::rootLayout.isInitialized && rootLayout.viewTreeObserver.isAlive) {
@@ -2396,6 +2425,10 @@ class InCallActivity : Activity() {
         // ── Flexible Spacer (pushes controls to the bottom) ──
         mainContent.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f) })
 
+        // ── Modern Quick Note pill above controls ──
+        mainContent.addView(buildQuickNotePill(theme))
+        mainContent.addView(View(this).apply { layoutParams = LinearLayout.LayoutParams(0, dp(14)) })
+
         // ── Single row: Mute · Keypad · Speaker · More ──
         mainContent.addView(buildControlsRow(theme))
 
@@ -2413,6 +2446,484 @@ class InCallActivity : Activity() {
         rootLayout.addView(keypadContainer)
         
         setContentView(rootLayout)
+    }
+
+    private fun attachSubtlePressFeedback(view: View) {
+        view.setOnTouchListener { v, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.animate().scaleX(0.97f).scaleY(0.97f).alpha(0.86f).setDuration(90L).start()
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(140L).start()
+                }
+            }
+            false
+        }
+    }
+
+    private fun buildQuickNotePill(theme: ThemeColors): LinearLayout {
+        quickNoteIsLight = theme.isLight
+        val maxPillTextWidth = (resources.displayMetrics.widthPixels - dp(148)).coerceAtLeast(dp(140))
+
+        val iconBadge = FrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(
+                    if (theme.isLight) Color.argb(18, 0, 0, 0) else Color.argb(24, 255, 255, 255),
+                )
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(28), dp(28))
+        }
+        val icon = ImageView(this).apply {
+            setImageResource(R.drawable.ic_note_edit)
+            setColorFilter(if (theme.isLight) Color.parseColor("#B3222224") else Color.parseColor("#CCF5F5F7"))
+            layoutParams = FrameLayout.LayoutParams(dp(14), dp(14), Gravity.CENTER)
+        }
+        iconBadge.addView(icon)
+        quickNoteIcon = icon
+
+        quickNoteLabel = TextView(this).apply {
+            text = getString(R.string.in_call_note_placeholder)
+            setTextColor(if (theme.isLight) Color.parseColor("#8A222224") else Color.parseColor("#9AA0A6"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            maxLines = 1
+            maxWidth = maxPillTextWidth
+            ellipsize = TextUtils.TruncateAt.END
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = dp(11)
+                marginEnd = dp(8)
+            }
+        }
+
+        val savedDot = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#D71921"))
+            }
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(dp(7), dp(7)).apply {
+                marginEnd = dp(2)
+            }
+        }
+        quickNoteSavedDot = savedDot
+
+        val chevron = TextView(this).apply {
+            text = "›"
+            setTextColor(if (theme.isLight) Color.argb(115, 0, 0, 0) else Color.argb(120, 255, 255, 255))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            includeFontPadding = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+        }
+        quickNoteChevron = chevron
+
+        val pillStroke = if (theme.isLight) Color.argb(22, 0, 0, 0) else Color.argb(28, 255, 255, 255)
+        quickNotePill = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48)
+            setPadding(dp(11), dp(9), dp(16), dp(9))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(999).toFloat()
+                setColor(theme.surfaceContainer)
+                setStroke(dp(1), pillStroke)
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(48),
+            ).apply {
+                leftMargin = dp(24)
+                rightMargin = dp(24)
+            }
+            addView(iconBadge)
+            addView(quickNoteLabel)
+            addView(savedDot)
+            addView(chevron)
+            setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                showQuickNoteDialog(theme)
+            }
+            attachSubtlePressFeedback(this)
+        }
+        updateQuickNotePill()
+        return quickNotePill
+    }
+
+    private fun updateQuickNotePill() {
+        if (!::quickNoteLabel.isInitialized) return
+        val hasNote = currentCallNoteText.isNotBlank()
+        quickNoteLabel.text = if (hasNote) {
+            currentCallNoteText
+        } else {
+            getString(R.string.in_call_note_placeholder)
+        }
+        quickNoteLabel.setTextColor(
+            if (hasNote) {
+                if (quickNoteIsLight) Color.parseColor("#111114") else Color.parseColor("#F5F5F7")
+            } else {
+                if (quickNoteIsLight) Color.parseColor("#8A222224") else Color.parseColor("#9AA0A6")
+            },
+        )
+        quickNoteIcon?.setColorFilter(
+            if (hasNote) {
+                if (quickNoteIsLight) Color.parseColor("#111114") else Color.WHITE
+            } else {
+                if (quickNoteIsLight) Color.parseColor("#B3222224") else Color.parseColor("#CCF5F5F7")
+            },
+        )
+        quickNoteSavedDot?.visibility = if (hasNote) View.VISIBLE else View.GONE
+        quickNoteChevron?.visibility = if (hasNote) View.GONE else View.VISIBLE
+    }
+
+    private fun showQuickNoteDialog(theme: ThemeColors) {
+        val call = boundCall ?: GlyphInCallService.currentCall ?: return
+        val number = call.details?.handle?.schemeSpecificPart?.trim().orEmpty()
+        if (number.isEmpty()) return
+        val ts = if (currentCallStartMs > 0) {
+            currentCallStartMs
+        } else {
+            call.details?.creationTimeMillis?.takeIf { it > 0 } ?: System.currentTimeMillis()
+        }
+
+        val maxLen = 240
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        val cardBg = if (theme.isLight) Color.parseColor("#FFFFFF") else Color.parseColor("#18181A")
+        val cardStroke = if (theme.isLight) Color.argb(24, 0, 0, 0) else Color.argb(32, 255, 255, 255)
+        val fieldBg = if (theme.isLight) Color.argb(14, 0, 0, 0) else Color.argb(20, 255, 255, 255)
+        val fieldStroke = if (theme.isLight) Color.argb(24, 0, 0, 0) else Color.argb(34, 255, 255, 255)
+        val chipBg = if (theme.isLight) Color.argb(12, 0, 0, 0) else Color.argb(20, 255, 255, 255)
+        val chipStroke = if (theme.isLight) Color.argb(24, 0, 0, 0) else Color.argb(32, 255, 255, 255)
+        val closeBg = if (theme.isLight) Color.argb(18, 0, 0, 0) else Color.argb(24, 255, 255, 255)
+        val saveBg = if (theme.isLight) Color.parseColor("#111114") else Color.WHITE
+        val saveFg = if (theme.isLight) Color.WHITE else Color.BLACK
+        val mutedColor = if (theme.isLight) Color.parseColor("#6E6E73") else Color.parseColor("#8E8E93")
+
+        val root = FrameLayout(this).apply {
+            setPadding(dp(12), dp(12), dp(12), dp(14))
+        }
+
+        val sheet = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(18))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(28).toFloat()
+                setColor(cardBg)
+                setStroke(dp(1), cardStroke)
+            }
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+            )
+        }
+
+        val handleRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                bottomMargin = dp(16)
+            }
+        }
+        for (i in 0 until 6) {
+            handleRow.addView(View(this).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(
+                        if (i == 5) {
+                            Color.parseColor("#E6D71921")
+                        } else {
+                            if (theme.isLight) Color.argb(66, 0, 0, 0) else Color.argb(96, 255, 255, 255)
+                        },
+                    )
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(4), dp(4)).apply {
+                    if (i > 0) marginStart = dp(4)
+                }
+            })
+        }
+        sheet.addView(handleRow)
+
+        val headerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { bottomMargin = dp(14) }
+        }
+        val titleCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        titleCol.addView(TextView(this).apply {
+            text = getString(R.string.in_call_note_dialog_title).uppercase()
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+            letterSpacing = 0.08f
+            typeface = DialerTypefaces.ndotCaps(this@InCallActivity)
+        })
+        val callerLabel = if (::nameText.isInitialized) nameText.text?.toString()?.replace('\n', ' ')?.trim().orEmpty() else ""
+        val durLabel = if (::durationText.isInitialized && durationText.visibility == View.VISIBLE) durationText.text?.toString()?.trim().orEmpty() else ""
+        val subText = listOf(callerLabel.ifEmpty { number }, durLabel)
+            .filter { it.isNotEmpty() }
+            .joinToString(" · ")
+        if (subText.isNotEmpty()) {
+            titleCol.addView(TextView(this).apply {
+                text = subText
+                setTextColor(mutedColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { topMargin = dp(2) }
+            })
+        }
+        headerRow.addView(titleCol)
+
+        val closeBtn = TextView(this).apply {
+            text = "×"
+            contentDescription = getString(R.string.in_call_note_close_cd)
+            setTextColor(theme.onSurface)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            gravity = Gravity.CENTER
+            includeFontPadding = false
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(closeBg)
+                setStroke(dp(1), chipStroke)
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(34), dp(34)).apply {
+                marginStart = dp(10)
+            }
+            setOnClickListener { dialog.dismiss() }
+            attachSubtlePressFeedback(this)
+        }
+        headerRow.addView(closeBtn)
+        sheet.addView(headerRow)
+
+        val composer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(20).toFloat()
+                setColor(fieldBg)
+                setStroke(dp(1), fieldStroke)
+            }
+            setPadding(dp(16), dp(12), dp(16), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { bottomMargin = dp(12) }
+        }
+
+        val input = android.widget.EditText(this).apply {
+            setText(currentCallNoteText)
+            setSelection(text?.length ?: 0)
+            hint = getString(R.string.in_call_note_hint)
+            filters = arrayOf(InputFilter.LengthFilter(maxLen))
+            minLines = 2
+            maxLines = 4
+            gravity = Gravity.TOP or Gravity.START
+            setTextColor(theme.onSurface)
+            setHintTextColor(mutedColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            background = null
+            setPadding(0, dp(2), 0, dp(4))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+        }
+        val counterText = TextView(this).apply {
+            text = "${currentCallNoteText.length} / $maxLen"
+            setTextColor(mutedColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            gravity = Gravity.END
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(4) }
+        }
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                val len = s?.length ?: 0
+                counterText.text = "$len / $maxLen"
+            }
+        })
+        composer.addView(input)
+        composer.addView(counterText)
+        sheet.addView(composer)
+
+        val chipsScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { bottomMargin = dp(16) }
+        }
+        val chipsRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val quickPhrases = listOf(
+            getString(R.string.in_call_note_chip_callback),
+            getString(R.string.in_call_note_chip_followup),
+            getString(R.string.in_call_note_chip_order),
+            getString(R.string.in_call_note_chip_email),
+            getString(R.string.in_call_note_chip_meeting),
+        )
+        quickPhrases.forEachIndexed { idx, phrase ->
+            val chip = TextView(this).apply {
+                text = phrase
+                setTextColor(theme.onSurface)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                setPadding(dp(13), dp(7), dp(13), dp(7))
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = dp(999).toFloat()
+                    setColor(chipBg)
+                    setStroke(dp(1), chipStroke)
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply {
+                    if (idx > 0) marginStart = dp(8)
+                }
+                setOnClickListener {
+                    it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    val existing = input.text?.toString().orEmpty()
+                    val sep = when {
+                        existing.isBlank() -> ""
+                        existing.endsWith(" ") || existing.endsWith("\n") -> ""
+                        else -> " · "
+                    }
+                    val next = (existing + sep + phrase).take(maxLen)
+                    input.setText(next)
+                    input.setSelection(next.length)
+                }
+                attachSubtlePressFeedback(this)
+            }
+            chipsRow.addView(chip)
+        }
+        chipsScroll.addView(chipsRow)
+        sheet.addView(chipsScroll)
+
+        val actions = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+        }
+
+        if (currentCallNoteText.isNotBlank()) {
+            val clearBtn = TextView(this).apply {
+                text = getString(R.string.in_call_note_clear)
+                setTextColor(Color.parseColor("#FF453A"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                gravity = Gravity.CENTER
+                setPadding(dp(18), dp(11), dp(18), dp(11))
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = dp(999).toFloat()
+                    setColor(Color.argb(22, 255, 69, 58))
+                    setStroke(dp(1), Color.argb(95, 255, 69, 58))
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    dp(44),
+                ).apply { marginEnd = dp(10) }
+                setOnClickListener {
+                    it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    currentCallNoteText = ""
+                    CallNotesStore.saveNote(this@InCallActivity, number, ts, "")
+                    updateQuickNotePill()
+                    dialog.dismiss()
+                }
+                attachSubtlePressFeedback(this)
+            }
+            actions.addView(clearBtn)
+        }
+
+        val saveBtn = TextView(this).apply {
+            text = getString(R.string.in_call_note_save)
+            setTextColor(saveFg)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(999).toFloat()
+                setColor(saveBg)
+            }
+            DialerTypefaces.apply(this, DialerTypefaces.Role.button)
+            layoutParams = LinearLayout.LayoutParams(0, dp(44), 1f)
+            setOnClickListener {
+                it.performHapticFeedback(
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        HapticFeedbackConstants.CONFIRM
+                    } else {
+                        HapticFeedbackConstants.CLOCK_TICK
+                    },
+                )
+                val text = input.text?.toString()?.trim().orEmpty()
+                currentCallNoteText = text
+                CallNotesStore.saveNote(this@InCallActivity, number, ts, text)
+                updateQuickNotePill()
+                dialog.dismiss()
+                Toast.makeText(this@InCallActivity, getString(R.string.in_call_note_saved), Toast.LENGTH_SHORT).show()
+            }
+            attachSubtlePressFeedback(this)
+        }
+        actions.addView(saveBtn)
+        sheet.addView(actions)
+
+        root.addView(sheet)
+        dialog.setContentView(root)
+        dialog.window?.apply {
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            setGravity(Gravity.BOTTOM)
+            setBackgroundDrawableResource(android.R.color.transparent)
+            setDimAmount(0.58f)
+            setSoftInputMode(
+                WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or
+                    WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE,
+            )
+            attributes = attributes.also { it.windowAnimations = android.R.style.Animation_InputMethod }
+        }
+        sheet.translationY = dp(42).toFloat()
+        sheet.alpha = 0f
+        dialog.setOnShowListener {
+            sheet.animate()
+                .translationY(0f)
+                .alpha(1f)
+                .setDuration(260L)
+                .setInterpolator(OvershootInterpolator(0.7f))
+                .start()
+        }
+        dialog.setCancelable(true)
+        dialog.setCanceledOnTouchOutside(true)
+        try {
+            quickNoteDialog?.dismiss()
+        } catch (_: Exception) {}
+        quickNoteDialog = dialog
+        dialog.show()
+        input.requestFocus()
     }
 
     private fun buildControlsRow(theme: ThemeColors): LinearLayout {

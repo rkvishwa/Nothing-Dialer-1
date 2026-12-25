@@ -656,6 +656,67 @@ class MainActivity : FlutterActivity() {
                         voiceSearchResult = null
                     }
                 }
+                "getAllCallNotes" -> {
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_NOTES_LOAD_ALL") {
+                        CallNotesStore.getAllNotes(appCtx)
+                    }
+                }
+                "getCallNotesForNumber" -> {
+                    val number = call.argument<String>("number") ?: ""
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_NOTES_LOAD") {
+                        CallNotesStore.getNotesForNumber(appCtx, number)
+                    }
+                }
+                "saveCallNote" -> {
+                    val number = call.argument<String>("number") ?: ""
+                    val timestampMs = (call.argument<Number>("timestampMs"))?.toLong() ?: 0L
+                    val callLogId = call.argument<String>("callLogId")
+                    val text = call.argument<String>("text") ?: ""
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_NOTES_SAVE") {
+                        CallNotesStore.saveNote(appCtx, number, timestampMs, text, callLogId)
+                    }
+                }
+                "deleteCallNote" -> {
+                    val key = call.argument<String>("key") ?: ""
+                    val appCtx = applicationContext
+                    runOnIo(result, "CALL_NOTES_DELETE") {
+                        CallNotesStore.deleteNote(appCtx, key)
+                    }
+                }
+                "scheduleCallReminder" -> {
+                    val number = call.argument<String>("number") ?: ""
+                    val contactName = call.argument<String>("contactName")
+                    val triggerAtMs = (call.argument<Number>("triggerAtMs"))?.toLong() ?: 0L
+                    val note = call.argument<String>("note")
+                    if (number.isBlank() || triggerAtMs <= System.currentTimeMillis()) {
+                        result.success(null)
+                    } else {
+                        result.success(
+                            CallReminderStore.schedule(
+                                this@MainActivity,
+                                number,
+                                contactName,
+                                triggerAtMs,
+                                note,
+                            ),
+                        )
+                    }
+                }
+                "cancelCallReminder" -> {
+                    val id = call.argument<Int>("id") ?: 0
+                    if (id > 0) CallReminderStore.cancel(this@MainActivity, id)
+                    result.success(true)
+                }
+                "getCallRemindersForNumber" -> {
+                    val number = call.argument<String>("number") ?: ""
+                    result.success(CallReminderStore.getForNumber(this@MainActivity, number))
+                }
+                "getAllCallReminders" -> {
+                    result.success(CallReminderStore.getAll(this@MainActivity))
+                }
                 else -> result.notImplemented()
             }
         }

@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'blocked_numbers_screen.dart';
+import 'call_notes_screen.dart';
+import 'call_reminders_screen.dart';
 import 'favourites_screen.dart';
 import 'sim_picker_sheet.dart';
 import '../main.dart' as main_app;
@@ -2170,7 +2172,18 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.blockedNumbersSubtitle,
       l10n.calling,
     ]);
-    final showCallLists = showFavourites || showBlocked;
+    final showCallNotes = _showSettingsItem(l10n.callListsSection, [
+      'Call notes',
+      'Notes saved during calls and in Call History',
+      l10n.calling,
+    ]);
+    final showReminders = _showSettingsItem(l10n.callListsSection, [
+      'Reminders',
+      'Upcoming callback reminders',
+      l10n.calling,
+    ]);
+    final showCallLists =
+        showFavourites || showBlocked || showCallNotes || showReminders;
 
     final showRecentsContacts = _showSettingsItem(
       l10n.contactsAndRecentsSection,
@@ -2715,6 +2728,36 @@ class _SettingsScreenState extends State<SettingsScreen>
                                     MaterialPageRoute(
                                       builder: (_) =>
                                           const BlockedNumbersScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            if (showCallNotes)
+                              _SettingsTile(
+                                icon: Icons.edit_note_rounded,
+                                title: 'Call notes',
+                                subtitle:
+                                    'View notes saved during calls & history',
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const CallNotesScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            if (showReminders)
+                              _SettingsTile(
+                                icon: Icons.alarm_outlined,
+                                title: 'Reminders',
+                                subtitle: 'View or cancel callback reminders',
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          const CallRemindersScreen(),
                                     ),
                                   );
                                 },
