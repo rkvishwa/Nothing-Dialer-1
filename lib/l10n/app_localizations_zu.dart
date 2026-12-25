@@ -1967,4 +1967,53 @@ class AppLocalizationsZu extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       'Asikho isiboni senkulumo esifakwe kule divayisi. Faka uhlelo lokusebenza lwe-Google noma vumela i-Device Speech Services.';
+
+  @override
+  String get inCallHold => 'Hold';
+
+  @override
+  String get inCallUnhold => 'Unhold';
+
+  @override
+  String get inCallSwap => 'Swap';
+
+  @override
+  String get inCallSwapCalls => 'Swap calls';
+
+  @override
+  String get inCallMerge => 'Merge';
+
+  @override
+  String get inCallMergeCalls => 'Merge calls';
+
+  @override
+  String get inCallConference => 'Conference call';
+
+  @override
+  String inCallConferenceParticipants(int count) {
+    return '$count participants';
+  }
+
+  @override
+  String get inCallManageConference => 'Manage conference';
+
+  @override
+  String get inCallSplit => 'Split';
+
+  @override
+  String get inCallEndAndAnswer => 'End & answer';
+
+  @override
+  String get inCallHoldAndAnswer => 'Hold & answer';
+
+  @override
+  String get inCallActive => 'Active';
+
+  @override
+  String get inCallCurrentCallWillHold => 'Answering puts current call on hold';
+
+  @override
+  String notifMultiCallCount(int count) {
+    return '$count calls · Tap to return';
+  }
 }

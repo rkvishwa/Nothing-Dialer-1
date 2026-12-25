@@ -17,6 +17,7 @@ import android.telecom.CallAudioState
 import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
+import android.telecom.VideoProfile
 import android.util.Log
 import java.util.IdentityHashMap
 import kotlin.concurrent.thread
@@ -34,10 +35,8 @@ import io.flutter.plugin.common.MethodChannel
  *   - Call.STATE_ACTIVE   → call answered                          → Glyphs OFF
  *   - Call.STATE_DISCONNECTED → call ended                        → Glyphs OFF
  *
- * Sends commands to Flutter via MethodChannel so the `nothing_glyph_interface`
- * plugin (which holds the exclusive GlyphManager session) can toggle the lights.
- *
- * Also launches [InCallActivity] when a call starts.
+ * Manages single calls, call waiting, hold/unhold, swap, merge/conference,
+ * and launches/updates [InCallActivity].
  */
 class GlyphInCallService : InCallService() {
 
@@ -63,6 +62,7 @@ class GlyphInCallService : InCallService() {
 
         val audioStateListeners = mutableListOf<(CallAudioState) -> Unit>()
         val currentCallListeners = mutableListOf<(Call?) -> Unit>()
+        val callsChangedListeners = mutableListOf<() -> Unit>()
 
         /**
          * Wall-clock time the call was actually answered. Kept for the life of
@@ -124,6 +124,127 @@ class GlyphInCallService : InCallService() {
             if (connect > System.currentTimeMillis() + 2_000L) return null
             return connect
         }
+
+        fun isConferenceCall(call: Call?): Boolean {
+            if (call == null) return false
+            return call.details?.hasProperty(Call.Details.PROPERTY_CONFERENCE) == true ||
+                call.children.isNotEmpty()
+        }
+
+        fun getTopLevelCalls(): List<Call> = instance?.topLevelCallsInternal().orEmpty()
+
+        fun getSecondaryCall(primary: Call?): Call? = instance?.getSecondaryCallInternal(primary)
+
+        fun getLiveOngoingCalls(excluding: Call? = null): List<Call> =
+            instance?.getLiveOngoingCallsInternal(excluding).orEmpty()
+
+        fun hasOtherLiveCalls(excluding: Call?): Boolean =
+            instance?.hasOtherLiveCallsInternal(excluding) == true
+
+        fun getCallConnectTimeMillis(call: Call?): Long =
+            call?.let { connectedAtMillis(it) } ?: 0L
+
+        fun focusCall(call: Call) {
+            instance?.focusCallInternal(call)
+        }
+
+        fun canSwapCalls(primary: Call?, secondary: Call?): Boolean {
+            if (primary != null && secondary != null) {
+                val s1 = primary.state
+                val s2 = secondary.state
+                return (s1 == Call.STATE_ACTIVE && s2 == Call.STATE_HOLDING) ||
+                    (s1 == Call.STATE_HOLDING && s2 == Call.STATE_ACTIVE) ||
+                    (s1 == Call.STATE_HOLDING && s2 == Call.STATE_HOLDING)
+            }
+            return primary?.details?.can(Call.Details.CAPABILITY_SWAP_CONFERENCE) == true
+        }
+
+        fun swapCalls(primary: Call?, secondary: Call?) {
+            if (primary != null && secondary != null) {
+                when {
+                    secondary.state == Call.STATE_HOLDING -> {
+                        secondary.unhold()
+                        instance?.focusCallInternal(secondary)
+                    }
+                    primary.state == Call.STATE_HOLDING && secondary.state == Call.STATE_ACTIVE -> {
+                        primary.unhold()
+                        instance?.focusCallInternal(primary)
+                    }
+                }
+                return
+            }
+            if (primary?.details?.can(Call.Details.CAPABILITY_SWAP_CONFERENCE) == true) {
+                primary.swapConference()
+            }
+        }
+
+        fun canMergeCalls(primary: Call?, secondary: Call?): Boolean {
+            if (primary == null || secondary == null || primary === secondary) return false
+            if (primary.conferenceableCalls.contains(secondary) ||
+                secondary.conferenceableCalls.contains(primary)
+            ) {
+                return true
+            }
+            val bothLive =
+                (primary.state == Call.STATE_ACTIVE || primary.state == Call.STATE_HOLDING) &&
+                    (secondary.state == Call.STATE_ACTIVE || secondary.state == Call.STATE_HOLDING)
+            return bothLive &&
+                (primary.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true ||
+                    secondary.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true)
+        }
+
+        fun mergeCalls(primary: Call?, secondary: Call?) {
+            if (!canMergeCalls(primary, secondary) || primary == null || secondary == null) return
+            if (primary.conferenceableCalls.contains(secondary)) {
+                primary.conference(secondary)
+                return
+            }
+            if (secondary.conferenceableCalls.contains(primary)) {
+                secondary.conference(primary)
+                return
+            }
+            if (primary.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true) {
+                primary.mergeConference()
+                return
+            }
+            if (secondary.details?.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) == true) {
+                secondary.mergeConference()
+            }
+        }
+
+        fun buildFlutterCallState(context: Context): Map<String, Any?>? {
+            val call = currentCall ?: return null
+            val topCalls = getTopLevelCalls()
+            val callCount = topCalls.size.coerceAtLeast(1)
+            val isConf = isConferenceCall(call)
+            val handle = call.details?.handle
+            val number = if (isConf) {
+                context.getString(R.string.in_call_conference)
+            } else {
+                handle?.schemeSpecificPart?.trim().orEmpty()
+                    .ifEmpty { context.getString(R.string.in_call_unknown) }
+            }
+            val baseContactName = if (isConf) {
+                context.getString(R.string.in_call_conference)
+            } else {
+                ContactLookup.peekName(number)
+                    ?: call.details?.callerDisplayName?.takeIf { it.isNotBlank() }
+            }
+            val displayWithCount = if (callCount > 1) {
+                val base = baseContactName?.takeIf { it.isNotBlank() } ?: number
+                "$base (+${callCount - 1})"
+            } else {
+                baseContactName
+            }
+            val simLabel = if (isConf) null else instance?.getSimLabelForCall(call)
+            return mapOf(
+                "state" to call.state,
+                "number" to number,
+                "contactName" to displayWithCount,
+                "simLabel" to simLabel,
+                "callCount" to callCount,
+            )
+        }
     }
 
     override fun onCreate() {
@@ -162,9 +283,67 @@ class GlyphInCallService : InCallService() {
         Log.d(TAG, "onDestroy")
         HardwareCallKeys.release()
         connectedAtByCall.clear()
+        pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
+        pendingEndAndAnswerFallback = null
+        pendingEndAndAnswerTarget = null
         activeForegroundId = null
         instance = null
         super.onDestroy()
+    }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingEndAndAnswerTarget: Pair<Call, Call>? = null
+    private var pendingEndAndAnswerFallback: Runnable? = null
+
+    fun canAddAnotherCall(): Boolean {
+        return try {
+            canAddCall()
+        } catch (_: Exception) {
+            topLevelCallsInternal().size < 2
+        }
+    }
+
+    fun answerWaitingAndEndCurrent(ringingCall: Call) {
+        val toEnd = topLevelCallsInternal().firstOrNull {
+            it !== ringingCall && it.state == Call.STATE_ACTIVE
+        } ?: topLevelCallsInternal().firstOrNull {
+            it !== ringingCall &&
+                it.state != Call.STATE_RINGING &&
+                it.state != Call.STATE_DISCONNECTED &&
+                it.state != Call.STATE_DISCONNECTING
+        }
+
+        if (toEnd == null) {
+            ringingCall.answer(VideoProfile.STATE_AUDIO_ONLY)
+            return
+        }
+
+        pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
+        pendingEndAndAnswerTarget = toEnd to ringingCall
+
+        val fallback = Runnable {
+            completePendingEndAndAnswer()
+        }
+        pendingEndAndAnswerFallback = fallback
+        mainHandler.postDelayed(fallback, 450L)
+
+        toEnd.disconnect()
+    }
+
+    private fun completePendingEndAndAnswer() {
+        val target = pendingEndAndAnswerTarget ?: return
+        pendingEndAndAnswerTarget = null
+        pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
+        pendingEndAndAnswerFallback = null
+
+        val ringingCall = target.second
+        if (isRingingState(ringingCall.state)) {
+            try {
+                ringingCall.answer(VideoProfile.STATE_AUDIO_ONLY)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to answer waiting call after disconnect: ${e.message}")
+            }
+        }
     }
 
     private val callCallbacks = mutableMapOf<Call, Call.Callback>()
@@ -284,11 +463,67 @@ class GlyphInCallService : InCallService() {
         }
     }
 
+    private fun notifyCallsChanged() {
+        for (listener in callsChangedListeners.toList()) {
+            try {
+                listener()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun topLevelCallsInternal(): List<Call> {
+        return activeCalls.filter {
+            it.parent == null &&
+                it.state != Call.STATE_DISCONNECTED &&
+                it.state != Call.STATE_DISCONNECTING
+        }
+    }
+
+    private fun callPriority(state: Int): Int = when (state) {
+        Call.STATE_RINGING -> 0
+        Call.STATE_ACTIVE -> 1
+        Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT -> 2
+        Call.STATE_HOLDING -> 3
+        else -> 4
+    }
+
+    private fun getSecondaryCallInternal(primary: Call?): Call? {
+        return topLevelCallsInternal()
+            .filter { it !== primary }
+            .sortedBy { callPriority(it.state) }
+            .firstOrNull()
+    }
+
+    private fun getLiveOngoingCallsInternal(excluding: Call?): List<Call> {
+        return topLevelCallsInternal().filter {
+            it !== excluding && it.state != Call.STATE_RINGING
+        }
+    }
+
+    private fun hasOtherLiveCallsInternal(excluding: Call?): Boolean {
+        return topLevelCallsInternal().any { it !== excluding }
+    }
+
+    private fun focusCallInternal(call: Call) {
+        if (call.parent != null ||
+            call.state == Call.STATE_DISCONNECTED ||
+            call.state == Call.STATE_DISCONNECTING
+        ) {
+            return
+        }
+        if (currentCall !== call) {
+            setCurrentCall(call)
+        }
+        handleCallState(call, call.state)
+        notifyCallsChanged()
+    }
+
     // ─── InCallService lifecycle ─────────────────────────────────────────────
 
     override fun onCallAdded(call: Call) {
         super.onCallAdded(call)
-        Log.d(TAG, "onCallAdded: state=${call.state}")
+        Log.d(TAG, "onCallAdded: state=${call.state}, parent=${call.parent != null}")
 
         if (!activeCalls.contains(call)) {
             activeCalls.add(call)
@@ -296,12 +531,22 @@ class GlyphInCallService : InCallService() {
         // Call waiting stays a heads-up. Switching currentCall here would replace
         // the call already on screen with the full incoming UI.
         val callWaiting = isRingingState(call.state) && hasOtherLiveCall(call)
-        if (!callWaiting) {
+        val shouldBecomeCurrent = !callWaiting && call.parent == null && (
+            currentCall == null ||
+                currentCall?.state == Call.STATE_DISCONNECTED ||
+                currentCall?.state == Call.STATE_DISCONNECTING ||
+                isRingingState(call.state) ||
+                call.state == Call.STATE_CONNECTING ||
+                call.state == Call.STATE_DIALING ||
+                call.state == Call.STATE_SELECT_PHONE_ACCOUNT ||
+                (call.state == Call.STATE_ACTIVE && !isRingingState(currentCall?.state ?: -1))
+            )
+        if (shouldBecomeCurrent) {
             setCurrentCall(call)
         }
 
         callRingMeta[call] = CallRingMeta(
-            everRang = call.state == Call.STATE_RINGING,
+            everRang = isRingingState(call.state),
             everActive = call.state == Call.STATE_ACTIVE,
         )
 
@@ -317,58 +562,44 @@ class GlyphInCallService : InCallService() {
             Log.d(TAG, "onCallAdded: USSD/MMI, leaving the system session dialog in front")
         } else {
             noteCallTiming(call, call.state)
-            // Show the call screen before any contact lookup. PhoneLookup scans
-            // the address book and was blocking this callback, so the incoming
-            // UI waited until that query finished.
             if (isRingingState(call.state)) {
                 LockscreenPopupActivity.userDismissed = false
                 if (shouldLaunchIncomingFullScreen(call)) {
                     if (isKeyguardLocked()) {
                         wakeScreenForIncomingCall()
                     }
-                    launchInCallActivity()
-                    updateForegroundNotification(call.state)
-                } else if (shouldLaunchLockscreenPopup(call)) {
-                    InCallActivity.expectingUi = false
-                    wakeScreenForIncomingCall()
-                    launchLockscreenPopupActivity()
-                    updateForegroundNotification(call.state)
-                    pushCallStateToFlutter()
-                } else {
-                    InCallActivity.expectingUi = false
-                    updateForegroundNotification(call.state)
-                    pushCallStateToFlutter()
                 }
+                surfaceRingingCall(call)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    if (!isRingingState(call.state)) return@postDelayed
+                    if (InCallActivity.isIncomingUiVisible()) return@postDelayed
+                    InCallActivity.expectingUi = false
+                    updateForegroundNotification(call.state)
+                }, 900L)
+            } else if (call === currentCall) {
+                launchInCallActivity(setExpectingUi = true)
+                handleCallState(call, call.state)
             } else {
-                launchInCallActivity()
+                refreshForegroundNotification()
             }
             val number = call.details?.handle?.schemeSpecificPart
-            thread(name = "in-call-contact", isDaemon = true) {
-                if (!number.isNullOrBlank()) {
+            if (!number.isNullOrBlank()) {
+                thread(name = "in-call-contact", isDaemon = true) {
                     ContactLookup.getContactName(this, number)
-                }
-                Handler(Looper.getMainLooper()).post {
-                    if (!activeCalls.contains(call)) return@post
-                    handleCallState(call.state)
+                    Handler(Looper.getMainLooper()).post {
+                        if (!activeCalls.contains(call)) return@post
+                        if (currentCall === call) {
+                            handleCallState(call, call.state)
+                        } else if (waitingPopupCall === call) {
+                            showCallWaitingPopup(call)
+                        } else {
+                            refreshForegroundNotification()
+                        }
+                    }
                 }
             }
         }
-
-        if (isRingingState(call.state)) {
-            surfaceRingingCall(call)
-        }
-
-        // If the call screen never actually shows this caller, fall back to the
-        // heads-up. expectingUi alone must not block that — it stays true when
-        // the activity is already up for another call and never resumes again.
-        if (isRingingState(call.state)) {
-            Handler(Looper.getMainLooper()).postDelayed({
-                if (!isRingingState(call.state)) return@postDelayed
-                if (InCallActivity.isIncomingUiVisible()) return@postDelayed
-                InCallActivity.expectingUi = false
-                updateForegroundNotification(call.state)
-            }, 900L)
-        }
+        notifyCallsChanged()
         HardwareCallKeys.sync(this)
     }
 
@@ -708,6 +939,19 @@ class GlyphInCallService : InCallService() {
         wakeLock.acquire(10_000L)
     }
 
+    private fun resolveCallerTitleAndNumber(call: Call): Pair<String, String> {
+        if (isConferenceCall(call)) {
+            val conf = getString(R.string.in_call_conference)
+            return conf to conf
+        }
+        val handle = call.details?.handle
+        val number = handle?.schemeSpecificPart?.trim().orEmpty()
+            .ifEmpty { getString(R.string.in_call_unknown) }
+        val contactName = ContactLookup.peekName(number)?.takeIf { it.isNotBlank() }
+            ?: call.details?.callerDisplayName?.takeIf { it.isNotBlank() }
+        return (contactName ?: number) to number
+    }
+
     private fun updateForegroundNotification(reportedState: Int) {
         val waiting = waitingPopupCall
         if (waiting != null && isRingingState(waiting.state) && activeCalls.contains(waiting)) {
@@ -773,13 +1017,14 @@ class GlyphInCallService : InCallService() {
             0L
         }
 
-        if (isRingingState(state)) {
-            val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-            val contactName = ContactLookup.peekName(number)
+        val (title, number) = resolveCallerTitleAndNumber(call)
 
-            val title = contactName ?: number
-            val text = if (contactName != null) getString(R.string.notif_incoming_call_from, number) else getString(R.string.in_call_incoming)
+        if (isRingingState(state)) {
+            val text = if (title != number) {
+                getString(R.string.notif_incoming_call_from, number)
+            } else {
+                getString(R.string.in_call_incoming)
+            }
 
             builder.setContentTitle(title)
                    .setContentText(text)
@@ -856,17 +1101,18 @@ class GlyphInCallService : InCallService() {
                 else -> R.drawable.ic_phone_in_talk to getString(R.string.in_call_phone)
             }
 
-            val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-            val contactName = ContactLookup.peekName(number)
-            val title = contactName ?: number
-            val text = when (state) {
-                Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT ->
+            val otherCallsCount = topLevelCallsInternal().count { it !== call }
+            val tapToReturn = getString(R.string.notif_tap_to_return)
+            val text = when {
+                state == Call.STATE_DIALING || state == Call.STATE_CONNECTING || state == Call.STATE_SELECT_PHONE_ACCOUNT ->
                     getString(R.string.in_call_calling)
-                Call.STATE_HOLDING -> getString(R.string.in_call_on_hold)
-                Call.STATE_DISCONNECTED, Call.STATE_DISCONNECTING ->
+                state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING ->
                     getString(R.string.in_call_call_ended)
-                else -> getString(R.string.notif_tap_to_return)
+                state == Call.STATE_HOLDING && otherCallsCount == 0 ->
+                    "${getString(R.string.in_call_on_hold)} · $tapToReturn"
+                otherCallsCount > 0 ->
+                    getString(R.string.notif_multi_call_count, otherCallsCount + 1)
+                else -> tapToReturn
             }
 
             val hangupIntent = Intent(this, CallActionReceiver::class.java).apply {
@@ -972,6 +1218,10 @@ class GlyphInCallService : InCallService() {
         super.onCallRemoved(call)
         Log.d(TAG, "onCallRemoved")
 
+        if (pendingEndAndAnswerTarget?.first === call) {
+            completePendingEndAndAnswer()
+        }
+
         val meta = callRingMeta.remove(call)
         val number = call.details?.handle?.schemeSpecificPart?.trim().orEmpty()
         if (meta != null && meta.everRang && !meta.everActive && number.isNotEmpty()) {
@@ -1004,22 +1254,30 @@ class GlyphInCallService : InCallService() {
             LockscreenPopupActivity.dismissIfShowing()
             LockscreenPopupActivity.userDismissed = false
         }
-        if (activeCalls.isNotEmpty()) {
-            val nextCall = activeCalls.last()
+        if (call !== currentCall && currentCall != null && currentCall?.state != Call.STATE_DISCONNECTED) {
+            refreshForegroundNotification()
+            pushCallStateToFlutter()
+            notifyCallsChanged()
+            HardwareCallKeys.sync(this)
+            return
+        }
+
+        val nextCall = pickNextCall()
+        if (nextCall != null) {
             setCurrentCall(nextCall)
-            handleCallState(nextCall.state)
+            handleCallState(nextCall, nextCall.state)
             if (isRingingState(nextCall.state)) {
-                if (shouldLaunchIncomingFullScreen(nextCall)) {
-                    launchInCallActivity()
-                } else if (shouldLaunchLockscreenPopup(nextCall)) {
-                    wakeScreenForIncomingCall()
-                    launchLockscreenPopupActivity()
-                }
+                surfaceRingingCall(nextCall)
             } else {
-                launchInCallActivity()
+                launchInCallActivity(setExpectingUi = false)
             }
+            notifyCallsChanged()
         } else {
+            pendingEndAndAnswerFallback?.let { mainHandler.removeCallbacks(it) }
+            pendingEndAndAnswerFallback = null
+            pendingEndAndAnswerTarget = null
             setCurrentCall(null)
+            notifyCallsChanged()
             sendGlyphCommand("lightsOff")
             activeForegroundId = null
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -1036,11 +1294,29 @@ class GlyphInCallService : InCallService() {
         HardwareCallKeys.sync(this)
     }
 
+    private fun pickNextCall(excluding: Call? = null): Call? {
+        val candidates = activeCalls.filter {
+            it !== excluding &&
+                it.parent == null &&
+                it.state != Call.STATE_DISCONNECTED &&
+                it.state != Call.STATE_DISCONNECTING
+        }
+        return candidates.firstOrNull { it.state == Call.STATE_RINGING }
+            ?: candidates.firstOrNull { it.state == Call.STATE_ACTIVE }
+            ?: candidates.firstOrNull {
+                it.state == Call.STATE_DIALING ||
+                    it.state == Call.STATE_CONNECTING ||
+                    it.state == Call.STATE_SELECT_PHONE_ACCOUNT
+            }
+            ?: candidates.firstOrNull { it.state == Call.STATE_HOLDING }
+            ?: candidates.lastOrNull()
+    }
+
     // ─── Call state monitoring ───────────────────────────────────────────────
 
     private fun buildCallback(): Call.Callback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
-            Log.d(TAG, "onStateChanged: state=$state")
+            Log.d(TAG, "onStateChanged: state=$state (isCurrent=${call === currentCall}, hasParent=${call.parent != null})")
             callRingMeta[call]?.let { m ->
                 if (state == Call.STATE_RINGING) m.everRang = true
                 if (state == Call.STATE_ACTIVE) m.everActive = true
@@ -1048,15 +1324,22 @@ class GlyphInCallService : InCallService() {
             val ussd = TelUris.isUssdOrMmi(
                 call.details?.handle?.schemeSpecificPart.orEmpty(),
             )
-            if (!ussd) {
-                noteCallTiming(call, state)
-                if (isRingingState(state)) {
-                    surfaceRingingCall(call)
-                } else if (waitingPopupCall === call) {
-                    cancelCallWaitingPopup()
-                    if (state == Call.STATE_ACTIVE) {
-                        setCurrentCall(call)
-                        launchInCallActivity()
+            if (ussd) return
+
+            noteCallTiming(call, state)
+            if (pendingEndAndAnswerTarget?.first === call &&
+                (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING)
+            ) {
+                completePendingEndAndAnswer()
+            }
+
+            // Child calls inside a conference shouldn't stay focused as currentCall.
+            if (call.parent != null) {
+                if (call === currentCall) {
+                    val parentOrNext = call.parent ?: pickNextCall(excluding = call)
+                    if (parentOrNext != null) {
+                        setCurrentCall(parentOrNext)
+                        handleCallState(parentOrNext, parentOrNext.state)
                     }
                 } else if (
                     state == Call.STATE_ACTIVE &&
@@ -1065,9 +1348,86 @@ class GlyphInCallService : InCallService() {
                 ) {
                     launchInCallActivity()
                 }
-                handleCallState(state)
+                notifyCallsChanged()
+                refreshForegroundNotification()
                 HardwareCallKeys.sync(this@GlyphInCallService)
+                return
             }
+
+            if (isRingingState(state)) {
+                surfaceRingingCall(call)
+            } else if (waitingPopupCall === call) {
+                cancelCallWaitingPopup()
+                if (state == Call.STATE_ACTIVE) {
+                    setCurrentCall(call)
+                    launchInCallActivity(setExpectingUi = false)
+                }
+            }
+
+            if (call === currentCall) {
+                when (state) {
+                    Call.STATE_DISCONNECTED,
+                    Call.STATE_DISCONNECTING -> {
+                        handleCallState(call, state)
+                        val nextCall = pickNextCall(excluding = call)
+                        if (nextCall != null) {
+                            setCurrentCall(nextCall)
+                            handleCallState(nextCall, nextCall.state)
+                            if (isRingingState(nextCall.state)) {
+                                surfaceRingingCall(nextCall)
+                            }
+                        }
+                    }
+                    Call.STATE_HOLDING -> {
+                        val betterCall = topLevelCallsInternal().firstOrNull {
+                            it !== call && isRingingState(it.state)
+                        } ?: topLevelCallsInternal().firstOrNull {
+                            it !== call && it.state == Call.STATE_ACTIVE
+                        }
+                        if (betterCall != null && (!isRingingState(betterCall.state) || !hasOtherLiveCall(betterCall))) {
+                            setCurrentCall(betterCall)
+                            handleCallState(betterCall, betterCall.state)
+                        } else {
+                            handleCallState(call, state)
+                        }
+                    }
+                    else -> handleCallState(call, state)
+                }
+            } else {
+                when (state) {
+                    Call.STATE_RINGING -> Unit
+                    Call.STATE_DIALING,
+                    Call.STATE_CONNECTING,
+                    Call.STATE_SELECT_PHONE_ACCOUNT -> {
+                        if (!isRingingState(currentCall?.state ?: -1)) {
+                            setCurrentCall(call)
+                            handleCallState(call, state)
+                            launchInCallActivity(setExpectingUi = true)
+                        } else {
+                            refreshForegroundNotification()
+                        }
+                    }
+                    Call.STATE_ACTIVE -> {
+                        val curState = currentCall?.state ?: -1
+                        if (!isRingingState(curState) &&
+                            curState != Call.STATE_DIALING &&
+                            curState != Call.STATE_CONNECTING
+                        ) {
+                            setCurrentCall(call)
+                            handleCallState(call, state)
+                        } else {
+                            handleCallState(call, state)
+                        }
+                    }
+                    Call.STATE_DISCONNECTED,
+                    Call.STATE_DISCONNECTING -> {
+                        handleCallState(call, state)
+                    }
+                    else -> refreshForegroundNotification()
+                }
+            }
+            notifyCallsChanged()
+            HardwareCallKeys.sync(this@GlyphInCallService)
         }
 
         override fun onDetailsChanged(call: Call, details: Call.Details) {
@@ -1075,9 +1435,32 @@ class GlyphInCallService : InCallService() {
             val before = connectedAtMillis(call)
             noteCallTiming(call, call.state)
             val after = connectedAtMillis(call)
-            if (before != after && currentCall === call) {
-                updateForegroundNotification(call.state)
+            notifyCallsChanged()
+            if (before != after || call === currentCall) {
+                pushCallStateToFlutter()
+                refreshForegroundNotification()
             }
+        }
+
+        override fun onParentChanged(call: Call, parent: Call?) {
+            if (call === currentCall && parent != null) {
+                setCurrentCall(parent)
+                handleCallState(parent, parent.state)
+            }
+            notifyCallsChanged()
+            refreshForegroundNotification()
+        }
+
+        override fun onChildrenChanged(call: Call, children: MutableList<Call>) {
+            notifyCallsChanged()
+            if (call === currentCall) {
+                pushCallStateToFlutter()
+                refreshForegroundNotification()
+            }
+        }
+
+        override fun onConferenceableCallsChanged(call: Call, conferenceableCalls: MutableList<Call>) {
+            notifyCallsChanged()
         }
     }
 
@@ -1119,7 +1502,7 @@ class GlyphInCallService : InCallService() {
         setAudioRoute(nextRoute)
     }
 
-    private fun handleCallState(state: Int) {
+    private fun handleCallState(call: Call, state: Int) {
         updateForegroundNotification(state)
 
         when (state) {
@@ -1140,8 +1523,12 @@ class GlyphInCallService : InCallService() {
 
             Call.STATE_DISCONNECTED,
             Call.STATE_DISCONNECTING -> {
-                Log.d(TAG, "handleCallState: state=$state -> lightsOff")
-                sendGlyphCommand("lightsOff")
+                val noOtherLive = !hasOtherLiveCallsInternal(excluding = call)
+                if (noOtherLive) {
+                    Log.d(TAG, "handleCallState: state=$state -> lightsOff")
+                    sendGlyphCommand("lightsOff")
+                    updateForegroundNotification(state)
+                }
             }
         }
         pushCallStateToFlutter()
@@ -1151,12 +1538,17 @@ class GlyphInCallService : InCallService() {
 
     override fun onBringToForeground(showDialpad: Boolean) {
         Log.d(TAG, "onBringToForeground showDialpad=$showDialpad")
-        launchInCallActivity(showDialpad)
+        launchInCallActivity(showDialpad = showDialpad)
     }
 
-    private fun launchInCallActivity(showDialpad: Boolean = false) {
+    private fun launchInCallActivity(
+        showDialpad: Boolean = false,
+        setExpectingUi: Boolean = true,
+    ) {
         try {
-            InCallActivity.expectingUi = true
+            if (setExpectingUi) {
+                InCallActivity.expectingUi = true
+            }
             InCallActivity.userLeftCallUi = false
             val intent = Intent(Intent.ACTION_MAIN).apply {
                 setClass(this@GlyphInCallService, InCallActivity::class.java)
@@ -1217,20 +1609,7 @@ class GlyphInCallService : InCallService() {
         if (engine == null) {
             return
         }
-        val call = currentCall
-        val payload: Map<String, Any?>? = if (call != null) {
-            val handle = call.details?.handle
-            val number = handle?.schemeSpecificPart ?: getString(R.string.in_call_unknown)
-            val contactName = ContactLookup.peekName(number)
-            mapOf(
-                "state" to call.state,
-                "number" to number,
-                "contactName" to contactName,
-                "simLabel" to getSimLabelForCall(call),
-            )
-        } else {
-            null
-        }
+        val payload = buildFlutterCallState(this)
         val messenger = engine.dartExecutor.binaryMessenger
         val channel = MethodChannel(messenger, MainActivity.CHANNEL)
         Handler(Looper.getMainLooper()).post {

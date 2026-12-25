@@ -67,12 +67,12 @@ String _nameToT9(String name) {
 /// • Haptic feedback on every key press
 /// • Call button pulses when number is ready
 /// • Sheet surface matches the theme background color
-void showFloatingDialpad(
+Future<void> showFloatingDialpad(
   BuildContext context, {
   String initialDigits = '',
   required Future<void> Function(String digits, int simIndex) onCall,
 }) {
-  showModalBottomSheet(
+  return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

@@ -22,6 +22,21 @@ ANDROID_TO_ARB: dict[str, str] = {
     "in_call_phone": "inCallPhone",
     "in_call_add_call": "inCallAddCall",
     "in_call_change_sim": "inCallChangeSim",
+    "in_call_hold": "inCallHold",
+    "in_call_unhold": "inCallUnhold",
+    "in_call_swap": "inCallSwap",
+    "in_call_swap_calls": "inCallSwapCalls",
+    "in_call_merge": "inCallMerge",
+    "in_call_merge_calls": "inCallMergeCalls",
+    "in_call_conference": "inCallConference",
+    "in_call_conference_participants": "inCallConferenceParticipants",
+    "in_call_manage_conference": "inCallManageConference",
+    "in_call_split": "inCallSplit",
+    "in_call_end_and_answer": "inCallEndAndAnswer",
+    "in_call_hold_and_answer": "inCallHoldAndAnswer",
+    "in_call_active": "inCallActive",
+    "in_call_current_call_will_hold": "inCallCurrentCallWillHold",
+    "notif_multi_call_count": "notifMultiCallCount",
     "in_call_decline": "inCallDecline",
     "in_call_answer": "inCallAnswer",
     "in_call_message": "inCallMessage",
@@ -143,7 +158,7 @@ def format_with_placeholders(android_name: str, text: str) -> str:
         return text.replace("{error}", "%1$s")
     if android_name == "notif_incoming_call_from":
         return text.replace("{number}", "%1$s")
-    if android_name == "missed_call_count":
+    if android_name in ("missed_call_count", "in_call_conference_participants", "notif_multi_call_count"):
         return text.replace("{count}", "%1$d")
     return text
 
