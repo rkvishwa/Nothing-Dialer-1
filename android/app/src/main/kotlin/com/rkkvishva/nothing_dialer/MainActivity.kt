@@ -347,10 +347,11 @@ class MainActivity : FlutterActivity() {
                 }
                 "openSmsApp" -> {
                     val args = call.arguments as? Map<*, *>
-                    val number = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
-                    if (number.isNotEmpty()) {
+                    val rawNumber = args?.get("number") as? String ?: (call.arguments as? String) ?: ""
+                    val number = rawNumber.trim()
+                    if (number.isNotEmpty() && number.length <= 64) {
                         val intent = Intent(Intent.ACTION_VIEW).apply {
-                            data = android.net.Uri.parse("sms:$number")
+                            data = android.net.Uri.fromParts("sms", number, null)
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         }
                         try {
@@ -360,7 +361,7 @@ class MainActivity : FlutterActivity() {
                             // Fallback to smsto:
                             try {
                                 val fallbackIntent = Intent(Intent.ACTION_SENDTO).apply {
-                                    data = android.net.Uri.parse("smsto:$number")
+                                    data = android.net.Uri.fromParts("smsto", number, null)
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                                 startActivity(fallbackIntent)
