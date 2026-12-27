@@ -246,16 +246,38 @@ class _FloatingDialpadState extends State<_FloatingDialpad> {
       HapticFeedback.mediumImpact();
       _insertText('+');
     } else if (key == '1') {
-      // Long-press 1 → voicemail (placeholder)
+      // Long-press 1 → dial carrier voicemail for the selected/default SIM.
       HapticFeedback.heavyImpact();
+      _dialVoicemail();
+    }
+  }
+
+  Future<void> _dialVoicemail() async {
+    final simIndex = await showSimPicker(context);
+    if (simIndex == null || !mounted) return;
+    const channel = MethodChannel('nothing_dialer/control');
+    String? vmNumber;
+    try {
+      vmNumber = await channel.invokeMethod<String>('getVoiceMailNumber', {
+        'simIndex': simIndex,
+      });
+    } catch (_) {}
+
+    if (!mounted) return;
+    final cleaned = vmNumber?.trim() ?? '';
+    if (cleaned.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context).speedDialVoicemail),
-          backgroundColor: Color(0xFF1E1E1E),
-          duration: Duration(seconds: 2),
+          backgroundColor: const Color(0xFF1E1E1E),
+          duration: const Duration(seconds: 2),
         ),
       );
+      return;
     }
+
+    await widget.onCall(cleaned, simIndex);
+    if (mounted) Navigator.pop(context);
   }
 
   void _onDelete() {
@@ -942,48 +964,6 @@ class _CallButton extends StatelessWidget {
                       : Theme.of(context).colorScheme.onSurfaceVariant,
                   size: 32,
                 ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _IconCircleButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  final double opacity;
-
-  const _IconCircleButton({
-    required this.icon,
-    required this.onTap,
-    this.opacity = 1.0,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(26),
-        child: Opacity(
-          opacity: opacity,
-          child: Container(
-            width: 52,
-            height: 52,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.transparent,
-            ),
-            alignment: Alignment.center,
-            child: Icon(
-              icon,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              size: 28,
-            ),
-          ),
         ),
       ),
     );

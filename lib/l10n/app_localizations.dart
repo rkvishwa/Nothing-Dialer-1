@@ -3270,6 +3270,24 @@ abstract class AppLocalizations {
   /// **'github.com/rkvishwa/Nothing-Dialer-1'**
   String get aboutRepositoryHost;
 
+  /// No description provided for @aboutCreditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator & contributors'**
+  String get aboutCreditsTitle;
+
+  /// No description provided for @aboutCreditsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by rkvishwa · Contributions by Bala'**
+  String get aboutCreditsSubtitle;
+
+  /// No description provided for @aboutContributorProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'github.com/Karthi1311'**
+  String get aboutContributorProfile;
+
   /// No description provided for @aboutCouldNotOpenLink.
   ///
   /// In en, this message translates to:
@@ -3779,6 +3797,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No speech recognizer installed on this device. Install Google app or enable Device Speech Services.'**
   String get nativeNoSpeechRecognizer;
+
+  /// No description provided for @historySelectCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Select calls'**
+  String get historySelectCalls;
+
+  /// No description provided for @historySelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String historySelectedCount(int count);
+
+  /// No description provided for @historySelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get historySelectAll;
+
+  /// No description provided for @historyDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get historyDeselectAll;
+
+  /// No description provided for @historyDeleteSelectedConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 call log?} other{Delete {count} call logs?}}'**
+  String historyDeleteSelectedConfirmTitle(int count);
+
+  /// No description provided for @historyDeleteSelectedConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected call log entries will be permanently removed.'**
+  String get historyDeleteSelectedConfirmBody;
+
+  /// No description provided for @historyDeletedResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Deleted 1 call} other{Deleted {count} calls}}'**
+  String historyDeletedResult(int count);
+
+  /// No description provided for @recentsDeleteGroupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has {count} calls. Select individual calls in History or delete all {count} calls.'**
+  String recentsDeleteGroupConfirmBody(int count);
+
+  /// No description provided for @recentsDeleteGroupAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all ({count})'**
+  String recentsDeleteGroupAll(int count);
 }
 
 class _AppLocalizationsDelegate

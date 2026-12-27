@@ -7,8 +7,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Required to use InCallService as Default Dialer -->
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
-    <!-- Read call state/log for monitoring outgoing calls -->
+    <!-- Read/write call log for history viewing and selected deletion -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
     <!-- Place phone calls from the dial pad -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <!-- Read phone state (fallback monitoring) -->
@@ -37,8 +38,9 @@
         android:icon="@mipmap/launcher_icon_default"
         android:roundIcon="@mipmap/launcher_icon_default"
         android:name="${applicationName}"
+        android:allowBackup="false"
         android:supportsRtl="false"
-        tools:replace="android:supportsRtl">
+        tools:replace="android:supportsRtl,android:allowBackup">
 
         <!-- Nothing Glyph API Key: defaults to "test"; set nothing.glyph.key in android/local.properties -->
         <meta-data

@@ -1669,6 +1669,16 @@ class AppLocalizationsSr extends AppLocalizations {
   String get aboutRepositoryHost => 'гитхуб.цом/рквисхва/Нотхинг-Диалер-1';
 
   @override
+  String get aboutCreditsTitle => 'Creator & contributors';
+
+  @override
+  String get aboutCreditsSubtitle =>
+      'Created by rkvishwa · Contributions by Bala';
+
+  @override
+  String get aboutContributorProfile => 'github.com/Karthi1311';
+
+  @override
   String get aboutCouldNotOpenLink => 'Није могуће отворити везу';
 
   @override
@@ -1954,4 +1964,54 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       'Na ovom uređaju nije instaliran prepoznavač govora. Instalirajte Google aplikaciju ili omogućite Device Speech Services.';
+
+  @override
+  String get historySelectCalls => 'Select calls';
+
+  @override
+  String historySelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get historySelectAll => 'Select all';
+
+  @override
+  String get historyDeselectAll => 'Clear selection';
+
+  @override
+  String historyDeleteSelectedConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count call logs?',
+      one: 'Delete 1 call log?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyDeleteSelectedConfirmBody =>
+      'Selected call log entries will be permanently removed.';
+
+  @override
+  String historyDeletedResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted $count calls',
+      one: 'Deleted 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recentsDeleteGroupConfirmBody(int count) {
+    return 'This entry has $count calls. Select individual calls in History or delete all $count calls.';
+  }
+
+  @override
+  String recentsDeleteGroupAll(int count) {
+    return 'Delete all ($count)';
+  }
 }
