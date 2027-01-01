@@ -1938,4 +1938,35 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       'اس آلے پر کوئی اسپیچ ریکگنائزر انسٹال نہیں ہے۔ Google ایپ انسٹال کریں یا Device Speech Services فعال کریں۔';
+
+  @override
+  String durationHoursMinutesSeconds(int hours, int minutes, int seconds) {
+    return '${hours}h ${minutes}m ${seconds}s';
+  }
+
+  @override
+  String historyTotalCalls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls',
+      one: '1 call',
+      zero: '0 calls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyTotalTalkTime(String duration) {
+    return 'Total talk time · $duration';
+  }
+
+  @override
+  String get historyNotAnswered => 'Not answered';
+
+  @override
+  String get historyWifiCall => 'Wi-Fi';
+
+  @override
+  String get historyNoFilteredCalls => 'No matching calls in this filter';
 }

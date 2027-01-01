@@ -1933,4 +1933,35 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       'এই ডিভাইসে কোনো স্পিচ রিকগনাইজার ইনস্টল করা নেই। Google অ্যাপ ইনস্টল করুন বা Device Speech Services চালু করুন।';
+
+  @override
+  String durationHoursMinutesSeconds(int hours, int minutes, int seconds) {
+    return '${hours}h ${minutes}m ${seconds}s';
+  }
+
+  @override
+  String historyTotalCalls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls',
+      one: '1 call',
+      zero: '0 calls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyTotalTalkTime(String duration) {
+    return 'Total talk time · $duration';
+  }
+
+  @override
+  String get historyNotAnswered => 'Not answered';
+
+  @override
+  String get historyWifiCall => 'Wi-Fi';
+
+  @override
+  String get historyNoFilteredCalls => 'No matching calls in this filter';
 }

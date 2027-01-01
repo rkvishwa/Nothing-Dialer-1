@@ -827,5 +827,28 @@
   "quickReplyCallLater": "I'll call you later.",
   "quickReplyInBus": "In bus",
   "quickReplyWriteOwn": "Write your own...",
-  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services."
+  "nativeNoSpeechRecognizer": "No speech recognizer installed on this device. Install Google app or enable Device Speech Services.",
+  "durationHoursMinutesSeconds": "{hours}h {minutes}m {seconds}s",
+  "@durationHoursMinutesSeconds": {
+    "placeholders": {
+      "hours": {"type": "int"},
+      "minutes": {"type": "int"},
+      "seconds": {"type": "int"}
+    }
+  },
+  "historyTotalCalls": "{count, plural, =0{0 calls} =1{1 call} other{{count} calls}}",
+  "@historyTotalCalls": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "historyTotalTalkTime": "Total talk time · {duration}",
+  "@historyTotalTalkTime": {
+    "placeholders": {
+      "duration": {"type": "String"}
+    }
+  },
+  "historyNotAnswered": "Not answered",
+  "historyWifiCall": "Wi-Fi",
+  "historyNoFilteredCalls": "No matching calls in this filter"
 }

@@ -1938,4 +1938,35 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get nativeNoSpeechRecognizer =>
       'ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕੋਈ ਸਪੀਚ ਰਿਕੋਗਨਾਈਜ਼ਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ। Google ਐਪ ਇੰਸਟਾਲ ਕਰੋ ਜਾਂ Device Speech Services ਚਾਲੂ ਕਰੋ।';
+
+  @override
+  String durationHoursMinutesSeconds(int hours, int minutes, int seconds) {
+    return '${hours}h ${minutes}m ${seconds}s';
+  }
+
+  @override
+  String historyTotalCalls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls',
+      one: '1 call',
+      zero: '0 calls',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyTotalTalkTime(String duration) {
+    return 'Total talk time · $duration';
+  }
+
+  @override
+  String get historyNotAnswered => 'Not answered';
+
+  @override
+  String get historyWifiCall => 'Wi-Fi';
+
+  @override
+  String get historyNoFilteredCalls => 'No matching calls in this filter';
 }

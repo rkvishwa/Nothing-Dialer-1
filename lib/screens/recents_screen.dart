@@ -6,8 +6,10 @@ import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../services/blocking_manager.dart';
+import '../services/call_history_helpers.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
 import '../services/contact_by_phone.dart';
@@ -1405,30 +1407,12 @@ class _RecentsScreenState extends State<RecentsScreen>
     _loadCallLog(); // Refresh list after deletion
   }
 
-  Color _callTypeColor(CallType? type) {
-    switch (type) {
-      case CallType.missed:
-      case CallType.rejected:
-        return const Color(0xFFFF453A); // red
-      case CallType.incoming:
-        return Color(0xFF30D158); // green
-      default:
-        return Theme.of(context).colorScheme.onSurfaceVariant;
-    }
-  }
+  Color _callTypeColor(CallType? type) => callTypeVisualColor(
+    type,
+    defaultColor: Theme.of(context).colorScheme.onSurfaceVariant,
+  );
 
-  IconData _callTypeIcon(CallType? type) {
-    switch (type) {
-      case CallType.missed:
-        return Icons.call_missed;
-      case CallType.rejected:
-        return Icons.call_missed_outgoing;
-      case CallType.incoming:
-        return Icons.call_received;
-      default:
-        return Icons.call_made;
-    }
-  }
+  IconData _callTypeIcon(CallType? type) => callTypeIconData(type);
 
   // ── Build ───────────────────────────────────────────────────────────────────
 
@@ -1703,6 +1687,65 @@ class _CallTileState extends State<_CallTile>
         _frequentTimesExpanded = false;
       }
     });
+  }
+
+  Widget _buildExpandedEntryDetailRow(
+    BuildContext context,
+    CallLogEntry entry,
+    String relativeTime,
+    AppLocalizations l10n,
+  ) {
+    final cs = Theme.of(context).colorScheme;
+    final locale = Localizations.localeOf(context).toString();
+    final dt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
+    final clockTime = (entry.timestamp ?? 0) > 0
+        ? DateFormat.jm(locale).format(dt)
+        : '';
+    final typeText = callTypeLabel(l10n, entry.callType);
+    final outcome = callOutcomeDetailLabel(
+      l10n,
+      entry,
+      (sec) => CallHistoryHelpers.formatDurationLabel(l10n, sec),
+    );
+    final simName = entry.simDisplayName?.trim() ?? '';
+    final parts = <String>[
+      if (typeText.isNotEmpty) typeText,
+      if (clockTime.isNotEmpty) '$clockTime ($relativeTime)' else relativeTime,
+      if (outcome.isNotEmpty && outcome != typeText) outcome,
+      if (simName.isNotEmpty) simName,
+    ];
+    final entryColor = callTypeVisualColor(
+      entry.callType,
+      defaultColor: cs.onSurfaceVariant,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Row(
+        children: [
+          Icon(
+            callTypeIconData(entry.callType),
+            size: 14,
+            color: entryColor,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              parts.join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.dialerTextStyle(
+                DialerFontRole.secondary,
+                TextStyle(
+                  color: cs.onSurfaceVariant,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -2002,55 +2045,20 @@ class _CallTileState extends State<_CallTile>
                   ] else ...[
                     const SizedBox(height: 8),
                     for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
+                      _buildExpandedEntryDetailRow(
+                        context,
+                        group.entries[i],
+                        group.entryRelativeTimes[i],
+                        l10n,
                       ),
                   ],
                 ] else ...[
-                  if (group.entries.length > 1)
-                    for (int i = 0; i < group.entries.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Text(
-                          group.entryRelativeTimes[i],
-                          style: context.dialerTextStyle(
-                            DialerFontRole.secondary,
-                            TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      ),
-                  if (group.entries.length <= 1)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Text(
-                        group.entryRelativeTimes[0],
-                        style: context.dialerTextStyle(
-                          DialerFontRole.secondary,
-                          TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
+                  for (int i = 0; i < group.entries.length; i++)
+                    _buildExpandedEntryDetailRow(
+                      context,
+                      group.entries[i],
+                      group.entryRelativeTimes[i],
+                      l10n,
                     ),
                 ],
                 const SizedBox(height: 12),
