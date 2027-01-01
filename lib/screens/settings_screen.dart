@@ -29,6 +29,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../services/play_store_review.dart';
 import '../services/appearance_reset.dart';
 import '../services/call_display_prefs.dart';
+import '../services/call_history_display_settings.dart';
 import '../services/incoming_ui_prefs.dart';
 import '../services/contact_photo_style.dart';
 import '../services/dialer_launch_prefs.dart';
@@ -97,6 +98,8 @@ class _SettingsScreenState extends State<SettingsScreen>
   int _frequentContactsMax = 5;
   bool _recentsSearchShowContacts = true;
   bool _showMailSyncedContacts = false;
+  CallHistoryViewMode _callHistoryViewMode = kDefaultCallHistoryViewMode;
+  CallTimeFormat _callTimeFormat = kDefaultCallTimeFormat;
   bool _openDialpadOnLaunch = false;
 
   String _defaultSimMode = kDefaultSimModeAsk;
@@ -323,6 +326,8 @@ class _SettingsScreenState extends State<SettingsScreen>
       _recentsContactAvatarStyle = ContactAvatarStyle.fromPref(
         prefs.getString(kRecentsContactAvatarStylePrefKey),
       );
+      _callHistoryViewMode = loadCallHistoryViewModeFromPrefs(prefs);
+      _callTimeFormat = loadCallTimeFormatFromPrefs(prefs);
 
       _torchHasFlash = torchFlash;
       _torchIncomingMode = torchIncomingMode;
@@ -997,6 +1002,202 @@ class _SettingsScreenState extends State<SettingsScreen>
                   onTap: () async {
                     await save('interval');
                     if (sheetContext.mounted) Navigator.pop(sheetContext);
+                  },
+                ),
+                const SizedBox(height: 16),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _saveCallHistoryViewMode(CallHistoryViewMode mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await saveCallHistoryViewModeToPrefs(prefs, mode);
+    main_app.callHistoryViewModeNotifier.value = mode;
+    if (mounted) {
+      setState(() => _callHistoryViewMode = mode);
+    }
+  }
+
+  Future<void> _saveCallTimeFormat(CallTimeFormat format) async {
+    final prefs = await SharedPreferences.getInstance();
+    await saveCallTimeFormatToPrefs(prefs, format);
+    main_app.callTimeFormatNotifier.value = format;
+    if (mounted) {
+      setState(() => _callTimeFormat = format);
+    }
+  }
+
+  String _callHistoryViewSubtitle(AppLocalizations l10n) {
+    switch (_callHistoryViewMode) {
+      case CallHistoryViewMode.detailed:
+        return l10n.callHistoryViewDetailed;
+      case CallHistoryViewMode.stacked:
+        return l10n.callHistoryViewStacked;
+    }
+  }
+
+  String _callTimeFormatSubtitle(AppLocalizations l10n) {
+    switch (_callTimeFormat) {
+      case CallTimeFormat.both:
+        return l10n.callTimeFormatBoth;
+      case CallTimeFormat.absolute:
+        return l10n.callTimeFormatAbsolute;
+      case CallTimeFormat.relative:
+        return l10n.callTimeFormatRelative;
+    }
+  }
+
+  void _showCallHistoryViewPicker() {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => SettingsPickerFontScope(
+        child: Container(
+          decoration: BoxDecoration(
+            color: Theme.of(sheetContext).colorScheme.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 16, bottom: 8),
+                    child: Container(
+                      width: 32,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Theme.of(
+                          sheetContext,
+                        ).colorScheme.outlineVariant,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                  child: Text(
+                    l10n.callHistoryViewTitle,
+                    style: sheetContext.dialerTextStyle(
+                      DialerFontRole.pageTitle,
+                      TextStyle(
+                        color: Theme.of(sheetContext).colorScheme.onSurface,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+                SettingsPickerOption(
+                  icon: Icons.view_list_rounded,
+                  label: l10n.callHistoryViewDetailed,
+                  subtitle: l10n.callHistoryViewDetailedSubtitle,
+                  selected: _callHistoryViewMode == CallHistoryViewMode.detailed,
+                  onTap: () {
+                    _saveCallHistoryViewMode(CallHistoryViewMode.detailed);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                SettingsPickerOption(
+                  icon: Icons.layers_rounded,
+                  label: l10n.callHistoryViewStacked,
+                  subtitle: l10n.callHistoryViewStackedSubtitle,
+                  selected: _callHistoryViewMode == CallHistoryViewMode.stacked,
+                  onTap: () {
+                    _saveCallHistoryViewMode(CallHistoryViewMode.stacked);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                const SizedBox(height: 16),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showCallTimeFormatPicker() {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => SettingsPickerFontScope(
+        child: Container(
+          decoration: BoxDecoration(
+            color: Theme.of(sheetContext).colorScheme.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 16, bottom: 8),
+                    child: Container(
+                      width: 32,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Theme.of(
+                          sheetContext,
+                        ).colorScheme.outlineVariant,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                  child: Text(
+                    l10n.callTimeFormatTitle,
+                    style: sheetContext.dialerTextStyle(
+                      DialerFontRole.pageTitle,
+                      TextStyle(
+                        color: Theme.of(sheetContext).colorScheme.onSurface,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+                SettingsPickerOption(
+                  icon: Icons.schedule_rounded,
+                  label: l10n.callTimeFormatBoth,
+                  subtitle: l10n.callTimeFormatBothSubtitle,
+                  selected: _callTimeFormat == CallTimeFormat.both,
+                  onTap: () {
+                    _saveCallTimeFormat(CallTimeFormat.both);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                SettingsPickerOption(
+                  icon: Icons.access_time_rounded,
+                  label: l10n.callTimeFormatAbsolute,
+                  subtitle: l10n.callTimeFormatAbsoluteSubtitle,
+                  selected: _callTimeFormat == CallTimeFormat.absolute,
+                  onTap: () {
+                    _saveCallTimeFormat(CallTimeFormat.absolute);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                SettingsPickerOption(
+                  icon: Icons.history_toggle_off_rounded,
+                  label: l10n.callTimeFormatRelative,
+                  subtitle: l10n.callTimeFormatRelativeSubtitle,
+                  selected: _callTimeFormat == CallTimeFormat.relative,
+                  onTap: () {
+                    _saveCallTimeFormat(CallTimeFormat.relative);
+                    Navigator.pop(sheetContext);
                   },
                 ),
                 const SizedBox(height: 16),
@@ -2211,6 +2412,27 @@ class _SettingsScreenState extends State<SettingsScreen>
       l10n.frequentlyContacted,
       l10n.numberOfRecords,
     ]);
+    final callHistoryViewSubtitle = _callHistoryViewSubtitle(l10n);
+    final showCallHistoryView = _showSettingsItem(
+      l10n.contactsAndRecentsSection,
+      [
+        l10n.callHistoryView,
+        callHistoryViewSubtitle,
+        l10n.callHistoryViewDetailed,
+        l10n.callHistoryViewStacked,
+      ],
+    );
+    final callTimeFormatSubtitle = _callTimeFormatSubtitle(l10n);
+    final showCallTimeFormat = _showSettingsItem(
+      l10n.contactsAndRecentsSection,
+      [
+        l10n.callTimeFormat,
+        callTimeFormatSubtitle,
+        l10n.callTimeFormatBoth,
+        l10n.callTimeFormatAbsolute,
+        l10n.callTimeFormatRelative,
+      ],
+    );
     final showFrequentPeriod =
         _frequentContactsMax > 0 &&
         _showSettingsItem(l10n.contactsAndRecentsSection, [
@@ -2222,6 +2444,8 @@ class _SettingsScreenState extends State<SettingsScreen>
         showRecentsContacts ||
         showMailSyncedContacts ||
         showOpenDialpadOnLaunch ||
+        showCallHistoryView ||
+        showCallTimeFormat ||
         showDialpadDeleteColor ||
         showFrequentMax ||
         showFrequentPeriod;
@@ -2776,6 +3000,20 @@ class _SettingsScreenState extends State<SettingsScreen>
                                 title: l10n.timePeriod,
                                 subtitle: frequentPeriodSubtitle,
                                 onTap: _showFrequentPeriodPicker,
+                              ),
+                            if (showCallHistoryView)
+                              _SettingsTile(
+                                icon: Icons.view_list_rounded,
+                                title: l10n.callHistoryView,
+                                subtitle: callHistoryViewSubtitle,
+                                onTap: _showCallHistoryViewPicker,
+                              ),
+                            if (showCallTimeFormat)
+                              _SettingsTile(
+                                icon: Icons.schedule_rounded,
+                                title: l10n.callTimeFormat,
+                                subtitle: callTimeFormatSubtitle,
+                                onTap: _showCallTimeFormatPicker,
                               ),
                           ],
                           if (showTorch) ...[

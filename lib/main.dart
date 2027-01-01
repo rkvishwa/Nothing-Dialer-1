@@ -15,6 +15,7 @@ import 'services/app_locale.dart';
 import 'services/app_font_config.dart';
 import 'services/app_font_size_config.dart';
 import 'services/app_fonts.dart';
+import 'services/call_history_display_settings.dart';
 import 'services/contact_photo_picker_recovery.dart';
 import 'services/contact_avatar_size.dart';
 import 'services/contact_photo_style.dart';
@@ -183,6 +184,12 @@ final ValueNotifier<double> recentsAvatarSizeScaleNotifier =
 
 final ValueNotifier<bool> openDialpadOnLaunchNotifier = ValueNotifier(false);
 
+final ValueNotifier<CallHistoryViewMode> callHistoryViewModeNotifier =
+    ValueNotifier<CallHistoryViewMode>(kDefaultCallHistoryViewMode);
+
+final ValueNotifier<CallTimeFormat> callTimeFormatNotifier =
+    ValueNotifier<CallTimeFormat>(kDefaultCallTimeFormat);
+
 bool get _glyphConnected => glyphConnectedNotifier.value;
 bool get _isPhone1 => isPhone1Notifier.value;
 bool get _glyphEnabled => glyphEnabledNotifier.value;
@@ -339,6 +346,10 @@ Future<void> loadAppSettingsFromPrefs() async {
   );
   openDialpadOnLaunchNotifier.value =
       prefs.getBool(kOpenDialpadOnLaunchPrefKey) ?? false;
+  callHistoryViewModeNotifier.value = loadCallHistoryViewModeFromPrefs(prefs);
+  callTimeFormatNotifier.value = loadCallTimeFormatFromPrefs(prefs);
+  callHistoryViewModeNotifier.value = loadCallHistoryViewModeFromPrefs(prefs);
+  callTimeFormatNotifier.value = loadCallTimeFormatFromPrefs(prefs);
 
   await NotoFontPack.loadReadyFlag();
   if (NotoFontPack.ready.value ||

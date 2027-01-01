@@ -3815,6 +3815,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching calls in this filter'**
   String get historyNoFilteredCalls;
+
+  /// No description provided for @callHistoryView.
+  ///
+  /// In en, this message translates to:
+  /// **'Call history view'**
+  String get callHistoryView;
+
+  /// No description provided for @callHistoryViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call history view'**
+  String get callHistoryViewTitle;
+
+  /// No description provided for @callHistoryViewDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed (Default)'**
+  String get callHistoryViewDetailed;
+
+  /// No description provided for @callHistoryViewDetailedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each call with summary, filters, SIM and Wi-Fi details'**
+  String get callHistoryViewDetailedSubtitle;
+
+  /// No description provided for @callHistoryViewStacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Stacked (Classic)'**
+  String get callHistoryViewStacked;
+
+  /// No description provided for @callHistoryViewStackedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stack consecutive same-type calls and compact expanded rows'**
+  String get callHistoryViewStackedSubtitle;
+
+  /// No description provided for @callTimeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Call time format'**
+  String get callTimeFormat;
+
+  /// No description provided for @callTimeFormatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call time format'**
+  String get callTimeFormatTitle;
+
+  /// No description provided for @callTimeFormatBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolute & relative (Default)'**
+  String get callTimeFormatBoth;
+
+  /// No description provided for @callTimeFormatBothSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show both clock time and relative time where supported'**
+  String get callTimeFormatBothSubtitle;
+
+  /// No description provided for @callTimeFormatAbsolute.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolute only'**
+  String get callTimeFormatAbsolute;
+
+  /// No description provided for @callTimeFormatAbsoluteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show exact clock time (e.g. 3:15 PM)'**
+  String get callTimeFormatAbsoluteSubtitle;
+
+  /// No description provided for @callTimeFormatRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative only'**
+  String get callTimeFormatRelative;
+
+  /// No description provided for @callTimeFormatRelativeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show relative time (e.g. 5m ago)'**
+  String get callTimeFormatRelativeSubtitle;
 }
 
 class _AppLocalizationsDelegate

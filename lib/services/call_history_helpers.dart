@@ -38,13 +38,15 @@ class CallHistoryHelpers {
     required int Function(T item) timestampMsOf,
     required AppLocalizations l10n,
     required String locale,
+    DateTime? now,
   }) {
     final map = <String, List<T>>{};
-    final now = DateTime.now();
+    final refNow = now ?? DateTime.now();
     final ymdFmt = DateFormat('yyyy-MM-dd');
     final fullDateFmt = DateFormat.yMMMMd(locale);
-    final today = ymdFmt.format(now);
-    final yesterday = ymdFmt.format(now.subtract(const Duration(days: 1)));
+    final today = ymdFmt.format(refNow);
+    final yesterdayDate = DateTime(refNow.year, refNow.month, refNow.day - 1);
+    final yesterday = ymdFmt.format(yesterdayDate);
 
     for (final item in items) {
       final dt = DateTime.fromMillisecondsSinceEpoch(timestampMsOf(item));
@@ -60,5 +62,47 @@ class CallHistoryHelpers {
       map.putIfAbsent(label, () => []).add(item);
     }
     return map;
+  }
+
+  /// Formats a call timestamp as relative time (e.g. "Just now", "5m ago",
+  /// "2h ago", or localized short date like "Dec 20").
+  static String formatRelativeTime(
+    int? ms,
+    AppLocalizations l10n,
+    String locale, {
+    DateTime? now,
+    DateFormat? monthDayShortFmt,
+  }) {
+    if (ms == null || ms <= 0) return '';
+    final refNow = now ?? DateTime.now();
+    final dt = DateTime.fromMillisecondsSinceEpoch(ms);
+    final diff = refNow.difference(dt);
+    if (diff.inMinutes < 1) return l10n.justNow;
+    if (diff.inMinutes < 60) return l10n.minutesAgo(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.hoursAgo(diff.inHours);
+    final fmt = monthDayShortFmt ?? DateFormat('MMM d', locale);
+    return fmt.format(dt);
+  }
+
+  /// Formats a call timestamp as absolute clock time (for today) or short date
+  /// + clock time (for older calls).
+  static String formatAbsoluteTime(
+    int? ms,
+    String locale, {
+    DateTime? now,
+    DateFormat? timeFmt,
+    DateFormat? dateTimeFmt,
+  }) {
+    if (ms == null || ms <= 0) return '';
+    final refNow = now ?? DateTime.now();
+    final dt = DateTime.fromMillisecondsSinceEpoch(ms);
+    final isToday =
+        dt.year == refNow.year &&
+        dt.month == refNow.month &&
+        dt.day == refNow.day;
+    if (isToday) {
+      return (timeFmt ?? DateFormat.jm(locale)).format(dt);
+    }
+    return (dateTimeFmt ?? DateFormat.MMMd(locale).add_jm()).format(dt);
   }
 }

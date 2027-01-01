@@ -114,8 +114,11 @@ String callTypeLabel(AppLocalizations l10n, CallType? type) {
       return l10n.callTypeMissed;
     case CallType.rejected:
       return l10n.callTypeRejected;
+    case CallType.blocked:
+      return l10n.blocked;
     case CallType.incoming:
     case CallType.wifiIncoming:
+    case CallType.answeredExternally:
       return l10n.callTypeIncoming;
     case CallType.outgoing:
     case CallType.wifiOutgoing:
@@ -133,9 +136,11 @@ Color callTypeVisualColor(
   switch (type) {
     case CallType.missed:
     case CallType.rejected:
+    case CallType.blocked:
       return const Color(0xFFFF453A);
     case CallType.incoming:
     case CallType.wifiIncoming:
+    case CallType.answeredExternally:
       return const Color(0xFF30D158);
     case CallType.outgoing:
     case CallType.wifiOutgoing:
@@ -151,11 +156,19 @@ IconData callTypeIconData(CallType? type) {
       return Icons.call_missed;
     case CallType.rejected:
       return Icons.call_missed_outgoing;
+    case CallType.blocked:
+      return Icons.block_rounded;
+    case CallType.voiceMail:
+      return Icons.voicemail_rounded;
     case CallType.incoming:
     case CallType.wifiIncoming:
+    case CallType.answeredExternally:
       return Icons.call_received;
-    default:
+    case CallType.outgoing:
+    case CallType.wifiOutgoing:
       return Icons.call_made;
+    default:
+      return Icons.call_rounded;
   }
 }
 

@@ -9,6 +9,7 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../services/blocking_manager.dart';
+import '../services/call_history_display_settings.dart';
 import '../services/call_history_helpers.dart';
 import '../services/contacts_cache.dart';
 import '../services/contacts_compute.dart';
@@ -1689,18 +1690,57 @@ class _CallTileState extends State<_CallTile>
     });
   }
 
-  Widget _buildExpandedEntryDetailRow(
+  String _formatEntryTime(
+    CallLogEntry entry,
+    String relativeTime,
+    String locale,
+    CallTimeFormat timeFormat,
+  ) {
+    final ts = entry.timestamp ?? 0;
+    final clockTime = ts > 0
+        ? DateFormat.jm(locale).format(DateTime.fromMillisecondsSinceEpoch(ts))
+        : '';
+    switch (timeFormat) {
+      case CallTimeFormat.absolute:
+        return clockTime.isNotEmpty ? clockTime : relativeTime;
+      case CallTimeFormat.relative:
+        return relativeTime;
+      case CallTimeFormat.both:
+        if (clockTime.isNotEmpty && relativeTime.isNotEmpty) {
+          return '$clockTime ($relativeTime)';
+        }
+        return clockTime.isNotEmpty ? clockTime : relativeTime;
+    }
+  }
+
+  Widget _buildExpandedEntryRow(
     BuildContext context,
     CallLogEntry entry,
     String relativeTime,
     AppLocalizations l10n,
+    CallHistoryViewMode viewMode,
+    CallTimeFormat timeFormat,
   ) {
     final cs = Theme.of(context).colorScheme;
     final locale = Localizations.localeOf(context).toString();
-    final dt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp ?? 0);
-    final clockTime = (entry.timestamp ?? 0) > 0
-        ? DateFormat.jm(locale).format(dt)
-        : '';
+    final timeStr = _formatEntryTime(entry, relativeTime, locale, timeFormat);
+
+    if (viewMode == CallHistoryViewMode.stacked) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8.0),
+        child: Text(
+          timeStr,
+          style: context.dialerTextStyle(
+            DialerFontRole.secondary,
+            TextStyle(
+              color: cs.onSurfaceVariant,
+              fontSize: 13,
+            ),
+          ),
+        ),
+      );
+    }
+
     final typeText = callTypeLabel(l10n, entry.callType);
     final outcome = callOutcomeDetailLabel(
       l10n,
@@ -1710,7 +1750,7 @@ class _CallTileState extends State<_CallTile>
     final simName = entry.simDisplayName?.trim() ?? '';
     final parts = <String>[
       if (typeText.isNotEmpty) typeText,
-      if (clockTime.isNotEmpty) '$clockTime ($relativeTime)' else relativeTime,
+      if (timeStr.isNotEmpty) timeStr,
       if (outcome.isNotEmpty && outcome != typeText) outcome,
       if (simName.isNotEmpty) simName,
     ];
@@ -1884,17 +1924,32 @@ class _CallTileState extends State<_CallTile>
                               ),
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              '• ${group.relativeTime}',
-                              style: context.dialerTextStyle(
-                                DialerFontRole.secondary,
-                                TextStyle(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
-                                  fontSize: 12,
-                                ),
-                              ),
+                            ValueListenableBuilder<CallTimeFormat>(
+                              valueListenable: main_app.callTimeFormatNotifier,
+                              builder: (context, timeFormat, _) {
+                                final locale = Localizations.localeOf(
+                                  context,
+                                ).toString();
+                                final tileTime =
+                                    timeFormat == CallTimeFormat.absolute
+                                    ? CallHistoryHelpers.formatAbsoluteTime(
+                                        group.timestamp,
+                                        locale,
+                                      )
+                                    : group.relativeTime;
+                                return Text(
+                                  '• ${tileTime.isNotEmpty ? tileTime : group.relativeTime}',
+                                  style: context.dialerTextStyle(
+                                    DialerFontRole.secondary,
+                                    TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),
@@ -2032,34 +2087,89 @@ class _CallTileState extends State<_CallTile>
                   ),
                   if (!_frequentTimesExpanded) ...[
                     const SizedBox(height: 6),
-                    Text(
-                      l10n.mostRecent(group.entryRelativeTimes.first),
-                      style: context.dialerTextStyle(
-                        DialerFontRole.secondary,
-                        TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 13,
-                        ),
-                      ),
+                    ValueListenableBuilder<CallTimeFormat>(
+                      valueListenable: main_app.callTimeFormatNotifier,
+                      builder: (context, timeFormat, _) {
+                        final locale = Localizations.localeOf(
+                          context,
+                        ).toString();
+                        final firstTime = group.entries.isNotEmpty
+                            ? _formatEntryTime(
+                                group.entries.first,
+                                group.entryRelativeTimes.first,
+                                locale,
+                                timeFormat,
+                              )
+                            : group.entryRelativeTimes.first;
+                        return Text(
+                          l10n.mostRecent(firstTime),
+                          style: context.dialerTextStyle(
+                            DialerFontRole.secondary,
+                            TextStyle(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                              fontSize: 13,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ] else ...[
                     const SizedBox(height: 8),
-                    for (int i = 0; i < group.entries.length; i++)
-                      _buildExpandedEntryDetailRow(
-                        context,
-                        group.entries[i],
-                        group.entryRelativeTimes[i],
-                        l10n,
-                      ),
+                    ListenableBuilder(
+                      listenable: Listenable.merge([
+                        main_app.callHistoryViewModeNotifier,
+                        main_app.callTimeFormatNotifier,
+                      ]),
+                      builder: (context, _) {
+                        final viewMode =
+                            main_app.callHistoryViewModeNotifier.value;
+                        final timeFormat =
+                            main_app.callTimeFormatNotifier.value;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (int i = 0; i < group.entries.length; i++)
+                              _buildExpandedEntryRow(
+                                context,
+                                group.entries[i],
+                                group.entryRelativeTimes[i],
+                                l10n,
+                                viewMode,
+                                timeFormat,
+                              ),
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ] else ...[
-                  for (int i = 0; i < group.entries.length; i++)
-                    _buildExpandedEntryDetailRow(
-                      context,
-                      group.entries[i],
-                      group.entryRelativeTimes[i],
-                      l10n,
-                    ),
+                  ListenableBuilder(
+                    listenable: Listenable.merge([
+                      main_app.callHistoryViewModeNotifier,
+                      main_app.callTimeFormatNotifier,
+                    ]),
+                    builder: (context, _) {
+                      final viewMode =
+                          main_app.callHistoryViewModeNotifier.value;
+                      final timeFormat = main_app.callTimeFormatNotifier.value;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (int i = 0; i < group.entries.length; i++)
+                            _buildExpandedEntryRow(
+                              context,
+                              group.entries[i],
+                              group.entryRelativeTimes[i],
+                              l10n,
+                              viewMode,
+                              timeFormat,
+                            ),
+                        ],
+                      );
+                    },
+                  ),
                 ],
                 const SizedBox(height: 12),
 

@@ -1982,4 +1982,51 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get historyNoFilteredCalls => 'No matching calls in this filter';
+
+  @override
+  String get callHistoryView => 'Call history view';
+
+  @override
+  String get callHistoryViewTitle => 'Call history view';
+
+  @override
+  String get callHistoryViewDetailed => 'Detailed (Default)';
+
+  @override
+  String get callHistoryViewDetailedSubtitle =>
+      'Show each call with summary, filters, SIM and Wi-Fi details';
+
+  @override
+  String get callHistoryViewStacked => 'Stacked (Classic)';
+
+  @override
+  String get callHistoryViewStackedSubtitle =>
+      'Stack consecutive same-type calls and compact expanded rows';
+
+  @override
+  String get callTimeFormat => 'Call time format';
+
+  @override
+  String get callTimeFormatTitle => 'Call time format';
+
+  @override
+  String get callTimeFormatBoth => 'Absolute & relative (Default)';
+
+  @override
+  String get callTimeFormatBothSubtitle =>
+      'Show both clock time and relative time where supported';
+
+  @override
+  String get callTimeFormatAbsolute => 'Absolute only';
+
+  @override
+  String get callTimeFormatAbsoluteSubtitle =>
+      'Show exact clock time (e.g. 3:15 PM)';
+
+  @override
+  String get callTimeFormatRelative => 'Relative only';
+
+  @override
+  String get callTimeFormatRelativeSubtitle =>
+      'Show relative time (e.g. 5m ago)';
 }

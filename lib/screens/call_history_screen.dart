@@ -7,11 +7,36 @@ import 'package:permission_handler/permission_handler.dart';
 import '../extensions/dialer_text_style.dart';
 import '../main.dart' as main_app;
 import '../services/app_font_config.dart';
+import '../services/call_history_display_settings.dart';
 import '../services/call_history_helpers.dart';
 import '../services/l10n_format.dart';
 import '../services/sim_icon_colors.dart';
 import '../widgets/dialer_font_scope.dart';
 import '../widgets/sim_badge.dart';
+
+/// Grouped call entry — consecutive same-type calls merged with count
+/// (used when [CallHistoryViewMode.stacked] is selected).
+class _HistoryGroup {
+  final CallType? callType;
+  final int count;
+  final int? timestamp; // most recent
+  final int? duration; // most recent
+
+  const _HistoryGroup({
+    required this.callType,
+    required this.count,
+    required this.timestamp,
+    required this.duration,
+  });
+}
+
+class _SummaryCardItem {
+  const _SummaryCardItem();
+}
+
+class _EmptyFilterItem {
+  const _EmptyFilterItem();
+}
 
 /// Shows detailed chronological call history for a single phone number, grouped
 /// by date, with summary stats, type filter chips, start-end times, clear
@@ -266,80 +291,337 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
   }
 
   Widget _buildHistoryBody(AppLocalizations l10n) {
-    final cs = Theme.of(context).colorScheme;
-    final locale = Localizations.localeOf(context).toString();
-    final visible = _entries
-        .where((e) => _matchesFilter(e, _filter))
-        .toList();
-    final dateMap = CallHistoryHelpers.groupByDateLabel<CallLogEntry>(
-      items: visible,
-      timestampMsOf: (e) => e.timestamp ?? 0,
-      l10n: l10n,
-      locale: locale,
-    );
-    final sections = dateMap.keys.toList();
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        main_app.callHistoryViewModeNotifier,
+        main_app.callTimeFormatNotifier,
+        main_app.simIconColorsNotifier,
+      ]),
+      builder: (context, _) {
+        final viewMode = main_app.callHistoryViewModeNotifier.value;
+        final timeFormat = main_app.callTimeFormatNotifier.value;
+        final simColors = main_app.simIconColorsNotifier.value;
+        final cs = Theme.of(context).colorScheme;
+        final locale = Localizations.localeOf(context).toString();
+        final timeFmt = DateFormat.jm(locale);
+        final monthDayShortFmt = DateFormat('MMM d', locale);
+        final now = DateTime.now();
 
-    return ListView(
-      padding: const EdgeInsets.only(top: 4, bottom: 24),
-      children: [
-        _buildSummaryCard(l10n, cs),
-        if (visible.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
-            child: Center(
-              child: Text(
-                l10n.historyNoFilteredCalls,
-                style: context.dialerTextStyle(
-                  DialerFontRole.secondary,
-                  TextStyle(color: cs.onSurfaceVariant),
+        if (viewMode == CallHistoryViewMode.stacked) {
+          return _buildStackedHistoryList(
+            l10n: l10n,
+            cs: cs,
+            locale: locale,
+            timeFormat: timeFormat,
+            timeFmt: timeFmt,
+            monthDayShortFmt: monthDayShortFmt,
+            now: now,
+          );
+        }
+
+        final visible = _entries
+            .where((e) => _matchesFilter(e, _filter))
+            .toList();
+        final flatItems = <Object>[const _SummaryCardItem()];
+        if (visible.isEmpty) {
+          flatItems.add(const _EmptyFilterItem());
+        } else {
+          final dateMap = CallHistoryHelpers.groupByDateLabel<CallLogEntry>(
+            items: visible,
+            timestampMsOf: (e) => e.timestamp ?? 0,
+            l10n: l10n,
+            locale: locale,
+            now: now,
+          );
+          for (final entry in dateMap.entries) {
+            flatItems.add(entry.key);
+            flatItems.addAll(entry.value);
+          }
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.only(top: 4, bottom: 24),
+          itemCount: flatItems.length,
+          itemBuilder: (context, index) {
+            final item = flatItems[index];
+            if (item is _SummaryCardItem) {
+              return _buildSummaryCard(l10n, cs);
+            }
+            if (item is _EmptyFilterItem) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 36,
                 ),
-              ),
-            ),
-          )
-        else
-          for (final section in sections) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-              child: Text(
-                section,
-                style: context.dialerTextStyle(
-                  DialerFontRole.sectionHeader,
-                  TextStyle(
-                    color: cs.onSurfaceVariant,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.6,
+                child: Center(
+                  child: Text(
+                    l10n.historyNoFilteredCalls,
+                    style: context.dialerTextStyle(
+                      DialerFontRole.secondary,
+                      TextStyle(color: cs.onSurfaceVariant),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            for (final entry in dateMap[section]!)
-              _buildCallRow(l10n, entry, locale),
-          ],
-      ],
+              );
+            }
+            if (item is String) {
+              return _buildSectionHeader(item, cs);
+            }
+            return _buildCallRow(
+              l10n: l10n,
+              entry: item as CallLogEntry,
+              locale: locale,
+              timeFormat: timeFormat,
+              timeFmt: timeFmt,
+              monthDayShortFmt: monthDayShortFmt,
+              now: now,
+              simColors: simColors,
+            );
+          },
+        );
+      },
     );
   }
 
-  Widget _buildCallRow(
-    AppLocalizations l10n,
-    CallLogEntry entry,
-    String locale,
-  ) {
+  List<_HistoryGroup> _groupEntriesStacked(List<CallLogEntry> entries) {
+    if (entries.isEmpty) return const [];
+    final groups = <_HistoryGroup>[];
+    CallType? prevType = entries.first.callType;
+    int count = 1;
+    CallLogEntry anchor = entries.first;
+
+    for (int i = 1; i < entries.length; i++) {
+      final e = entries[i];
+      if (e.callType == prevType) {
+        count++;
+      } else {
+        groups.add(
+          _HistoryGroup(
+            callType: prevType,
+            count: count,
+            timestamp: anchor.timestamp,
+            duration: anchor.duration,
+          ),
+        );
+        anchor = e;
+        prevType = e.callType;
+        count = 1;
+      }
+    }
+    groups.add(
+      _HistoryGroup(
+        callType: prevType,
+        count: count,
+        timestamp: anchor.timestamp,
+        duration: anchor.duration,
+      ),
+    );
+    return groups;
+  }
+
+  Widget _buildStackedHistoryList({
+    required AppLocalizations l10n,
+    required ColorScheme cs,
+    required String locale,
+    required CallTimeFormat timeFormat,
+    required DateFormat timeFmt,
+    required DateFormat monthDayShortFmt,
+    required DateTime now,
+  }) {
+    final groups = _groupEntriesStacked(_entries);
+    final dateMap = CallHistoryHelpers.groupByDateLabel<_HistoryGroup>(
+      items: groups,
+      timestampMsOf: (g) => g.timestamp ?? 0,
+      l10n: l10n,
+      locale: locale,
+      now: now,
+    );
+    final flatItems = <Object>[];
+    for (final entry in dateMap.entries) {
+      flatItems.add(entry.key);
+      flatItems.addAll(entry.value);
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(top: 4, bottom: 24),
+      itemCount: flatItems.length,
+      itemBuilder: (context, index) {
+        final item = flatItems[index];
+        if (item is String) {
+          return _buildSectionHeader(item, cs);
+        }
+        return _buildStackedRow(
+          l10n: l10n,
+          group: item as _HistoryGroup,
+          cs: cs,
+          locale: locale,
+          timeFormat: timeFormat,
+          timeFmt: timeFmt,
+          monthDayShortFmt: monthDayShortFmt,
+          now: now,
+        );
+      },
+    );
+  }
+
+  Widget _buildSectionHeader(String section, ColorScheme cs) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+      child: Text(
+        section,
+        style: context.dialerTextStyle(
+          DialerFontRole.sectionHeader,
+          TextStyle(
+            color: cs.onSurfaceVariant,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.6,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStackedRow({
+    required AppLocalizations l10n,
+    required _HistoryGroup group,
+    required ColorScheme cs,
+    required String locale,
+    required CallTimeFormat timeFormat,
+    required DateFormat timeFmt,
+    required DateFormat monthDayShortFmt,
+    required DateTime now,
+  }) {
+    final color = callTypeVisualColor(
+      group.callType,
+      defaultColor: cs.onSurfaceVariant,
+      outgoingColor: const Color(0xFF0A84FF),
+    );
+    final icon = callTypeIconData(group.callType);
+    final typeName = callTypeLabel(l10n, group.callType);
+    final title = group.count > 1 ? '$typeName (${group.count})' : typeName;
+
+    final startMs = group.timestamp ?? 0;
+    final clockStr = startMs > 0
+        ? timeFmt.format(DateTime.fromMillisecondsSinceEpoch(startMs))
+        : '';
+    final relativeStr = CallHistoryHelpers.formatRelativeTime(
+      startMs,
+      l10n,
+      locale,
+      now: now,
+      monthDayShortFmt: monthDayShortFmt,
+    );
+    final String timeStr;
+    switch (timeFormat) {
+      case CallTimeFormat.absolute:
+        timeStr = clockStr;
+        break;
+      case CallTimeFormat.relative:
+        timeStr = relativeStr;
+        break;
+      case CallTimeFormat.both:
+        timeStr = clockStr.isNotEmpty && relativeStr.isNotEmpty
+            ? '$clockStr ($relativeStr)'
+            : (clockStr.isNotEmpty ? clockStr : relativeStr);
+        break;
+    }
+
+    final durationSec = group.duration ?? 0;
+    final subtitleParts = <String>[
+      if (timeStr.isNotEmpty) timeStr,
+      if (durationSec > 0)
+        CallHistoryHelpers.formatDurationLabel(l10n, durationSec),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: color, size: 20),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: context.dialerTextStyle(
+                    DialerFontRole.primary,
+                    TextStyle(
+                      color: cs.onSurface,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                if (subtitleParts.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitleParts.join(' · '),
+                    style: context.dialerTextStyle(
+                      DialerFontRole.secondary,
+                      TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCallRow({
+    required AppLocalizations l10n,
+    required CallLogEntry entry,
+    required String locale,
+    required CallTimeFormat timeFormat,
+    required DateFormat timeFmt,
+    required DateFormat monthDayShortFmt,
+    required DateTime now,
+    required SimIconColorsState simColors,
+  }) {
     final cs = Theme.of(context).colorScheme;
     final startMs = entry.timestamp ?? 0;
     final durationSec = entry.duration ?? 0;
-    final timeFmt = DateFormat.jm(locale);
-    final startStr = timeFmt.format(
-      DateTime.fromMillisecondsSinceEpoch(startMs),
-    );
-    final endStr = durationSec > 0
+    final startStr = startMs > 0
+        ? timeFmt.format(DateTime.fromMillisecondsSinceEpoch(startMs))
+        : '';
+    final endStr = startMs > 0 && durationSec > 0
         ? timeFmt.format(
             DateTime.fromMillisecondsSinceEpoch(startMs + (durationSec * 1000)),
           )
         : null;
-    final timeWindow = endStr != null && endStr != startStr
+    final absoluteWindow = endStr != null && endStr != startStr
         ? '$startStr – $endStr'
         : startStr;
+    final relativeStr = CallHistoryHelpers.formatRelativeTime(
+      startMs,
+      l10n,
+      locale,
+      now: now,
+      monthDayShortFmt: monthDayShortFmt,
+    );
+    final String timeLabel;
+    switch (timeFormat) {
+      case CallTimeFormat.relative:
+        timeLabel = relativeStr;
+        break;
+      case CallTimeFormat.absolute:
+      case CallTimeFormat.both:
+        timeLabel = absoluteWindow;
+        break;
+    }
 
     final color = callTypeVisualColor(
       entry.callType,
@@ -356,7 +638,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
     final simName = entry.simDisplayName?.trim() ?? '';
     final isWifi = isWifiCallType(entry.callType);
     final subtitleParts = <String>[
-      timeWindow,
+      if (timeLabel.isNotEmpty) timeLabel,
       if (durationSec > 0 || outcome != typeName) outcome,
       if (isWifi) l10n.historyWifiCall,
     ];
@@ -403,28 +685,32 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
           ),
           if (simName.isNotEmpty) ...[
             const SizedBox(width: 8),
-            ValueListenableBuilder<SimIconColorsState>(
-              valueListenable: main_app.simIconColorsNotifier,
-              builder: (context, simColors, _) {
+            Builder(
+              builder: (context) {
                 final style = simColors.resolve(
                   displayName: simName,
                   brightness: Theme.of(context).brightness,
                   themeOutline: cs.onSurfaceVariant,
                 );
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SimBadge(letter: simName[0], style: style),
-                    const SizedBox(height: 2),
-                    Text(
-                      simName,
-                      style: context.dialerTextStyle(
-                        DialerFontRole.secondary,
-                        TextStyle(color: cs.onSurfaceVariant, fontSize: 10),
+                return ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 72),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SimBadge(letter: simName[0], style: style),
+                      const SizedBox(height: 2),
+                      Text(
+                        simName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.dialerTextStyle(
+                          DialerFontRole.secondary,
+                          TextStyle(color: cs.onSurfaceVariant, fontSize: 10),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 );
               },
             ),
