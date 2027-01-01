@@ -359,6 +359,22 @@ We welcome bug reports, translations, and pull requests. See **[CONTRIBUTING.md]
 
 ---
 
+## Contributors
+
+<p>
+  <a href="https://github.com/rkvishwa">
+    <img src="https://github.com/rkvishwa.png" width="48" height="48" alt="RKK Vishva Kumar" />
+  </a>
+  <a href="https://github.com/rkvishwa">RKK Vishva Kumar</a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/Karthi1311">
+    <img src="https://github.com/Karthi1311.png" width="48" height="48" alt="R.JANARTHANAN" />
+  </a>
+  <a href="https://github.com/Karthi1311">R.JANARTHANAN</a>
+</p>
+
+---
+
 ## License and attribution
 
 Font files under `assets/fonts/` include their own license/readme where applicable. Nothing Dialer is not an official Nothing product; Glyph integration uses community SDK interfaces compatible with Nothing Phone (1).
